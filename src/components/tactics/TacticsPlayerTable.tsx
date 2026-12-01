@@ -180,39 +180,7 @@ function tableColumns(
       header: t("common.position"),
       cell: (row) => {
         if (!row.position) return <span className="text-fg-subtle">—</span>;
-        const { position, slotIndex, canBecome } = row;
-        // A starter's slot can be moved within its line, to what the backend says it may become; a
-        // slot with one position (the keeper's) or one the lineup has not described stays text.
-        // The position it shows must be one of the list: a select falls back to its first option, and
-        // would then name a position the slot does not have.
-        if (
-          row.group === "xi" &&
-          slotIndex !== null &&
-          canBecome &&
-          canBecome.length > 1 &&
-          canBecome.includes(position)
-        ) {
-          return (
-            <Select
-              selectSize="xs"
-              value={position}
-              title={describe(position).name}
-              aria-label={`${t("tactics.slotPositionLabel")}: ${row.player.match_name}`}
-              onChange={(event) => {
-                const next = canBecome.find((option) => option === event.target.value);
-                // Choosing the position it already has asks for nothing (Enter on the highlighted
-                // current option commits it).
-                if (next && next !== position) props.onSlotPositionChange(slotIndex, next);
-              }}
-            >
-              {canBecome.map((option) => (
-                <option key={option} value={option}>
-                  {describe(option).label}
-                </option>
-              ))}
-            </Select>
-          );
-        }
+        const { position } = row;
         return (
           <span className="font-heading font-bold tracking-label">{describe(position).label}</span>
         );
@@ -234,6 +202,7 @@ function tableColumns(
         const [natural, ...alternates] = getPreferredPositions(row.player);
         return (
           <span className="inline-flex items-center gap-2">
+            <SlotPositionSelect row={row} props={props} t={t} describe={describe} />
             <PositionBadges
               max={3}
               oneLine
@@ -334,5 +303,48 @@ function PlayerName({
         {row.player.match_name || row.player.full_name}
       </span>
     </button>
+  );
+}
+
+/** The select that moves a starter's slot within its line, or null where the slot cannot be moved. */
+function SlotPositionSelect({
+  row,
+  props,
+  t,
+  describe,
+}: {
+  row: TableRow;
+  props: TacticsPlayerTableProps;
+  t: Translate;
+  describe: (position: string) => { label: string; name: string };
+}): JSX.Element | null {
+  const { position, slotIndex, canBecome } = row;
+  if (
+    row.group !== "xi" ||
+    slotIndex === null ||
+    !position ||
+    !canBecome ||
+    canBecome.length < 2 ||
+    !canBecome.includes(position)
+  ) {
+    return null;
+  }
+  return (
+    <Select
+      selectSize="xs"
+      value={position}
+      title={describe(position).name}
+      aria-label={`${t("tactics.slotPositionLabel")}: ${row.player.match_name}`}
+      onChange={(event) => {
+        const next = canBecome.find((option) => option === event.target.value);
+        if (next && next !== position) props.onSlotPositionChange(slotIndex, next);
+      }}
+    >
+      {canBecome.map((option) => (
+        <option key={option} value={option}>
+          {describe(option).label}
+        </option>
+      ))}
+    </Select>
   );
 }
