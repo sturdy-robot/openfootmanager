@@ -408,6 +408,7 @@ describe("a user's session in the World Editor on a very large package (Windows)
     });
   });
   it("6. clicks Load more until the whole list is shown (checkpoints on the way)", async () => {
+    // #1373: the issue's Validate scenario is the one with the whole list shown (see test 7).
     await clickWhenReady(buttonStarting("Players"));
     let clicks = 0;
     const checkpoints = new Set([10, 50, 100, 200]);
@@ -472,6 +473,24 @@ describe("a user's session in the World Editor on a very large package (Windows)
         if (checkpoints.has(clicks + 1)) await mark(`after ${clicks + 1} clicks (${Date.now() - t0} ms for the last)`);
       }
       await mark(`end (${clicks} clicks)`);
+    });
+  });
+
+  it("7. validates again with the whole Players list shown (the #1373 Validate step)", async () => {
+    await clickWhenReady(buttonStarting("Players"));
+    await step("validate_after_whole_list", async () => {
+      const seen = await browser.execute(
+        () => (window.__ipc || []).filter((c) => c.cmd.includes("validate_package_project") || c.cmd.includes("read_package_project")).length,
+      );
+      await clickWhenReady(buttonStarting("Validate"));
+      await browser.waitUntil(
+        async () =>
+          (await browser.execute(
+            () => (window.__ipc || []).filter((c) => c.cmd.includes("validate_package_project") || c.cmd.includes("read_package_project")).length,
+          )) > seen,
+        { timeout: 300_000 },
+      );
+      await browser.pause(3000); // let the re-render settle: its stall is what the step measures
     });
   });
 });
