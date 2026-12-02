@@ -887,12 +887,19 @@ impl SeasonObserver for AiBoard {
     }
 }
 
+/// The scope of the AI run: every club in full by default; `BOARD_AI_SCOPE=followed` gives what a
+/// career gets, the player's own competitions in full and the rest settled by scoreline.
+fn ai_scope() -> Scope {
+    match std::env::var("BOARD_AI_SCOPE").as_deref() {
+        Ok("followed") => Scope::Followed,
+        _ => Scope::Everything,
+    }
+}
+
 /// England and Portugal only: Argentina's split season is not at its end at England's rollover,
 /// so its tables there are half-played.
 fn run_ai(seed: u64) -> Result<AiBoard, String> {
-    let mut game = WorldSpec::gate(seed)
-        .with_scope(Scope::Everything)
-        .build()?;
+    let mut game = WorldSpec::gate(seed).with_scope(ai_scope()).build()?;
     let leagues: Vec<RankedLeague> = ranked_leagues(&game)
         .into_iter()
         .filter(|league| USER_NATIONS.contains(&league.nation.as_str()))
@@ -935,6 +942,7 @@ fn print_ai(seed: u64, board: &AiBoard) {
 }
 
 fn print_ai_summary(boards: &[(u64, AiBoard)]) {
+    println!("BOARD_AI_SUMMARY scope {:?}", ai_scope());
     println!(
         "BOARD_AI_SUMMARY decile | club-seasons | mid-season sackings by the board, other vacancies | sackings per club-season | AI satisfaction at season end: mean, share at or under 25 | mean vs-fit"
     );
