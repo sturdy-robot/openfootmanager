@@ -751,6 +751,82 @@ struct ClubSeason {
     points: u32,
     played: u32,
     above_fit: f64,
+    /// What the club was at the season's start.
+    start: ClubStart,
+    league_id: String,
+}
+
+/// A club at the start of a season: the inputs a season expectation could read.
+#[derive(Clone, Default)]
+struct ClubStart {
+    /// The game's one strength rule: the eleven it would field, rated in their slots.
+    strength: f64,
+    /// Mean OVR of its best eleven by OVR, and of its whole eligible squad.
+    best_eleven: f64,
+    squad: f64,
+    /// Mean OVR of its 12th to 18th best players: the bench.
+    bench: f64,
+    /// Mean `staff_rating` of its staff, and of its best member.
+    staff: f64,
+    staff_best: f64,
+    finance: i64,
+    transfer_budget: i64,
+    wage_budget: i64,
+    /// Its last recorded season: league position and the table it was in.
+    last_position: u32,
+    last_competition: String,
+}
+
+fn club_starts(
+    game: &Game,
+    clubs: &HashMap<String, (String, usize)>,
+) -> HashMap<String, ClubStart> {
+    let strengths = ofm_core::catchup::club_strengths(game, clubs.keys().map(String::as_str));
+    clubs
+        .keys()
+        .filter_map(|club| {
+            let team = game.teams.iter().find(|team| &team.id == club)?;
+            let mut ovrs: Vec<f64> = game
+                .players
+                .iter()
+                .filter(|player| player.team_id.as_deref() == Some(club.as_str()))
+                .map(|player| f64::from(player.ovr))
+                .collect();
+            ovrs.sort_by(|a, b| b.total_cmp(a));
+            let mean = |values: &[f64]| {
+                if values.is_empty() {
+                    0.0
+                } else {
+                    values.iter().sum::<f64>() / values.len() as f64
+                }
+            };
+            let staff: Vec<f64> = game
+                .staff
+                .iter()
+                .filter(|member| member.team_id.as_deref() == Some(club.as_str()))
+                .map(|member| f64::from(ofm_core::staff_rating::staff_rating(member)))
+                .collect();
+            let last = team.history.last();
+            Some((
+                club.clone(),
+                ClubStart {
+                    strength: strengths.get(club).copied().unwrap_or(0.0),
+                    best_eleven: mean(&ovrs[..ovrs.len().min(11)]),
+                    squad: mean(&ovrs),
+                    bench: mean(&ovrs[ovrs.len().min(11)..ovrs.len().min(18)]),
+                    staff: mean(&staff),
+                    staff_best: staff.iter().copied().fold(0.0, f64::max),
+                    finance: team.finance,
+                    transfer_budget: team.transfer_budget,
+                    wage_budget: team.wage_budget,
+                    last_position: last.map_or(0, |record| record.league_position),
+                    last_competition: last
+                        .map(|record| record.competition_id.clone())
+                        .unwrap_or_default(),
+                },
+            ))
+        })
+        .collect()
 }
 
 impl ClubSeason {
@@ -778,6 +854,11 @@ struct AiBoard {
     /// The game date when the last day ended, which is the date of the day being processed now:
     /// the turn moves the clock on at the end of each day, before the observer sees it.
     day_being_processed: String,
+    /// Each club as it started the current season.
+    starts: HashMap<String, ClubStart>,
+    /// One line per league match: season, table, both clubs' strength at the season's start, the
+    /// score.
+    matches: Vec<String>,
 }
 
 impl AiBoard {
@@ -795,6 +876,7 @@ impl AiBoard {
         };
         board.managers = board.snapshot(game);
         board.day_being_processed = game.clock.current_date.format("%Y-%m-%d").to_string();
+        board.starts = club_starts(game, &board.deciles);
         board
     }
 
@@ -816,6 +898,24 @@ impl AiBoard {
 
     fn record_league(&mut self, game: &Game, league: &League, season: u32) {
         let above_fit = points_above_reputation_fit(game, league);
+        let strength_of = |club: &str| self.starts.get(club).map_or(0.0, |start| start.strength);
+        let matches: Vec<String> = league
+            .fixtures
+            .iter()
+            .filter(|fixture| fixture.counts_for_league_standings())
+            .filter_map(|fixture| {
+                let result = fixture.result.as_ref()?;
+                Some(format!(
+                    "season {season} {} home {:.2} away {:.2} score {}-{}",
+                    league.id,
+                    strength_of(&fixture.home_team_id),
+                    strength_of(&fixture.away_team_id),
+                    result.home_goals,
+                    result.away_goals,
+                ))
+            })
+            .collect();
+        self.matches.extend(matches);
         for (index, entry) in table(league).into_iter().enumerate() {
             let Some((_, decile)) = self.deciles.get(&entry.team_id) else {
                 continue;
@@ -836,6 +936,8 @@ impl AiBoard {
                 points: entry.points,
                 played: entry.played,
                 above_fit: above_fit.get(&entry.team_id).copied().unwrap_or(0.0),
+                start: self.starts.get(&entry.team_id).cloned().unwrap_or_default(),
+                league_id: league.id.clone(),
             });
         }
     }
@@ -899,6 +1001,7 @@ impl SeasonObserver for AiBoard {
     fn on_season_end(&mut self, game: &Game, _summary: &EndOfSeasonSummary, _season: u32) {
         // Appointments over the summer are not mid-season departures.
         self.managers = self.snapshot(game);
+        self.starts = club_starts(game, &self.deciles);
     }
 }
 
@@ -941,14 +1044,18 @@ fn print_ai(seed: u64, board: &AiBoard) {
             },
         );
     }
+    for line in &board.matches {
+        println!("BOARD_MATCH seed {seed} {line}");
+    }
     for (league, satisfaction) in &board.season_end_by_league {
         println!("BOARD_AI_SEASON_END seed {seed} {league} satisfaction {satisfaction}");
     }
     for row in &board.club_seasons {
         println!(
-            "BOARD_CLUB_SEASON seed {seed} season {} {} {} reputation {:.0} decile {} position {} points {} played {} vs-fit {:+.2}",
+            "BOARD_CLUB_SEASON seed {seed} season {} {} {} {} reputation {:.0} decile {} position {} points {} played {} vs-fit {:+.2} | strength {:.2} best11 {:.2} squad {:.2} bench {:.2} staff {:.1} staffbest {:.0} finance {} transfer {} wage {} last {}@{}",
             row.season,
             row.league,
+            row.league_id,
             row.club,
             row.reputation,
             row.decile + 1,
@@ -956,6 +1063,17 @@ fn print_ai(seed: u64, board: &AiBoard) {
             row.points,
             row.played,
             row.above_fit,
+            row.start.strength,
+            row.start.best_eleven,
+            row.start.squad,
+            row.start.bench,
+            row.start.staff,
+            row.start.staff_best,
+            row.start.finance,
+            row.start.transfer_budget,
+            row.start.wage_budget,
+            row.start.last_position,
+            row.start.last_competition,
         );
     }
 }
@@ -1130,15 +1248,18 @@ fn user_jobs(seeds: &[u64]) -> Vec<UserJob> {
 #[ignore = "measurement, run by hand in release mode"]
 fn the_board_by_squad_rank() {
     let seeds = seeds();
-    let jobs = user_jobs(&seeds);
-    let runs: Vec<UserRun> = run_in_parallel(&jobs, run_user)
-        .into_iter()
-        .flatten()
-        .collect();
-    for run in &runs {
-        print_user_run(run);
+    // `BOARD_SKIP_USER=1` runs only the AI half: the club-season rows, for offline fits.
+    if std::env::var("BOARD_SKIP_USER").is_err() {
+        let jobs = user_jobs(&seeds);
+        let runs: Vec<UserRun> = run_in_parallel(&jobs, run_user)
+            .into_iter()
+            .flatten()
+            .collect();
+        for run in &runs {
+            print_user_run(run);
+        }
+        print_user_summary(&runs);
     }
-    print_user_summary(&runs);
 
     let boards: Vec<(u64, AiBoard)> = run_in_parallel(&seeds, |seed| (*seed, run_ai(*seed)))
         .into_iter()
