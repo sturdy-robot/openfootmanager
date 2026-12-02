@@ -298,39 +298,12 @@ pub fn game_list_world_databases(ctx: Arc<McpContext>) -> Result<WorldDatabases,
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::mcp_server::config::{McpConfig, McpMode};
+    use crate::mcp_server::tools_impl::helpers::mock_context;
     use chrono::DateTime;
     use ofm_core::clock::GameClock;
     use ofm_core::game::Game;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use tauri::Listener;
-
-    fn context(
-        app: &tauri::App<tauri::test::MockRuntime>,
-        save_manager: db::save_manager::SaveManager,
-    ) -> Arc<McpContext<tauri::test::MockRuntime>> {
-        Arc::new(McpContext {
-            state_manager: Arc::new(ofm_core::state::StateManager::new()),
-            save_manager_state: Arc::new(crate::SaveManagerState(std::sync::Mutex::new(
-                save_manager,
-            ))),
-            app_handle: app.handle().clone(),
-            config: McpConfig {
-                port: 0,
-                mode: McpMode::Sandbox,
-                disabled_tools: Vec::new(),
-                auto_start: None,
-                no_gui: true,
-                min_tick_delay_ms: 0,
-                auto_save_interval_days: 0,
-                manager_name: None,
-                manager_last_name: None,
-                manager_nationality: None,
-                allowed_hosts: Vec::new(),
-                dev_full_state: false,
-            },
-        })
-    }
 
     fn save_manager_in(directory: &std::path::Path) -> db::save_manager::SaveManager {
         db::save_manager::SaveManager::init(directory).expect("save manager")
@@ -371,7 +344,14 @@ mod tests {
         let listener = app.handle().listen("game-state-changed", move |_| {
             observed_count.fetch_add(1, Ordering::SeqCst);
         });
-        let result = game_delete_save(context(&app, save_manager), "missing".to_string());
+        let result = game_delete_save(
+            mock_context(
+                &app,
+                Arc::new(ofm_core::state::StateManager::new()),
+                save_manager,
+            ),
+            "missing".to_string(),
+        );
         app.handle().unlisten(listener);
 
         assert!(matches!(result, Err(error) if error == "be.error.saveNotFound"));
@@ -390,7 +370,11 @@ mod tests {
         let listener = app.handle().listen("game-state-changed", move |_| {
             observed_count.fetch_add(1, Ordering::SeqCst);
         });
-        let context = context(&app, save_manager);
+        let context = mock_context(
+            &app,
+            Arc::new(ofm_core::state::StateManager::new()),
+            save_manager,
+        );
 
         let result = game_delete_save(Arc::clone(&context), save_id.clone());
         app.handle().unlisten(listener);

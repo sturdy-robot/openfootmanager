@@ -260,6 +260,11 @@ pub const CATALOG: &[CatalogEntry] = &[
         &["play_style"],
     ),
     (
+        "squad_set_slot_position",
+        &[("position", "string"), ("slot_index", "integer")],
+        &["position", "slot_index"],
+    ),
+    (
         "squad_set_player_role",
         &[("player_id", "string"), ("squad_role", "string")],
         &["player_id", "squad_role"],
@@ -889,6 +894,20 @@ impl Client {
                 ("free_kick_taker", free_kick_taker.map(|v| json!(v))),
                 ("penalty_taker", penalty_taker.map(|v| json!(v))),
                 ("vice_captain", vice_captain.map(|v| json!(v))),
+            ]),
+        )
+    }
+
+    pub fn squad_set_slot_position(
+        &self,
+        slot_index: u32,
+        position: &str,
+    ) -> Reply<squad::SlotPositionChanged> {
+        self.call(
+            "squad_set_slot_position",
+            object([
+                ("slot_index", Some(json!(slot_index))),
+                ("position", Some(json!(position))),
             ]),
         )
     }

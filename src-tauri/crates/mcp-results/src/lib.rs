@@ -79,6 +79,64 @@ mod tests {
         );
     }
 
+    /// Given a slot move's result, and an overview that lists the eleven's slots
+    /// When they are rendered and serialized
+    /// Then the text names the slot, its player, its position and what it may be, the overview says
+    ///      how to move a slot, and both read back; an overview from before the slots existed (no
+    ///      `slots` key) still reads.
+    #[test]
+    fn a_slot_move_and_the_slots_of_the_overview_read_back() {
+        let moved = squad::SlotPositionChanged {
+            slot_index: 6,
+            player_name: Some("A. Mid".to_string()),
+            position: "DefensiveMidfielder".to_string(),
+            formation: "4-4-2".to_string(),
+            can_become: vec![
+                "DefensiveMidfielder".to_string(),
+                "CentralMidfielder".to_string(),
+            ],
+        };
+        let text = moved.to_string();
+        for part in [
+            "Slot 6",
+            "A. Mid",
+            "DefensiveMidfielder",
+            "4-4-2",
+            "CentralMidfielder",
+        ] {
+            assert!(text.contains(part), "missing {part}: {text}");
+        }
+        round_trips(moved);
+
+        let overview = squad::SquadOverview {
+            team_name: "Reds".to_string(),
+            players: Vec::new(),
+            starting_xi: vec!["CM A. Mid".to_string()],
+            formation: "4-4-2".to_string(),
+            play_style: "Balanced".to_string(),
+            slots: vec![squad::LineupSlotView {
+                slot_index: 6,
+                position: "CentralMidfielder".to_string(),
+                player_name: "A. Mid".to_string(),
+                can_become: vec!["CentralMidfielder".to_string()],
+            }],
+        };
+        let text = overview.to_string();
+        assert!(text.contains("squad_set_slot_position"), "{text}");
+        assert!(text.contains("6: CentralMidfielder A. Mid"), "{text}");
+        round_trips(overview);
+
+        let old: squad::SquadOverview = serde_json::from_value(json!({
+            "team_name": "Reds",
+            "players": [],
+            "starting_xi": [],
+            "formation": "4-4-2",
+            "play_style": "Balanced"
+        }))
+        .unwrap();
+        assert!(old.slots.is_empty());
+    }
+
     /// Given results with no fields
     /// When they are serialized
     /// Then they are still objects, because structuredContent must be one.

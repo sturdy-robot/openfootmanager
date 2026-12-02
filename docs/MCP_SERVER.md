@@ -101,7 +101,7 @@ in `docs/ARCHITECTURE.md`.
 
 ## Tool Reference
 
-92 tools are available across 15 categories. Use the built-in `help_list_categories` and `help_find_tool` tools to discover tools at runtime.
+93 tools are available across 15 categories. Use the built-in `help_list_categories` and `help_find_tool` tools to discover tools at runtime.
 
 > **Adding a new tool?** Follow the checklist in `src-tauri/src/mcp_server/tools.rs` at `tool_catalog()` — register the route, add to the catalog, add the implementation, emit `game-state-changed` if it mutates state, update competition-mode disabled list if needed, and update this document.
 
@@ -145,13 +145,14 @@ The `initialize` result's `serverInfo.version` is the package version plus the s
 | `time_skip_to_match_day` | Fast-forward day by day until your club has a match in any competition, then use `time_advance` or `match_start` to play it. Reports `blocked` with the reasons when a blocker exists before the skip, arises between days, or results from playing a day. Other outcomes are `fired` if the board sacks you, `match_day_today` if you already have a match today, and `aborted` after 60 days without one. |
 | `time_check_blockers` | What stops time, from the game's own blocker check (`application::time_blockers`, the list and severities the UI uses; informational items such as unread urgent mail are left out): each blocker has an `id` (`injured_xi`, `incomplete_xi`, `squad_size_crisis`, `planned_contract_exit_crisis`, `key_contract_risk`, `contract_wage_risk`), a `severity`, the `tab` that resolves it and its `params`, plus `live_match_in_progress`. |
 
-### Squad (7 tools)
+### Squad (8 tools)
 
 | Tool | Description |
 |------|-------------|
-| `squad_get` | Full squad listing with player IDs, positions, OVR, condition, morale, wages, contract end, starting XI markers |
+| `squad_get` | Full squad listing with player IDs, positions, OVR, condition, morale, wages, contract end, starting XI markers, and the eleven's slots (`slots`: 0-based index, the position each plays now, the positions it may be moved to) |
 | `squad_set_formation` | Change formation (e.g. `4-4-2`, `4-3-3`). Outfield positions are reassigned by defending ability. |
 | `squad_set_starting_xi` | Set the starting eleven by player IDs: exactly 11 distinct players of your club who are match-day eligible (the whole eligible pool if the club has fewer than 11). Refused with `be.error.startingXiPlayerNotEligible`, `…DuplicatePlayer` or `…WrongSize`, and nothing is saved |
+| `squad_set_slot_position` | Move one slot of the starting eleven to another position of its own line (`slot_index` 0-based as `squad_get` lists the slots, `position` such as `DefensiveMidfielder`): a centre midfielder's slot to defensive midfield. Refused with `be.error.slotPositionOtherLine`, `be.error.slotOutOfRange` or `be.error.slotPositionUnknown`, and nothing is saved. The same save as the Tactics screen's position select |
 | `squad_set_play_style` | Change play style: `Attacking`, `Defensive`, `Possession`, `Counter`, `HighPress`, `Balanced` |
 | `squad_set_match_roles` | Assign captain, penalty taker, free kick taker, corner taker by player ID |
 | `squad_auto_set_pieces` | Auto-assign best set-piece takers based on attributes |

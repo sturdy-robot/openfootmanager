@@ -22,6 +22,31 @@ pub struct SquadPlayer {
     pub contract_end: Option<String>,
 }
 
+/// One slot of the starting eleven as the formation holds it: what `squad_set_slot_position` moves.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LineupSlotView {
+    /// 0-based, in the order of `starting_xi`.
+    pub slot_index: usize,
+    /// The position the slot is now, as `squad_set_slot_position` names it (`CentralMidfielder`).
+    pub position: String,
+    pub player_name: String,
+    /// The positions the slot may be moved to: its own line's, the current one included.
+    pub can_become: Vec<String>,
+}
+
+impl fmt::Display for LineupSlotView {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{}: {} {} (may be {})",
+            self.slot_index,
+            self.position,
+            self.player_name,
+            self.can_become.join(", ")
+        )
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SquadOverview {
     pub team_name: String,
@@ -31,6 +56,9 @@ pub struct SquadOverview {
     pub starting_xi: Vec<String>,
     pub formation: String,
     pub play_style: String,
+    /// The eleven's slots with the position each plays and may be moved to.
+    #[serde(default)]
+    pub slots: Vec<LineupSlotView>,
 }
 
 impl fmt::Display for SquadOverview {
@@ -65,7 +93,16 @@ impl fmt::Display for SquadOverview {
             self.starting_xi.join(", "),
             self.formation,
             self.play_style
-        )
+        )?;
+        if !self.slots.is_empty() {
+            let slots: Vec<String> = self.slots.iter().map(ToString::to_string).collect();
+            write!(
+                f,
+                "\n**Slots** (move one with squad_set_slot_position): {}",
+                slots.join("; ")
+            )?;
+        }
+        Ok(())
     }
 }
 
@@ -97,6 +134,32 @@ impl fmt::Display for FormationChanged {
             f,
             "## Formation Changed\n\n**New Formation**: {}\n**Note**: Outfield player positions have been reassigned based on defending ability.",
             self.formation
+        )
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SlotPositionChanged {
+    pub slot_index: usize,
+    /// The player in the slot, when the club has one for it.
+    pub player_name: Option<String>,
+    /// The position the slot now is.
+    pub position: String,
+    pub formation: String,
+    /// What the slot may be moved to now: its own line's positions, the current one included.
+    pub can_become: Vec<String>,
+}
+
+impl fmt::Display for SlotPositionChanged {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "## Slot Position Changed\n\n**Slot {}** ({}) now plays {} in {}.\n**This slot may be**: {}",
+            self.slot_index,
+            self.player_name.as_deref().unwrap_or("no player"),
+            self.position,
+            self.formation,
+            self.can_become.join(", ")
         )
     }
 }
@@ -198,6 +261,7 @@ tool_results!(
     SquadOverview,
     StartingXiUpdated,
     FormationChanged,
+    SlotPositionChanged,
     PlayStyleChanged,
     MatchRolesUpdated,
     SetPiecesAssigned,

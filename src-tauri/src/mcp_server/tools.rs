@@ -765,6 +765,43 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
         }
     );
 
+    // squad_set_slot_position
+    custom_tool!(
+        "squad_set_slot_position",
+        "Move one slot of the starting eleven to another position of its line, e.g. a centre midfielder's slot to defensive midfield (slots and what each may be are listed by squad_get; refused for another line's position or a slot the formation does not have, nothing saved)",
+        build_schema(
+            &[
+                (
+                    "slot_index",
+                    "integer",
+                    "0-based slot in the starting eleven, in the order squad_get lists it"
+                ),
+                (
+                    "position",
+                    "string",
+                    "The position the slot should be, one of the slot's own line (e.g. DefensiveMidfielder, CentralMidfielder, AttackingMidfielder)"
+                )
+            ],
+            &["slot_index", "position"]
+        ),
+        ctx,
+        args,
+        {
+            let slot_index = match require_u32_param(args, "slot_index") {
+                Ok(v) => v as usize,
+                Err(e) => return Ok(e),
+            };
+            let position = match require_string_param(args, "position") {
+                Ok(v) => v,
+                Err(e) => return Ok(e),
+            };
+            match tools_impl::squad::squad_set_slot_position(ctx, slot_index, position) {
+                Ok(value) => Ok(success(value)),
+                Err(e) => Ok(err_result(&e)),
+            }
+        }
+    );
+
     // squad_set_match_roles
     custom_tool!(
         "squad_set_match_roles",
@@ -2072,6 +2109,11 @@ pub fn tool_catalog() -> Vec<(&'static str, &'static str, &'static str)> {
         ("squad_set_formation", "Change formation", "Squad"),
         ("squad_set_starting_xi", "Set starting eleven", "Squad"),
         ("squad_set_play_style", "Change play style", "Squad"),
+        (
+            "squad_set_slot_position",
+            "Move a slot of the starting eleven to another position of its line (e.g. centre to defensive midfield)",
+            "Squad",
+        ),
         (
             "squad_set_match_roles",
             "Set captain and set-piece takers",

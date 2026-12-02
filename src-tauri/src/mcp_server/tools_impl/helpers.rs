@@ -2,6 +2,37 @@
 
 use ofm_core::state::StateManager;
 
+/// A tool context over a mock app and the given state, for the unit tests of tools that emit events.
+#[cfg(test)]
+pub(crate) fn mock_context(
+    app: &tauri::App<tauri::test::MockRuntime>,
+    state_manager: std::sync::Arc<StateManager>,
+    save_manager: db::save_manager::SaveManager,
+) -> std::sync::Arc<crate::mcp_server::context::McpContext<tauri::test::MockRuntime>> {
+    use crate::mcp_server::config::{McpConfig, McpMode};
+    std::sync::Arc::new(crate::mcp_server::context::McpContext {
+        state_manager,
+        save_manager_state: std::sync::Arc::new(crate::SaveManagerState(std::sync::Mutex::new(
+            save_manager,
+        ))),
+        app_handle: app.handle().clone(),
+        config: McpConfig {
+            port: 0,
+            mode: McpMode::Sandbox,
+            disabled_tools: Vec::new(),
+            auto_start: None,
+            no_gui: true,
+            min_tick_delay_ms: 0,
+            auto_save_interval_days: 0,
+            manager_name: None,
+            manager_last_name: None,
+            manager_nationality: None,
+            allowed_hosts: Vec::new(),
+            dev_full_state: false,
+        },
+    })
+}
+
 /// Get the active game from StateManager, returning a formatted error if none.
 pub(crate) fn require_game(state_manager: &StateManager) -> Result<ofm_core::game::Game, String> {
     state_manager
