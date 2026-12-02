@@ -719,25 +719,23 @@ fn print_user_summary(runs: &[UserRun]) {
 // The AI managers
 // ---------------------------------------------------------------------------------------------
 
-/// The board's sacking threshold, read back as a label: a manager who went at or under it was
-/// sacked by his board, any other departure was a vacancy of another kind. (The threshold is
-/// private to `ofm_core::firing`; this only sorts the departures it printed.)
-const SACKED_AT_OR_UNDER: u8 = 10;
-
 /// An AI manager who left his club mid-season.
 struct AiDeparture {
     league: String,
     decile: usize,
     season: u32,
     date: String,
-    /// His satisfaction when he went; `None` if he is no longer listed anywhere.
+    /// His satisfaction when he went; `None` if he is no longer listed anywhere. A manager
+    /// sacked and hired elsewhere the same day already shows his new board's 50.
     satisfaction: Option<u8>,
+    /// Whether his board sacked him, read from the dismissal article the firing publishes (the
+    /// only departure that publishes one), so a same-day appointment elsewhere cannot hide it.
+    by_the_board: bool,
 }
 
 impl AiDeparture {
     fn by_the_board(&self) -> bool {
-        self.satisfaction
-            .is_some_and(|satisfaction| satisfaction <= SACKED_AT_OR_UNDER)
+        self.by_the_board
     }
 }
 
@@ -824,7 +822,9 @@ impl AiBoard {
             self.club_seasons.push(ClubSeason {
                 seed: self.seed,
                 season,
-                league: name.clone(),
+                // The division the table belongs to this season, not the club's first one:
+                // promotion and relegation move clubs between tables.
+                league: league.name.clone(),
                 club: entry.team_id.clone(),
                 reputation: f64::from(team.reputation),
                 decile: *decile,
@@ -853,11 +853,14 @@ impl SeasonObserver for AiBoard {
                 .find(|manager| &manager.id == before)
                 .map(|manager| manager.satisfaction);
             let (league, decile) = &self.deciles[club];
+            let date = game.clock.current_date.format("%Y-%m-%d").to_string();
+            let dismissal = format!("managerial_change_{club}_{date}");
             self.departures.push(AiDeparture {
                 league: league.clone(),
                 decile: *decile,
                 season,
-                date: game.clock.current_date.format("%Y-%m-%d").to_string(),
+                by_the_board: game.news.iter().any(|article| article.id == dismissal),
+                date,
                 satisfaction,
             });
         }
