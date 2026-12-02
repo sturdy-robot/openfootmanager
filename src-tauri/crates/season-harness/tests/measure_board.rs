@@ -775,6 +775,9 @@ struct AiBoard {
     /// (league, satisfaction) of each AI manager at each season's end
     season_end_by_league: Vec<(String, u8)>,
     club_seasons: Vec<ClubSeason>,
+    /// The game date when the last day ended, which is the date of the day being processed now:
+    /// the turn moves the clock on at the end of each day, before the observer sees it.
+    day_being_processed: String,
 }
 
 impl AiBoard {
@@ -791,6 +794,7 @@ impl AiBoard {
             ..Self::default()
         };
         board.managers = board.snapshot(game);
+        board.day_being_processed = game.clock.current_date.format("%Y-%m-%d").to_string();
         board
     }
 
@@ -813,7 +817,7 @@ impl AiBoard {
     fn record_league(&mut self, game: &Game, league: &League, season: u32) {
         let above_fit = points_above_reputation_fit(game, league);
         for (index, entry) in table(league).into_iter().enumerate() {
-            let Some((name, decile)) = self.deciles.get(&entry.team_id) else {
+            let Some((_, decile)) = self.deciles.get(&entry.team_id) else {
                 continue;
             };
             let Some(team) = game.teams.iter().find(|team| team.id == entry.team_id) else {
@@ -853,7 +857,7 @@ impl SeasonObserver for AiBoard {
                 .find(|manager| &manager.id == before)
                 .map(|manager| manager.satisfaction);
             let (league, decile) = &self.deciles[club];
-            let date = game.clock.current_date.format("%Y-%m-%d").to_string();
+            let date = self.day_being_processed.clone();
             let dismissal = format!("managerial_change_{club}_{date}");
             self.departures.push(AiDeparture {
                 league: league.clone(),
@@ -865,6 +869,7 @@ impl SeasonObserver for AiBoard {
             });
         }
         self.managers = now;
+        self.day_being_processed = game.clock.current_date.format("%Y-%m-%d").to_string();
     }
 
     fn on_before_rollover(&mut self, game: &Game, season: u32) {
