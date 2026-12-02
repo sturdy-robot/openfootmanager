@@ -15,12 +15,14 @@ fn team1_with_form(form: &[&str]) -> Game {
     game
 }
 
-/// Given the user's club and a board and fans both at 50
+/// Given the user's club and a board and fans both at 50, in a two-club league of equals
 /// When it wins, draws or loses, narrowly or by three
-/// Then the board moves by +2, -1 or -3, and the fans by +5, -2 or -8, three more either way
-///      for a margin of three
+/// Then the board moves by the points taken against the points expected (#1509): equals are
+///      expected the division's points a game, so a win gains 2, a draw (one point a game in a
+///      table of one draw) nothing and a loss costs 2, whatever the margin; the fans move by +5,
+///      -2 or -8, three more either way for a margin of three
 #[test]
-fn the_board_and_the_fans_answer_each_result_by_a_fixed_amount() {
+fn the_board_weighs_the_result_against_expectation_and_the_fans_by_a_fixed_amount() {
     let reactions: Vec<((u8, u8), u8, u8)> = [(1, 0), (1, 1), (0, 1), (3, 0), (0, 3)]
         .into_iter()
         .map(|(home_goals, away_goals)| {
@@ -41,12 +43,42 @@ fn the_board_and_the_fans_answer_each_result_by_a_fixed_amount() {
         reactions,
         vec![
             ((1, 0), 52, 55),
-            ((1, 1), 49, 48),
-            ((0, 1), 47, 42),
+            ((1, 1), 50, 48),
+            ((0, 1), 48, 42),
             ((3, 0), 52, 58),
-            ((0, 3), 47, 39),
+            ((0, 3), 48, 39),
         ]
     );
+}
+
+/// Given the user's club at home to an AI club of equal reputation, both boards at 50
+/// When the user's club wins 1-0
+/// Then the AI manager's board moves by the same rule as the user's, the other way: the user's
+///      gains 2 and the AI manager's loses 2 (one board rule, #676; a defeat to the user counts
+///      as any other)
+#[test]
+fn an_ai_managers_board_weighs_the_same_match_by_the_same_rule() {
+    let mut game = make_game_with_match();
+    game.manager.satisfaction = 50;
+    let mut rival = Manager::new(
+        "mgr2".to_string(),
+        "Rival".to_string(),
+        "Manager".to_string(),
+        "1975-01-01".to_string(),
+        "England".to_string(),
+    );
+    rival.hire("team2".to_string());
+    rival.satisfaction = 50;
+    game.managers.push(rival);
+
+    turn::apply_match_report(&mut game, 0, "team1", "team2", &empty_report(1, 0));
+
+    let rival = game
+        .managers
+        .iter()
+        .find(|manager| manager.id == "mgr2")
+        .unwrap();
+    assert_eq!((game.manager.satisfaction, rival.satisfaction), (52, 48));
 }
 
 /// Given the same squad on the same day

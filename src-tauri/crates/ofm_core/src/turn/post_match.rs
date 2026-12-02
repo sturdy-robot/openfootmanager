@@ -216,7 +216,16 @@ pub(super) fn apply_match_report_in<F>(
         );
     }
 
-    // Update board satisfaction based on match result
+    // The boards of both clubs weigh the result against what was expected of them (#1509).
+    if counts_for_standings {
+        crate::board_judgement::judge_league_match(
+            game,
+            fixture_index,
+            [home_team_id, away_team_id],
+        );
+    }
+
+    // The fans react to the result itself, more emotionally than the board.
     if counts_for_standings
         && let Some(user_team_id) = &game.manager.team_id
         && (*user_team_id == home_team_id || *user_team_id == away_team_id)
@@ -231,20 +240,6 @@ pub(super) fn apply_match_report_in<F>(
         } else {
             report.home_goals
         };
-        let sat_delta: i8 = if user_goals > opp_goals {
-            2
-        }
-        // win: +2
-        else if user_goals == opp_goals {
-            -1
-        }
-        // draw: -1
-        else {
-            -3
-        }; // loss: -3
-        let new_sat = (game.manager.satisfaction as i16 + sat_delta as i16).clamp(0, 100) as u8;
-        game.manager.satisfaction = new_sat;
-
         // Fan approval — fans react more emotionally
         let fan_delta: i8 = if user_goals > opp_goals {
             5
