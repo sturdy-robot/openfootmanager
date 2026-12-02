@@ -413,14 +413,40 @@ mod tests {
         assert_eq!(wire["clubs"][1]["competitions"], serde_json::json!([]));
     }
 
-    /// Given clubs of every reputation, an unrelated mirror and a smaller later split table,
-    /// when each club is hired and objectives generated, then its preview has that exact target.
+    /// Adds the nineteen rivals `club1` to `club19` to the world, `club{i}` of reputation
+    /// `reputation_of(i)`.
+    fn with_rivals(game: &mut Game, reputation_of: impl Fn(u32) -> u32) {
+        for index in 1..20 {
+            let mut rival = team(&format!("club{index}"));
+            rival.reputation = reputation_of(index);
+            game.teams.push(rival);
+        }
+    }
+
+    /// Three rivals of 700 and sixteen of 450: a club of 800 is expected about 3rd and asked for
+    /// 4th, one of 1000 is expected to win the league.
+    fn three_strong_rivals(index: u32) -> u32 {
+        if index <= 3 { 700 } else { 450 }
+    }
+
+    /// Given clubs of every reputation among rivals spread from 840 down to 300, an unrelated
+    /// mirror and a smaller later split table,
+    /// when each club is hired and objectives generated, then its preview has that exact target,
+    /// its expected place plus one, described by where it sits in the table (#1510).
     #[test]
     fn opening_expectations_match_the_board_after_hiring() {
         use domain::league::League;
-        for reputation in [0, 399, 400, 499, 500, 649, 650, 799, 800, 1000] {
+        for (reputation, expected_target, word) in [
+            (0, 20, "survival"),
+            (400, 16, "survival"),
+            (500, 13, "midTable"),
+            (650, 9, "topHalf"),
+            (800, 6, "topHalf"),
+            (1000, 3, "topHalf"),
+        ] {
             let mut game = world();
             game.teams[0].reputation = reputation;
+            with_rivals(&mut game, |index| 870 - 30 * index);
             let ids: Vec<_> = (0..20)
                 .map(|i| {
                     if i == 0 {
@@ -455,13 +481,7 @@ mod tests {
                 preview["target_position"], target,
                 "reputation {reputation}"
             );
-            let (expected_target, word) = match reputation {
-                800.. => (1, "title"),
-                650.. => (5, "topHalf"),
-                400.. => (10, "midTable"),
-                _ => (15, "survival"),
-            };
-            assert_eq!(target, expected_target);
+            assert_eq!(target, expected_target, "reputation {reputation}");
             assert_eq!(
                 preview["label_key"],
                 format!("teamSelect.expectations.{word}")
@@ -469,14 +489,15 @@ mod tests {
         }
     }
 
-    /// Given a top-quarter target that earns a continental berth, when selection is queried,
+    /// Given a 4th-place target that earns a continental berth, when selection is queried,
     /// then its label names continental qualification without changing the board target.
     #[test]
     fn a_continental_expectation_requires_a_berth_at_the_target_position() {
         use domain::league::{Berth, BerthRule, CompetitionType, League};
-        for (last_qualifying_position, word) in [(4, "topHalf"), (5, "continental")] {
+        for (last_qualifying_position, word) in [(3, "topHalf"), (4, "continental")] {
             let mut game = world();
-            game.teams[0].reputation = 650;
+            game.teams[0].reputation = 800;
+            with_rivals(&mut game, three_strong_rivals);
             let ids: Vec<_> = (0..20)
                 .map(|i| {
                     if i == 0 {
@@ -501,7 +522,7 @@ mod tests {
             game.competitions = vec![league, continental];
             let wire = serde_json::to_value(query_team_selection(&game)).unwrap();
             let preview = &wire["clubs"][0]["opening_expectation"];
-            assert_eq!(preview["target_position"], 5);
+            assert_eq!(preview["target_position"], 4);
             assert_eq!(
                 preview["label_key"],
                 format!("teamSelect.expectations.{word}")
@@ -513,6 +534,7 @@ mod tests {
         use domain::league::{Berth, BerthRule, CompetitionScope, CompetitionType, League};
         let mut game = world();
         game.teams[0].reputation = reputation;
+        with_rivals(&mut game, three_strong_rivals);
         let club_ids: Vec<_> = (0..20)
             .map(|index| {
                 if index == 0 {
@@ -548,12 +570,12 @@ mod tests {
     /// then the title label takes precedence over continental qualification.
     #[test]
     fn a_title_target_keeps_its_label_when_it_also_earns_a_continental_place() {
-        let mut game = world_with_continental_berth(650);
+        let mut game = world_with_continental_berth(800);
         let qualifying = norths_opening_expectation(&game);
-        assert_eq!(qualifying.target_position, 5);
+        assert_eq!(qualifying.target_position, 4);
         assert_eq!(qualifying.label_key, "teamSelect.expectations.continental");
 
-        game.teams[0].reputation = 800;
+        game.teams[0].reputation = 1000;
         let title = norths_opening_expectation(&game);
         assert_eq!(title.target_position, 1);
         assert_eq!(title.label_key, "teamSelect.expectations.title");
@@ -563,7 +585,7 @@ mod tests {
     /// then reaching that league position no longer promises continental qualification.
     #[test]
     fn a_cup_winner_berth_does_not_promise_a_continental_place_for_league_position() {
-        let mut game = world_with_continental_berth(650);
+        let mut game = world_with_continental_berth(800);
         assert_eq!(
             norths_opening_expectation(&game).label_key,
             "teamSelect.expectations.continental"
@@ -571,7 +593,7 @@ mod tests {
 
         game.competitions[0].berths[0].rule = domain::league::BerthRule::CupWinner;
         let expectation = norths_opening_expectation(&game);
-        assert_eq!(expectation.target_position, 5);
+        assert_eq!(expectation.target_position, 4);
         assert_eq!(expectation.label_key, "teamSelect.expectations.topHalf");
     }
 
@@ -579,7 +601,7 @@ mod tests {
     /// then reaching that league position no longer promises continental qualification.
     #[test]
     fn a_playoff_winner_berth_does_not_promise_a_continental_place_for_league_position() {
-        let mut game = world_with_continental_berth(650);
+        let mut game = world_with_continental_berth(800);
         assert_eq!(
             norths_opening_expectation(&game).label_key,
             "teamSelect.expectations.continental"
@@ -588,7 +610,7 @@ mod tests {
         game.competitions[0].berths[0].rule =
             domain::league::BerthRule::PlayoffWinner { from: 1, to: 5 };
         let expectation = norths_opening_expectation(&game);
-        assert_eq!(expectation.target_position, 5);
+        assert_eq!(expectation.target_position, 4);
         assert_eq!(expectation.label_key, "teamSelect.expectations.topHalf");
     }
 

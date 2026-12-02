@@ -1,3 +1,4 @@
+use crate::board_judgement::{OPENING_POINTS_PER_GAME, season_points_per_game};
 use crate::end_of_season;
 use crate::finances;
 use crate::game::{BoardObjective, Game, ObjectiveType};
@@ -25,57 +26,93 @@ struct ObjectiveTargets {
     finance_target: u32,
 }
 
+/// One standard deviation of a club's season points around what was expected of it: about 13
+/// points over 38 games in each division the season harness measured (12.3 to 13.8,
+/// `season-harness/tests/measure_board.rs`, December 2026). It grows with the root of the games.
+const SEASON_POINTS_SPREAD_OVER_38_GAMES: f64 = 13.0;
+
+/// The goals a club scores per league match: the shipped world plays about 2.9 a game
+/// (`docs/MATCH_SIMULATION.md`, #1132).
+const GOALS_PER_CLUB_PER_MATCH: f64 = 1.45;
+
+/// Win and goal targets ask for nine tenths of what is expected, the slack the position target
+/// gets from its one place.
+const SHARE_OF_EXPECTATION_ASKED: f64 = 0.9;
+
+/// Where the club at `club` of `points_per_game` is expected to finish over `matchdays`: first,
+/// plus the chance each rival finishes above it. Strength decides a season only so far (#1524),
+/// so even a division's strongest club is usually expected a few places below the top.
+fn expected_finishing_position(points_per_game: &[f64], club: usize, matchdays: u32) -> f64 {
+    let games = f64::from(matchdays);
+    // The spread of the difference between two clubs' seasons.
+    let spread =
+        SEASON_POINTS_SPREAD_OVER_38_GAMES * (games / 38.0).sqrt() * std::f64::consts::SQRT_2;
+    let own = points_per_game[club];
+    1.0 + points_per_game
+        .iter()
+        .enumerate()
+        .filter(|(rival, _)| *rival != club)
+        .map(|(_, rival)| crate::seed::normal_cdf(games * (rival - own) / spread))
+        .sum::<f64>()
+}
+
 impl ObjectiveTargets {
-    /// `legs` is how many times each club meets every other: the season is `(n - 1) * legs`
-    /// matches long, so a single round robin is judged on the matches it has (#1177).
-    fn new(reputation: u32, num_teams: u32, legs: u32) -> Self {
-        const HIGH_REPUTATION: u32 = 800;
-        const MEDIUM_REPUTATION: u32 = 650;
-        const LOW_REPUTATION: u32 = 400;
-
-        // Degenerate worlds can reach this with a single team (the league
-        // participant count is only used when > 1, but the fallback is the raw
-        // team count) — clamp the position into the table and drop the win/goal
-        // floors when there are no matchdays, or the objectives are impossible.
-        let league_size = num_teams.max(1);
-        let expected_pos = if reputation >= HIGH_REPUTATION {
-            1
-        } else if reputation >= MEDIUM_REPUTATION {
-            (league_size / 4).max(2)
-        } else if reputation >= LOW_REPUTATION {
-            (league_size / 2).max(1)
-        } else {
-            (league_size * 3 / 4).max(league_size / 2 + 1)
-        }
-        .min(league_size);
-
+    /// `reputations` holds the club's own first, then every rival in its league table. `legs` is
+    /// how many times each club meets every other: the season is `(n - 1) * legs` matches long,
+    /// so a single round robin is judged on the matches it has (#1177).
+    ///
+    /// Each target asks for what the club's reputation leads its board to expect against these
+    /// rivals (#1510), with some slack: its expected finishing place plus one, and nine tenths of
+    /// its expected wins and goals.
+    fn new(reputations: &[f64], legs: u32) -> Self {
+        // A degenerate world can have a one-club table and no matchdays: the position target
+        // stays inside the table and the win and goal targets are dropped.
+        let league_size = (reputations.len() as u32).max(1);
         let total_matchdays = if league_size > 1 {
             (league_size - 1) * legs
         } else {
             0
         };
+        let mean = reputations.iter().sum::<f64>() / f64::from(league_size);
+        let points_per_game: Vec<f64> = reputations
+            .iter()
+            .map(|reputation| season_points_per_game(*reputation, mean))
+            .collect();
+        let own = points_per_game
+            .first()
+            .copied()
+            .unwrap_or(OPENING_POINTS_PER_GAME);
 
-        let win_target = if total_matchdays == 0 {
-            0
-        } else if reputation >= HIGH_REPUTATION {
-            (total_matchdays * 60 / 100).max(1)
-        } else if reputation >= MEDIUM_REPUTATION {
-            (total_matchdays * 45 / 100).max(1)
-        } else if reputation >= LOW_REPUTATION {
-            (total_matchdays * 30 / 100).max(1)
+        let expected_pos = if total_matchdays == 0 {
+            1
         } else {
-            (total_matchdays * 10 / 100).max(1)
+            let expected = expected_finishing_position(&points_per_game, 0, total_matchdays);
+            // Only a club expected to finish first on average is asked for the title. Two clubs
+            // cannot both be: each is the other's chance of finishing above it, so their expected
+            // places add up to at least three.
+            if expected < 1.5 {
+                1
+            } else {
+                (expected.round() as u32 + 1).min(league_size)
+            }
         };
 
-        let goals_target = if total_matchdays == 0 {
-            0
-        } else if reputation >= HIGH_REPUTATION {
-            (total_matchdays * 3 / 2).max(20)
-        } else if reputation >= MEDIUM_REPUTATION {
-            (total_matchdays / 2).max(15)
-        } else {
-            (total_matchdays / 5).max(10)
+        let asked_over_the_season = |per_match: f64| {
+            if total_matchdays == 0 {
+                0
+            } else {
+                ((SHARE_OF_EXPECTATION_ASKED * f64::from(total_matchdays) * per_match).floor()
+                    as u32)
+                    .max(1)
+            }
         };
+        // A division's points per game is three a win and one a draw for each of its clubs, so
+        // its opening average implies its share of draws; a club's win share is what its
+        // expected points leave once it draws as often as the division does.
+        let draw_share = 3.0 - 2.0 * OPENING_POINTS_PER_GAME;
+        let win_target = asked_over_the_season(((own - draw_share) / 3.0).max(0.0));
+        let goals_target =
+            asked_over_the_season(GOALS_PER_CLUB_PER_MATCH * own / OPENING_POINTS_PER_GAME);
 
         Self {
             opening_expectation: OpeningExpectation {
@@ -94,7 +131,7 @@ fn expectation_label(target: u32, league_size: u32) -> &'static str {
         "teamSelect.expectations.title"
     } else if target < league_size.div_ceil(2) {
         "teamSelect.expectations.topHalf"
-    } else if target == league_size.div_ceil(2) {
+    } else if target <= (3 * league_size).div_ceil(4) {
         "teamSelect.expectations.midTable"
     } else {
         "teamSelect.expectations.survival"
@@ -125,20 +162,10 @@ fn targets_for_club(game: &Game, team: &Team) -> ObjectiveTargets {
     };
     // Hiring mirrors this competition. Targets and progress must refer to the same table,
     // including when a split-season country has more than one league table for the club.
-    let num_teams = league
-        .map(|league| {
-            if league.participant_ids.is_empty() {
-                league.standings.len()
-            } else {
-                league.participant_ids.len()
-            }
-        })
-        .filter(|&count| count > 1)
-        .unwrap_or(game.teams.len()) as u32;
     let legs = league.map_or(2, |league| {
         u32::from(crate::schedule::league_table_legs(league))
     });
-    let mut targets = ObjectiveTargets::new(team.reputation, num_teams, legs);
+    let mut targets = ObjectiveTargets::new(&table_reputations(game, league, team), legs);
     // Winning the title stays the stronger description, even when it also earns a berth.
     if targets.opening_expectation.target_position != 1
         && league.is_some_and(|league| {
@@ -152,6 +179,55 @@ fn targets_for_club(game: &Game, team: &Team) -> ObjectiveTargets {
         targets.opening_expectation.label_key = "teamSelect.expectations.continental".into();
     }
     targets
+}
+
+/// The reputations of the clubs in `team`'s league table, its own first. A table of one club, or
+/// none, falls back to the whole world; a listed club with no record counts at the table's
+/// mean.
+fn table_reputations(game: &Game, league: Option<&League>, team: &Team) -> Vec<f64> {
+    let listed: Vec<&str> = league
+        .map(|league| {
+            if league.participant_ids.is_empty() {
+                league
+                    .standings
+                    .iter()
+                    .map(|entry| entry.team_id.as_str())
+                    .collect()
+            } else {
+                league.participant_ids.iter().map(String::as_str).collect()
+            }
+        })
+        .unwrap_or_default();
+    let clubs: Vec<&str> = if listed.len() > 1 {
+        listed
+    } else {
+        game.teams.iter().map(|club| club.id.as_str()).collect()
+    };
+    let rivals: Vec<Option<u32>> = clubs
+        .into_iter()
+        .filter(|club| *club != team.id)
+        .map(|club| {
+            game.teams
+                .iter()
+                .find(|rival| rival.id == club)
+                .map(|rival| rival.reputation)
+        })
+        .collect();
+    let known: Vec<u32> = std::iter::once(team.reputation)
+        .chain(rivals.iter().flatten().copied())
+        .collect();
+    let mean = known
+        .iter()
+        .map(|reputation| f64::from(*reputation))
+        .sum::<f64>()
+        / known.len() as f64;
+    std::iter::once(f64::from(team.reputation))
+        .chain(
+            rivals
+                .into_iter()
+                .map(|reputation| reputation.map_or(mean, f64::from)),
+        )
+        .collect()
 }
 
 pub(crate) fn opening_expectation(game: &Game, team: &Team) -> OpeningExpectation {
@@ -478,17 +554,17 @@ mod tests {
         generate_objectives(&mut game);
 
         assert_eq!(game.board_objectives.len(), 4);
-        assert_eq!(objective_by_id(&game, "obj_position").target, 1);
+        assert_eq!(objective_by_id(&game, "obj_position").target, 3);
         assert_eq!(
             objective_by_id(&game, "obj_position").description,
             "boardObjectives.objective.LeaguePosition"
         );
-        assert_eq!(objective_by_id(&game, "obj_wins").target, 3);
+        assert_eq!(objective_by_id(&game, "obj_wins").target, 2);
         assert_eq!(
             objective_by_id(&game, "obj_wins").description,
             "boardObjectives.objective.Wins"
         );
-        assert_eq!(objective_by_id(&game, "obj_goals").target, 20);
+        assert_eq!(objective_by_id(&game, "obj_goals").target, 10);
         assert_eq!(
             objective_by_id(&game, "obj_goals").description,
             "boardObjectives.objective.GoalsScored"
@@ -523,12 +599,12 @@ mod tests {
         assert_eq!(message.i18n_params.get("season"), Some(&"3".to_string()));
         assert_eq!(
             message.i18n_params.get("expectedPos"),
-            Some(&"1".to_string())
+            Some(&"3".to_string())
         );
-        assert_eq!(message.i18n_params.get("winTarget"), Some(&"3".to_string()));
+        assert_eq!(message.i18n_params.get("winTarget"), Some(&"2".to_string()));
         assert_eq!(
             message.i18n_params.get("goalsTarget"),
-            Some(&"20".to_string())
+            Some(&"10".to_string())
         );
         assert_eq!(
             message.i18n_params.get("financeTarget"),
@@ -1248,32 +1324,158 @@ mod tests {
 
     /// Given a club of reputation 800 in a four-club league, in a world of twenty clubs
     /// When the board sets its objectives
-    /// Then the targets come from the league's six matchdays (3 wins), not the world's 38
+    /// Then the targets come from the league's six matchdays (2 wins), not the world's 38
     #[test]
     fn generate_objectives_scales_targets_to_the_user_league_not_the_whole_world() {
-        assert_eq!(wins_and_goals_in_a_league_of(4).0, 3);
+        assert_eq!(wins_and_goals_in_a_league_of(4).0, 2);
     }
 
     /// Given a club of reputation 800 in a twenty-club league authored as a single round robin
     /// When the board sets its objectives
-    /// Then the targets come from its 19 matches (11 wins, 28 goals), not a double round
-    ///      robin's 38 (22 wins: more than the season has games) (#1177)
+    /// Then the targets come from its 19 matches (9 wins, 35 goals), not a double round
+    ///      robin's 38 (19 wins, 71 goals) (#1177)
     #[test]
     fn a_single_round_robins_targets_fit_its_matches() {
-        assert_eq!(wins_and_goals_in_a_league_of_legs(20, Some(1)), (11, 28));
-        assert_eq!(wins_and_goals_in_a_league_of_legs(20, Some(2)), (22, 57));
+        assert_eq!(wins_and_goals_in_a_league_of_legs(20, Some(1)), (9, 35));
+        assert_eq!(wins_and_goals_in_a_league_of_legs(20, Some(2)), (19, 71));
     }
 
     /// Given a club of reputation 800 whose league lists only itself, in a world of twenty clubs
     /// When the board sets its objectives
     /// Then a one-club league cannot set a season, so the targets fall back to the world's twenty
-    ///      clubs, the same as a twenty-club league: 22 wins and 57 goals from 38 matchdays
+    ///      clubs, the same as a twenty-club league: 19 wins and 71 goals from 38 matchdays
     #[test]
     fn a_one_club_league_falls_back_to_the_world_team_count() {
         let twenty_clubs = wins_and_goals_in_a_league_of(20);
 
-        assert_eq!(twenty_clubs, (22, 57));
+        assert_eq!(twenty_clubs, (19, 71));
         assert_eq!(wins_and_goals_in_a_league_of(1), twenty_clubs);
+    }
+
+    /// A game whose user club ("team1") plays in a league of clubs of these reputations, its own
+    /// first.
+    fn league_of_reputations(reputations: &[u32]) -> Game {
+        let mut game = make_game(reputations[0], 1, reputations.len());
+        for (team, reputation) in game.teams.iter_mut().zip(reputations) {
+            team.reputation = *reputation;
+        }
+        game
+    }
+
+    fn position_target_of(reputations: &[u32], club: usize) -> u32 {
+        let game = league_of_reputations(reputations);
+        super::targets_for_club(&game, &game.teams[club])
+            .opening_expectation
+            .target_position
+    }
+
+    /// Clubs of 900, 880, 850 and 820, and sixteen from 700 down to 325 in steps of 25.
+    fn four_clubs_of_800_or_more() -> Vec<u32> {
+        [900, 880, 850, 820]
+            .into_iter()
+            .chain((0..16).map(|step| 700 - 25 * step))
+            .collect()
+    }
+
+    /// Given a twenty-club league with four clubs of 800 or more
+    /// When the board sets each club's position target
+    /// Then no club is told to win it: the strongest is expected about 3rd and asked for 4th,
+    ///      the next three for 5th, 5th and 6th (#1510: under fixed bands all four were)
+    #[test]
+    fn no_two_clubs_are_given_the_title() {
+        let reputations = four_clubs_of_800_or_more();
+        let targets: Vec<u32> = (0..4)
+            .map(|club| position_target_of(&reputations, club))
+            .collect();
+
+        assert_eq!(targets, vec![4, 5, 5, 6]);
+    }
+
+    /// Given a club of 1000 in a league of nineteen clubs of 400
+    /// When the board sets its position target
+    /// Then it is expected to win the league (1.09th on average) and is asked to
+    #[test]
+    fn a_club_far_above_its_league_is_asked_for_the_title() {
+        let mut reputations = vec![400; 20];
+        reputations[0] = 1000;
+
+        assert_eq!(position_target_of(&reputations, 0), 1);
+    }
+
+    /// Given twenty clubs spread evenly from 870 down to 300
+    /// When the board sets the target of the club ranked 9th (630)
+    /// Then it is expected about 9th and asked for 10th, a mid-table target
+    #[test]
+    fn the_ninth_club_of_twenty_gets_a_mid_table_target() {
+        let reputations: Vec<u32> = (0..20).map(|step| 870 - 30 * step).collect();
+        let game = league_of_reputations(&reputations);
+
+        let expectation = super::targets_for_club(&game, &game.teams[8]).opening_expectation;
+
+        assert_eq!(expectation.target_position, 10);
+        assert_eq!(expectation.label_key, "teamSelect.expectations.midTable");
+    }
+
+    /// Given twenty clubs spread evenly from 870 down to 300
+    /// When the board sets the win and goal targets of the 1st, the 10th (600) and the last
+    /// Then each asks for nine tenths of what the club is expected over the 38 games, so they
+    ///      fall with its standing: 19, 13 and 5 wins; 71, 50 and 27 goals
+    #[test]
+    fn win_and_goal_targets_follow_what_the_club_is_expected() {
+        let reputations: Vec<u32> = (0..20).map(|step| 870 - 30 * step).collect();
+        let game = league_of_reputations(&reputations);
+        let targets: Vec<(u32, u32)> = [0, 9, 19]
+            .into_iter()
+            .map(|club| {
+                let targets = super::targets_for_club(&game, &game.teams[club]);
+                (targets.win_target, targets.goals_target)
+            })
+            .collect();
+
+        assert_eq!(targets, vec![(19, 71), (13, 50), (5, 27)]);
+    }
+
+    /// Given a club of 800 in a four-club league whose three rivals have no club record
+    /// When the board sets its position target
+    /// Then the rivals count at the table's mean, so it is one of four equals: expected 2.5th
+    ///      and asked for 4th, not handed the title over clubs it knows nothing about
+    #[test]
+    fn a_rival_without_a_record_counts_at_the_tables_average() {
+        let mut game = make_game(800, 1, 4);
+        game.teams.truncate(1);
+        let team = game.teams[0].clone();
+
+        assert_eq!(
+            super::targets_for_club(&game, &team)
+                .opening_expectation
+                .target_position,
+            4
+        );
+    }
+
+    /// Given a twenty-club league
+    /// When a position target is described
+    /// Then 1st is the title, up to 9th the top half, 10th to 15th mid-table and below that
+    ///      survival
+    #[test]
+    fn a_position_target_is_described_by_where_it_sits_in_the_table() {
+        let labels: Vec<(u32, &str)> = [1, 2, 9, 10, 15, 16, 20]
+            .into_iter()
+            .map(|target| (target, super::expectation_label(target, 20)))
+            .collect();
+
+        assert_eq!(
+            labels,
+            vec![
+                (1, "teamSelect.expectations.title"),
+                (2, "teamSelect.expectations.topHalf"),
+                (9, "teamSelect.expectations.topHalf"),
+                (10, "teamSelect.expectations.midTable"),
+                (15, "teamSelect.expectations.midTable"),
+                (16, "teamSelect.expectations.survival"),
+                (20, "teamSelect.expectations.survival"),
+            ]
+        );
     }
 
     fn a_cup_in_the_mirror(game: &mut Game) {

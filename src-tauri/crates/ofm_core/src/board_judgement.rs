@@ -25,7 +25,16 @@ const POINTS_PER_GAME_PER_REPUTATION: f64 = 0.0021;
 
 /// A division's points per game before it has played: 1.5 less half the share of drawn matches,
 /// which the match engine puts near a quarter.
-const OPENING_POINTS_PER_GAME: f64 = 1.37;
+pub(crate) const OPENING_POINTS_PER_GAME: f64 = 1.37;
+
+/// The points per game a club of `own_reputation` is expected to take over a season in a division
+/// whose clubs average `division_mean_reputation`: what [`expected_points`] adds up to over a full
+/// round of the division, before any match is played. The board sets its targets from it (#1510).
+pub(crate) fn season_points_per_game(own_reputation: f64, division_mean_reputation: f64) -> f64 {
+    (OPENING_POINTS_PER_GAME
+        + POINTS_PER_GAME_PER_REPUTATION * (own_reputation - division_mean_reputation))
+        .clamp(0.0, 3.0)
+}
 
 /// The points a club of `own_reputation` is expected to take from a league match against a club of
 /// `opponent_reputation`, in a division of `clubs` clubs averaging `division_points_per_game`.
