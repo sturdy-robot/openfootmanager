@@ -145,8 +145,13 @@ fn process_day_routes_world_cup_fixtures_to_the_national_team_engine() {
     );
 }
 
+/// Given an AI manager already warned, whose board's satisfaction has fallen to 5 (its league
+///       results move it match by match, #1509; the day's turn no longer rebuilds it from form)
+/// When a day with no match is processed
+/// Then he is sacked: the club has no manager, the news reports the change, and the user's
+///      manager keeps his job
 #[test]
-fn process_day_fires_ai_manager_after_heavy_losing_run() {
+fn process_day_fires_an_ai_manager_whose_board_has_run_out_of_patience() {
     let mut game = make_game_without_match_today();
 
     game.teams
@@ -154,16 +159,6 @@ fn process_day_fires_ai_manager_after_heavy_losing_run() {
         .find(|team| team.id == "team2")
         .unwrap()
         .manager_id = Some("mgr2".to_string());
-    game.teams
-        .iter_mut()
-        .find(|team| team.id == "team2")
-        .unwrap()
-        .form = vec![
-        "L".to_string(),
-        "L".to_string(),
-        "L".to_string(),
-        "L".to_string(),
-    ];
 
     let mut ai_manager = Manager::new(
         "mgr2".to_string(),
@@ -173,6 +168,7 @@ fn process_day_fires_ai_manager_after_heavy_losing_run() {
         "Italy".to_string(),
     );
     ai_manager.hire("team2".to_string());
+    ai_manager.satisfaction = 5;
     ai_manager.warning_stage = 1;
     game.managers.push(ai_manager);
 
