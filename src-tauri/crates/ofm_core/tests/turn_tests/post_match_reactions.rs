@@ -18,8 +18,8 @@ fn team1_with_form(form: &[&str]) -> Game {
 /// Given the user's club and a board and fans both at 50, in a two-club league of equals
 /// When it wins, draws or loses, narrowly or by three
 /// Then the board moves by the points taken against the points expected (#1509): equals are
-///      expected the division's points a game, so a win gains 2, a draw (one point a game in a
-///      table of one draw) nothing and a loss costs 2, whatever the margin; the fans move by +5,
+///      expected the division's opening 1.37 points a game, so a win gains 2, a draw (0.37 under,
+///      too little to round to a point) nothing and a loss costs 2, whatever the margin; the fans move by +5,
 ///      -2 or -8, three more either way for a margin of three
 #[test]
 fn the_board_weighs_the_result_against_expectation_and_the_fans_by_a_fixed_amount() {

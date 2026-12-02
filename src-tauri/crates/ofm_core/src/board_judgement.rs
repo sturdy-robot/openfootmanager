@@ -7,7 +7,7 @@
 //! more.
 
 use crate::game::Game;
-use domain::league::{FixtureStatus, League};
+use domain::league::{Fixture, FixtureStatus, League};
 use domain::team::Team;
 
 /// Satisfaction per league point above or below what was expected. Calibrated in the season
@@ -48,19 +48,59 @@ pub(crate) fn expected_points(
     (division_points_per_game + share * POINTS_PER_GAME_PER_REPUTATION * gap).clamp(0.0, 3.0)
 }
 
-/// The points a division's clubs have taken per game so far.
-fn division_points_per_game(league: &League) -> f64 {
-    let (points, played) = league
-        .standings
-        .iter()
-        .fold((0u32, 0u32), |(points, played), entry| {
-            (points + entry.points, played + entry.played)
-        });
-    if played == 0 {
-        OPENING_POINTS_PER_GAME
-    } else {
-        f64::from(points) / f64::from(played)
+/// The points a division's clubs took per game before each match day, from its completed league
+/// fixtures.
+///
+/// A match is weighed against the average as it stood before kick-off, never as it stands now:
+/// re-weighing earlier matches against a moved average would shift the running total the rounded
+/// steps are taken from, and the steps would stop adding up to it. Only earlier days count, so the
+/// order a day's matches are processed in changes nothing.
+struct DivisionAverage<'a> {
+    /// The dates of the division's counted league fixtures, earliest first.
+    dates: Vec<&'a str>,
+    /// The running total of the points both sides took, through each fixture of `dates`.
+    points_through: Vec<u32>,
+}
+
+impl<'a> DivisionAverage<'a> {
+    fn of(league: &'a League) -> Self {
+        let mut played: Vec<(&str, u32)> = league
+            .fixtures
+            .iter()
+            .filter(|fixture| counts(fixture))
+            .filter_map(|fixture| {
+                let result = fixture.result.as_ref()?;
+                let points = table_points(result.home_goals, result.away_goals)
+                    + table_points(result.away_goals, result.home_goals);
+                Some((fixture.date.as_str(), points))
+            })
+            .collect();
+        played.sort_by_key(|(date, _)| *date);
+        let mut total = 0;
+        let points_through = played
+            .iter()
+            .map(|(_, points)| {
+                total += points;
+                total
+            })
+            .collect();
+        Self {
+            dates: played.into_iter().map(|(date, _)| date).collect(),
+            points_through,
+        }
     }
+
+    fn points_per_game_before(&self, date: &str) -> f64 {
+        let fixtures = self.dates.partition_point(|played_on| *played_on < date);
+        match fixtures.checked_sub(1) {
+            None => OPENING_POINTS_PER_GAME,
+            Some(last) => f64::from(self.points_through[last]) / (2 * fixtures) as f64,
+        }
+    }
+}
+
+fn counts(fixture: &Fixture) -> bool {
+    fixture.status == FixtureStatus::Completed && fixture.counts_for_league_standings()
 }
 
 fn reputation_of(teams: &[Team], club: &str) -> Option<u32> {
@@ -80,7 +120,7 @@ fn points_above_expectation(
     since: Option<&str>,
     leave_out: Option<usize>,
 ) -> f64 {
-    let division = division_points_per_game(league);
+    let division = DivisionAverage::of(league);
     let clubs = league.standings.len();
     let own = reputation_of(teams, club);
     league
@@ -90,9 +130,7 @@ fn points_above_expectation(
         .filter(|(index, _)| Some(*index) != leave_out)
         .map(|(_, fixture)| fixture)
         .filter(|fixture| {
-            fixture.status == FixtureStatus::Completed
-                && fixture.counts_for_league_standings()
-                && since.is_none_or(|since| fixture.date.as_str() > since)
+            counts(fixture) && since.is_none_or(|since| fixture.date.as_str() > since)
         })
         .filter_map(|fixture| {
             let result = fixture.result.as_ref()?;
@@ -103,21 +141,26 @@ fn points_above_expectation(
             } else {
                 return None;
             };
+            let average = division.points_per_game_before(&fixture.date);
             let expected = match (own, reputation_of(teams, opponent)) {
-                (Some(own), Some(opponent)) => expected_points(own, opponent, division, clubs),
-                _ => division,
+                (Some(own), Some(opponent)) => expected_points(own, opponent, average, clubs),
+                _ => average,
             };
             Some(match_points(scored, conceded) - expected)
         })
         .sum()
 }
 
-fn match_points(scored: u8, conceded: u8) -> f64 {
+fn table_points(scored: u8, conceded: u8) -> u32 {
     match scored.cmp(&conceded) {
-        std::cmp::Ordering::Greater => 3.0,
-        std::cmp::Ordering::Equal => 1.0,
-        std::cmp::Ordering::Less => 0.0,
+        std::cmp::Ordering::Greater => 3,
+        std::cmp::Ordering::Equal => 1,
+        std::cmp::Ordering::Less => 0,
     }
+}
+
+fn match_points(scored: u8, conceded: u8) -> f64 {
+    f64::from(table_points(scored, conceded))
 }
 
 fn scaled(points_above_expectation: f64) -> i32 {
@@ -190,7 +233,7 @@ pub(crate) fn judge_league_match(game: &mut Game, fixture_index: usize, clubs: [
 #[cfg(test)]
 mod tests {
     use super::*;
-    use domain::league::{Fixture, FixtureCompetition, MatchResult, StandingEntry};
+    use domain::league::{Fixture, FixtureCompetition, MatchResult};
 
     fn club(id: &str, reputation: u32) -> Team {
         let mut team = Team::new(
@@ -283,43 +326,73 @@ mod tests {
         assert_eq!(changes.iter().sum::<i32>(), 0, "{changes:?}");
     }
 
-    /// Given a club that draws eight times with an equal in a division held at 1.5 points a game,
-    /// When the board weighs each draw (half a point under expectation),
-    /// Then the season's changes add up to its four points under rounded once, not to eight
-    ///      rounded halves: whole-point satisfaction does not drift.
+    /// Given four equals: a loses to b (1.37 expected, the division's opening average), c and d
+    ///       then draw three times, and a draws with b (the average before it is 9 points in 8
+    ///       games, 1.125)
+    /// When the board weighs both of a's matches as they are played
+    /// Then its changes add up to its running total rounded once: -1.37 then -0.125, -1.495
+    ///      points, -1.87 satisfaction, so -2. The draws between c and d lower the average after
+    ///      a's defeat; weighing that defeat again against the lower average would cost a a
+    ///      third point for a draw that met expectations.
+    #[test]
+    fn a_falling_division_average_does_not_reweigh_matches_already_judged() {
+        let teams = [
+            club("a", 600),
+            club("b", 600),
+            club("c", 600),
+            club("d", 600),
+        ];
+        let mut league = division(&["a", "b", "c", "d"]);
+        let defeat = play(&mut league, "2033-08-01", "a", "b", (0, 1));
+        let mut changes = vec![satisfaction_change(&league, &teams, "a", defeat, None)];
+        for day in 2..=4u32 {
+            play(&mut league, &format!("2033-08-{day:02}"), "c", "d", (0, 0));
+        }
+        let draw = play(&mut league, "2033-08-05", "a", "b", (1, 1));
+        changes.push(satisfaction_change(&league, &teams, "a", draw, None));
+
+        assert_eq!(changes, vec![-2, 0]);
+    }
+
+    /// Given a club that draws eight times with an equal while the rest of the division's matches
+    ///       are all won, so the average it is weighed against moves before every draw (1.5, then
+    ///       1.33 down towards 1.27)
+    /// When the board weighs each draw (a third of a point or so under expectation)
+    /// Then the season's changes add up to its 2.5 points under rounded once, -3, not to eight
+    ///      rounded thirds: whole-point satisfaction does not drift.
     #[test]
     fn rounding_each_match_does_not_drift_over_a_season() {
-        let teams = [club("a", 600), club("b", 600), club("c", 600)];
-        let mut league = division(&["a", "b", "c"]);
-        // The table holds the division's average at 1.5; the draws below are not entered in it.
-        league.standings[2] = StandingEntry {
-            played: 10,
-            won: 5,
-            lost: 5,
-            points: 15,
-            ..StandingEntry::new("c".to_string())
-        };
+        let teams = [
+            club("a", 600),
+            club("b", 600),
+            club("c", 600),
+            club("d", 600),
+        ];
+        let mut league = division(&["a", "b", "c", "d"]);
         let mut changes = Vec::new();
         for round in 0..8u32 {
-            league.fixtures.push(Fixture {
-                date: format!("2033-09-{:02}", 1 + round),
-                home_team_id: "a".to_string(),
-                away_team_id: "b".to_string(),
-                competition: FixtureCompetition::League,
-                status: FixtureStatus::Completed,
-                result: Some(MatchResult {
-                    home_goals: 1,
-                    away_goals: 1,
-                    ..MatchResult::default()
-                }),
-                ..Fixture::default()
-            });
-            let index = league.fixtures.len() - 1;
+            play(
+                &mut league,
+                &format!("2033-09-{:02}", 1 + 2 * round),
+                "c",
+                "d",
+                (1, 0),
+            );
+            let index = play(
+                &mut league,
+                &format!("2033-09-{:02}", 2 + 2 * round),
+                "a",
+                "b",
+                (1, 1),
+            );
             changes.push(satisfaction_change(&league, &teams, "a", index, None));
         }
 
-        assert_eq!(changes.iter().sum::<i32>(), scaled(-4.0), "{changes:?}");
-        assert_ne!(scaled(-4.0), 8 * scaled(-0.5));
+        assert_eq!(changes.iter().sum::<i32>(), -3, "{changes:?}");
+        assert!(
+            changes.iter().filter(|change| **change == 0).count() >= 5,
+            "{changes:?}"
+        );
     }
 
     /// Given an underdog (400) and a favourite (800),
