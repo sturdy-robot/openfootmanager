@@ -813,7 +813,7 @@ impl AiBoard {
     fn record_league(&mut self, game: &Game, league: &League, season: u32) {
         let above_fit = points_above_reputation_fit(game, league);
         for (index, entry) in table(league).into_iter().enumerate() {
-            let Some((name, decile)) = self.deciles.get(&entry.team_id) else {
+            let Some((_, decile)) = self.deciles.get(&entry.team_id) else {
                 continue;
             };
             let Some(team) = game.teams.iter().find(|team| team.id == entry.team_id) else {
