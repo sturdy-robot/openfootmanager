@@ -726,6 +726,7 @@ const SACKED_AT_OR_UNDER: u8 = 10;
 
 /// An AI manager who left his club mid-season.
 struct AiDeparture {
+    league: String,
     decile: usize,
     season: u32,
     date: String,
@@ -773,6 +774,8 @@ struct AiBoard {
     departures: Vec<AiDeparture>,
     /// decile → satisfaction of each AI manager at each season's end
     season_end: BTreeMap<usize, Vec<u8>>,
+    /// (league, satisfaction) of each AI manager at each season's end
+    season_end_by_league: Vec<(String, u8)>,
     club_seasons: Vec<ClubSeason>,
 }
 
@@ -849,8 +852,10 @@ impl SeasonObserver for AiBoard {
                 .chain(game.retired_managers.iter())
                 .find(|manager| &manager.id == before)
                 .map(|manager| manager.satisfaction);
+            let (league, decile) = &self.deciles[club];
             self.departures.push(AiDeparture {
-                decile: self.deciles[club].1,
+                league: league.clone(),
+                decile: *decile,
                 season,
                 date: game.clock.current_date.format("%Y-%m-%d").to_string(),
                 satisfaction,
@@ -865,7 +870,9 @@ impl SeasonObserver for AiBoard {
             let Some(club) = &manager.team_id else {
                 continue;
             };
-            if let Some((_, decile)) = self.deciles.get(club) {
+            if let Some((league, decile)) = self.deciles.get(club) {
+                self.season_end_by_league
+                    .push((league.clone(), manager.satisfaction));
                 self.season_end
                     .entry(*decile)
                     .or_default()
@@ -913,7 +920,8 @@ fn run_ai(seed: u64) -> Result<AiBoard, String> {
 fn print_ai(seed: u64, board: &AiBoard) {
     for departure in &board.departures {
         println!(
-            "BOARD_AI_DEPARTURE seed {seed} decile {} season {} on {} satisfaction {:?} {}",
+            "BOARD_AI_DEPARTURE seed {seed} {} decile {} season {} on {} satisfaction {:?} {}",
+            departure.league,
             departure.decile + 1,
             departure.season,
             departure.date,
@@ -924,6 +932,9 @@ fn print_ai(seed: u64, board: &AiBoard) {
                 "other vacancy"
             },
         );
+    }
+    for (league, satisfaction) in &board.season_end_by_league {
+        println!("BOARD_AI_SEASON_END seed {seed} {league} satisfaction {satisfaction}");
     }
     for row in &board.club_seasons {
         println!(
