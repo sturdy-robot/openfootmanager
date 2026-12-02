@@ -35,6 +35,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use domain::league::{CompetitionType, League, StandingEntry};
 use ofm_core::end_of_season::EndOfSeasonSummary;
 use ofm_core::game::{Game, ObjectiveType};
+use ofm_core::slices::team_selection::query_team_selection;
 use season_harness::driver::{HarnessError, RunOptions, SeasonObserver, run_seasons};
 use season_harness::worlds::{Scope, WorldSpec};
 
@@ -751,6 +752,10 @@ struct ClubSeason {
     points: u32,
     played: u32,
     above_fit: f64,
+    /// The league position its board would ask of it this season, and how the team-selection
+    /// screen describes it (#1510).
+    target: u32,
+    target_label: String,
 }
 
 impl ClubSeason {
@@ -814,7 +819,13 @@ impl AiBoard {
         }
     }
 
-    fn record_league(&mut self, game: &Game, league: &League, season: u32) {
+    fn record_league(
+        &mut self,
+        game: &Game,
+        league: &League,
+        season: u32,
+        targets: &HashMap<String, (u32, String)>,
+    ) {
         let above_fit = points_above_reputation_fit(game, league);
         for (index, entry) in table(league).into_iter().enumerate() {
             let Some((_, decile)) = self.deciles.get(&entry.team_id) else {
@@ -836,6 +847,11 @@ impl AiBoard {
                 points: entry.points,
                 played: entry.played,
                 above_fit: above_fit.get(&entry.team_id).copied().unwrap_or(0.0),
+                target: targets.get(&entry.team_id).map_or(0, |(target, _)| *target),
+                target_label: targets
+                    .get(&entry.team_id)
+                    .map(|(_, label)| label.clone())
+                    .unwrap_or_default(),
             });
         }
     }
@@ -887,12 +903,24 @@ impl SeasonObserver for AiBoard {
                     .push(manager.satisfaction);
             }
         }
+        // Reputations still stand as they did all season: the season end moves them later.
+        let targets = query_team_selection(game)
+            .clubs
+            .into_iter()
+            .map(|club| {
+                let expectation = club.opening_expectation;
+                (
+                    club.team_id,
+                    (expectation.target_position, expectation.label_key),
+                )
+            })
+            .collect();
         for league in game
             .competitions
             .iter()
             .filter(|league| league.kind == CompetitionType::League)
         {
-            self.record_league(game, league, season);
+            self.record_league(game, league, season, &targets);
         }
     }
 
@@ -946,7 +974,7 @@ fn print_ai(seed: u64, board: &AiBoard) {
     }
     for row in &board.club_seasons {
         println!(
-            "BOARD_CLUB_SEASON seed {seed} season {} {} {} reputation {:.0} decile {} position {} points {} played {} vs-fit {:+.2}",
+            "BOARD_CLUB_SEASON seed {seed} season {} {} {} reputation {:.0} decile {} position {} points {} played {} vs-fit {:+.2} target {} {}",
             row.season,
             row.league,
             row.club,
@@ -956,6 +984,8 @@ fn print_ai(seed: u64, board: &AiBoard) {
             row.points,
             row.played,
             row.above_fit,
+            row.target,
+            row.target_label,
         );
     }
 }
@@ -999,6 +1029,65 @@ fn print_ai_summary(boards: &[(u64, AiBoard)]) {
 
 /// How well reputation and squad decile predict a club's points per game, per league, and the
 /// scale of a season's points against the fit: what a per-match `k` multiplies.
+/// How fair the boards' position targets are (#1510): by a club's reputation rank within its own
+/// table, the share that finished at or above its target, the median target, and how the targets
+/// are described.
+fn print_target_summary(boards: &[(u64, AiBoard)]) {
+    const BANDS: [(usize, usize); 6] = [(1, 1), (2, 3), (4, 6), (7, 10), (11, 15), (16, 24)];
+    let mut tables: BTreeMap<(u64, u32, &str), Vec<&ClubSeason>> = BTreeMap::new();
+    for (seed, board) in boards {
+        for row in &board.club_seasons {
+            tables
+                .entry((*seed, row.season, row.league.as_str()))
+                .or_default()
+                .push(row);
+        }
+    }
+    // league → band → (met, targets, labels)
+    let mut by_band: BTreeMap<&str, BTreeMap<usize, (usize, Vec<u32>, BTreeMap<&str, usize>)>> =
+        BTreeMap::new();
+    for ((_, _, league), mut rows) in tables {
+        rows.sort_by(|a, b| {
+            b.reputation
+                .total_cmp(&a.reputation)
+                .then_with(|| a.club.cmp(&b.club))
+        });
+        for (index, row) in rows.into_iter().enumerate() {
+            let rank = index + 1;
+            let Some(band) = BANDS
+                .iter()
+                .position(|(low, high)| (*low..=*high).contains(&rank))
+            else {
+                continue;
+            };
+            let entry = by_band.entry(league).or_default().entry(band).or_default();
+            entry.0 += usize::from(row.position as u32 <= row.target);
+            entry.1.push(row.target);
+            let label = row
+                .target_label
+                .rsplit('.')
+                .next()
+                .unwrap_or(row.target_label.as_str());
+            *entry.2.entry(label).or_default() += 1;
+        }
+    }
+    println!(
+        "BOARD_TARGETS league | reputation rank in its table | club-seasons | met the position target | median target | labels"
+    );
+    for (league, bands) in by_band {
+        for (band, (met, mut targets, labels)) in bands {
+            targets.sort_unstable();
+            let (low, high) = BANDS[band];
+            println!(
+                "BOARD_TARGETS {league} | ranks {low}-{high} | {} | {:.0}% | {} | {labels:?}",
+                targets.len(),
+                100.0 * met as f64 / targets.len() as f64,
+                targets[targets.len() / 2],
+            );
+        }
+    }
+}
+
 fn print_fit_summary(boards: &[(u64, AiBoard)]) {
     let mut by_league: BTreeMap<&str, Vec<&ClubSeason>> = BTreeMap::new();
     for club_season in boards.iter().flat_map(|(_, b)| b.club_seasons.iter()) {
@@ -1155,4 +1244,5 @@ fn the_board_by_squad_rank() {
     }
     print_ai_summary(&boards);
     print_fit_summary(&boards);
+    print_target_summary(&boards);
 }
