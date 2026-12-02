@@ -75,8 +75,26 @@ pub fn squad_get<R: tauri::Runtime>(ctx: Arc<McpContext<R>>) -> Result<SquadOver
 
 /// The eleven's slots as the lineup projection holds them: the position each plays and the ones it
 /// may be moved to. The projection is the one source, as for the screen.
-fn lineup_slots(_game: &ofm_core::game::Game) -> Result<Vec<LineupSlotView>, String> {
-    Ok(Vec::new())
+fn lineup_slots(game: &ofm_core::game::Game) -> Result<Vec<LineupSlotView>, String> {
+    let lineup = ofm_core::tactics_lineup::tactics_lineup(game)?;
+    Ok(lineup
+        .eleven
+        .iter()
+        .enumerate()
+        .map(|(slot_index, slot)| LineupSlotView {
+            slot_index,
+            position: serde_label(&slot.position),
+            player_name: game
+                .players
+                .iter()
+                .find(|player| player.id == slot.player_id)
+                .map_or_else(
+                    || slot.player_id.clone(),
+                    |player| player.match_name.clone(),
+                ),
+            can_become: slot.can_become.iter().map(serde_label).collect(),
+        })
+        .collect())
 }
 
 // ─── squad_set_slot_position ────────────────────────────────────────────────
@@ -84,12 +102,282 @@ fn lineup_slots(_game: &ofm_core::game::Game) -> Result<Vec<LineupSlotView>, Str
 /// Moves one slot of the formation to another position of its line, as the screen's position select
 /// does (`set_slot_position_internal`): the same checks, the same refusals, the same save.
 pub fn squad_set_slot_position<R: tauri::Runtime>(
-    _ctx: Arc<McpContext<R>>,
-    _slot_index: usize,
-    _position: String,
+    ctx: Arc<McpContext<R>>,
+    slot_index: usize,
+    position: String,
 ) -> Result<SlotPositionChanged, String> {
-    Err("be.error.notImplemented".to_string())
+    crate::commands::squad::set_slot_position_internal(
+        &ctx.state_manager,
+        Career::Active,
+        slot_index,
+        &position,
+    )?;
+
+    let game = require_game(&ctx.state_manager)?;
+    let lineup = ofm_core::tactics_lineup::tactics_lineup(&game)?;
+    // A slot no player stands in (a club short of eleven) is still the manager's to move.
+    let slot = lineup.eleven.get(slot_index);
+    let changed = SlotPositionChanged {
+        slot_index,
+        player_name: slot.and_then(|slot| {
+            game.players
+                .iter()
+                .find(|player| player.id == slot.player_id)
+                .map(|player| player.match_name.clone())
+        }),
+        position: lineup
+            .slot_positions
+            .get(slot_index)
+            .map(serde_label)
+            .unwrap_or(position),
+        formation: lineup.formation.clone(),
+        can_become: slot
+            .map(|slot| slot.can_become.iter().map(serde_label).collect())
+            .unwrap_or_default(),
+    };
+
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(changed)
 }
+
+// ─── squad_set_starting_xi ─────────────────────────────────────────────────
+
+pub fn squad_set_starting_xi(
+    ctx: Arc<McpContext>,
+    player_ids: Vec<String>,
+) -> Result<StartingXiUpdated, String> {
+    // Call the internal function from commands/squad.rs
+    crate::commands::squad::set_starting_xi_internal(
+        &ctx.state_manager,
+        Career::Active,
+        player_ids.clone(),
+    )?;
+
+    let game = require_game(&ctx.state_manager)?;
+    let team = user_team(&game)?;
+
+    // Format the starting XI
+    let xi_names: Vec<String> = player_ids
+        .iter()
+        .map(|id| {
+            game.players
+                .iter()
+                .find(|p| p.id == *id)
+                .map(|p| format!("{} {}", format_position(&p.position), p.match_name))
+                .unwrap_or_else(|| id.clone())
+        })
+        .collect();
+
+    // Notify GUI
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(StartingXiUpdated {
+        starting_xi: xi_names,
+        formation: team.formation.clone(),
+    })
+}
+
+// ─── squad_set_formation ────────────────────────────────────────────────────
+
+// ─── squad_set_formation ────────────────────────────────────────────────────
+
+pub fn squad_set_formation(
+    ctx: Arc<McpContext>,
+    formation: String,
+) -> Result<FormationChanged, String> {
+    crate::commands::squad::set_formation_internal(&ctx.state_manager, Career::Active, &formation)?;
+
+    let game = require_game(&ctx.state_manager)?;
+    let team = user_team(&game)?;
+
+    // Notify GUI
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(FormationChanged {
+        formation: team.formation.clone(),
+    })
+}
+
+// ─── squad_set_play_style ───────────────────────────────────────────────────
+
+// ─── squad_set_play_style ───────────────────────────────────────────────────
+
+pub fn squad_set_play_style(
+    ctx: Arc<McpContext>,
+    play_style: String,
+) -> Result<PlayStyleChanged, String> {
+    crate::commands::squad::set_play_style_internal(
+        &ctx.state_manager,
+        Career::Active,
+        &play_style,
+    )?;
+
+    let game = require_game(&ctx.state_manager)?;
+    let team = user_team(&game)?;
+
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(PlayStyleChanged {
+        play_style: serde_label(&team.play_style),
+    })
+}
+
+// ─── squad_set_match_roles ───────────────────────────────────────────────────
+
+// ─── squad_set_match_roles ───────────────────────────────────────────────────
+
+pub fn squad_set_match_roles(
+    ctx: Arc<McpContext>,
+    captain: Option<String>,
+    vice_captain: Option<String>,
+    penalty_taker: Option<String>,
+    free_kick_taker: Option<String>,
+    corner_taker: Option<String>,
+) -> Result<MatchRolesUpdated, String> {
+    let match_roles = domain::team::MatchRoles {
+        captain: captain.clone(),
+        vice_captain: vice_captain.clone(),
+        penalty_taker: penalty_taker.clone(),
+        free_kick_taker: free_kick_taker.clone(),
+        corner_taker: corner_taker.clone(),
+    };
+
+    crate::commands::squad::set_team_match_roles_internal(
+        &ctx.state_manager,
+        Career::Active,
+        match_roles,
+    )?;
+
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(MatchRolesUpdated {
+        captain,
+        vice_captain,
+        penalty_taker,
+        free_kick_taker,
+        corner_taker,
+    })
+}
+
+// ─── squad_auto_set_pieces ──────────────────────────────────────────────────
+
+// ─── squad_auto_set_pieces ──────────────────────────────────────────────────
+
+pub fn squad_auto_set_pieces(ctx: Arc<McpContext>) -> Result<SetPiecesAssigned, String> {
+    let game = require_game(&ctx.state_manager)?;
+    let team = user_team(&game)?;
+
+    let result = crate::commands::squad::auto_select_set_pieces_internal(
+        &ctx.state_manager,
+        &team.starting_xi_ids,
+    )?;
+
+    // Apply the auto-selected roles
+    let match_roles = domain::team::MatchRoles {
+        captain: result
+            .get("captain")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
+        vice_captain: team.match_roles.vice_captain.clone(),
+        penalty_taker: result
+            .get("penalty_taker")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
+        free_kick_taker: result
+            .get("free_kick_taker")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
+        corner_taker: result
+            .get("corner_taker")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
+    };
+
+    crate::commands::squad::set_team_match_roles_internal(
+        &ctx.state_manager,
+        Career::Active,
+        match_roles,
+    )?;
+
+    let game = require_game(&ctx.state_manager)?;
+
+    let roles = &user_team(&game)?.match_roles;
+    let holder = |id: &Option<String>| {
+        let id = id.as_ref()?;
+        let player = game.players.iter().find(|p| p.id == *id)?;
+        Some(RoleHolder {
+            player_id: id.clone(),
+            player_name: player.match_name.clone(),
+        })
+    };
+    let assigned = SetPiecesAssigned {
+        captain: holder(&roles.captain),
+        penalty_taker: holder(&roles.penalty_taker),
+        free_kick_taker: holder(&roles.free_kick_taker),
+        corner_taker: holder(&roles.corner_taker),
+    };
+
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(assigned)
+}
+
+// ─── squad_set_player_role ──────────────────────────────────────────────────
+
+// ─── squad_set_player_role ──────────────────────────────────────────────────
+
+pub fn squad_set_player_role(
+    ctx: Arc<McpContext>,
+    player_id: String,
+    squad_role: String,
+) -> Result<PlayerRoleUpdated, String> {
+    crate::commands::squad::set_player_squad_role_internal(
+        &ctx.state_manager,
+        Career::Active,
+        &player_id,
+        &squad_role,
+    )?;
+
+    let game = require_game(&ctx.state_manager)?;
+    let player_name = game
+        .players
+        .iter()
+        .find(|p| p.id == player_id)
+        .map(|p| p.match_name.clone())
+        .unwrap_or_else(|| player_id.clone());
+
+    {
+        use tauri::Emitter;
+        let _ = ctx.app_handle.emit("game-state-changed", ());
+    }
+
+    Ok(PlayerRoleUpdated {
+        player_id,
+        player_name,
+        squad_role,
+    })
+}
+
+// ─── training_get ───────────────────────────────────────────────────────────
 
 #[cfg(test)]
 mod tests {
