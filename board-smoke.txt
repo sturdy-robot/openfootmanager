@@ -1,0 +1,907 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling generic-array v0.14.7
+   Compiling rand_core v0.10.1
+   Compiling libc v0.2.189
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.3
+   Compiling getrandom v0.4.3
+   Compiling typenum v1.20.1
+   Compiling zmij v1.0.23
+   Compiling zerocopy v0.8.56
+   Compiling thiserror v2.0.20
+   Compiling crc32fast v1.5.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling serde_json v1.0.151
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.20
+   Compiling syn v2.0.119
+   Compiling hashbrown v0.17.1
+   Compiling cpufeatures v0.3.0
+   Compiling iana-time-zone v0.1.65
+   Compiling termcolor v1.4.1
+   Compiling equivalent v1.0.2
+   Compiling indexmap v2.14.0
+   Compiling chacha20 v0.10.1
+   Compiling crypto-common v0.1.7
+   Compiling chrono v0.4.45
+   Compiling block-buffer v0.10.4
+   Compiling zlib-rs v0.6.8
+   Compiling ts-rs-macros v12.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling bumpalo v3.20.3
+   Compiling log v0.4.33
+   Compiling flate2 v1.1.9
+   Compiling zopfli v0.8.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling ts-rs v12.0.1
+   Compiling digest v0.10.7
+   Compiling rand v0.10.2
+   Compiling ryu v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling typed-path v0.12.4
+   Compiling unsafe-libyaml v0.2.11
+   Compiling engine v0.3.0 (/home/user/openfootmanager/src-tauri/crates/engine)
+   Compiling sha2 v0.10.9
+   Compiling zip v9.0.5
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling domain v0.3.0 (/home/user/openfootmanager/src-tauri/crates/domain)
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling rand_chacha v0.10.0
+   Compiling uuid v1.24.1
+   Compiling hex v0.4.3
+   Compiling base64 v0.22.1
+   Compiling ofm_core v0.3.0 (/home/user/openfootmanager/src-tauri/crates/ofm_core)
+   Compiling season-harness v0.3.0 (/home/user/openfootmanager/src-tauri/crates/season-harness)
+    Finished `release` profile [optimized] target(s) in 3m 10s
+     Running tests/measure_board.rs (target/release/deps/measure_board-1486e6e190e99405)
+
+running 1 test
+BOARD_LEAGUE seed 1 England First Division (eng-d1) 20 clubs, strongest squad first: 202a084b-e4b7-47d0-91eb-b154dcf20a43 953b24a3-85b0-401d-814b-87894f020279 1568dc16-3bd2-47c5-85a1-83a019a9492d 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 d52920bb-b95c-4b7f-bf38-1356093f5f75 881e2d64-b04b-410e-99c3-c5fef39801e0 ce36af2e-afc6-4b04-b8e0-afa63e6d56ec 1c377b0c-7555-4d71-a06f-844d0f56522b 827cf776-01da-4979-8f9c-e98e52e1c1ed 8125eff9-8c48-4e35-8c64-25be20a2dda4 f712bb3a-bceb-4244-8c98-2b54d20a8f48 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 e39068b9-1f17-4d0e-b42a-e6637ea0049a fc94ced6-017f-44b0-9d02-bff1b87062e9 fd87be79-666e-4565-af52-ce20fff109f8 df3626be-680f-4fa4-b5fd-1689f1d0d1ac fa3ff2a2-74d5-4c14-bb4c-8078036ec891 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d b7323235-1603-4665-84d8-a1f5b7c17bb5 b4738a7e-8e8a-4086-aab6-9a7c0a6b074b
+BOARD_LEAGUE seed 1 England Second Division (eng-d2) 20 clubs, strongest squad first: 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 413abbbe-1368-409e-91e8-88d891829c10 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 d5b87111-7d92-4c34-a375-c5c381ba8dc5 451cf06b-fbbc-4ac3-a826-53290e7f0cfa ebf4341c-afdb-42e3-b358-27c94f8b5ea9 0b9a4368-04b7-4a94-ab3b-74633f443693 4b33d76c-9a66-4226-9152-a83f23231075 13962a05-d971-47e8-a5c2-89ae12632691 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 d6867465-8fc3-4862-97bb-67f1ceac5339 e7389258-2365-4c65-92ab-4198297c4c0b 37645e18-9ec0-45a1-b065-9ff12f34cc1a 7264a412-7757-4d9a-82df-f31815666fff 6516b2f1-09ee-4cae-9a98-02e9f117ccbf e36bef7f-7918-453c-9a10-62f21a73e3a9 8d65de32-c5da-4524-abb0-89d31e525033 237d4f94-ebf3-4562-8ece-677da7bf9640 52c56c39-95ec-4cbb-af02-76fc9dfe13af 562bb3ef-c5f8-43dc-9730-98b272236b22
+BOARD_LEAGUE seed 1 Portugal League (pt-d1) 20 clubs, strongest squad first: 7f5aaa58-5786-4549-a1ce-618750d27dbe 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 5b7599ee-b00a-440a-bd2a-95b99fd35061 363aff22-7601-42cb-8210-bf67674c3e29 9d470d18-267c-4fda-bba9-79a1079646e3 4bd9108b-f7a5-48fa-9f40-a289014bbf9f a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 c5702c38-d69d-47fb-85b2-6471d0b5f101 fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 2d0342bc-6462-45b8-b426-b517053e80bd e5911a08-d556-4714-8b3b-03805cc40956 da58c35f-ed53-45e2-b016-8dd66f6f2fc8 3a960106-e768-4168-934b-e63881bce9c5 34891b23-704f-41bf-97c7-c78fb3f1e1a2 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 6718d5f7-f35a-4fc1-bcab-75fcecd51241 a61e0c1e-53d6-4d1e-b294-b2460a0be8f8
+test the_board_by_squad_rank has been running for over 60 seconds
+BOARD_USER seed 1 England First Division decile 1 rank 2/20 953b24a3-85b0-401d-814b-87894f020279 | SACKED season 1 day 242 on 2034-02-28 after 31 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England First Division decile 1 rank 2/20 953b24a3-85b0-401d-814b-87894f020279 | S1 (sacked) target 5 pos 17/20 W9 D4 L18 pts 31 in 31 vs-fit -11.5 obj 0/0 sat start 50 low 10 end 10 | change matches -40 other +0 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 1 rank 2/20 953b24a3-85b0-401d-814b-87894f020279 | warnings [S1@17:stage1 S1@29:stage2] | satisfaction after each league match [1:47 2:44 3:41 4:38 5:40 6:37 7:36 8:33 9:35 10:32 11:29 12:28 13:30 14:32 15:29 16:28 17:25 18:27 19:29 20:26 21:28 22:25 23:22 24:24 25:26 26:25 27:22 28:19 29:16 30:13 31:10]
+BOARD_USER seed 1 England First Division decile 2 rank 4/20 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 | SACKED season 1 day 144 on 2033-11-22 after 14 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England First Division decile 2 rank 4/20 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 | S1 (sacked) target 5 pos 16/20 W3 D4 L7 pts 13 in 14 vs-fit -5.6 obj 0/0 sat start 50 low 9 end 9 | change matches -27 other -14 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 2 rank 4/20 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 | warnings [S1@10:stage1 S1@13:stage2] | satisfaction after each league match [1:52 2:51 3:48 4:45 5:44 6:41 7:36 8:36 9:31 10:26 11:26 12:23 13:20 14:17]
+BOARD_USER seed 1 England First Division decile 3 rank 6/20 881e2d64-b04b-410e-99c3-c5fef39801e0 | SACKED season 2 day 201 on 2034-11-05 after 52 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England First Division decile 3 rank 6/20 881e2d64-b04b-410e-99c3-c5fef39801e0 | S1 target 5 pos 4/20 W17 D12 L9 pts 63 in 38 vs-fit +7.1 obj 4/4 sat start 50 low 43 end 45 | change matches -5 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England First Division decile 3 rank 6/20 881e2d64-b04b-410e-99c3-c5fef39801e0 | S2 (sacked) target 1 pos 20/20 W2 D1 L11 pts 7 in 14 vs-fit -15.1 obj 0/0 sat start 60 low 10 end 10 | change matches -30 other -20 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 3 rank 6/20 881e2d64-b04b-410e-99c3-c5fef39801e0 | warnings [S2@47:stage1 S2@50:stage2] | satisfaction after each league match [1:47 2:49 3:51 4:48 5:47 6:49 7:51 8:48 9:45 10:47 11:46 12:48 13:50 14:52 15:51 16:53 17:52 18:51 19:53 20:50 21:52 22:49 23:46 24:45 25:44 26:43 27:45 28:44 29:43 30:45 31:47 32:49 33:46 34:45 35:47 36:46 37:48 38:45 39:37 40:39 41:36 42:33 43:30 44:32 45:29 46:28 47:25 48:22 49:19 50:16 51:13 52:10]
+BOARD_USER seed 1 England First Division decile 4 rank 8/20 1c377b0c-7555-4d71-a06f-844d0f56522b | SACKED season 2 day 63 on 2034-06-20 after 38 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England First Division decile 4 rank 8/20 1c377b0c-7555-4d71-a06f-844d0f56522b | S1 target 1 pos 9/20 W17 D6 L15 pts 57 in 38 vs-fit -1.6 obj 2/4 sat start 50 low 33 end 33 | change matches -17 other +0 season-end -5
+BOARD_USER_SEASON seed 1 England First Division decile 4 rank 8/20 1c377b0c-7555-4d71-a06f-844d0f56522b | S2 (sacked) target 5 pos 5/20 W0 D0 L0 pts 0 in 0 vs-fit +0.0 obj 0/0 sat start 28 low 10 end 10 | change matches +0 other -18 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 4 rank 8/20 1c377b0c-7555-4d71-a06f-844d0f56522b | warnings [S2@38:stage1 S2@38:stage2] | satisfaction after each league match [1:52 2:51 3:48 4:50 5:47 6:46 7:45 8:42 9:44 10:46 11:48 12:45 13:47 14:44 15:46 16:43 17:40 18:42 19:44 20:46 21:43 22:42 23:44 24:46 25:43 26:40 27:37 28:36 29:38 30:35 31:37 32:39 33:38 34:40 35:37 36:34 37:36 38:33]
+BOARD_USER seed 1 England First Division decile 5 rank 10/20 8125eff9-8c48-4e35-8c64-25be20a2dda4 | SACKED season 3 day 260 on 2036-01-03 after 99 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England First Division decile 5 rank 10/20 8125eff9-8c48-4e35-8c64-25be20a2dda4 | S1 target 5 pos 6/20 W20 D7 L11 pts 67 in 38 vs-fit +7.5 obj 3/4 sat start 50 low 39 end 50 | change matches +0 other +0 season-end +5
+BOARD_USER_SEASON seed 1 England First Division decile 5 rank 10/20 8125eff9-8c48-4e35-8c64-25be20a2dda4 | S2 target 1 pos 10/20 W16 D10 L12 pts 58 in 38 vs-fit -3.7 obj 1/4 sat start 55 low 37 end 41 | change matches -14 other +0 season-end -5
+BOARD_USER_SEASON seed 1 England First Division decile 5 rank 10/20 8125eff9-8c48-4e35-8c64-25be20a2dda4 | S3 (sacked) target 1 pos 16/20 W6 D6 L11 pts 24 in 23 vs-fit -12.2 obj 0/0 sat start 36 low 9 end 9 | change matches -27 other +0 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 5 rank 10/20 8125eff9-8c48-4e35-8c64-25be20a2dda4 | warnings [S3@89:stage1 S3@92:stage2] | satisfaction after each league match [1:47 2:49 3:51 4:53 5:52 6:49 7:51 8:53 9:55 10:54 11:56 12:53 13:55 14:52 15:49 16:46 17:45 18:42 19:44 20:43 21:42 22:39 23:41 24:40 25:42 26:41 27:43 28:45 29:42 30:44 31:46 32:48 33:45 34:47 35:49 36:51 37:48 38:50 39:52 40:49 41:48 42:45 43:44 44:41 45:43 46:45 47:47 48:46 49:45 50:47 51:49 52:51 53:48 54:50 55:52 56:49 57:48 58:47 59:44 60:46 61:43 62:42 63:44 64:46 65:48 66:50 67:47 68:44 69:43 70:42 71:39 72:41 73:38 74:37 75:39 76:41 77:35 78:37 79:39 80:36 81:33 82:32 83:34 84:31 85:30 86:32 87:31 88:28 89:25 90:24 91:21 92:18 93:15 94:12 95:14 96:11 97:13 98:12 99:9]
+BOARD_USER seed 1 England First Division decile 6 rank 12/20 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 | SACKED season 3 day 106 on 2035-08-02 after 77 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England First Division decile 6 rank 12/20 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 | S1 target 5 pos 5/20 W18 D11 L9 pts 65 in 38 vs-fit +12.3 obj 4/4 sat start 50 low 37 end 42 | change matches -4 other -4 season-end +15
+BOARD_USER_SEASON seed 1 England First Division decile 6 rank 12/20 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 | S2 target 5 pos 16/20 W11 D9 L18 pts 42 in 38 vs-fit -15.2 obj 2/4 sat start 57 low 16 end 16 | change matches -41 other +0 season-end -5
+BOARD_USER_SEASON seed 1 England First Division decile 6 rank 12/20 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 | S3 (sacked) target 5 pos 9/20 W0 D1 L0 pts 1 in 1 vs-fit -0.4 obj 0/0 sat start 11 low 10 end 10 | change matches -1 other +0 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 6 rank 12/20 ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 | warnings [S2@60:stage1 S2@76:stage2] | satisfaction after each league match [1:52 2:54 3:53 4:50 5:47 6:49 7:51 8:53 9:55 10:52 11:49 12:46 13:43 14:42 15:39 16:41 17:43 18:42 19:41 20:40 21:37 22:39 23:41 24:38 25:40 26:42 27:39 28:41 29:43 30:45 31:44 32:43 33:40 34:42 35:44 36:46 37:45 38:42 39:59 40:61 41:58 42:57 43:54 44:51 45:50 46:49 47:46 48:43 49:40 50:37 51:39 52:36 53:33 54:32 55:34 56:31 57:30 58:29 59:26 60:23 61:22 62:24 63:26 64:25 65:27 66:29 67:31 68:28 69:27 70:29 71:31 72:28 73:25 74:22 75:19 76:16 77:10]
+BOARD_USER seed 1 England First Division decile 7 rank 14/20 fc94ced6-017f-44b0-9d02-bff1b87062e9 | SACKED season 1 day 175 on 2033-12-23 after 20 league matches at satisfaction 8
+BOARD_USER_SEASON seed 1 England First Division decile 7 rank 14/20 fc94ced6-017f-44b0-9d02-bff1b87062e9 | S1 (sacked) target 5 pos 20/20 W2 D4 L14 pts 10 in 20 vs-fit -14.1 obj 0/0 sat start 50 low 8 end 8 | change matches -42 other +0 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 7 rank 14/20 fc94ced6-017f-44b0-9d02-bff1b87062e9 | warnings [S1@12:stage1 S1@17:stage2] | satisfaction after each league match [1:47 2:44 3:41 4:38 5:37 6:34 7:36 8:35 9:32 10:29 11:26 12:23 13:25 14:24 15:21 16:20 17:17 18:14 19:11 20:8]
+BOARD_USER seed 1 England First Division decile 8 rank 16/20 df3626be-680f-4fa4-b5fd-1689f1d0d1ac | SACKED season 1 day 221 on 2034-02-07 after 28 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England First Division decile 8 rank 16/20 df3626be-680f-4fa4-b5fd-1689f1d0d1ac | S1 (sacked) target 5 pos 18/20 W5 D9 L14 pts 24 in 28 vs-fit -5.2 obj 0/0 sat start 50 low 9 end 9 | change matches -41 other +0 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 8 rank 16/20 df3626be-680f-4fa4-b5fd-1689f1d0d1ac | warnings [S1@23:stage1 S1@25:stage2] | satisfaction after each league match [1:52 2:51 3:53 4:55 5:52 6:54 7:51 8:50 9:47 10:44 11:43 12:42 13:41 14:38 15:37 16:34 17:31 18:30 19:27 20:29 21:28 22:27 23:24 24:21 25:18 26:15 27:12 28:9]
+BOARD_USER seed 1 England First Division decile 9 rank 18/20 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d | SACKED season 1 day 151 on 2033-11-29 after 15 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England First Division decile 9 rank 18/20 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d | S1 (sacked) target 5 pos 18/20 W3 D2 L10 pts 11 in 15 vs-fit -7.4 obj 0/0 sat start 50 low 10 end 10 | change matches -32 other -8 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 9 rank 18/20 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d | warnings [S1@11:stage1 S1@13:stage2] | satisfaction after each league match [1:52 2:51 3:48 4:45 5:42 6:39 7:36 8:33 9:28 10:28 11:23 12:20 13:17 14:17 15:10]
+BOARD_USER seed 1 England First Division decile 10 rank 20/20 b4738a7e-8e8a-4086-aab6-9a7c0a6b074b | SACKED season 1 day 137 on 2033-11-15 after 15 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England First Division decile 10 rank 20/20 b4738a7e-8e8a-4086-aab6-9a7c0a6b074b | S1 (sacked) target 5 pos 6/20 W6 D5 L4 pts 23 in 15 vs-fit +1.6 obj 0/0 sat start 50 low 9 end 9 | change matches -19 other -22 season-end -
+BOARD_USER_PATH seed 1 England First Division decile 10 rank 20/20 b4738a7e-8e8a-4086-aab6-9a7c0a6b074b | warnings [S1@12:stage1 S1@13:stage2] | satisfaction after each league match [1:49 2:51 3:53 4:55 5:52 6:52 7:49 8:46 9:43 10:38 11:32 12:25 13:22 14:16 15:13]
+BOARD_USER seed 1 England Second Division decile 1 rank 2/20 413abbbe-1368-409e-91e8-88d891829c10 | SACKED season 3 day 246 on 2035-12-20 after 97 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England Second Division decile 1 rank 2/20 413abbbe-1368-409e-91e8-88d891829c10 | S1 target 10 pos 7/20 W18 D7 L13 pts 61 in 38 vs-fit +0.5 obj 4/4 sat start 50 low 32 end 40 | change matches -10 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 1 rank 2/20 413abbbe-1368-409e-91e8-88d891829c10 | S2 target 10 pos 12/20 W13 D9 L16 pts 48 in 38 vs-fit -12.6 obj 3/4 sat start 55 low 24 end 24 | change matches -31 other +0 season-end +5
+BOARD_USER_SEASON seed 1 England Second Division decile 1 rank 2/20 413abbbe-1368-409e-91e8-88d891829c10 | S3 (sacked) target 10 pos 15/20 W7 D4 L10 pts 25 in 21 vs-fit -5.5 obj 0/0 sat start 29 low 9 end 9 | change matches -20 other +0 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 1 rank 2/20 413abbbe-1368-409e-91e8-88d891829c10 | warnings [S2@68:stage1 S3@90:stage2] | satisfaction after each league match [1:47 2:49 3:46 4:48 5:50 6:47 7:44 8:46 9:43 10:40 11:37 12:39 13:38 14:40 15:39 16:41 17:40 18:39 19:36 20:33 21:32 22:34 23:36 24:35 25:37 26:39 27:38 28:35 29:37 30:39 31:41 32:38 33:40 34:42 35:39 36:41 37:43 38:40 39:52 40:49 41:46 42:48 43:50 44:52 45:51 46:53 47:55 48:52 49:49 50:46 51:48 52:45 53:42 54:44 55:43 56:42 57:41 58:38 59:35 60:37 61:36 62:38 63:37 64:34 65:33 66:30 67:27 68:24 69:26 70:28 71:30 72:29 73:31 74:30 75:27 76:24 77:31 78:28 79:25 80:22 81:24 82:26 83:25 84:27 85:26 86:23 87:20 88:22 89:19 90:16 91:18 92:17 93:14 94:16 95:13 96:12 97:9]
+BOARD_USER seed 1 England Second Division decile 2 rank 4/20 d5b87111-7d92-4c34-a375-c5c381ba8dc5 | SACKED season 2 day 98 on 2034-07-25 after 38 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England Second Division decile 2 rank 4/20 d5b87111-7d92-4c34-a375-c5c381ba8dc5 | S1 target 10 pos 15/20 W11 D10 L17 pts 43 in 38 vs-fit -13.0 obj 3/4 sat start 50 low 11 end 11 | change matches -39 other +0 season-end +5
+BOARD_USER_SEASON seed 1 England Second Division decile 2 rank 4/20 d5b87111-7d92-4c34-a375-c5c381ba8dc5 | S2 (sacked) target 10 pos 2/20 W0 D0 L0 pts 0 in 0 vs-fit +0.0 obj 0/0 sat start 16 low 10 end 10 | change matches +0 other -6 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 2 rank 4/20 d5b87111-7d92-4c34-a375-c5c381ba8dc5 | warnings [S1@21:stage1 S1@24:stage2] | satisfaction after each league match [1:52 2:49 3:51 4:48 5:45 6:44 7:41 8:40 9:42 10:39 11:38 12:40 13:37 14:39 15:36 16:33 17:35 18:34 19:31 20:28 21:25 22:22 23:19 24:18 25:20 26:17 27:14 28:13 29:12 30:14 31:11 32:13 33:15 34:14 35:11 36:13 37:12 38:11]
+BOARD_USER seed 1 England Second Division decile 3 rank 6/20 ebf4341c-afdb-42e3-b358-27c94f8b5ea9 | SACKED season 2 day 127 on 2034-08-23 after 42 league matches at satisfaction 8
+BOARD_USER_SEASON seed 1 England Second Division decile 3 rank 6/20 ebf4341c-afdb-42e3-b358-27c94f8b5ea9 | S1 target 10 pos 11/20 W15 D10 L13 pts 55 in 38 vs-fit +2.8 obj 3/4 sat start 50 low 31 end 31 | change matches -19 other +0 season-end +5
+BOARD_USER_SEASON seed 1 England Second Division decile 3 rank 6/20 ebf4341c-afdb-42e3-b358-27c94f8b5ea9 | S2 (sacked) target 10 pos 18/20 W0 D2 L2 pts 2 in 4 vs-fit -2.7 obj 0/0 sat start 36 low 8 end 8 | change matches -8 other -20 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 3 rank 6/20 ebf4341c-afdb-42e3-b358-27c94f8b5ea9 | warnings [S2@38:stage1 S2@38:stage2] | satisfaction after each league match [1:47 2:49 3:51 4:53 5:50 6:52 7:49 8:51 9:50 10:52 11:51 12:48 13:45 14:47 15:46 16:45 17:47 18:46 19:48 20:50 21:47 22:46 23:45 24:42 25:44 26:43 27:40 28:37 29:39 30:41 31:40 32:37 33:39 34:41 35:38 36:35 37:34 38:31 39:15 40:12 41:11 42:8]
+BOARD_USER seed 1 England Second Division decile 4 rank 8/20 4b33d76c-9a66-4226-9152-a83f23231075 | SACKED season 1 day 200 on 2034-01-17 after 25 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England Second Division decile 4 rank 8/20 4b33d76c-9a66-4226-9152-a83f23231075 | S1 (sacked) target 10 pos 18/20 W6 D2 L17 pts 20 in 25 vs-fit -16.7 obj 0/0 sat start 50 low 9 end 9 | change matches -41 other +0 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 4 rank 8/20 4b33d76c-9a66-4226-9152-a83f23231075 | warnings [S1@15:stage1 S1@17:stage2] | satisfaction after each league match [1:47 2:44 3:46 4:43 5:40 6:37 7:34 8:31 9:30 10:32 11:29 12:31 13:30 14:27 15:24 16:21 17:18 18:15 19:12 20:14 21:16 22:13 23:15 24:12 25:9]
+BOARD_USER seed 1 England Second Division decile 5 rank 10/20 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 | SACKED season 2 day 238 on 2034-12-12 after 57 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England Second Division decile 5 rank 10/20 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 | S1 target 10 pos 1/20 W28 D7 L3 pts 91 in 38 vs-fit +33.4 obj 4/4 sat start 50 low 50 end 90 | change matches +40 other +0 season-end +10
+BOARD_USER_SEASON seed 1 England Second Division decile 5 rank 10/20 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 | S2 (sacked) target 5 pos 19/20 W3 D5 L11 pts 14 in 19 vs-fit -12.7 obj 0/0 sat start 100 low 10 end 10 | change matches -36 other -54 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 5 rank 10/20 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 | warnings [S2@55:stage1 S2@56:stage2] | satisfaction after each league match [1:52 2:54 3:53 4:55 5:54 6:56 7:53 8:55 9:57 10:56 11:58 12:60 13:62 14:61 15:63 16:65 17:67 18:66 19:68 20:70 21:72 22:74 23:76 24:78 25:77 26:79 27:81 28:83 29:85 30:87 31:89 32:91 33:93 34:92 35:89 36:86 37:88 38:90 39:85 40:78 41:71 42:64 43:61 44:60 45:57 46:59 47:61 48:56 49:58 50:55 51:46 52:41 53:40 54:35 55:28 56:21 57:14]
+BOARD_USER seed 1 England Second Division decile 6 rank 12/20 e7389258-2365-4c65-92ab-4198297c4c0b | SACKED season 3 day 337 on 2036-03-20 after 110 league matches at satisfaction 8
+BOARD_USER_SEASON seed 1 England Second Division decile 6 rank 12/20 e7389258-2365-4c65-92ab-4198297c4c0b | S1 target 10 pos 9/20 W16 D12 L10 pts 60 in 38 vs-fit +9.7 obj 4/4 sat start 50 low 27 end 32 | change matches -16 other -2 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 6 rank 12/20 e7389258-2365-4c65-92ab-4198297c4c0b | S2 target 10 pos 7/20 W18 D8 L12 pts 62 in 38 vs-fit +9.9 obj 4/4 sat start 47 low 22 end 39 | change matches -8 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 6 rank 12/20 e7389258-2365-4c65-92ab-4198297c4c0b | S3 (sacked) target 10 pos 18/20 W8 D8 L18 pts 32 in 34 vs-fit -18.9 obj 0/0 sat start 54 low 8 end 8 | change matches -46 other +0 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 6 rank 12/20 e7389258-2365-4c65-92ab-4198297c4c0b | warnings [S2@55:stage1 S3@101:stage1 S3@103:stage2] | satisfaction after each league match [1:49 2:51 3:53 4:53 5:53 6:48 7:45 8:47 9:46 10:43 11:45 12:47 13:46 14:43 15:40 16:37 17:36 18:38 19:35 20:37 21:36 22:33 23:35 24:32 25:31 26:30 27:32 28:34 29:33 30:30 31:27 32:29 33:31 34:30 35:32 36:34 37:33 38:32 39:44 40:41 41:40 42:37 43:34 44:31 45:30 46:32 47:31 48:30 49:32 50:34 51:31 52:30 53:27 54:26 55:25 56:22 57:24 58:26 59:28 60:30 61:32 62:34 63:36 64:38 65:40 66:42 67:44 68:41 69:38 70:40 71:42 72:39 73:41 74:40 75:37 76:39 77:51 78:48 79:47 80:49 81:46 82:43 83:45 84:44 85:43 86:40 87:39 88:36 89:33 90:30 91:32 92:34 93:31 94:33 95:32 96:29 97:31 98:28 99:30 100:27 101:24 102:21 103:18 104:20 105:17 106:16 107:15 108:12 109:11 110:8]
+BOARD_USER seed 1 England Second Division decile 7 rank 14/20 7264a412-7757-4d9a-82df-f31815666fff | SACKED season 1 day 228 on 2034-02-14 after 29 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 England Second Division decile 7 rank 14/20 7264a412-7757-4d9a-82df-f31815666fff | S1 (sacked) target 10 pos 18/20 W8 D3 L18 pts 27 in 29 vs-fit -12.9 obj 0/0 sat start 50 low 9 end 9 | change matches -41 other +0 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 7 rank 14/20 7264a412-7757-4d9a-82df-f31815666fff | warnings [S1@22:stage1 S1@26:stage2] | satisfaction after each league match [1:47 2:46 3:43 4:45 5:42 6:39 7:36 8:38 9:40 10:37 11:36 12:33 13:35 14:34 15:31 16:33 17:35 18:32 19:34 20:31 21:28 22:25 23:27 24:24 25:21 26:18 27:15 28:12 29:9]
+BOARD_USER seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | kept the job through 5 seasons
+BOARD_USER_SEASON seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | S1 target 10 pos 6/20 W15 D13 L10 pts 58 in 38 vs-fit +4.1 obj 4/4 sat start 50 low 30 end 37 | change matches -13 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | S2 target 5 pos 5/20 W20 D11 L7 pts 71 in 38 vs-fit +8.9 obj 4/4 sat start 52 low 50 end 60 | change matches +8 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | S3 target 5 pos 11/20 W15 D7 L16 pts 52 in 38 vs-fit -15.9 obj 2/4 sat start 75 low 50 end 50 | change matches -25 other +0 season-end -5
+BOARD_USER_SEASON seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | S4 target 10 pos 9/20 W16 D11 L11 pts 59 in 38 vs-fit -2.8 obj 4/4 sat start 45 low 33 end 33 | change matches -12 other +0 season-end +15
+BOARD_USER_SEASON seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | S5 target 10 pos 9/20 W14 D14 L10 pts 56 in 38 vs-fit -2.8 obj 4/4 sat start 48 low 31 end 32 | change matches -16 other +0 season-end +15
+BOARD_USER_PATH seed 1 England Second Division decile 8 rank 16/20 e36bef7f-7918-453c-9a10-62f21a73e3a9 | warnings [] | satisfaction after each league match [1:47 2:44 3:46 4:48 5:45 6:44 7:41 8:43 9:45 10:42 11:44 12:46 13:48 14:47 15:49 16:48 17:47 18:44 19:41 20:40 21:39 22:36 23:38 24:40 25:39 26:36 27:33 28:32 29:31 30:30 31:32 32:34 33:33 34:35 35:34 36:33 37:35 38:37 39:51 40:50 41:52 42:54 43:53 44:55 45:54 46:56 47:58 48:55 49:57 50:56 51:53 52:55 53:52 54:54 55:56 56:55 57:57 58:59 59:56 60:53 61:55 62:57 63:56 64:55 65:57 66:54 67:53 68:52 69:54 70:56 71:58 72:60 73:57 74:59 75:58 76:60 77:77 78:76 79:73 80:72 81:71 82:73 83:75 84:77 85:79 86:76 87:75 88:77 89:74 90:76 91:78 92:80 93:82 94:84 95:83 96:80 97:77 98:79 99:76 100:73 101:70 102:67 103:64 104:63 105:62 106:59 107:61 108:58 109:60 110:62 111:59 112:56 113:53 114:50 115:47 116:44 117:46 118:48 119:45 120:42 121:39 122:41 123:38 124:40 125:37 126:36 127:38 128:40 129:39 130:41 131:40 132:37 133:39 134:41 135:40 136:42 137:44 138:43 139:42 140:41 141:43 142:42 143:41 144:38 145:40 146:37 147:39 148:36 149:33 150:35 151:34 152:33 153:50 154:49 155:46 156:48 157:47 158:44 159:41 160:40 161:42 162:44 163:46 164:43 165:45 166:47 167:49 168:48 169:50 170:49 171:51 172:50 173:47 174:44 175:43 176:45 177:47 178:46 179:45 180:44 181:46 182:43 183:42 184:39 185:38 186:37 187:34 188:31 189:33 190:32]
+BOARD_USER seed 1 England Second Division decile 9 rank 18/20 237d4f94-ebf3-4562-8ece-677da7bf9640 | SACKED season 1 day 284 on 2034-04-11 after 37 league matches at satisfaction 4
+BOARD_USER_SEASON seed 1 England Second Division decile 9 rank 18/20 237d4f94-ebf3-4562-8ece-677da7bf9640 | S1 (sacked) target 10 pos 9/20 W13 D11 L13 pts 50 in 37 vs-fit -0.8 obj 0/0 sat start 50 low 4 end 4 | change matches -40 other -6 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 9 rank 18/20 237d4f94-ebf3-4562-8ece-677da7bf9640 | warnings [S1@32:stage1 S1@34:stage2] | satisfaction after each league match [1:49 2:51 3:50 4:47 5:44 6:41 7:43 8:40 9:42 10:37 11:37 12:39 13:36 14:35 15:37 16:34 17:31 18:33 19:30 20:29 21:28 22:30 23:27 24:29 25:31 26:30 27:32 28:34 29:31 30:30 31:27 32:22 33:19 34:16 35:16 36:11 37:4]
+BOARD_USER seed 1 England Second Division decile 10 rank 20/20 562bb3ef-c5f8-43dc-9730-98b272236b22 | SACKED season 1 day 102 on 2033-10-11 after 11 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 England Second Division decile 10 rank 20/20 562bb3ef-c5f8-43dc-9730-98b272236b22 | S1 (sacked) target 10 pos 19/20 W1 D3 L7 pts 6 in 11 vs-fit -8.9 obj 0/0 sat start 50 low 10 end 10 | change matches -38 other -2 season-end -
+BOARD_USER_PATH seed 1 England Second Division decile 10 rank 20/20 562bb3ef-c5f8-43dc-9730-98b272236b22 | warnings [S1@7:stage1 S1@9:stage2] | satisfaction after each league match [1:47 2:44 3:41 4:36 5:33 6:28 7:25 8:22 9:17 10:15 11:10]
+BOARD_USER seed 1 Portugal League decile 1 rank 2/20 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 | SACKED season 3 day 288 on 2036-01-31 after 103 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 Portugal League decile 1 rank 2/20 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 | S1 target 10 pos 8/20 W18 D6 L14 pts 60 in 38 vs-fit +3.2 obj 4/4 sat start 50 low 38 end 38 | change matches -12 other +0 season-end +15
+BOARD_USER_SEASON seed 1 Portugal League decile 1 rank 2/20 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 | S2 target 10 pos 11/20 W12 D11 L15 pts 47 in 38 vs-fit -11.5 obj 3/4 sat start 53 low 21 end 21 | change matches -32 other +0 season-end +5
+BOARD_USER_SEASON seed 1 Portugal League decile 1 rank 2/20 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 | S3 (sacked) target 10 pos 9/20 W9 D10 L8 pts 37 in 27 vs-fit -3.5 obj 0/0 sat start 26 low 10 end 10 | change matches -16 other +0 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 1 rank 2/20 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 | warnings [S2@74:stage1 S3@96:stage2] | satisfaction after each league match [1:52 2:54 3:51 4:50 5:49 6:48 7:50 8:52 9:49 10:51 11:48 12:50 13:52 14:49 15:46 16:48 17:50 18:47 19:44 20:46 21:43 22:40 23:42 24:44 25:41 26:40 27:42 28:44 29:46 30:48 31:50 32:49 33:46 34:45 35:42 36:39 37:41 38:38 39:55 40:57 41:54 42:56 43:58 44:57 45:59 46:58 47:55 48:57 49:54 50:51 51:53 52:55 53:54 54:51 55:53 56:50 57:47 58:49 59:51 60:50 61:47 62:44 63:43 64:45 65:44 66:43 67:40 68:39 69:36 70:35 71:34 72:31 73:28 74:25 75:22 76:21 77:28 78:30 79:32 80:34 81:33 82:30 83:27 84:24 85:23 86:22 87:21 88:23 89:22 90:24 91:23 92:22 93:24 94:23 95:20 96:17 97:19 98:16 99:18 100:17 101:14 102:11 103:10]
+BOARD_USER seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | SACKED season 5 day 260 on 2038-01-03 after 175 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | S1 target 10 pos 2/20 W25 D8 L5 pts 83 in 38 vs-fit +20.0 obj 4/4 sat start 50 low 50 end 77 | change matches +27 other +0 season-end +15
+BOARD_USER_SEASON seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | S2 target 5 pos 4/20 W25 D6 L7 pts 81 in 38 vs-fit +6.2 obj 4/4 sat start 92 low 87 end 100 | change matches +8 other +0 season-end +0
+BOARD_USER_SEASON seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | S3 target 5 pos 5/20 W17 D10 L11 pts 61 in 38 vs-fit -6.8 obj 4/4 sat start 100 low 78 end 91 | change matches -9 other +0 season-end +9
+BOARD_USER_SEASON seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | S4 target 5 pos 12/20 W12 D10 L16 pts 46 in 38 vs-fit -19.3 obj 2/4 sat start 100 low 62 end 62 | change matches -38 other +0 season-end -5
+BOARD_USER_SEASON seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | S5 (sacked) target 10 pos 20/20 W3 D3 L17 pts 12 in 23 vs-fit -22.9 obj 0/0 sat start 57 low 9 end 9 | change matches -48 other +0 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 2 rank 4/20 363aff22-7601-42cb-8210-bf67674c3e29 | warnings [S5@170:stage1 S5@172:stage2] | satisfaction after each league match [1:52 2:54 3:56 4:58 5:60 6:62 7:59 8:56 9:58 10:60 11:59 12:61 13:58 14:60 15:59 16:58 17:60 18:62 19:64 20:66 21:63 22:65 23:64 24:66 25:68 26:70 27:67 28:66 29:68 30:67 31:69 32:71 33:73 34:72 35:71 36:73 37:75 38:77 39:89 40:91 41:93 42:92 43:89 44:91 45:93 46:90 47:87 48:89 49:91 50:93 51:95 52:97 53:96 54:93 55:95 56:97 57:99 58:98 59:100 60:100 61:100 62:97 63:99 64:100 65:97 66:99 67:100 68:100 69:99 70:98 71:100 72:100 73:100 74:100 75:99 76:100 77:97 78:94 79:91 80:93 81:92 82:91 83:88 84:85 85:82 86:84 87:86 88:88 89:85 90:87 91:84 92:83 93:82 94:84 95:86 96:83 97:82 98:79 99:81 100:80 101:79 102:81 103:78 104:80 105:82 106:81 107:83 108:85 109:84 110:86 111:88 112:90 113:92 114:91 115:99 116:100 117:100 118:97 119:99 120:100 121:97 122:96 123:98 124:95 125:94 126:93 127:90 128:89 129:86 130:83 131:85 132:87 133:84 134:81 135:83 136:80 137:77 138:74 139:73 140:72 141:69 142:68 143:65 144:67 145:66 146:68 147:65 148:67 149:66 150:63 151:65 152:62 153:54 154:53 155:55 156:54 157:51 158:53 159:52 160:49 161:46 162:43 163:40 164:37 165:34 166:36 167:33 168:30 169:27 170:24 171:21 172:18 173:15 174:12 175:9]
+BOARD_USER seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | SACKED season 5 day 323 on 2038-03-07 after 184 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | S1 target 5 pos 1/20 W30 D6 L2 pts 96 in 38 vs-fit +24.8 obj 4/4 sat start 50 low 50 end 90 | change matches +40 other +0 season-end +10
+BOARD_USER_SEASON seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | S2 target 1 pos 1/20 W30 D3 L5 pts 93 in 38 vs-fit +9.0 obj 4/4 sat start 100 low 94 end 100 | change matches +0 other +0 season-end +0
+BOARD_USER_SEASON seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | S3 target 1 pos 1/20 W30 D3 L5 pts 93 in 38 vs-fit +10.3 obj 4/4 sat start 100 low 80 end 100 | change matches +20 other -20 season-end +0
+BOARD_USER_SEASON seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | S4 target 1 pos 7/20 W15 D16 L7 pts 61 in 38 vs-fit -15.1 obj 1/4 sat start 100 low 82 end 91 | change matches -9 other +0 season-end -5
+BOARD_USER_SEASON seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | S5 (sacked) target 1 pos 20/20 W2 D5 L25 pts 11 in 32 vs-fit -42.6 obj 0/0 sat start 86 low 10 end 10 | change matches -76 other +0 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 3 rank 6/20 4bd9108b-f7a5-48fa-9f40-a289014bbf9f | warnings [S5@175:stage1 S5@182:stage2] | satisfaction after each league match [1:52 2:54 3:56 4:58 5:60 6:62 7:64 8:66 9:68 10:67 11:69 12:71 13:73 14:75 15:77 16:76 17:78 18:80 19:82 20:81 21:83 22:85 23:87 24:89 25:86 26:83 27:83 28:83 29:83 30:85 31:87 32:89 33:91 34:93 35:95 36:94 37:93 38:90 39:97 40:96 41:98 42:100 43:97 44:99 45:100 46:100 47:100 48:97 49:94 50:96 51:98 52:100 53:100 54:100 55:100 56:100 57:100 58:100 59:100 60:100 61:97 62:99 63:100 64:100 65:99 66:100 67:100 68:100 69:100 70:100 71:100 72:100 73:99 74:100 75:100 76:100 77:82 78:84 79:86 80:88 81:90 82:92 83:94 84:96 85:98 86:95 87:97 88:99 89:100 90:100 91:99 92:96 93:98 94:100 95:97 96:99 97:100 98:100 99:100 100:100 101:100 102:97 103:96 104:98 105:100 106:100 107:100 108:100 109:99 110:96 111:98 112:100 113:100 114:100 115:97 116:96 117:98 118:100 119:100 120:97 121:96 122:95 123:97 124:94 125:96 126:95 127:94 128:96 129:95 130:97 131:96 132:95 133:97 134:94 135:91 136:90 137:87 138:86 139:85 140:84 141:83 142:82 143:84 144:86 145:88 146:90 147:92 148:94 149:93 150:90 151:89 152:91 153:83 154:82 155:81 156:78 157:75 158:72 159:69 160:66 161:63 162:60 163:57 164:54 165:51 166:50 167:47 168:44 169:41 170:38 171:35 172:34 173:31 174:28 175:25 176:27 177:29 178:26 179:23 180:20 181:19 182:16 183:13 184:10]
+BOARD_USER seed 1 Portugal League decile 4 rank 8/20 c5702c38-d69d-47fb-85b2-6471d0b5f101 | SACKED season 3 day 274 on 2036-01-17 after 101 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 Portugal League decile 4 rank 8/20 c5702c38-d69d-47fb-85b2-6471d0b5f101 | S1 target 5 pos 8/20 W17 D6 L15 pts 57 in 38 vs-fit -2.9 obj 3/4 sat start 50 low 32 end 33 | change matches -17 other +0 season-end +5
+BOARD_USER_SEASON seed 1 Portugal League decile 4 rank 8/20 c5702c38-d69d-47fb-85b2-6471d0b5f101 | S2 target 5 pos 7/20 W17 D10 L11 pts 61 in 38 vs-fit -2.5 obj 3/4 sat start 38 low 28 end 29 | change matches -9 other +0 season-end +5
+BOARD_USER_SEASON seed 1 Portugal League decile 4 rank 8/20 c5702c38-d69d-47fb-85b2-6471d0b5f101 | S3 (sacked) target 10 pos 13/20 W8 D5 L12 pts 29 in 25 vs-fit -11.3 obj 0/0 sat start 34 low 9 end 9 | change matches -25 other +0 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 4 rank 8/20 c5702c38-d69d-47fb-85b2-6471d0b5f101 | warnings [S3@91:stage1 S3@94:stage2] | satisfaction after each league match [1:52 2:54 3:51 4:50 5:49 6:48 7:45 8:47 9:49 10:48 11:50 12:52 13:49 14:51 15:48 16:50 17:47 18:44 19:41 20:43 21:45 22:42 23:39 24:36 25:33 26:32 27:34 28:36 29:38 30:40 31:42 32:44 33:41 34:38 35:37 36:39 37:36 38:33 39:37 40:34 41:33 42:32 43:29 44:31 45:33 46:35 47:34 48:33 49:35 50:37 51:39 52:36 53:33 54:35 55:34 56:31 57:28 58:30 59:29 60:28 61:30 62:32 63:29 64:28 65:30 66:32 67:34 68:31 69:33 70:35 71:34 72:31 73:33 74:35 75:32 76:29 77:36 78:33 79:35 80:34 81:36 82:38 83:37 84:34 85:31 86:30 87:32 88:29 89:31 90:28 91:25 92:24 93:21 94:18 95:20 96:17 97:19 98:16 99:13 100:12 101:9]
+BOARD_USER seed 1 Portugal League decile 5 rank 10/20 2d0342bc-6462-45b8-b426-b517053e80bd | SACKED season 2 day 133 on 2034-08-29 after 42 league matches at satisfaction 8
+BOARD_USER_SEASON seed 1 Portugal League decile 5 rank 10/20 2d0342bc-6462-45b8-b426-b517053e80bd | S1 target 10 pos 7/20 W16 D9 L13 pts 57 in 38 vs-fit +3.8 obj 4/4 sat start 50 low 11 end 14 | change matches -26 other -10 season-end +15
+BOARD_USER_SEASON seed 1 Portugal League decile 5 rank 10/20 2d0342bc-6462-45b8-b426-b517053e80bd | S2 (sacked) target 10 pos 14/20 W1 D2 L1 pts 5 in 4 vs-fit -1.0 obj 0/0 sat start 29 low 8 end 8 | change matches -3 other -18 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 5 rank 10/20 2d0342bc-6462-45b8-b426-b517053e80bd | warnings [S1@13:stage1 S1@19:stage2] | satisfaction after each league match [1:52 2:54 3:56 4:58 5:57 6:52 7:50 8:47 9:44 10:37 11:31 12:28 13:25 14:24 15:23 16:20 17:19 18:21 19:18 20:20 21:17 22:14 23:11 24:13 25:15 26:17 27:19 28:21 29:23 30:22 31:19 32:21 33:23 34:22 35:19 36:18 37:15 38:14 39:20 40:20 41:17 42:12]
+BOARD_USER seed 1 Portugal League decile 6 rank 12/20 da58c35f-ed53-45e2-b016-8dd66f6f2fc8 | SACKED season 2 day 119 on 2034-08-15 after 40 league matches at satisfaction 7
+BOARD_USER_SEASON seed 1 Portugal League decile 6 rank 12/20 da58c35f-ed53-45e2-b016-8dd66f6f2fc8 | S1 target 10 pos 6/20 W18 D7 L13 pts 61 in 38 vs-fit +13.5 obj 4/4 sat start 50 low 33 end 40 | change matches -10 other +0 season-end +15
+BOARD_USER_SEASON seed 1 Portugal League decile 6 rank 12/20 da58c35f-ed53-45e2-b016-8dd66f6f2fc8 | S2 (sacked) target 10 pos 16/20 W0 D1 L1 pts 1 in 2 vs-fit -1.6 obj 0/0 sat start 55 low 7 end 7 | change matches -4 other -44 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 6 rank 12/20 da58c35f-ed53-45e2-b016-8dd66f6f2fc8 | warnings [S2@38:stage1 S2@39:stage2] | satisfaction after each league match [1:52 2:49 3:46 4:48 5:45 6:44 7:46 8:43 9:40 10:39 11:38 12:35 13:34 14:36 15:38 16:35 17:37 18:39 19:36 20:33 21:35 22:37 23:36 24:38 25:40 26:39 27:41 28:43 29:40 30:42 31:39 32:41 33:43 34:40 35:39 36:36 37:38 38:40 39:16 40:11]
+BOARD_USER seed 1 Portugal League decile 7 rank 14/20 34891b23-704f-41bf-97c7-c78fb3f1e1a2 | SACKED season 2 day 49 on 2034-06-06 after 38 league matches at satisfaction 9
+BOARD_USER_SEASON seed 1 Portugal League decile 7 rank 14/20 34891b23-704f-41bf-97c7-c78fb3f1e1a2 | S1 target 5 pos 11/20 W14 D5 L19 pts 47 in 38 vs-fit -18.8 obj 2/4 sat start 50 low 14 end 16 | change matches -34 other +0 season-end -5
+BOARD_USER_SEASON seed 1 Portugal League decile 7 rank 14/20 34891b23-704f-41bf-97c7-c78fb3f1e1a2 | S2 (sacked) target 10 pos 3/20 W0 D0 L0 pts 0 in 0 vs-fit +0.0 obj 0/0 sat start 11 low 9 end 9 | change matches +0 other -2 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 7 rank 14/20 34891b23-704f-41bf-97c7-c78fb3f1e1a2 | warnings [S1@32:stage1 S1@35:stage2] | satisfaction after each league match [1:52 2:54 3:56 4:58 5:57 6:54 7:56 8:53 9:50 10:52 11:49 12:46 13:43 14:40 15:37 16:34 17:31 18:28 19:30 20:32 21:34 22:36 23:38 24:35 25:37 26:34 27:31 28:28 29:27 30:26 31:28 32:25 33:22 34:19 35:16 36:15 37:14 38:16]
+BOARD_USER seed 1 Portugal League decile 8 rank 16/20 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc | SACKED season 1 day 116 on 2033-10-25 after 10 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 Portugal League decile 8 rank 16/20 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc | S1 (sacked) target 10 pos 11/20 W4 D1 L5 pts 13 in 10 vs-fit -0.6 obj 0/0 sat start 50 low 10 end 10 | change matches -26 other -14 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 8 rank 16/20 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc | warnings [S1@9:stage1 S1@9:stage2] | satisfaction after each league match [1:47 2:49 3:46 4:46 5:41 6:41 7:34 8:36 9:25 10:10]
+BOARD_USER seed 1 Portugal League decile 9 rank 18/20 a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 | SACKED season 1 day 160 on 2033-12-08 after 19 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 Portugal League decile 9 rank 18/20 a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 | S1 (sacked) target 15 pos 20/20 W3 D1 L15 pts 10 in 19 vs-fit -8.4 obj 0/0 sat start 50 low 10 end 10 | change matches -40 other +0 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 9 rank 18/20 a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 | warnings [S1@11:stage1 S1@15:stage2] | satisfaction after each league match [1:47 2:44 3:41 4:38 5:40 6:37 7:36 8:33 9:30 10:27 11:24 12:26 13:23 14:20 15:17 16:19 17:16 18:13 19:10]
+BOARD_USER seed 1 Portugal League decile 10 rank 20/20 a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 | SACKED season 2 day 98 on 2034-07-25 after 38 league matches at satisfaction 10
+BOARD_USER_SEASON seed 1 Portugal League decile 10 rank 20/20 a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 | S1 target 10 pos 10/20 W17 D4 L17 pts 55 in 38 vs-fit +5.5 obj 4/4 sat start 50 low 19 end 19 | change matches -27 other -4 season-end +15
+BOARD_USER_SEASON seed 1 Portugal League decile 10 rank 20/20 a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 | S2 (sacked) target 10 pos 14/20 W0 D0 L0 pts 0 in 0 vs-fit +0.0 obj 0/0 sat start 34 low 10 end 10 | change matches +0 other -24 season-end -
+BOARD_USER_PATH seed 1 Portugal League decile 10 rank 20/20 a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 | warnings [S1@32:stage1 S2@38:stage2] | satisfaction after each league match [1:47 2:44 3:46 4:43 5:43 6:36 7:35 8:37 9:32 10:31 11:33 12:30 13:27 14:29 15:26 16:28 17:30 18:27 19:29 20:26 21:28 22:30 23:32 24:34 25:36 26:33 27:35 28:37 29:34 30:31 31:28 32:25 33:22 34:21 35:23 36:20 37:22 38:19]
+BOARD_USER_SUMMARY decile | runs | sacked by end of S1..S5 | median league matches at sacking | runs sacked while every finished season met the position target and any unfinished one was on course | mean vs-fit per full season (the passive manager's handicap) | per full season: mean position minus target, met target, mean change from matches / other days / season end
+BOARD_USER_SUMMARY decile 1 | runs 3 | sacked [1, 1, 3, 3, 3] | median 97 | on-course-yet-sacked 0 | vs-fit -5.1 | gap -0.50, met 2/4, change -21.2 / +0.0 / +10.0
+BOARD_USER_SUMMARY decile 2 | runs 3 | sacked [1, 2, 2, 2, 3] | median 38 | on-course-yet-sacked 0 | vs-fit -2.6 | gap +0.60, met 3/5, change -10.2 / +0.0 / +4.8
+BOARD_USER_SUMMARY decile 3 | runs 3 | sacked [0, 2, 2, 2, 3] | median 52 | on-course-yet-sacked 0 | vs-fit +6.5 | gap +0.33, met 4/6, change +4.5 / -3.3 / +4.2
+BOARD_USER_SUMMARY decile 4 | runs 3 | sacked [1, 2, 3, 3, 3] | median 38 | on-course-yet-sacked 0 | vs-fit -2.4 | gap +4.33, met 0/3, change -14.3 / +0.0 / +1.7
+BOARD_USER_SUMMARY decile 5 | runs 3 | sacked [0, 2, 3, 3, 3] | median 57 | on-course-yet-sacked 0 | vs-fit +10.3 | gap -0.50, met 2/4, change +0.0 / -2.5 / +6.2
+BOARD_USER_SUMMARY decile 6 | runs 3 | sacked [0, 1, 3, 3, 3] | median 77 | on-course-yet-sacked 0 | vs-fit +6.0 | gap +0.60, met 4/5, change -15.8 / -1.2 / +11.0
+BOARD_USER_SUMMARY decile 7 | runs 3 | sacked [2, 3, 3, 3, 3] | median 29 | on-course-yet-sacked 0 | vs-fit -18.8 | gap +6.00, met 0/1, change -34.0 / +0.0 / -5.0
+BOARD_USER_SUMMARY decile 8 | runs 3 | sacked [2, 2, 2, 2, 2] | median 28 | on-course-yet-sacked 0 | vs-fit -1.7 | gap +0.00, met 4/5, change -11.6 / +0.0 / +11.0
+BOARD_USER_SUMMARY decile 9 | runs 3 | sacked [3, 3, 3, 3, 3] | median 19 | on-course-yet-sacked 1 | vs-fit NaN | gap NaN, met 0/0, change NaN / NaN / NaN
+BOARD_USER_SUMMARY decile 10 | runs 3 | sacked [2, 3, 3, 3, 3] | median 15 | on-course-yet-sacked 0 | vs-fit +5.5 | gap +0.00, met 1/1, change -27.0 / -4.0 / +15.0
+BOARD_BY_POSITION_MINUS_TARGET bucket | full seasons | sacked in or at the end of it | mean satisfaction at start | mean change from matches / other days / season end / net | mean W-D-L
+BOARD_BY_POSITION_MINUS_TARGET 3+ above | 8 | 0 | 49.6 | +5.0 / -1.2 / +13.8 / +17.5 | 21.0-8.1-8.9
+BOARD_BY_POSITION_MINUS_TARGET 1-2 above | 6 | 0 | 55.8 | -8.8 / -0.3 / +12.5 / +3.3 | 17.7-10.2-10.2
+BOARD_BY_POSITION_MINUS_TARGET on target | 6 | 0 | 75.3 | -2.0 / -4.7 / +9.0 / +2.3 | 22.0-7.0-9.0
+BOARD_BY_POSITION_MINUS_TARGET 1-2 below | 5 | 0 | 49.2 | -18.2 / +0.0 / +5.0 / -13.2 | 15.4-9.4-13.2
+BOARD_BY_POSITION_MINUS_TARGET 3-5 below | 2 | 0 | 50.0 | -28.0 / +0.0 / +5.0 / -23.0 | 14.0-8.0-16.0
+BOARD_BY_POSITION_MINUS_TARGET 6+ below | 7 | 0 | 69.6 | -25.4 / +0.0 / -5.0 / -30.4 | 14.3-9.0-14.7
+BOARD_BY_POINTS_VS_FIT bucket | full seasons | sacked in or at the end of it | mean satisfaction at start | mean change from matches / other days / season end / net | mean W-D-L
+BOARD_BY_POINTS_VS_FIT under -10 | 8 | 0 | 67.5 | -31.1 / +0.0 / -1.2 / -32.4 | 12.9-9.6-15.5
+BOARD_BY_POINTS_VS_FIT -10 to -4 | 1 | 0 | 100.0 | -9.0 / +0.0 / +9.0 / +0.0 | 17.0-10.0-11.0
+BOARD_BY_POINTS_VS_FIT -4 to +4 | 10 | 0 | 48.6 | -15.2 / -1.0 / +8.0 / -8.2 | 16.4-8.9-12.7
+BOARD_BY_POINTS_VS_FIT +4 to +10 | 9 | 0 | 60.1 | -5.9 / -0.7 / +10.6 / +4.0 | 19.8-8.4-9.8
+BOARD_BY_POINTS_VS_FIT over +10 | 6 | 0 | 58.3 | +18.8 / -4.0 / +10.8 / +25.7 | 24.8-7.0-6.2
+BOARD_SACKED_MIDSEASON seasons 29 | in or above the target place when sacked 5 | mean league matches played 16.7 | mean position minus target +6.83 | mean vs-fit to date -8.3 | mean change from matches -26.4, other days -9.4
+BOARD_AI_DEPARTURE seed 1 decile 5 season 1 on 2033-08-17 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 1 on 2033-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2033-08-30 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2033-08-30 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2033-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 1 on 2033-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2033-09-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2033-09-07 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-09-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2033-09-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-09-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2033-09-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-09-24 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-10-04 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 1 on 2033-10-11 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2033-10-25 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-10-26 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2033-10-28 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 1 on 2033-11-05 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2033-11-09 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-11-11 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 1 on 2033-11-16 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2033-11-26 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2033-11-26 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-11-29 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2033-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2033-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2033-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2033-11-29 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-12-03 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-12-05 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-12-11 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2033-12-14 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2033-12-17 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2033-12-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2033-12-24 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-12-27 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2033-12-27 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2034-01-03 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2034-01-03 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2034-01-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2034-01-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2034-01-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2034-01-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2034-01-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 1 on 2034-01-31 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2034-01-31 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2034-01-31 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 1 on 2034-01-31 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2034-02-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2034-02-07 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2034-02-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2034-02-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2034-02-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2034-02-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 1 on 2034-02-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 1 on 2034-02-28 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 1 on 2034-03-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 1 on 2034-03-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2034-03-08 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2034-03-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 1 on 2034-03-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2034-03-15 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2034-03-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 1 on 2034-03-22 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 1 on 2034-03-22 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2034-04-01 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 7 season 1 on 2034-04-01 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 1 on 2034-04-01 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2034-04-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2034-04-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 1 on 2034-04-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 1 on 2034-04-12 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2034-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2034-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2034-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2034-09-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2034-09-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2034-09-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2034-09-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-09-14 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2034-09-16 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-09-20 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 2 on 2034-09-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2034-09-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-09-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-10-05 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-10-05 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-10-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-10-11 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2034-10-13 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2034-10-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2034-10-16 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2034-10-20 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 2 on 2034-10-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 2 on 2034-10-24 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 2 on 2034-10-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-11-01 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2034-11-01 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2034-11-01 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2034-11-06 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-11-08 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2034-11-15 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-11-23 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-11-23 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-11-26 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2034-11-26 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2034-11-29 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-12-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-12-13 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-12-13 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 2 on 2034-12-13 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2034-12-20 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2034-12-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2034-12-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-12-23 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2034-12-27 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-01-04 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2035-01-10 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2035-01-10 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-01-10 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2035-01-10 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2035-01-11 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2035-01-17 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2035-01-25 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2035-02-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2035-02-14 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2035-02-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2035-02-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-02-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-02-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 2 on 2035-02-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 2 on 2035-02-28 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2035-03-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2035-03-07 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2035-03-08 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2035-03-14 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 2 on 2035-03-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2035-03-14 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2035-03-21 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 2 on 2035-03-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2035-03-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 2 on 2035-03-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 2 on 2035-03-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 2 on 2035-03-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-03-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2035-03-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 2 on 2035-04-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 2 on 2035-04-04 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 2 on 2035-04-12 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2035-08-17 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2035-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-09-06 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2035-09-06 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-09-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-09-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-09-07 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-09-13 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2035-09-16 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-09-20 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-09-20 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 3 on 2035-09-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-09-22 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-09-28 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2035-10-12 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-10-18 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-10-18 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-10-18 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-10-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 3 on 2035-10-25 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-10-25 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-10-26 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-10-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 3 on 2035-11-01 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2035-11-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 3 on 2035-11-08 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-11-22 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 3 on 2035-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2035-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-11-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 3 on 2035-12-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 3 on 2035-12-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2035-12-13 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-12-13 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2035-12-27 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2035-12-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 3 on 2035-12-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2036-01-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2036-01-10 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2036-01-11 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2036-01-17 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2036-01-17 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2036-01-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2036-01-25 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2036-01-31 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 3 on 2036-01-31 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2036-01-31 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2036-02-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 3 on 2036-02-07 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2036-02-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2036-02-15 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 3 on 2036-02-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 3 on 2036-02-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2036-03-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 3 on 2036-03-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2036-03-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2036-03-13 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 3 on 2036-03-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 3 on 2036-03-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 3 on 2036-03-28 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2036-04-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 3 on 2036-04-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 3 on 2036-04-10 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 3 on 2036-04-17 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2036-08-17 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2036-08-23 satisfaction Some(5) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2036-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2036-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2036-08-30 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2036-09-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2036-09-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2036-09-06 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2036-09-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 4 on 2036-09-17 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2036-09-17 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2036-09-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2036-09-24 satisfaction Some(4) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2036-09-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2036-09-29 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2036-10-05 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2036-10-09 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2036-10-11 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2036-10-25 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2036-11-08 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2036-11-09 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2036-11-29 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2036-11-30 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2036-11-30 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2036-12-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 4 on 2036-12-02 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2036-12-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2036-12-05 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2036-12-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2036-12-13 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2036-12-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 4 on 2036-12-29 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 4 on 2037-01-03 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 4 on 2037-01-03 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2037-01-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2037-01-04 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2037-01-04 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-01-24 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 4 on 2037-01-31 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2037-01-31 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2037-02-07 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2037-02-08 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2037-02-14 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2037-02-14 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-02-15 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2037-02-15 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2037-02-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-02-21 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 4 on 2037-02-28 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2037-02-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2037-02-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 4 on 2037-03-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2037-03-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 4 on 2037-03-14 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-03-15 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2037-03-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 4 on 2037-03-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2037-04-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 4 on 2037-04-18 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-04-18 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 4 on 2037-04-18 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 4 on 2037-04-18 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 4 on 2037-04-18 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2037-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2037-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2037-08-23 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2037-08-30 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 5 on 2037-08-30 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2037-09-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 5 on 2037-09-06 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2037-09-06 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2037-09-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2037-09-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2037-09-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 5 on 2037-09-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 5 on 2037-09-27 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-10-12 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2037-10-25 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2037-10-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2037-10-29 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2037-11-05 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2037-11-12 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-11-15 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-12-03 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2037-12-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 5 on 2037-12-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2037-12-07 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 5 on 2037-12-08 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 5 on 2037-12-10 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-12-10 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 5 on 2037-12-12 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2037-12-13 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2037-12-13 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 5 on 2037-12-13 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2037-12-14 satisfaction Some(6) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2037-12-20 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2037-12-26 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 5 on 2037-12-27 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2037-12-27 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2037-12-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2038-01-03 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2038-01-10 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-01-10 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2038-01-17 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-01-31 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-02-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2038-02-07 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2038-02-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-02-28 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2038-02-28 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 5 on 2038-03-01 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2038-03-07 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2038-03-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 5 on 2038-03-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2038-03-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 8 season 5 on 2038-03-21 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2038-03-21 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 5 on 2038-03-22 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 5 season 5 on 2038-04-01 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 2 season 5 on 2038-04-01 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 1 season 5 on 2038-04-02 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-04-04 satisfaction Some(10) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2038-04-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 3 season 5 on 2038-04-04 satisfaction Some(50) other vacancy
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-04-04 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 7 season 5 on 2038-04-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 4 season 5 on 2038-04-04 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2038-04-18 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 6 season 5 on 2038-04-18 satisfaction Some(0) sacked
+BOARD_AI_DEPARTURE seed 1 decile 9 season 5 on 2038-04-18 satisfaction Some(3) sacked
+BOARD_AI_DEPARTURE seed 1 decile 10 season 5 on 2038-04-18 satisfaction Some(3) sacked
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 202a084b-e4b7-47d0-91eb-b154dcf20a43 reputation 862 decile 1 position 1 points 92 played 38 vs-fit +26.03
+BOARD_CLUB_SEASON seed 1 season 1 England First Division d52920bb-b95c-4b7f-bf38-1356093f5f75 reputation 807 decile 3 position 2 points 75 played 38 vs-fit +15.31
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 1568dc16-3bd2-47c5-85a1-83a019a9492d reputation 810 decile 2 position 3 points 70 played 38 vs-fit +9.97
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 reputation 704 decile 2 position 4 points 66 played 38 vs-fit +18.06
+BOARD_CLUB_SEASON seed 1 season 1 England First Division b4738a7e-8e8a-4086-aab6-9a7c0a6b074b reputation 778 decile 10 position 5 points 66 played 38 vs-fit +9.62
+BOARD_CLUB_SEASON seed 1 season 1 England First Division ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 reputation 749 decile 6 position 6 points 65 played 38 vs-fit +11.93
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 827cf776-01da-4979-8f9c-e98e52e1c1ed reputation 672 decile 5 position 7 points 63 played 38 vs-fit +18.71
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 1c377b0c-7555-4d71-a06f-844d0f56522b reputation 802 decile 4 position 8 points 57 played 38 vs-fit -2.12
+BOARD_CLUB_SEASON seed 1 season 1 England First Division f712bb3a-bceb-4244-8c98-2b54d20a8f48 reputation 703 decile 6 position 9 points 55 played 38 vs-fit +7.18
+BOARD_CLUB_SEASON seed 1 season 1 England First Division ce36af2e-afc6-4b04-b8e0-afa63e6d56ec reputation 763 decile 4 position 10 points 50 played 38 vs-fit -4.67
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 8125eff9-8c48-4e35-8c64-25be20a2dda4 reputation 793 decile 5 position 11 points 48 played 38 vs-fit -10.09
+BOARD_CLUB_SEASON seed 1 season 1 England First Division df3626be-680f-4fa4-b5fd-1689f1d0d1ac reputation 665 decile 8 position 12 points 45 played 38 vs-fit +1.51
+BOARD_CLUB_SEASON seed 1 season 1 England First Division fc94ced6-017f-44b0-9d02-bff1b87062e9 reputation 699 decile 7 position 13 points 44 played 38 vs-fit -3.37
+BOARD_CLUB_SEASON seed 1 season 1 England First Division e39068b9-1f17-4d0e-b42a-e6637ea0049a reputation 674 decile 7 position 14 points 43 played 38 vs-fit -1.51
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 953b24a3-85b0-401d-814b-87894f020279 reputation 747 decile 1 position 15 points 42 played 38 vs-fit -10.84
+BOARD_CLUB_SEASON seed 1 season 1 England First Division fd87be79-666e-4565-af52-ce20fff109f8 reputation 856 decile 8 position 16 points 38 played 38 vs-fit -27.28
+BOARD_CLUB_SEASON seed 1 season 1 England First Division fa3ff2a2-74d5-4c14-bb4c-8078036ec891 reputation 692 decile 9 position 17 points 37 played 38 vs-fit -9.57
+BOARD_CLUB_SEASON seed 1 season 1 England First Division b7323235-1603-4665-84d8-a1f5b7c17bb5 reputation 641 decile 10 position 18 points 37 played 38 vs-fit -3.75
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 881e2d64-b04b-410e-99c3-c5fef39801e0 reputation 778 decile 3 position 19 points 35 played 38 vs-fit -21.38
+BOARD_CLUB_SEASON seed 1 season 1 England First Division 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d reputation 711 decile 9 position 20 points 25 played 38 vs-fit -23.74
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 451cf06b-fbbc-4ac3-a826-53290e7f0cfa reputation 627 decile 3 position 1 points 81 played 38 vs-fit +24.28
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 6516b2f1-09ee-4cae-9a98-02e9f117ccbf reputation 457 decile 8 position 2 points 79 played 38 vs-fit +29.41
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division d6867465-8fc3-4862-97bb-67f1ceac5339 reputation 552 decile 6 position 3 points 71 played 38 vs-fit +17.43
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 reputation 517 decile 1 position 4 points 69 played 38 vs-fit +16.89
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division d5b87111-7d92-4c34-a375-c5c381ba8dc5 reputation 609 decile 2 position 5 points 69 played 38 vs-fit +13.04
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 0b9a4368-04b7-4a94-ab3b-74633f443693 reputation 552 decile 4 position 6 points 65 played 38 vs-fit +11.43
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division e36bef7f-7918-453c-9a10-62f21a73e3a9 reputation 634 decile 8 position 7 points 64 played 38 vs-fit +6.99
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 reputation 603 decile 5 position 8 points 56 played 38 vs-fit +0.29
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 37645e18-9ec0-45a1-b065-9ff12f34cc1a reputation 461 decile 7 position 9 points 52 played 38 vs-fit +2.24
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 8d65de32-c5da-4524-abb0-89d31e525033 reputation 437 decile 9 position 10 points 49 played 38 vs-fit +0.25
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 reputation 486 decile 2 position 11 points 46 played 38 vs-fit -4.81
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division e7389258-2365-4c65-92ab-4198297c4c0b reputation 512 decile 6 position 12 points 44 played 38 vs-fit -7.90
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 4b33d76c-9a66-4226-9152-a83f23231075 reputation 599 decile 4 position 13 points 43 played 38 vs-fit -12.54
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division ebf4341c-afdb-42e3-b358-27c94f8b5ea9 reputation 420 decile 3 position 14 points 43 played 38 vs-fit -5.04
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 13962a05-d971-47e8-a5c2-89ae12632691 reputation 541 decile 5 position 15 points 41 played 38 vs-fit -12.11
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 237d4f94-ebf3-4562-8ece-677da7bf9640 reputation 527 decile 9 position 16 points 40 played 38 vs-fit -12.52
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 562bb3ef-c5f8-43dc-9730-98b272236b22 reputation 476 decile 10 position 17 points 39 played 38 vs-fit -11.39
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 413abbbe-1368-409e-91e8-88d891829c10 reputation 627 decile 1 position 18 points 38 played 38 vs-fit -18.72
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 52c56c39-95ec-4cbb-af02-76fc9dfe13af reputation 590 decile 10 position 19 points 35 played 38 vs-fit -20.16
+BOARD_CLUB_SEASON seed 1 season 1 England Second Division 7264a412-7757-4d9a-82df-f31815666fff reputation 516 decile 7 position 20 points 35 played 38 vs-fit -17.06
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 4bd9108b-f7a5-48fa-9f40-a289014bbf9f reputation 729 decile 3 position 1 points 85 played 38 vs-fit +14.70
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 reputation 748 decile 5 position 2 points 81 played 38 vs-fit +9.01
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 reputation 595 decile 4 position 3 points 73 played 38 vs-fit +14.61
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 363aff22-7601-42cb-8210-bf67674c3e29 reputation 649 decile 2 position 4 points 70 played 38 vs-fit +6.81
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 5b7599ee-b00a-440a-bd2a-95b99fd35061 reputation 421 decile 2 position 5 points 66 played 38 vs-fit +23.08
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 7f5aaa58-5786-4549-a1ce-618750d27dbe reputation 578 decile 1 position 6 points 65 played 38 vs-fit +8.12
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League c5702c38-d69d-47fb-85b2-6471d0b5f101 reputation 666 decile 4 position 7 points 62 played 38 vs-fit -2.70
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d reputation 345 decile 9 position 8 points 58 played 38 vs-fit +21.84
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 34891b23-704f-41bf-97c7-c78fb3f1e1a2 reputation 704 decile 7 position 9 points 56 played 38 vs-fit -12.08
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 reputation 637 decile 8 position 10 points 54 played 38 vs-fit -8.12
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 reputation 605 decile 1 position 11 points 47 played 38 vs-fit -12.28
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 reputation 451 decile 10 position 12 points 46 played 38 vs-fit +0.42
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc reputation 509 decile 8 position 13 points 45 played 38 vs-fit -5.74
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 2d0342bc-6462-45b8-b426-b517053e80bd reputation 551 decile 5 position 14 points 44 played 38 vs-fit -10.47
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 9d470d18-267c-4fda-bba9-79a1079646e3 reputation 383 decile 3 position 15 points 39 played 38 vs-fit -0.54
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 3a960106-e768-4168-934b-e63881bce9c5 reputation 511 decile 7 position 16 points 37 played 38 vs-fit -13.92
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 reputation 349 decile 9 position 17 points 35 played 38 vs-fit -1.52
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League da58c35f-ed53-45e2-b016-8dd66f6f2fc8 reputation 469 decile 6 position 18 points 33 played 38 vs-fit -14.18
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League 6718d5f7-f35a-4fc1-bcab-75fcecd51241 reputation 428 decile 10 position 19 points 32 played 38 vs-fit -11.54
+BOARD_CLUB_SEASON seed 1 season 1 Portugal League e5911a08-d556-4714-8b3b-03805cc40956 reputation 304 decile 6 position 20 points 27 played 38 vs-fit -5.51
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 202a084b-e4b7-47d0-91eb-b154dcf20a43 reputation 977 decile 1 position 1 points 81 played 38 vs-fit +8.14
+BOARD_CLUB_SEASON seed 1 season 2 England First Division fd87be79-666e-4565-af52-ce20fff109f8 reputation 748 decile 8 position 2 points 74 played 38 vs-fit +21.12
+BOARD_CLUB_SEASON seed 1 season 2 England First Division d52920bb-b95c-4b7f-bf38-1356093f5f75 reputation 867 decile 3 position 3 points 74 played 38 vs-fit +10.74
+BOARD_CLUB_SEASON seed 1 season 2 England First Division b4738a7e-8e8a-4086-aab6-9a7c0a6b074b reputation 816 decile 10 position 4 points 68 played 38 vs-fit +9.19
+BOARD_CLUB_SEASON seed 1 season 2 England First Division fc94ced6-017f-44b0-9d02-bff1b87062e9 reputation 686 decile 7 position 5 points 67 played 38 vs-fit +19.53
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 451cf06b-fbbc-4ac3-a826-53290e7f0cfa reputation 735 decile 3 position 6 points 67 played 38 vs-fit +15.26
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 1568dc16-3bd2-47c5-85a1-83a019a9492d reputation 849 decile 2 position 7 points 60 played 38 vs-fit -1.69
+BOARD_CLUB_SEASON seed 1 season 2 England First Division f712bb3a-bceb-4244-8c98-2b54d20a8f48 reputation 731 decile 6 position 8 points 58 played 38 vs-fit +6.61
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 827cf776-01da-4979-8f9c-e98e52e1c1ed reputation 746 decile 5 position 9 points 55 played 38 vs-fit +2.30
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 reputation 584 decile 1 position 10 points 50 played 38 vs-fit +11.43
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 953b24a3-85b0-401d-814b-87894f020279 reputation 704 decile 1 position 11 points 48 played 38 vs-fit -1.04
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 reputation 775 decile 2 position 12 points 48 played 38 vs-fit -7.23
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 8125eff9-8c48-4e35-8c64-25be20a2dda4 reputation 753 decile 5 position 13 points 47 played 38 vs-fit -6.31
+BOARD_CLUB_SEASON seed 1 season 2 England First Division df3626be-680f-4fa4-b5fd-1689f1d0d1ac reputation 671 decile 8 position 14 points 45 played 38 vs-fit -1.16
+BOARD_CLUB_SEASON seed 1 season 2 England First Division ce36af2e-afc6-4b04-b8e0-afa63e6d56ec reputation 745 decile 4 position 15 points 38 played 38 vs-fit -14.62
+BOARD_CLUB_SEASON seed 1 season 2 England First Division e39068b9-1f17-4d0e-b42a-e6637ea0049a reputation 668 decile 7 position 16 points 38 played 38 vs-fit -7.90
+BOARD_CLUB_SEASON seed 1 season 2 England First Division ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 reputation 796 decile 6 position 17 points 36 played 38 vs-fit -21.07
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 6516b2f1-09ee-4cae-9a98-02e9f117ccbf reputation 573 decile 8 position 18 points 36 played 38 vs-fit -1.61
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division d6867465-8fc3-4862-97bb-67f1ceac5339 reputation 621 decile 6 position 19 points 31 played 38 vs-fit -10.80
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 1c377b0c-7555-4d71-a06f-844d0f56522b reputation 794 decile 4 position 20 points 26 played 38 vs-fit -30.89
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 881e2d64-b04b-410e-99c3-c5fef39801e0 reputation 694 decile 3 position 1 points 81 played 38 vs-fit +9.84
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division e36bef7f-7918-453c-9a10-62f21a73e3a9 reputation 662 decile 8 position 2 points 80 played 38 vs-fit +12.78
+BOARD_CLUB_SEASON seed 1 season 2 England First Division b7323235-1603-4665-84d8-a1f5b7c17bb5 reputation 626 decile 10 position 3 points 70 played 38 vs-fit +7.22
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 reputation 467 decile 2 position 4 points 67 played 38 vs-fit +23.79
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division d5b87111-7d92-4c34-a375-c5c381ba8dc5 reputation 660 decile 2 position 5 points 64 played 38 vs-fit -2.97
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 reputation 604 decile 5 position 6 points 64 played 38 vs-fit +3.92
+BOARD_CLUB_SEASON seed 1 season 2 England First Division fa3ff2a2-74d5-4c14-bb4c-8078036ec891 reputation 654 decile 9 position 7 points 57 played 38 vs-fit -9.23
+BOARD_CLUB_SEASON seed 1 season 2 England First Division 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d reputation 609 decile 9 position 8 points 56 played 38 vs-fit -4.69
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 8d65de32-c5da-4524-abb0-89d31e525033 reputation 438 decile 9 position 9 points 55 played 38 vs-fit +15.36
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 37645e18-9ec0-45a1-b065-9ff12f34cc1a reputation 470 decile 7 position 10 points 54 played 38 vs-fit +10.42
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division e7389258-2365-4c65-92ab-4198297c4c0b reputation 481 decile 6 position 11 points 54 played 38 vs-fit +9.07
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 4b33d76c-9a66-4226-9152-a83f23231075 reputation 549 decile 4 position 12 points 50 played 38 vs-fit -3.30
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 0b9a4368-04b7-4a94-ab3b-74633f443693 reputation 597 decile 4 position 13 points 44 played 38 vs-fit -15.21
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 237d4f94-ebf3-4562-8ece-677da7bf9640 reputation 478 decile 9 position 14 points 41 played 38 vs-fit -3.56
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 52c56c39-95ec-4cbb-af02-76fc9dfe13af reputation 510 decile 10 position 15 points 41 played 38 vs-fit -7.50
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 7264a412-7757-4d9a-82df-f31815666fff reputation 441 decile 7 position 16 points 40 played 38 vs-fit -0.01
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 413abbbe-1368-409e-91e8-88d891829c10 reputation 553 decile 1 position 17 points 38 played 38 vs-fit -15.80
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 13962a05-d971-47e8-a5c2-89ae12632691 reputation 493 decile 5 position 18 points 36 played 38 vs-fit -10.41
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division 562bb3ef-c5f8-43dc-9730-98b272236b22 reputation 431 decile 10 position 19 points 31 played 38 vs-fit -7.77
+BOARD_CLUB_SEASON seed 1 season 2 England Second Division ebf4341c-afdb-42e3-b358-27c94f8b5ea9 reputation 400 decile 3 position 20 points 23 played 38 vs-fit -11.96
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 reputation 784 decile 5 position 1 points 81 played 38 vs-fit -0.37
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 4bd9108b-f7a5-48fa-9f40-a289014bbf9f reputation 799 decile 3 position 2 points 77 played 38 vs-fit -6.09
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 363aff22-7601-42cb-8210-bf67674c3e29 reputation 676 decile 2 position 3 points 76 played 38 vs-fit +7.01
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League c5702c38-d69d-47fb-85b2-6471d0b5f101 reputation 655 decile 4 position 4 points 72 played 38 vs-fit +5.42
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 reputation 653 decile 4 position 5 points 72 played 38 vs-fit +5.65
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d reputation 431 decile 9 position 6 points 66 played 38 vs-fit +25.11
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 reputation 605 decile 8 position 7 points 63 played 38 vs-fit +2.16
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 34891b23-704f-41bf-97c7-c78fb3f1e1a2 reputation 656 decile 7 position 8 points 60 played 38 vs-fit -6.69
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 reputation 557 decile 1 position 9 points 60 played 38 vs-fit +4.66
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 7f5aaa58-5786-4549-a1ce-618750d27dbe reputation 610 decile 1 position 10 points 58 played 38 vs-fit -3.42
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 5b7599ee-b00a-440a-bd2a-95b99fd35061 reputation 512 decile 2 position 11 points 55 played 38 vs-fit +4.82
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 3a960106-e768-4168-934b-e63881bce9c5 reputation 456 decile 7 position 12 points 46 played 38 vs-fit +2.24
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc reputation 486 decile 8 position 13 points 44 played 38 vs-fit -3.20
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 2d0342bc-6462-45b8-b426-b517053e80bd reputation 510 decile 5 position 14 points 41 played 38 vs-fit -8.95
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 reputation 343 decile 9 position 15 points 33 played 38 vs-fit +2.20
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 reputation 453 decile 10 position 16 points 33 played 38 vs-fit -10.41
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League da58c35f-ed53-45e2-b016-8dd66f6f2fc8 reputation 413 decile 6 position 17 points 31 played 38 vs-fit -7.83
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League e5911a08-d556-4714-8b3b-03805cc40956 reputation 274 decile 6 position 18 points 28 played 38 vs-fit +5.11
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 9d470d18-267c-4fda-bba9-79a1079646e3 reputation 381 decile 3 position 19 points 27 played 38 vs-fit -8.16
+BOARD_CLUB_SEASON seed 1 season 2 Portugal League 6718d5f7-f35a-4fc1-bcab-75fcecd51241 reputation 382 decile 10 position 20 points 26 played 38 vs-fit -9.27
+BOARD_CLUB_SEASON seed 1 season 3 England First Division fd87be79-666e-4565-af52-ce20fff109f8 reputation 831 decile 8 position 1 points 81 played 38 vs-fit +22.61
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 1568dc16-3bd2-47c5-85a1-83a019a9492d reputation 842 decile 2 position 2 points 76 played 38 vs-fit +16.83
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division e36bef7f-7918-453c-9a10-62f21a73e3a9 reputation 712 decile 8 position 3 points 72 played 38 vs-fit +22.03
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 202a084b-e4b7-47d0-91eb-b154dcf20a43 reputation 1000 decile 1 position 4 points 68 played 38 vs-fit -2.34
+BOARD_CLUB_SEASON seed 1 season 3 England First Division ce36af2e-afc6-4b04-b8e0-afa63e6d56ec reputation 687 decile 4 position 5 points 68 played 38 vs-fit +19.80
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 reputation 561 decile 2 position 6 points 64 played 38 vs-fit +24.71
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 451cf06b-fbbc-4ac3-a826-53290e7f0cfa reputation 795 decile 3 position 7 points 62 played 38 vs-fit +6.16
+BOARD_CLUB_SEASON seed 1 season 3 England First Division d52920bb-b95c-4b7f-bf38-1356093f5f75 reputation 909 decile 3 position 8 points 60 played 38 vs-fit -3.90
+BOARD_CLUB_SEASON seed 1 season 3 England First Division f712bb3a-bceb-4244-8c98-2b54d20a8f48 reputation 757 decile 6 position 9 points 59 played 38 vs-fit +5.85
+BOARD_CLUB_SEASON seed 1 season 3 England First Division fc94ced6-017f-44b0-9d02-bff1b87062e9 reputation 763 decile 7 position 10 points 55 played 38 vs-fit +1.42
+BOARD_CLUB_SEASON seed 1 season 3 England First Division b4738a7e-8e8a-4086-aab6-9a7c0a6b074b reputation 852 decile 10 position 11 points 51 played 38 vs-fit -8.87
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 881e2d64-b04b-410e-99c3-c5fef39801e0 reputation 745 decile 3 position 12 points 45 played 38 vs-fit -7.31
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 827cf776-01da-4979-8f9c-e98e52e1c1ed reputation 755 decile 5 position 13 points 44 played 38 vs-fit -9.01
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 reputation 629 decile 1 position 14 points 44 played 38 vs-fit -0.10
+BOARD_CLUB_SEASON seed 1 season 3 England First Division df3626be-680f-4fa4-b5fd-1689f1d0d1ac reputation 666 decile 8 position 15 points 39 played 38 vs-fit -7.72
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 8125eff9-8c48-4e35-8c64-25be20a2dda4 reputation 728 decile 5 position 16 points 36 played 38 vs-fit -15.10
+BOARD_CLUB_SEASON seed 1 season 3 England First Division b7323235-1603-4665-84d8-a1f5b7c17bb5 reputation 654 decile 10 position 17 points 36 played 38 vs-fit -9.87
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 reputation 746 decile 2 position 18 points 34 played 38 vs-fit -18.38
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 953b24a3-85b0-401d-814b-87894f020279 reputation 700 decile 1 position 19 points 33 played 38 vs-fit -16.12
+BOARD_CLUB_SEASON seed 1 season 3 England First Division e39068b9-1f17-4d0e-b42a-e6637ea0049a reputation 637 decile 7 position 20 points 24 played 38 vs-fit -20.67
+BOARD_CLUB_SEASON seed 1 season 3 England First Division fa3ff2a2-74d5-4c14-bb4c-8078036ec891 reputation 618 decile 9 position 1 points 70 played 38 vs-fit +12.24
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 413abbbe-1368-409e-91e8-88d891829c10 reputation 491 decile 1 position 2 points 69 played 38 vs-fit +20.20
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 237d4f94-ebf3-4562-8ece-677da7bf9640 reputation 464 decile 9 position 3 points 69 played 38 vs-fit +22.10
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 37645e18-9ec0-45a1-b065-9ff12f34cc1a reputation 511 decile 7 position 4 points 68 played 38 vs-fit +17.79
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 6516b2f1-09ee-4cae-9a98-02e9f117ccbf reputation 567 decile 8 position 5 points 67 played 38 vs-fit +12.84
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 reputation 619 decile 5 position 6 points 62 played 38 vs-fit +4.17
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d reputation 590 decile 9 position 7 points 62 played 38 vs-fit +6.22
+BOARD_CLUB_SEASON seed 1 season 3 England First Division 1c377b0c-7555-4d71-a06f-844d0f56522b reputation 664 decile 4 position 8 points 61 played 38 vs-fit +0.00
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division d5b87111-7d92-4c34-a375-c5c381ba8dc5 reputation 648 decile 2 position 9 points 60 played 38 vs-fit +0.13
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 4b33d76c-9a66-4226-9152-a83f23231075 reputation 536 decile 4 position 10 points 50 played 38 vs-fit -1.98
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 8d65de32-c5da-4524-abb0-89d31e525033 reputation 499 decile 9 position 11 points 50 played 38 vs-fit +0.63
+BOARD_CLUB_SEASON seed 1 season 3 England First Division ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 reputation 713 decile 6 position 12 points 50 played 38 vs-fit -14.45
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division e7389258-2365-4c65-92ab-4198297c4c0b reputation 517 decile 6 position 13 points 47 played 38 vs-fit -3.64
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 13962a05-d971-47e8-a5c2-89ae12632691 reputation 452 decile 5 position 14 points 46 played 38 vs-fit -0.06
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division d6867465-8fc3-4862-97bb-67f1ceac5339 reputation 578 decile 6 position 15 points 40 played 38 vs-fit -14.94
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 7264a412-7757-4d9a-82df-f31815666fff reputation 441 decile 7 position 16 points 38 played 38 vs-fit -7.28
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 0b9a4368-04b7-4a94-ab3b-74633f443693 reputation 537 decile 4 position 17 points 38 played 38 vs-fit -14.05
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 562bb3ef-c5f8-43dc-9730-98b272236b22 reputation 400 decile 10 position 18 points 35 played 38 vs-fit -7.39
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division ebf4341c-afdb-42e3-b358-27c94f8b5ea9 reputation 345 decile 3 position 19 points 35 played 38 vs-fit -3.52
+BOARD_CLUB_SEASON seed 1 season 3 England Second Division 52c56c39-95ec-4cbb-af02-76fc9dfe13af reputation 480 decile 10 position 20 points 19 played 38 vs-fit -29.03
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 4bd9108b-f7a5-48fa-9f40-a289014bbf9f reputation 775 decile 3 position 1 points 91 played 38 vs-fit +16.50
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 reputation 675 decile 4 position 2 points 79 played 38 vs-fit +13.56
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 reputation 795 decile 5 position 3 points 77 played 38 vs-fit +0.69
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d reputation 530 decile 9 position 4 points 72 played 38 vs-fit +19.69
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 5b7599ee-b00a-440a-bd2a-95b99fd35061 reputation 531 decile 2 position 5 points 68 played 38 vs-fit +15.60
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 363aff22-7601-42cb-8210-bf67674c3e29 reputation 704 decile 2 position 6 points 59 played 38 vs-fit -9.07
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League c5702c38-d69d-47fb-85b2-6471d0b5f101 reputation 676 decile 4 position 7 points 58 played 38 vs-fit -7.53
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 reputation 352 decile 9 position 8 points 56 played 38 vs-fit +19.80
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 reputation 614 decile 8 position 9 points 54 played 38 vs-fit -5.92
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 reputation 575 decile 1 position 10 points 52 played 38 vs-fit -4.39
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 34891b23-704f-41bf-97c7-c78fb3f1e1a2 reputation 630 decile 7 position 11 points 52 played 38 vs-fit -9.37
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 2d0342bc-6462-45b8-b426-b517053e80bd reputation 475 decile 5 position 12 points 48 played 38 vs-fit +0.67
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 7f5aaa58-5786-4549-a1ce-618750d27dbe reputation 597 decile 1 position 13 points 47 played 38 vs-fit -11.38
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 reputation 412 decile 10 position 14 points 44 played 38 vs-fit +2.37
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 9d470d18-267c-4fda-bba9-79a1079646e3 reputation 349 decile 3 position 15 points 40 played 38 vs-fit +4.07
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League e5911a08-d556-4714-8b3b-03805cc40956 reputation 294 decile 6 position 16 points 35 played 38 vs-fit +4.05
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 6718d5f7-f35a-4fc1-bcab-75fcecd51241 reputation 337 decile 10 position 17 points 34 played 38 vs-fit -0.84
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 3a960106-e768-4168-934b-e63881bce9c5 reputation 465 decile 7 position 18 points 32 played 38 vs-fit -14.43
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc reputation 473 decile 8 position 19 points 28 played 38 vs-fit -19.15
+BOARD_CLUB_SEASON seed 1 season 3 Portugal League da58c35f-ed53-45e2-b016-8dd66f6f2fc8 reputation 382 decile 6 position 20 points 24 played 38 vs-fit -14.91
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 1568dc16-3bd2-47c5-85a1-83a019a9492d reputation 908 decile 2 position 1 points 84 played 38 vs-fit +22.12
+BOARD_CLUB_SEASON seed 1 season 4 England First Division fd87be79-666e-4565-af52-ce20fff109f8 reputation 932 decile 8 position 2 points 75 played 38 vs-fit +11.61
+BOARD_CLUB_SEASON seed 1 season 4 England First Division b4738a7e-8e8a-4086-aab6-9a7c0a6b074b reputation 817 decile 10 position 3 points 66 played 38 vs-fit +9.83
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 202a084b-e4b7-47d0-91eb-b154dcf20a43 reputation 991 decile 1 position 4 points 65 played 38 vs-fit -2.09
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 413abbbe-1368-409e-91e8-88d891829c10 reputation 571 decile 1 position 5 points 64 played 38 vs-fit +23.26
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division e36bef7f-7918-453c-9a10-62f21a73e3a9 reputation 799 decile 8 position 6 points 60 played 38 vs-fit +4.96
+BOARD_CLUB_SEASON seed 1 season 4 England First Division ce36af2e-afc6-4b04-b8e0-afa63e6d56ec reputation 765 decile 4 position 7 points 59 played 38 vs-fit +6.09
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 reputation 659 decile 2 position 8 points 57 played 38 vs-fit +10.74
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 451cf06b-fbbc-4ac3-a826-53290e7f0cfa reputation 819 decile 3 position 9 points 55 played 38 vs-fit -1.30
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 827cf776-01da-4979-8f9c-e98e52e1c1ed reputation 719 decile 5 position 10 points 55 played 38 vs-fit +4.97
+BOARD_CLUB_SEASON seed 1 season 4 England First Division f712bb3a-bceb-4244-8c98-2b54d20a8f48 reputation 780 decile 6 position 11 points 50 played 38 vs-fit -3.85
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 37645e18-9ec0-45a1-b065-9ff12f34cc1a reputation 581 decile 7 position 12 points 49 played 38 vs-fit +7.63
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 237d4f94-ebf3-4562-8ece-677da7bf9640 reputation 551 decile 9 position 13 points 42 played 38 vs-fit +2.51
+BOARD_CLUB_SEASON seed 1 season 4 England First Division fc94ced6-017f-44b0-9d02-bff1b87062e9 reputation 769 decile 7 position 14 points 41 played 38 vs-fit -12.16
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 881e2d64-b04b-410e-99c3-c5fef39801e0 reputation 716 decile 3 position 15 points 39 played 38 vs-fit -10.84
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 8125eff9-8c48-4e35-8c64-25be20a2dda4 reputation 668 decile 5 position 16 points 38 played 38 vs-fit -8.83
+BOARD_CLUB_SEASON seed 1 season 4 England First Division fa3ff2a2-74d5-4c14-bb4c-8078036ec891 reputation 678 decile 9 position 17 points 37 played 38 vs-fit -10.45
+BOARD_CLUB_SEASON seed 1 season 4 England First Division d52920bb-b95c-4b7f-bf38-1356093f5f75 reputation 894 decile 3 position 18 points 35 played 38 vs-fit -26.00
+BOARD_CLUB_SEASON seed 1 season 4 England First Division df3626be-680f-4fa4-b5fd-1689f1d0d1ac reputation 636 decile 8 position 19 points 32 played 38 vs-fit -12.82
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 reputation 629 decile 1 position 20 points 29 played 38 vs-fit -15.38
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 reputation 635 decile 5 position 1 points 82 played 38 vs-fit +21.76
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 1c377b0c-7555-4d71-a06f-844d0f56522b reputation 664 decile 4 position 2 points 76 played 38 vs-fit +13.38
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 8d65de32-c5da-4524-abb0-89d31e525033 reputation 501 decile 9 position 3 points 73 played 38 vs-fit +23.75
+BOARD_CLUB_SEASON seed 1 season 4 England First Division ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 reputation 656 decile 6 position 4 points 68 played 38 vs-fit +6.04
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 6516b2f1-09ee-4cae-9a98-02e9f117ccbf reputation 618 decile 8 position 5 points 67 played 38 vs-fit +8.15
+BOARD_CLUB_SEASON seed 1 season 4 England First Division b7323235-1603-4665-84d8-a1f5b7c17bb5 reputation 615 decile 10 position 6 points 67 played 38 vs-fit +8.40
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 13962a05-d971-47e8-a5c2-89ae12632691 reputation 452 decile 5 position 7 points 59 played 38 vs-fit +13.77
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d reputation 615 decile 9 position 8 points 57 played 38 vs-fit -1.60
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division ebf4341c-afdb-42e3-b358-27c94f8b5ea9 reputation 331 decile 3 position 9 points 57 played 38 vs-fit +21.70
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 reputation 673 decile 2 position 10 points 52 played 38 vs-fit -11.36
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 4b33d76c-9a66-4226-9152-a83f23231075 reputation 528 decile 4 position 11 points 49 played 38 vs-fit -2.46
+BOARD_CLUB_SEASON seed 1 season 4 England First Division 953b24a3-85b0-401d-814b-87894f020279 reputation 636 decile 1 position 12 points 48 played 38 vs-fit -12.32
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division d5b87111-7d92-4c34-a375-c5c381ba8dc5 reputation 649 decile 2 position 13 points 46 played 38 vs-fit -15.39
+BOARD_CLUB_SEASON seed 1 season 4 England First Division e39068b9-1f17-4d0e-b42a-e6637ea0049a reputation 547 decile 7 position 14 points 43 played 38 vs-fit -10.02
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division d6867465-8fc3-4862-97bb-67f1ceac5339 reputation 519 decile 6 position 15 points 42 played 38 vs-fit -8.72
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division e7389258-2365-4c65-92ab-4198297c4c0b reputation 503 decile 6 position 16 points 39 played 38 vs-fit -10.41
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 7264a412-7757-4d9a-82df-f31815666fff reputation 412 decile 7 position 17 points 36 played 38 vs-fit -5.95
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 562bb3ef-c5f8-43dc-9730-98b272236b22 reputation 371 decile 10 position 18 points 34 played 38 vs-fit -4.58
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 52c56c39-95ec-4cbb-af02-76fc9dfe13af reputation 357 decile 10 position 19 points 26 played 38 vs-fit -11.43
+BOARD_CLUB_SEASON seed 1 season 4 England Second Division 0b9a4368-04b7-4a94-ab3b-74633f443693 reputation 482 decile 4 position 20 points 25 played 38 vs-fit -22.69
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 4bd9108b-f7a5-48fa-9f40-a289014bbf9f reputation 852 decile 3 position 1 points 89 played 38 vs-fit +7.47
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 reputation 729 decile 4 position 2 points 81 played 38 vs-fit +10.49
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 reputation 798 decile 5 position 3 points 79 played 38 vs-fit +2.31
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 5b7599ee-b00a-440a-bd2a-95b99fd35061 reputation 593 decile 2 position 4 points 74 played 38 vs-fit +15.66
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d reputation 608 decile 9 position 5 points 69 played 38 vs-fit +9.32
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 363aff22-7601-42cb-8210-bf67674c3e29 reputation 668 decile 2 position 6 points 67 played 38 vs-fit +1.95
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 reputation 558 decile 1 position 7 points 66 played 38 vs-fit +10.80
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 34891b23-704f-41bf-97c7-c78fb3f1e1a2 reputation 593 decile 7 position 8 points 54 played 38 vs-fit -4.34
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 2d0342bc-6462-45b8-b426-b517053e80bd reputation 478 decile 5 position 9 points 51 played 38 vs-fit +2.96
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League e5911a08-d556-4714-8b3b-03805cc40956 reputation 310 decile 6 position 10 points 46 played 38 vs-fit +13.01
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 reputation 591 decile 8 position 11 points 45 played 38 vs-fit -13.16
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League da58c35f-ed53-45e2-b016-8dd66f6f2fc8 reputation 315 decile 6 position 12 points 44 played 38 vs-fit +10.56
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 6718d5f7-f35a-4fc1-bcab-75fcecd51241 reputation 334 decile 10 position 13 points 43 played 38 vs-fit +7.86
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 9d470d18-267c-4fda-bba9-79a1079646e3 reputation 365 decile 3 position 14 points 40 played 38 vs-fit +2.08
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League c5702c38-d69d-47fb-85b2-6471d0b5f101 reputation 646 decile 4 position 15 points 39 played 38 vs-fit -24.08
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 7f5aaa58-5786-4549-a1ce-618750d27dbe reputation 552 decile 1 position 16 points 38 played 38 vs-fit -16.66
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc reputation 397 decile 8 position 17 points 36 played 38 vs-fit -4.78
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League 3a960106-e768-4168-934b-e63881bce9c5 reputation 408 decile 7 position 18 points 35 played 38 vs-fit -6.77
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 reputation 421 decile 10 position 19 points 34 played 38 vs-fit -8.93
+BOARD_CLUB_SEASON seed 1 season 4 Portugal League a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 reputation 430 decile 9 position 20 points 28 played 38 vs-fit -15.74
+BOARD_CLUB_SEASON seed 1 season 5 England First Division fd87be79-666e-4565-af52-ce20fff109f8 reputation 978 decile 8 position 1 points 79 played 38 vs-fit +14.91
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 1568dc16-3bd2-47c5-85a1-83a019a9492d reputation 1000 decile 2 position 2 points 74 played 38 vs-fit +8.68
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 413abbbe-1368-409e-91e8-88d891829c10 reputation 663 decile 1 position 3 points 70 played 38 vs-fit +23.49
+BOARD_CLUB_SEASON seed 1 season 5 England First Division f712bb3a-bceb-4244-8c98-2b54d20a8f48 reputation 765 decile 6 position 4 points 64 played 38 vs-fit +11.80
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 3eebb1e9-e8ae-42c5-971f-dc0545be45c8 reputation 701 decile 2 position 5 points 57 played 38 vs-fit +8.37
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 8125eff9-8c48-4e35-8c64-25be20a2dda4 reputation 633 decile 5 position 6 points 56 played 38 vs-fit +11.17
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 202a084b-e4b7-47d0-91eb-b154dcf20a43 reputation 983 decile 1 position 7 points 55 played 38 vs-fit -9.37
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 8d65de32-c5da-4524-abb0-89d31e525033 reputation 595 decile 9 position 8 points 54 played 38 vs-fit +11.29
+BOARD_CLUB_SEASON seed 1 season 5 England First Division b4738a7e-8e8a-4086-aab6-9a7c0a6b074b reputation 856 decile 10 position 9 points 53 played 38 vs-fit -4.28
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division e36bef7f-7918-453c-9a10-62f21a73e3a9 reputation 819 decile 8 position 10 points 52 played 38 vs-fit -3.22
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 1c377b0c-7555-4d71-a06f-844d0f56522b reputation 717 decile 4 position 11 points 51 played 38 vs-fit +1.48
+BOARD_CLUB_SEASON seed 1 season 5 England First Division ddb1ae6d-cdf9-4e93-9ffd-da38526c6ea5 reputation 680 decile 6 position 12 points 49 played 38 vs-fit +1.55
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 881e2d64-b04b-410e-99c3-c5fef39801e0 reputation 673 decile 3 position 13 points 48 played 38 vs-fit +0.94
+BOARD_CLUB_SEASON seed 1 season 5 England First Division fc94ced6-017f-44b0-9d02-bff1b87062e9 reputation 721 decile 7 position 14 points 46 played 38 vs-fit -3.74
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 4776ed69-fe1d-4cf2-9b0d-5a0081b48ec9 reputation 733 decile 5 position 15 points 42 played 38 vs-fit -8.41
+BOARD_CLUB_SEASON seed 1 season 5 England First Division ce36af2e-afc6-4b04-b8e0-afa63e6d56ec reputation 789 decile 4 position 16 points 42 played 38 vs-fit -11.54
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 451cf06b-fbbc-4ac3-a826-53290e7f0cfa reputation 814 decile 3 position 17 points 39 played 38 vs-fit -15.94
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 827cf776-01da-4979-8f9c-e98e52e1c1ed reputation 739 decile 5 position 18 points 38 played 38 vs-fit -12.75
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 237d4f94-ebf3-4562-8ece-677da7bf9640 reputation 561 decile 9 position 19 points 30 played 38 vs-fit -10.81
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 37645e18-9ec0-45a1-b065-9ff12f34cc1a reputation 611 decile 7 position 20 points 30 played 38 vs-fit -13.60
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 6516b2f1-09ee-4cae-9a98-02e9f117ccbf reputation 650 decile 8 position 1 points 78 played 38 vs-fit +16.63
+BOARD_CLUB_SEASON seed 1 season 5 England First Division d52920bb-b95c-4b7f-bf38-1356093f5f75 reputation 791 decile 3 position 2 points 73 played 38 vs-fit +1.13
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 4b33d76c-9a66-4226-9152-a83f23231075 reputation 518 decile 4 position 3 points 69 played 38 vs-fit +17.45
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 3c3fad77-8cb6-41a2-bc8d-df44d4021f88 reputation 560 decile 1 position 4 points 66 played 38 vs-fit +11.33
+BOARD_CLUB_SEASON seed 1 season 5 England First Division b7323235-1603-4665-84d8-a1f5b7c17bb5 reputation 648 decile 10 position 5 points 66 played 38 vs-fit +4.77
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 13962a05-d971-47e8-a5c2-89ae12632691 reputation 506 decile 5 position 6 points 62 played 38 vs-fit +11.35
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division e7389258-2365-4c65-92ab-4198297c4c0b reputation 462 decile 6 position 7 points 60 played 38 vs-fit +12.62
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division ebf4341c-afdb-42e3-b358-27c94f8b5ea9 reputation 417 decile 3 position 8 points 58 played 38 vs-fit +13.97
+BOARD_CLUB_SEASON seed 1 season 5 England First Division fa3ff2a2-74d5-4c14-bb4c-8078036ec891 reputation 637 decile 9 position 9 points 51 played 38 vs-fit -9.41
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 0c0129d6-bae4-4f7f-afd5-a5913e8a4f6d reputation 609 decile 9 position 10 points 51 played 38 vs-fit -7.32
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division d6867465-8fc3-4862-97bb-67f1ceac5339 reputation 485 decile 6 position 11 points 51 played 38 vs-fit +1.91
+BOARD_CLUB_SEASON seed 1 season 5 England First Division df3626be-680f-4fa4-b5fd-1689f1d0d1ac reputation 585 decile 8 position 12 points 51 played 38 vs-fit -5.54
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 953b24a3-85b0-401d-814b-87894f020279 reputation 587 decile 1 position 13 points 49 played 38 vs-fit -7.68
+BOARD_CLUB_SEASON seed 1 season 5 England First Division e39068b9-1f17-4d0e-b42a-e6637ea0049a reputation 507 decile 7 position 14 points 48 played 38 vs-fit -2.73
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 562bb3ef-c5f8-43dc-9730-98b272236b22 reputation 353 decile 10 position 15 points 45 played 38 vs-fit +5.74
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division d5b87111-7d92-4c34-a375-c5c381ba8dc5 reputation 588 decile 2 position 16 points 43 played 38 vs-fit -13.76
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 7264a412-7757-4d9a-82df-f31815666fff reputation 389 decile 7 position 17 points 42 played 38 vs-fit +0.06
+BOARD_CLUB_SEASON seed 1 season 5 England First Division 4db28b95-0d90-4b2e-abdd-a7fd22ae42c0 reputation 628 decile 2 position 18 points 41 played 38 vs-fit -18.74
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 0b9a4368-04b7-4a94-ab3b-74633f443693 reputation 384 decile 4 position 19 points 25 played 38 vs-fit -16.57
+BOARD_CLUB_SEASON seed 1 season 5 England Second Division 52c56c39-95ec-4cbb-af02-76fc9dfe13af reputation 312 decile 10 position 20 points 21 played 38 vs-fit -15.21
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 22ab1e42-0577-4beb-a2f3-8c9ec5e9832d reputation 645 decile 9 position 1 points 80 played 38 vs-fit +17.73
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 4bd9108b-f7a5-48fa-9f40-a289014bbf9f reputation 893 decile 3 position 2 points 78 played 38 vs-fit -7.69
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 363aff22-7601-42cb-8210-bf67674c3e29 reputation 676 decile 2 position 3 points 77 played 38 vs-fit +11.80
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League fd2a59dc-7c4f-4496-ba9b-6c56ddb34765 reputation 807 decile 5 position 4 points 74 played 38 vs-fit -3.57
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 5b7599ee-b00a-440a-bd2a-95b99fd35061 reputation 655 decile 2 position 5 points 73 played 38 vs-fit +9.78
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 34891b23-704f-41bf-97c7-c78fb3f1e1a2 reputation 576 decile 7 position 6 points 71 played 38 vs-fit +15.24
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League a8cf0fb2-6c74-428b-9dac-7c51f55c7de9 reputation 770 decile 4 position 7 points 63 played 38 vs-fit -11.08
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League a61e0c1e-53d6-4d1e-b294-b2460a0be8f8 reputation 386 decile 10 position 8 points 59 played 38 vs-fit +21.18
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 2d0342bc-6462-45b8-b426-b517053e80bd reputation 490 decile 5 position 9 points 55 played 38 vs-fit +7.36
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 7f5aaa58-5786-4549-a1ce-618750d27dbe reputation 486 decile 1 position 10 points 51 played 38 vs-fit +3.74
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 80d48e34-b69b-4267-a2ed-e6564b3c1fd8 reputation 539 decile 8 position 11 points 49 played 38 vs-fit -3.26
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 1c72dc6f-828c-4c76-a755-87e74cfc5ff9 reputation 601 decile 1 position 12 points 46 played 38 vs-fit -12.12
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 154bf3b6-9d5c-4ad2-a10e-2ccf4ea1efcc reputation 378 decile 8 position 13 points 41 played 38 vs-fit +3.94
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League c5702c38-d69d-47fb-85b2-6471d0b5f101 reputation 551 decile 4 position 14 points 38 played 38 vs-fit -15.40
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League a64aa9ec-369f-4e32-bf1c-bec4cf4f4376 reputation 360 decile 9 position 15 points 37 played 38 vs-fit +1.64
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 9d470d18-267c-4fda-bba9-79a1079646e3 reputation 373 decile 3 position 16 points 37 played 38 vs-fit +0.41
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League da58c35f-ed53-45e2-b016-8dd66f6f2fc8 reputation 357 decile 6 position 17 points 37 played 38 vs-fit +1.92
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 3a960106-e768-4168-934b-e63881bce9c5 reputation 381 decile 7 position 18 points 26 played 38 vs-fit -11.34
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League 6718d5f7-f35a-4fc1-bcab-75fcecd51241 reputation 365 decile 10 position 19 points 21 played 38 vs-fit -14.83
+BOARD_CLUB_SEASON seed 1 season 5 Portugal League e5911a08-d556-4714-8b3b-03805cc40956 reputation 361 decile 6 position 20 points 20 played 38 vs-fit -15.46
+BOARD_AI_SUMMARY decile | club-seasons | mid-season sackings by the board, other vacancies | sackings per club-season | AI satisfaction at season end: mean, share at or under 25 | mean vs-fit
+BOARD_AI_SUMMARY decile 1 | 30 | 31, 0 | 1.033 | 47.3, 8.0% | -0.1
+BOARD_AI_SUMMARY decile 2 | 30 | 15, 0 | 0.500 | 61.2, 3.3% | +5.0
+BOARD_AI_SUMMARY decile 3 | 30 | 36, 2 | 1.200 | 54.9, 6.9% | +1.2
+BOARD_AI_SUMMARY decile 4 | 30 | 35, 2 | 1.167 | 44.7, 6.9% | -3.1
+BOARD_AI_SUMMARY decile 5 | 30 | 23, 0 | 0.767 | 49.0, 16.7% | -0.0
+BOARD_AI_SUMMARY decile 6 | 30 | 45, 0 | 1.500 | 43.2, 13.8% | -0.9
+BOARD_AI_SUMMARY decile 7 | 30 | 44, 1 | 1.467 | 42.7, 16.7% | -3.6
+BOARD_AI_SUMMARY decile 8 | 30 | 31, 1 | 1.033 | 46.6, 10.0% | +2.3
+BOARD_AI_SUMMARY decile 9 | 30 | 33, 1 | 1.100 | 50.6, 10.7% | +3.1
+BOARD_AI_SUMMARY decile 10 | 30 | 56, 0 | 1.867 | 47.6, 12.0% | -3.7
+BOARD_FIT league | club-seasons | ppg on reputation: slope per 100 reputation, residual ppg spread, R² | ppg on squad decile: slope per decile, residual ppg spread, R² | season points spread against the reputation fit | mean points between places 5 apart
+BOARD_FIT England First Division | 100 | +0.132, 0.362, 0.126 | -0.015, 0.385, 0.012 | 12.2 points over 38 games | 12.6
+BOARD_FIT England Second Division | 100 | +0.124, 0.370, 0.119 | -0.029, 0.385, 0.045 | 13.3 points over 38 games | 12.4
+BOARD_FIT Portugal League | 100 | +0.251, 0.287, 0.627 | -0.064, 0.432, 0.153 | 10.8 points over 38 games | 15.2
+test the_board_by_squad_rank ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 200.10s
+
