@@ -40,7 +40,10 @@ pub(crate) fn club_strength(game: &Game, club_id: &str, lookups: Option<&Matchda
 /// players grouped by club once, not scanned again for every club (the dormant tier asks for every
 /// club playing that day). A club named twice is rated once, and no club at all costs nothing: a
 /// save load asks with an empty list when nothing is stranded.
-pub(crate) fn club_strengths<'a>(
+///
+/// Public so the season harness ranks clubs within a league by the game's own strength rule
+/// rather than one of its own.
+pub fn club_strengths<'a>(
     game: &Game,
     club_ids: impl IntoIterator<Item = &'a str>,
 ) -> HashMap<String, f64> {

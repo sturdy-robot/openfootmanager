@@ -70,6 +70,8 @@ pub struct WorldSpec {
     /// A package directory to build the world from, as the app does for an installed package.
     /// `None` generates the world from `nations` instead.
     pub package: Option<PathBuf>,
+    /// The club the manager takes. `None` takes `user_nation`'s strongest club.
+    pub user_club: Option<String>,
 }
 
 impl WorldSpec {
@@ -83,6 +85,7 @@ impl WorldSpec {
             start_year: 2033,
             scope: Scope::Followed,
             package: None,
+            user_club: None,
         }
     }
 
@@ -114,6 +117,14 @@ impl WorldSpec {
 
     pub fn with_scope(self, scope: Scope) -> Self {
         Self { scope, ..self }
+    }
+
+    /// The same world, with the manager starting their career at `club`.
+    pub fn with_user_club(self, club: &str) -> Self {
+        Self {
+            user_club: Some(club.to_string()),
+            ..self
+        }
     }
 
     pub fn build(&self) -> Result<Game, String> {
@@ -185,7 +196,10 @@ impl WorldSpec {
     }
 
     fn begin_career_in(&self, game: &mut Game, stats: StatsState) -> Result<(), String> {
-        let club = self.strongest_club(game)?;
+        let club = match &self.user_club {
+            Some(club) => club.clone(),
+            None => self.strongest_club(game)?,
+        };
         begin_career(game, &club, CareerScope::default(), stats)?;
         if self.scope == Scope::Everything {
             game.active_region_ids.clear();
