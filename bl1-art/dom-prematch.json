@@ -1,0 +1,903 @@
+{
+ "lookAlikes": [],
+ "window": [
+  1920,
+  1080,
+  1
+ ],
+ "headings": [
+  "h3: SUBSTITUTES"
+ ],
+ "dark": false,
+ "pageScrollsDown": false,
+ "pastRightEdge": [],
+ "dialogsOpen": 0,
+ "pageScrollsSideways": false,
+ "url": "/match",
+ "fonts": {
+  "Barlow Condensed": 125,
+  "Inter": 75
+ },
+ "items": [
+  {
+   "rect": [
+    847,
+    78,
+    167,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "START MATCH",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1860,
+    53,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Switch to light mode",
+   "disabled": false,
+   "visible": true,
+   "why": "Switch to light mode",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    16,
+    139,
+    96,
+    38
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "BRUSSELS FC",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    116,
+    139,
+    179,
+    38
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "OPPONENT · BRUSSELS UNITED",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    29,
+    231,
+    133,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Formation",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    170,
+    231,
+    133,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Play style",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    29,
+    330,
+    274,
+    31
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "AUTO-SELECT BEST XI",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    459,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-6b12a77b-076c-4669-81e3-65980a037068",
+   "name": "GK 13 Barbosa 59 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    495,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-221355e9-5ee4-4939-a862-99f71b0f5f59",
+   "name": "DEF 6 Janssens 70 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    531,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-78ac2be2-2ddd-4736-8539-1c274f1594fb",
+   "name": "DEF 22 Maes 56 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    567,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-f2e98bdb-4488-44d1-be8a-dde5ac9a7e1c",
+   "name": "DEF 3 Simon 53 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    603,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-8738081f-2f8b-4815-9426-e8b12df7ef46",
+   "name": "MID 7 Santos 70 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    639,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-b7a8f333-4765-4954-906a-e31f16151a14",
+   "name": "MID 23 Simon 47 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    675,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-14ac14af-555a-4550-87f1-2c52ee05e717",
+   "name": "FWD 17 Maes 74 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    33,
+    711,
+    266,
+    32
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "pre-match-bench-56118bfa-739f-4847-8f02-5fb11bc70262",
+   "name": "FWD 18 Wouters 66 100%",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    902,
+    879,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    906,
+    997,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    715,
+    723,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    719,
+    841,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    840,
+    723,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    844,
+    841,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    964,
+    723,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    968,
+    841,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1089,
+    723,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    1093,
+    841,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    715,
+    514,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    719,
+    632,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    840,
+    514,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    844,
+    632,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    964,
+    514,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Stevens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    968,
+    632,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1089,
+    514,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    1093,
+    632,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    796,
+    305,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    800,
+    423,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1008,
+    305,
+    96,
+    160
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    1012,
+    423,
+    88,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Standard",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1733,
+    210,
+    154,
+    29
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "AUTO-SELECT BEST TAKERS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1601,
+    270,
+    137,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Captain",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1750,
+    270,
+    137,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Penalty Taker",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1601,
+    325,
+    137,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Free Kick Taker",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1750,
+    325,
+    137,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Corner Taker",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    451,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Mixed",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    489,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Normal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    527,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Direct",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    604,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    642,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    680,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Normal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    718,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Zonal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    795,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Off",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1685,
+    833,
+    206,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  }
+ ],
+ "fontSizes": {
+  "24px": 1,
+  "35px": 11,
+  "15px": 11,
+  "17px": 2,
+  "14px": 13,
+  "12px": 88,
+  "18px": 2,
+  "8px": 2,
+  "11px": 22,
+  "16px": 11,
+  "10px": 37
+ }
+}

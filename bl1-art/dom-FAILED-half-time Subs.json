@@ -1,0 +1,1347 @@
+{
+ "lookAlikes": [],
+ "window": [
+  1920,
+  1080,
+  1
+ ],
+ "headings": [
+  "h3: SIMULATION SPEED",
+  "h3: TEAM CONTROLS",
+  "h3: KEY EVENTS",
+  "h3: SUBSTITUTIONS"
+ ],
+ "dark": false,
+ "pageScrollsDown": false,
+ "pastRightEdge": [],
+ "dialogsOpen": 1,
+ "pageScrollsSideways": false,
+ "url": "/match",
+ "fonts": {
+  "Barlow Condensed": 187,
+  "Inter": 123
+ },
+ "items": [
+  {
+   "rect": [
+    1540,
+    16,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Switch to light mode",
+   "disabled": false,
+   "visible": true,
+   "why": "Switch to light mode",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    94,
+    101,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "EVENTS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    101,
+    94,
+    94,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "STATS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    194,
+    94,
+    104,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "LINEUPS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    137,
+    1632,
+    943
+   ],
+   "cursor": "auto",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Lineups",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "section"
+  },
+  {
+   "rect": [
+    1649,
+    138,
+    255,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "RESUME Space",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1654,
+    227,
+    59,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "SLOW",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1715,
+    227,
+    72,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "NORMAL",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1788,
+    227,
+    56,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "FAST",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1846,
+    227,
+    53,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "MAX",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    296,
+    255,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "STEP 1 MINUTE",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    396,
+    255,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "SUBS (0/5)",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    459,
+    41,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-4-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1694,
+    459,
+    40,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-3-3",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1738,
+    459,
+    39,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "3-5-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1781,
+    459,
+    38,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-5-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1823,
+    459,
+    47,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-2-3-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    486,
+    40,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "3-4-3",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1693,
+    486,
+    39,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "5-3-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1736,
+    486,
+    46,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-1-4-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    536,
+    70,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Balanced",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1723,
+    536,
+    71,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Attacking",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1798,
+    536,
+    74,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Defensive",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    563,
+    80,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Possession",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1733,
+    563,
+    64,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Counter",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1801,
+    563,
+    77,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "High Press",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1649,
+    646,
+    255,
+    418
+   ],
+   "cursor": "auto",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Key Events",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "section"
+  },
+  {
+   "rect": [
+    448,
+    95,
+    1024,
+    890
+   ],
+   "cursor": "auto",
+   "role": "dialog",
+   "pressed": "",
+   "testid": "",
+   "name": "SUBSTITUTIONS 0/5 USED ✕ STEADY MANAGEMENT RECOMMENDED PLAN: BALANCED ",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    1427,
+    108,
+    24,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Close",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    595,
+    166,
+    160,
+    21
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "recommended-plan-cta",
+   "name": "RECOMMENDED PLAN: BALANCED",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    767,
+    166,
+    86,
+    21
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "recommended-sub-95de8779-6e4e-440e-aa63-15cc919c4553-221355e9-5ee4-4939-a862-99f71b0f5f59",
+   "name": "Maes → Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    857,
+    166,
+    84,
+    21
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "recommended-sub-3248ae74-bc22-4051-9451-c461741dd1c0-14ac14af-555a-4550-87f1-2c52ee05e717",
+   "name": "Hermans → Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    945,
+    166,
+    90,
+    21
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "recommended-sub-01aa2a44-2256-4ff1-8285-389a1f546b22-8738081f-2f8b-4815-9426-e8b12df7ef46",
+   "name": "Hermans → Santos",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1280,
+    165,
+    73,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Formation",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1361,
+    165,
+    94,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Play style",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    478,
+    213,
+    964,
+    15
+   ],
+   "cursor": "pointer",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "PLAYER ROLES",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "summary"
+  },
+  {
+   "rect": [
+    867,
+    236,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1352,
+    236,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    867,
+    264,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1352,
+    264,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    867,
+    292,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1352,
+    292,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    867,
+    320,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1352,
+    320,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    867,
+    348,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Stevens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1352,
+    348,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    867,
+    376,
+    90,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role for Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    454,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    547,
+    416,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    642,
+    416,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    738,
+    416,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    834,
+    416,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    547,
+    366,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    642,
+    366,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    738,
+    366,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Stevens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    834,
+    366,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    609,
+    315,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    772,
+    315,
+    28,
+    42
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "",
+   "testid": "",
+   "name": "Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "div"
+  },
+  {
+   "rect": [
+    465,
+    539,
+    479,
+    37
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-5e95f6f2-1ad0-44ad-90d1-85037628689e",
+   "name": "De Smet GK 63 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    576,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-7404e65f-d562-41f1-9027-523a248a758a",
+   "name": "Janssens DEF 76 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    612,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-71c30f49-3451-460f-9a9c-7cadb850ead6",
+   "name": "Maes DEF 72 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    648,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-95de8779-6e4e-440e-aa63-15cc919c4553",
+   "name": "Maes DEF 67 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    684,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-506a9c8f-e9ea-4a5c-8a0e-13e81689a622",
+   "name": "Simon DEF 78 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    720,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-01aa2a44-2256-4ff1-8285-389a1f546b22",
+   "name": "Hermans MID 71 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    756,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-0624e62e-4bdf-4e9e-bbd3-23030bcf0f17",
+   "name": "Maes MID 75 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    792,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-d0a4ba7e-2457-438d-8691-555d1d0e8af7",
+   "name": "Schulz MID 77 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    828,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-d6643253-cd26-4839-bd46-8f5c61da912e",
+   "name": "Stevens MID 74 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    864,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-90c0806a-f386-4b4b-aad2-f2e5d6a48398",
+   "name": "Dupont FWD 77 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    465,
+    900,
+    479,
+    36
+   ],
+   "cursor": "pointer",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-off-3248ae74-bc22-4051-9451-c461741dd1c0",
+   "name": "Hermans FWD 75 100",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    317,
+    479,
+    37
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-6b12a77b-076c-4669-81e3-65980a037068",
+   "name": "Barbosa GK 59 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    354,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-221355e9-5ee4-4939-a862-99f71b0f5f59",
+   "name": "Janssens DEF 70 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    390,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-78ac2be2-2ddd-4736-8539-1c274f1594fb",
+   "name": "Maes DEF 56 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    426,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-f2e98bdb-4488-44d1-be8a-dde5ac9a7e1c",
+   "name": "Simon DEF 53 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    462,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-8738081f-2f8b-4815-9426-e8b12df7ef46",
+   "name": "Santos MID 70 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    498,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-b7a8f333-4765-4954-906a-e31f16151a14",
+   "name": "Simon MID 47 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    534,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-14ac14af-555a-4550-87f1-2c52ee05e717",
+   "name": "Maes FWD 74 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  },
+  {
+   "rect": [
+    977,
+    570,
+    479,
+    36
+   ],
+   "cursor": "auto",
+   "role": "button",
+   "pressed": "false",
+   "testid": "sub-panel-bench-56118bfa-739f-4847-8f02-5fb11bc70262",
+   "name": "Wouters FWD 66 100",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "tr"
+  }
+ ],
+ "fontSizes": {
+  "24px": 1,
+  "17px": 2,
+  "14px": 46,
+  "12px": 167,
+  "36px": 2,
+  "8px": 11,
+  "16px": 1,
+  "10px": 68,
+  "9px": 11,
+  "11px": 1
+ }
+}

@@ -1,0 +1,74 @@
+{"step":"open the Tactics tab","ok":true}
+{"step":"resize-960x640","ok":true}
+{"shot":"tactics","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"tactics","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"tactics","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"tactics","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"tactics","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"tactics","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"open Set Pieces & Roles","ok":true}
+{"step":"resize-960x640","ok":true}
+{"shot":"tactics-roles","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"tactics-roles","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"tactics-roles","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"tactics-roles","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"tactics-roles","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"tactics-roles","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"back to the Lineup tab","ok":false,"error":"element (\"(//button|//*[@role=\"button\" or @role=\"tab\" or @role=\"menuitem\"])[contains(translate(normalize-space(.), \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"lineup\") or contains(translate(@aria-label, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"lineup\") or contains(translate(@title, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"lineup\")]\") still not clickable after 30000ms"}
+{"step":"go to the pre-match screen","ok":true}
+{"step":"resize-960x640","ok":true}
+{"shot":"prematch","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"prematch","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"prematch","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"prematch","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"prematch","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"prematch","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"start the match","ok":true}
+{"step":"pause the match","ok":true}
+{"step":"resize-960x640","ok":true}
+{"shot":"live-paused","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"live-paused","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"live-paused","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"live-paused","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"live-paused","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"live-paused","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"live-events","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"step":"live tab Events","ok":true}
+{"step":"resize-1280x800","ok":true}
+{"shot":"live-stats","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"step":"live tab Stats","ok":true}
+{"step":"resize-1280x800","ok":true}
+{"shot":"live-lineups","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"step":"live tab Lineups","ok":true}
+{"step":"open the Subs panel","ok":true}
+{"step":"resize-960x640","ok":true}
+{"shot":"live-subs","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"live-subs","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"live-subs","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"live-subs","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"live-subs","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"live-subs","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"run the first half at Max","ok":false,"error":"element (\"(//button|//*[@role=\"button\" or @role=\"tab\" or @role=\"menuitem\"])[contains(translate(normalize-space(.), \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"max\") or contains(translate(@aria-label, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"max\") or contains(translate(@title, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"max\")]\") still not clickable after 30000ms"}
+{"step":"resize-960x640","ok":true}
+{"shot":"halftime","width":960,"height":640,"theme":"light","actual":[960,640,1]}
+{"shot":"halftime","width":960,"height":640,"theme":"dark","actual":[960,640,1]}
+{"step":"resize-1280x800","ok":true}
+{"shot":"halftime","width":1280,"height":800,"theme":"light","actual":[1280,800,1]}
+{"shot":"halftime","width":1280,"height":800,"theme":"dark","actual":[1280,800,1]}
+{"step":"resize-1920x1080","ok":true}
+{"shot":"halftime","width":1920,"height":1080,"theme":"light","actual":[1920,1080,1]}
+{"shot":"halftime","width":1920,"height":1080,"theme":"dark","actual":[1920,1080,1]}
+{"step":"half-time Subs","ok":false,"error":"element (\"(//button|//*[@role=\"button\" or @role=\"tab\" or @role=\"menuitem\"])[contains(translate(normalize-space(.), \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"subs\") or contains(translate(@aria-label, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"subs\") or contains(translate(@title, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"subs\")]\") still not clickable after 30000ms"}
+{"step":"half-time Team Talk","ok":false,"error":"element (\"(//button|//*[@role=\"button\" or @role=\"tab\" or @role=\"menuitem\"])[contains(translate(normalize-space(.), \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"team talk\") or contains(translate(@aria-label, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"team talk\") or contains(translate(@title, \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\", \"abcdefghijklmnopqrstuvwxyz\"), \"team talk\")]\") still not clickable after 30000ms"}
+{"note":"phase 1 finished"}

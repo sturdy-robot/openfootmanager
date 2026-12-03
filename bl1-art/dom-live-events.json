@@ -1,0 +1,493 @@
+{
+ "lookAlikes": [],
+ "window": [
+  1280,
+  800,
+  1
+ ],
+ "headings": [
+  "h3: SIMULATION SPEED",
+  "h3: TEAM CONTROLS",
+  "h3: KEY EVENTS"
+ ],
+ "dark": false,
+ "pageScrollsDown": false,
+ "pastRightEdge": [],
+ "dialogsOpen": 0,
+ "pageScrollsSideways": false,
+ "url": "/match",
+ "fonts": {
+  "Barlow Condensed": 43,
+  "Inter": 6
+ },
+ "items": [
+  {
+   "rect": [
+    1220,
+    16,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Switch to light mode",
+   "disabled": false,
+   "visible": true,
+   "why": "Switch to light mode",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    94,
+    101,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "EVENTS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    101,
+    94,
+    94,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "STATS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    194,
+    94,
+    104,
+    42
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "LINEUPS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    137,
+    992,
+    663
+   ],
+   "cursor": "auto",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Events",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "section"
+  },
+  {
+   "rect": [
+    1009,
+    138,
+    255,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "RESUME Space",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1014,
+    227,
+    59,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "SLOW",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1075,
+    227,
+    72,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "NORMAL",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1148,
+    227,
+    56,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "FAST",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1206,
+    227,
+    53,
+    52
+   ],
+   "cursor": "default",
+   "role": "radio",
+   "pressed": "",
+   "testid": "",
+   "name": "MAX",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    296,
+    255,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "STEP 1 MINUTE",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    396,
+    255,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "SUBS (0/5)",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    459,
+    41,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-4-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1054,
+    459,
+    40,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-3-3",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1098,
+    459,
+    39,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "3-5-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1141,
+    459,
+    38,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-5-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1183,
+    459,
+    47,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-2-3-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    486,
+    40,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "3-4-3",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1053,
+    486,
+    39,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "5-3-2",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1096,
+    486,
+    46,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "4-1-4-1",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    536,
+    70,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Balanced",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1083,
+    536,
+    71,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Attacking",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1158,
+    536,
+    74,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Defensive",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    563,
+    80,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Possession",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1093,
+    563,
+    64,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Counter",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1161,
+    563,
+    77,
+    23
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "High Press",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1009,
+    646,
+    255,
+    138
+   ],
+   "cursor": "auto",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Key Events",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "section"
+  }
+ ],
+ "fontSizes": {
+  "24px": 1,
+  "17px": 2,
+  "14px": 6,
+  "12px": 35,
+  "36px": 2,
+  "16px": 1,
+  "10px": 2
+ }
+}

@@ -1,0 +1,2166 @@
+{
+ "lookAlikes": [],
+ "window": [
+  1920,
+  1080,
+  1
+ ],
+ "headings": [
+  "h1: OPENFOOT",
+  "h1: MANAGER",
+  "h2: TACTICS",
+  "h2: TEAM INSTRUCTIONS",
+  "h3: STARTING XI - 4-4-2"
+ ],
+ "dark": false,
+ "pageScrollsDown": false,
+ "pastRightEdge": [
+  "span.",
+  "span.",
+  "span.",
+  "span."
+ ],
+ "dialogsOpen": 0,
+ "pageScrollsSideways": false,
+ "url": "/dashboard",
+ "fonts": {
+  "Barlow Condensed": 346,
+  "Inter": 281
+ },
+ "items": [
+  {
+   "rect": [
+    199,
+    24,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Collapse sidebar",
+   "disabled": false,
+   "visible": true,
+   "why": "Collapse sidebar",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    16,
+    76,
+    215,
+    91
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Manager",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    204,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Home",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    252,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Inbox (2)",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    300,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "News",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    348,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Schedule",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    445,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Squad",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    493,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Tactics",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    541,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Training",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    589,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Staff",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    637,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Scouting",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    685,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Youth Academy",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    733,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Finances",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    781,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Transfers",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    878,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Transfer Centre",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    926,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Hall of Fame",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    974,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Players",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    1022,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Managers",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    1070,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Teams",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    1118,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Tournaments",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    976,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Settings",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    12,
+    1024,
+    231,
+    44
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Exit to Menu",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    430,
+    18,
+    1155,
+    38
+   ],
+   "cursor": "auto",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Search",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "input"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Search",
+   "disabled": false,
+   "visible": false,
+   "why": "Search",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1597,
+    19,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Switch to light mode",
+   "disabled": false,
+   "visible": true,
+   "why": "Switch to light mode",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1645,
+    17,
+    74,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "Save game",
+   "disabled": false,
+   "visible": true,
+   "why": "Save game",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1730,
+    17,
+    133,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "CONTINUE",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1863,
+    17,
+    33,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Choose match mode",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    134,
+    602,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Choose tactic",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    911,
+    132,
+    333,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Formation",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1257,
+    132,
+    349,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Play style",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1618,
+    134,
+    36,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Tactic actions",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1727,
+    142,
+    152,
+    28
+   ],
+   "cursor": "not-allowed",
+   "role": "",
+   "pressed": "",
+   "testid": "",
+   "name": "UPDATE TACTIC",
+   "disabled": true,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    511,
+    204,
+    32,
+    32
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "true",
+   "testid": "",
+   "name": "Hide team instructions",
+   "disabled": false,
+   "visible": true,
+   "why": "Hide team instructions",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    281,
+    240,
+    270,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "true",
+   "testid": "",
+   "name": "WITH BALL",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    312,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Mixed",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    382,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Normal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    452,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Direct",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    281,
+    503,
+    270,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "true",
+   "testid": "",
+   "name": "TRANSITIONS",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    575,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Off",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    645,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    281,
+    696,
+    270,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "true",
+   "testid": "",
+   "name": "WITHOUT BALL",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    768,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    838,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Medium",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    908,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Normal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    297,
+    978,
+    238,
+    38
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Zonal",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    281,
+    1029,
+    270,
+    40
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "SET PIECES",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    264,
+    101,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-5e95f6f2-1ad0-44ad-90d1-85037628689e",
+   "name": "DE De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for De Smet",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    270,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    271,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for De Smet",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    316,
+    39,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "Left Back",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    306,
+    88,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-506a9c8f-e9ea-4a5c-8a0e-13e81689a622",
+   "name": "SI Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Simon",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    312,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    313,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    358,
+    41,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "Center Back",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    348,
+    110,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-221355e9-5ee4-4939-a862-99f71b0f5f59",
+   "name": "JA Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Janssens",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    354,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    355,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    400,
+    41,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "Center Back",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    390,
+    110,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-7404e65f-d562-41f1-9027-523a248a758a",
+   "name": "JA Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Janssens",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    396,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    397,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Janssens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    442,
+    40,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "Right Back",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    432,
+    81,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-95de8779-6e4e-440e-aa63-15cc919c4553",
+   "name": "MA Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Maes",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    438,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    439,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    484,
+    42,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "Left Midfielder",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    474,
+    81,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-0624e62e-4bdf-4e9e-bbd3-23030bcf0f17",
+   "name": "MA Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Maes",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    480,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    481,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    526,
+    44,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "Central Midfielder",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    516,
+    91,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-d0a4ba7e-2457-438d-8691-555d1d0e8af7",
+   "name": "SC Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Schulz",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    522,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    523,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Schulz",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    568,
+    44,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "Central Midfielder",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    558,
+    81,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-71c30f49-3451-460f-9a9c-7cadb850ead6",
+   "name": "MA Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Maes",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    564,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    565,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    610,
+    43,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "Right Midfielder",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    600,
+    106,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-01aa2a44-2256-4ff1-8285-389a1f546b22",
+   "name": "HE Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Hermans",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    606,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    607,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    652,
+    40,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "Striker",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    642,
+    95,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-90c0806a-f386-4b4b-aad2-f2e5d6a48398",
+   "name": "DU Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Dupont",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    648,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    649,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Dupont",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    624,
+    694,
+    40,
+    22
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Slot position: Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "Striker",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    684,
+    106,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "xi-player-3248ae74-bc22-4051-9451-c461741dd1c0",
+   "name": "HE Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Hermans",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1078,
+    690,
+    98,
+    30
+   ],
+   "cursor": "default",
+   "role": "combobox",
+   "pressed": "false",
+   "testid": "",
+   "name": "Role: Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    691,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Hermans",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    758,
+    81,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-14ac14af-555a-4550-87f1-2c52ee05e717",
+   "name": "MA Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Maes",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    765,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    800,
+    98,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-d6643253-cd26-4839-bd46-8f5c61da912e",
+   "name": "ST Stevens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Stevens",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    807,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Stevens",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    842,
+    92,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-8738081f-2f8b-4815-9426-e8b12df7ef46",
+   "name": "SA Santos",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Santos",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    849,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Santos",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    884,
+    102,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-56118bfa-739f-4847-8f02-5fb11bc70262",
+   "name": "WO Wouters",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Wouters",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    891,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Wouters",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    926,
+    101,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-6b12a77b-076c-4669-81e3-65980a037068",
+   "name": "BA Barbosa",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Barbosa",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    933,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Barbosa",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    968,
+    81,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-78ac2be2-2ddd-4736-8539-1c274f1594fb",
+   "name": "MA Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Maes",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    975,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Maes",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    1010,
+    88,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-f2e98bdb-4488-44d1-be8a-dde5ac9a7e1c",
+   "name": "SI Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Simon",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    1017,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    690,
+    1052,
+    88,
+    36
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "pitch-bench-player-b7a8f333-4765-4954-906a-e31f16151a14",
+   "name": "SI Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Details for Simon",
+   "disabled": false,
+   "visible": false,
+   "why": "",
+   "tag": "button"
+  },
+  {
+   "rect": [
+    1523,
+    1059,
+    28,
+    28
+   ],
+   "cursor": "default",
+   "role": "",
+   "pressed": "false",
+   "testid": "",
+   "name": "Player actions for Simon",
+   "disabled": false,
+   "visible": true,
+   "why": "",
+   "tag": "button"
+  }
+ ],
+ "fontSizes": {
+  "24px": 1,
+  "14px": 116,
+  "12px": 460,
+  "18px": 1,
+  "15px": 19,
+  "16px": 27,
+  "10px": 3
+ }
+}
