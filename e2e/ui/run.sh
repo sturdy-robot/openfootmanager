@@ -33,7 +33,7 @@ mkdir -p "$scratch/data" "$scratch/config" "$scratch/cache" "$scratch/state"
 display=""
 for number in $(seq 100 199); do
   if [ -e "/tmp/.X11-unix/X$number" ] || [ -e "/tmp/.X$number-lock" ]; then continue; fi
-  Xvfb ":$number" -screen 0 1280x800x24 -nolisten tcp >"$scratch/xvfb.log" 2>&1 &
+  Xvfb ":$number" -screen 0 "${OFM_E2E_SCREEN:-1280x800}x24" -nolisten tcp >"$scratch/xvfb.log" 2>&1 &
   xvfb_pid=$!
   for _ in $(seq 1 50); do
     [ -S "/tmp/.X11-unix/X$number" ] && break
