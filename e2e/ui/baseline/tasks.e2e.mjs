@@ -103,6 +103,9 @@ describe("baseline phase 2: six tasks, counted", () => {
 
   it("T-setpiece (Tactics tab): set the penalty taker", async () => {
     await task("set a set-piece taker: Tactics tab", "Set Pieces accordion, taker button, pick another", async () => {
+      // The Set Pieces section of the instructions panel is collapsed on arrival.
+      await clickText("Set Pieces");
+      await pause(700);
       const taker = $('//button[starts-with(normalize-space(.), "PENALTY TAKER") or starts-with(normalize-space(.), "Penalty taker")]');
       await taker.waitForClickable({ timeout: 15_000 });
       await taker.click();
@@ -173,6 +176,7 @@ describe("baseline phase 2: six tasks, counted", () => {
       await pause(1000);
       await shot("task-sub-open");
       const offs = await $$('[data-testid^="sub-panel-off-"]');
+      await offs[3].scrollIntoView({ block: "center" });
       await offs[3].click();
       await pause(600);
       await shot("task-sub-off-chosen");
@@ -208,7 +212,11 @@ describe("baseline phase 2: six tasks, counted", () => {
     await task("change a player's role: live match", "Subs, Player roles, role combobox, pick another", async () => {
       await clickText("Subs (");
       await pause(900);
-      await clickText("Player roles");
+      const lower = "abcdefghijklmnopqrstuvwxyz";
+      const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const roles = $(`//summary[contains(translate(normalize-space(.), "${upper}", "${lower}"), "player roles")]`);
+      await roles.waitForClickable({ timeout: 15_000 });
+      await roles.click();
       await pause(600);
       await shot("task-role-live-open");
       await chooseAnother("Role for ", 1);
