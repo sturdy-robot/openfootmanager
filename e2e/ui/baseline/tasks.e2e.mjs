@@ -106,7 +106,7 @@ describe("baseline phase 2: six tasks, counted", () => {
       // The Set Pieces section of the instructions panel is collapsed on arrival.
       await clickText("Set Pieces");
       await pause(700);
-      const taker = $('//button[starts-with(normalize-space(.), "PENALTY TAKER") or starts-with(normalize-space(.), "Penalty taker")]');
+      const taker = $('//button[starts-with(translate(normalize-space(.), "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"), "penalty taker")]');
       await taker.waitForClickable({ timeout: 15_000 });
       await taker.click();
       await pause(700);
@@ -177,7 +177,25 @@ describe("baseline phase 2: six tasks, counted", () => {
       await shot("task-sub-open");
       const offs = await $$('[data-testid^="sub-panel-off-"]');
       await offs[3].scrollIntoView({ block: "center" });
-      await offs[3].click();
+      try {
+        await offs[3].click();
+      } catch (error) {
+        const covering = await browser.execute((el) => {
+          const r = el.getBoundingClientRect();
+          const x = r.x + r.width / 2;
+          const y = r.y + r.height / 2;
+          const top = document.elementFromPoint(x, y);
+          return {
+            point: [Math.round(x), Math.round(y)],
+            rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+            window: [innerWidth, innerHeight],
+            covering: top ? `${top.tagName.toLowerCase()}.${String(top.className).slice(0, 80)} "${(top.innerText || "").slice(0, 40)}"` : "nothing",
+          };
+        }, offs[3]);
+        finding({ step: "sub row click refused", message: String(error.message).slice(0, 300), ...covering });
+        await shot("task-sub-row-refused");
+        await browser.execute((el) => el.click(), offs[3]);
+      }
       await pause(600);
       await shot("task-sub-off-chosen");
       await dump("task-sub-off-chosen");
