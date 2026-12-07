@@ -16,7 +16,7 @@
 //!   decile, the AI managers' satisfaction at each season's end, and one line per club-season, so
 //!   a candidate rule can be replayed offline without another run.
 //!
-//! `BOARD_SEEDS` sets the number of seeds (default 10).
+//! `BOARD_SEEDS` sets the number of seeds (default 10), `BOARD_SEED_FIRST` the first (default 1).
 //!
 //! The squad ranking is the game's one strength rule (`ofm_core::catchup::club_strengths`), read
 //! at kick-off. The points a club's reputation predicted are a least-squares line through its
@@ -1175,13 +1175,17 @@ fn points_five_places_apart(rows: &[&ClubSeason]) -> f64 {
 // The run
 // ---------------------------------------------------------------------------------------------
 
-/// Seeds 1..=n, n from `BOARD_SEEDS` (default 10): a decile is ten runs per league.
+/// `BOARD_SEEDS` seeds (default 10: a decile is ten runs per league), from `BOARD_SEED_FIRST`
+/// (default 1). Seeds 1–20 shaped the board's starting values, so a calibration names its own.
 fn seeds() -> Vec<u64> {
-    let count = std::env::var("BOARD_SEEDS")
-        .ok()
-        .and_then(|value| value.parse::<u64>().ok())
-        .unwrap_or(10);
-    (1..=count).collect()
+    let read = |name: &str, default: u64| {
+        std::env::var(name)
+            .ok()
+            .and_then(|value| value.parse::<u64>().ok())
+            .unwrap_or(default)
+    };
+    let first = read("BOARD_SEED_FIRST", 1);
+    (first..first + read("BOARD_SEEDS", 10)).collect()
 }
 
 fn run_in_parallel<J: Sync, R: Send>(jobs: &[J], work: impl Fn(&J) -> R + Sync) -> Vec<R> {
