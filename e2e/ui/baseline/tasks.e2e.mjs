@@ -112,7 +112,12 @@ describe("baseline phase 2: six tasks, counted", () => {
       await pause(700);
       await shot("task-setpiece-tactics-open");
       await dump("task-setpiece-tactics-open");
-      await pickAnotherChoice();
+      const candidates = await $$(
+        '//div[@role="dialog"]//button[not(@role)][string-length(normalize-space(.))<30][contains(., " DEF ") or contains(., " MID ") or contains(., " FWD ") or contains(., " GK ")]',
+      );
+      if (candidates.length < 2) throw new Error(`only ${candidates.length} candidates listed`);
+      await candidates[1].scrollIntoView({ block: "center" });
+      await candidates[1].click();
       await pause(600);
     });
     if (await dialogOpen()) await escape();
@@ -178,7 +183,7 @@ describe("baseline phase 2: six tasks, counted", () => {
       const offs = await $$('[data-testid^="sub-panel-off-"]');
       await offs[3].scrollIntoView({ block: "center" });
       try {
-        await offs[3].click();
+        await offs[3].$("td").click();
       } catch (error) {
         const covering = await browser.execute((el) => {
           const r = el.getBoundingClientRect();
@@ -203,7 +208,8 @@ describe("baseline phase 2: six tasks, counted", () => {
       let clicked = false;
       for (const bench of benches) {
         if (await bench.isEnabled()) {
-          await bench.click();
+          await bench.scrollIntoView({ block: "center" });
+          await bench.$("td").click();
           clicked = true;
           break;
         }
