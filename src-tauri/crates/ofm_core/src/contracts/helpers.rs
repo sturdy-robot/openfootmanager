@@ -69,10 +69,33 @@ pub(crate) fn backend_text_with_param(key: &str, param_name: &str, param_value: 
 /// never the wage he has, so asking again after a renewal gives the same ask) with what his
 /// situation adds or takes off. It can be lower than his wage today.
 pub(crate) fn expected_wage(player: &Player, team: &Team, current_date: NaiveDate) -> u32 {
+    ask_with_days_left(
+        player,
+        team,
+        current_date,
+        remaining_contract_days(player, current_date),
+    )
+}
+
+/// EXPERIMENT (run 3): what he would ask at the end of his contract, the situation in which every
+/// renewal is made, whatever time is left on it today.
+pub(crate) fn expected_wage_at_expiry(
+    player: &Player,
+    team: &Team,
+    current_date: NaiveDate,
+) -> u32 {
+    ask_with_days_left(player, team, current_date, 0)
+}
+
+fn ask_with_days_left(
+    player: &Player,
+    team: &Team,
+    current_date: NaiveDate,
+    remaining_days: i64,
+) -> u32 {
     let age = domain::age::age_on_or_unknown(current_date, &player.date_of_birth);
     let worth = player_worth(u32::from(player.ovr), age);
     let mut wage = weekly_wage_for_worth(worth) as f32;
-    let remaining_days = remaining_contract_days(player, current_date);
 
     if age <= 27 {
         wage *= 1.05;

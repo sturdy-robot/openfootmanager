@@ -14,7 +14,7 @@
 
 use std::collections::HashMap;
 
-use crate::contracts::{player_worth, weekly_wage_for_worth};
+use crate::contracts::expected_wage_at_expiry;
 use crate::game::Game;
 use crate::generator::normalized_wage_budget;
 
@@ -23,12 +23,15 @@ use crate::generator::normalized_wage_budget;
 pub(crate) fn restamp_ai_wage_budgets(game: &mut Game) {
     let on = game.clock.current_date.date_naive();
     let mut worth_bills: HashMap<String, i64> = HashMap::new();
+    // EXPERIMENT (run 3): what the squad would ask at the end of its contracts, not what it is worth.
     for player in game.players.iter().filter(|player| !player.retired) {
-        if let Some(team_id) = &player.team_id {
-            let age = domain::age::age_on_or_unknown(on, &player.date_of_birth);
-            let worth = player_worth(u32::from(player.ovr), age);
-            *worth_bills.entry(team_id.clone()).or_default() +=
-                i64::from(weekly_wage_for_worth(worth));
+        if let Some(team) = player
+            .team_id
+            .as_deref()
+            .and_then(|id| game.teams.iter().find(|team| team.id == id))
+        {
+            *worth_bills.entry(team.id.clone()).or_default() +=
+                i64::from(expected_wage_at_expiry(player, team, on));
         }
     }
     for member in &game.staff {
