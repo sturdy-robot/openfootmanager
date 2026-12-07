@@ -1,0 +1,3 @@
+SCOPES followed eng-d1: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES followed eng-d2: 2000 club-editions: engine 280 (14.0%), scoreline 1720 (86.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES followed pt-d1: 2000 club-editions: engine 0 (0.0%), scoreline 2000 (100.0%), mixed 0 (0.0%); mechanism switches 0
