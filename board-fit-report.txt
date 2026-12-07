@@ -1,0 +1,11 @@
+FIT seeds 21-32 matches 136800: b 0.0674 h 0.1137 nu 0.6733
+FIT_PART eng-d1 engine: 45600 matches b 0.0830 h 0.1087 nu 0.6097
+FIT_PART eng-d2 engine: 26600 matches b 0.0674 h 0.0923 nu 0.6802
+FIT_PART eng-d2 scoreline: 19000 matches b 0.0296 h 0.1414 nu 0.7559
+FIT_PART pt-d1 engine: 22800 matches b 0.0943 h 0.1075 nu 0.6597
+FIT_PART pt-d1 scoreline: 22800 matches b 0.0350 h 0.1356 nu 0.7554
+FIT rho 0.4609 from 4992 consecutive club-editions; sigma 12.170 from 7200
+FIT_PART eng-d1: rho 0.5031 (1536 pairs), sigma 13.656
+FIT_PART eng-d2: rho 0.3832 (1536 pairs), sigma 11.663
+FIT_PART pt-d1: rho 0.4684 (1920 pairs), sigma 10.946
+FIT constants written to ../../../board_fit_constants.json
