@@ -166,6 +166,7 @@ export async function dump(name) {
       fonts,
       fontSizes: sizes,
       dialogsOpen: document.querySelectorAll('[role="dialog"],[aria-modal="true"]').length,
+      text: document.body.innerText.replace(/[ \t]+/g, ' ').slice(0, 5000),
       items,
       lookAlikes,
     };
@@ -205,4 +206,35 @@ export function controlNamed(text) {
   return $(
     `(//button|//*[@role="button" or @role="tab" or @role="menuitem"])[contains(translate(normalize-space(.), "${upper}", "${lower}"), "${needle}") or contains(translate(@aria-label, "${upper}", "${lower}"), "${needle}") or contains(translate(@title, "${upper}", "${lower}"), "${needle}")]`,
   );
+}
+
+/** One screenshot of the current state, at the window's present size and theme. */
+export async function shot(name) {
+  await browser.saveScreenshot(path.join(artifacts, `${name}.png`));
+}
+
+/** A control by its text, clicked when ready. */
+export async function clickText(text, timeout = 15_000) {
+  const element = controlNamed(text);
+  await element.waitForClickable({ timeout });
+  await element.click();
+}
+
+/** Closes whatever is open on top, the way a player would: Escape. */
+export async function escape() {
+  await browser.keys("Escape");
+  await pause(600);
+}
+
+/** Clicks the first option of an open list that is not the first one listed (a different choice). */
+export async function pickAnotherChoice() {
+  await pause(700);
+  const options = await $$('[role="option"],[role="menuitem"],[role="listbox"] button,[role="dialog"] [role="radio"]');
+  if (options.length < 2) throw new Error(`only ${options.length} choices on offer`);
+  await options[1].click();
+}
+
+/** Whether a dialog is open now. */
+export async function dialogOpen() {
+  return (await $$('[role="dialog"],[aria-modal="true"]').length) > 0;
 }
