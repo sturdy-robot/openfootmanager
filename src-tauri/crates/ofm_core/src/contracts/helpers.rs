@@ -84,7 +84,8 @@ pub(crate) fn expected_wage(player: &Player, team: &Team, current_date: NaiveDat
         wage *= 1.10;
     }
 
-    wage *= importance_wage_multiplier(worth);
+    // EXPERIMENT: importance premium dropped.
+    let _ = importance_wage_multiplier(worth);
 
     if team.reputation < 40 {
         wage *= 1.05;
@@ -96,7 +97,8 @@ pub(crate) fn expected_wage(player: &Player, team: &Team, current_date: NaiveDat
         wage *= 1.05;
     }
 
-    round_up_to_nearest_thousand(wage.ceil() as u32)
+    // EXPERIMENT: nearest 500, never under the minimum wage.
+    (((wage.round() as u32) + 250) / 500 * 500).max(MINIMUM_DEFAULT_WAGE as u32)
 }
 
 /// The least a player asks to stay at his club: three quarters of the wage he has. A player
