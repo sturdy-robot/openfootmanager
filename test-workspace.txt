@@ -1,0 +1,326 @@
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: unused import: `NaiveDate`
+ --> crates/ofm_core/src/ai_hiring.rs:2:24
+  |
+2 | use chrono::{Datelike, NaiveDate};
+  |                        ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `domain::league::FixtureStatus`
+ --> crates/ofm_core/src/ai_hiring.rs:3:5
+  |
+3 | use domain::league::FixtureStatus;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling linux-raw-sys v0.12.1
+warning: `ofm_core` (lib) generated 2 warnings (run `cargo fix --lib -p ofm_core` to apply 2 suggestions)
+   Compiling strsim v0.11.1
+   Compiling futures-util v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling wait-timeout v0.2.1
+   Compiling darling_core v0.23.0
+   Compiling bit-vec v0.10.1
+   Compiling rustix v1.1.4
+   Compiling quick-error v1.2.3
+   Compiling bit-set v0.11.1
+   Compiling rand_xorshift v0.5.0
+   Compiling core_detect v1.0.0
+   Compiling unarray v0.1.4
+   Compiling season-harness v0.3.0 (/home/user/openfootmanager/src-tauri/crates/season-harness)
+   Compiling futures-executor v0.3.34
+   Compiling glib v0.18.5
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling gio v0.18.4
+   Compiling darling_macro v0.23.0
+   Compiling cairo-rs v0.18.5
+   Compiling darling v0.23.0
+   Compiling serde_with_macros v3.22.0
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling hyper v1.11.0
+   Compiling gdk-pixbuf v0.18.5
+   Compiling pango v0.18.3
+   Compiling soup3 v0.5.0
+   Compiling serde_with v3.22.0
+   Compiling tauri-utils v2.9.3
+   Compiling gdk v0.18.2
+   Compiling gtk v0.18.2
+   Compiling tauri-build v2.6.3
+   Compiling tauri-plugin v2.6.3
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.5.3
+   Compiling webkit2gtk v2.0.2
+   Compiling gdkx11 v0.18.2
+   Compiling tao v0.35.3
+   Compiling hyper-rustls v0.27.10
+   Compiling tauri-codegen v2.6.3
+   Compiling wry v0.55.1
+   Compiling tauri-runtime v2.11.3
+   Compiling tower-http v0.6.11
+   Compiling reqwest v0.13.4
+   Compiling muda v0.19.3
+   Compiling tauri-runtime-wry v2.11.4
+   Compiling tauri v2.11.5
+   Compiling polling v3.11.0
+   Compiling tauri-plugin-fs v2.5.1
+   Compiling async-io v2.6.0
+   Compiling async-signal v0.2.14
+   Compiling async-process v2.5.0
+   Compiling tauri-macros v2.6.3
+   Compiling tauri-plugin-dialog v2.7.2
+   Compiling tauri-plugin-opener v2.5.4
+   Compiling tauri-plugin-log v2.9.0
+   Compiling tauri-plugin-updater v2.12.0
+   Compiling zbus v5.19.0
+   Compiling xattr v1.6.1
+   Compiling tar v0.4.46
+   Compiling openfootmanager v0.3.0 (/home/user/openfootmanager/src-tauri)
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling gethostname v1.1.0
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-query v1.1.5
+   Compiling litrs v1.0.0
+   Compiling x11rb-protocol v0.13.2
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling anstream v1.0.0
+   Compiling document-features v0.2.12
+   Compiling x11rb v0.13.2
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.6
+   Compiling tauri-plugin-single-instance v2.4.5
+   Compiling crossterm v0.29.0
+   Compiling clap_derive v4.6.4
+   Compiling lazy_static v1.5.0
+   Compiling unicode-width v0.2.2
+   Compiling comfy-table v7.2.2
+   Compiling colored v2.2.0
+   Compiling mcp-e2e v0.1.0 (/home/user/openfootmanager/src-tauri/crates/mcp-e2e)
+   Compiling clap v4.6.6
+   Compiling sim-bench v0.1.0 (/home/user/openfootmanager/src-tauri/crates/sim-bench)
+   Compiling ofm-cli v0.1.0 (/home/user/openfootmanager/src-tauri/crates/ofm-cli)
+   Compiling ofm_core v0.3.0 (/home/user/openfootmanager/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+error[E0425]: cannot find function `played` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1131:39
+     |
+1131 |             rivalry_penalty_with(vec![played("team2", "team1", 1, 1)]),
+     |                                       ^^^^^^ not found in this scope
+     |
+note: these functions exist but are inaccessible
+    --> crates/ofm_core/src/board_judgement/matches.rs:231:5
+     |
+ 231 |       fn played(game: &mut Game, index: usize, score: (u8, u8), expected: Option<ExpectedPoints>) {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::board_judgement::matches::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/board_objectives.rs:1595:5
+     |
+1595 | /     fn played(
+1596 | |         id: &str,
+1597 | |         matchday: u32,
+1598 | |         date: &str,
+...    |
+1624 | |     }
+     | |_____^ `crate::board_objectives::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/calendar_repair.rs:80:5
+     |
+  80 |       fn played(mut fixture: Fixture) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::calendar_repair::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/finances/gate.rs:267:5
+     |
+ 267 |       fn played(id: &str, date: &str, home: &str, away: &str) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::finances::gate::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/team_talk_moment.rs:177:5
+     |
+ 177 |       fn played(id: &str, date: &str, home: &str, away: &str, score: (u8, u8)) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::team_talk_moment::tests::played`: not accessible
+
+error[E0425]: cannot find function `played` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1143:15
+     |
+1143 |             ..played("team1", "team2", 1, 0)
+     |               ^^^^^^ not found in this scope
+     |
+note: these functions exist but are inaccessible
+    --> crates/ofm_core/src/board_judgement/matches.rs:231:5
+     |
+ 231 |       fn played(game: &mut Game, index: usize, score: (u8, u8), expected: Option<ExpectedPoints>) {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::board_judgement::matches::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/board_objectives.rs:1595:5
+     |
+1595 | /     fn played(
+1596 | |         id: &str,
+1597 | |         matchday: u32,
+1598 | |         date: &str,
+...    |
+1624 | |     }
+     | |_____^ `crate::board_objectives::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/calendar_repair.rs:80:5
+     |
+  80 |       fn played(mut fixture: Fixture) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::calendar_repair::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/finances/gate.rs:267:5
+     |
+ 267 |       fn played(id: &str, date: &str, home: &str, away: &str) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::finances::gate::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/team_talk_moment.rs:177:5
+     |
+ 177 |       fn played(id: &str, date: &str, home: &str, away: &str, score: (u8, u8)) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::team_talk_moment::tests::played`: not accessible
+
+error[E0425]: cannot find function `played` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1157:17
+     |
+1157 |                 played("team2", "team3", 0, 1),
+     |                 ^^^^^^ not found in this scope
+     |
+note: these functions exist but are inaccessible
+    --> crates/ofm_core/src/board_judgement/matches.rs:231:5
+     |
+ 231 |       fn played(game: &mut Game, index: usize, score: (u8, u8), expected: Option<ExpectedPoints>) {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::board_judgement::matches::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/board_objectives.rs:1595:5
+     |
+1595 | /     fn played(
+1596 | |         id: &str,
+1597 | |         matchday: u32,
+1598 | |         date: &str,
+...    |
+1624 | |     }
+     | |_____^ `crate::board_objectives::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/calendar_repair.rs:80:5
+     |
+  80 |       fn played(mut fixture: Fixture) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::calendar_repair::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/finances/gate.rs:267:5
+     |
+ 267 |       fn played(id: &str, date: &str, home: &str, away: &str) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::finances::gate::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/team_talk_moment.rs:177:5
+     |
+ 177 |       fn played(id: &str, date: &str, home: &str, away: &str, score: (u8, u8)) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::team_talk_moment::tests::played`: not accessible
+
+error[E0425]: cannot find function `played` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1158:17
+     |
+1158 |                 played("team3", "team2", 1, 0),
+     |                 ^^^^^^ not found in this scope
+     |
+note: these functions exist but are inaccessible
+    --> crates/ofm_core/src/board_judgement/matches.rs:231:5
+     |
+ 231 |       fn played(game: &mut Game, index: usize, score: (u8, u8), expected: Option<ExpectedPoints>) {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::board_judgement::matches::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/board_objectives.rs:1595:5
+     |
+1595 | /     fn played(
+1596 | |         id: &str,
+1597 | |         matchday: u32,
+1598 | |         date: &str,
+...    |
+1624 | |     }
+     | |_____^ `crate::board_objectives::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/calendar_repair.rs:80:5
+     |
+  80 |       fn played(mut fixture: Fixture) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::calendar_repair::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/finances/gate.rs:267:5
+     |
+ 267 |       fn played(id: &str, date: &str, home: &str, away: &str) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::finances::gate::tests::played`: not accessible
+     |
+    ::: crates/ofm_core/src/team_talk_moment.rs:177:5
+     |
+ 177 |       fn played(id: &str, date: &str, home: &str, away: &str, score: (u8, u8)) -> Fixture {
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `crate::team_talk_moment::tests::played`: not accessible
+
+warning: unused import: `FixtureCompetition`
+   --> crates/ofm_core/src/ai_hiring.rs:296:35
+    |
+296 |     use domain::league::{Fixture, FixtureCompetition};
+    |                                   ^^^^^^^^^^^^^^^^^^
+
+error[E0425]: cannot find function `rivalry_penalty_with` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1131:13
+     |
+1131 |             rivalry_penalty_with(vec![played("team2", "team1", 1, 1)]),
+     |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `rivalry_penalty_with` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1146:20
+     |
+1146 |         assert_eq!(rivalry_penalty_with(vec![cup_tie]), 0);
+     |                    ^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `rivalry_penalty_with` in this scope
+    --> crates/ofm_core/src/ai_hiring.rs:1156:13
+     |
+1156 |             rivalry_penalty_with(vec![
+     |             ^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+warning: `ofm_core` (lib test) generated 3 warnings (2 duplicates)
+error: could not compile `ofm_core` (lib test) due to 7 previous errors; 3 warnings emitted
+warning: build failed, waiting for other jobs to finish...
