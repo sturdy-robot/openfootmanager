@@ -11,9 +11,9 @@ use ofm_core::stadium_capacity::{CAPACITY_MAX, CAPACITY_MIN, capacity_for};
 const SEED: u64 = 20_260_820;
 
 /// The digest of the world the seed generated before the rule, with every capacity set to zero.
-/// Recorded from the code at `upstream/develop` (73e0a0a88), where the capacity was a uniform
+/// Recorded from the code at `upstream/develop` (73e0a0a88, three runs agreeing), where the capacity was a uniform
 /// draw: the rule may change a capacity and nothing else.
-const WORLD_WITHOUT_CAPACITIES_BEFORE_THE_RULE: u64 = 10_747_085_675_841_296_985;
+const WORLD_WITHOUT_CAPACITIES_BEFORE_THE_RULE: u64 = 18_320_500_853_712_480_345;
 
 fn world() -> &'static (Vec<Team>, u64) {
     static WORLD: OnceLock<(Vec<Team>, u64)> = OnceLock::new();
@@ -24,8 +24,11 @@ fn world() -> &'static (Vec<Team>, u64) {
         for team in &mut without_capacities {
             team.stadium_capacity = 0;
         }
-        let json = serde_json::to_string(&(&without_capacities, &players, &staff))
+        // Through a `Value` first: a club's `player_roles` is a `HashMap`, whose order differs
+        // from one run to the next, and a `Value` object is keyed in sorted order.
+        let canonical = serde_json::to_value((&without_capacities, &players, &staff))
             .expect("the world serializes");
+        let json = canonical.to_string();
         (teams, fnv1a(json.as_bytes()))
     })
 }
