@@ -34,7 +34,7 @@ use crate::staff_tier::staff_tier;
 /// 1% of such a bill). Removing the exemption is this one line: set the constant to `false` (the
 /// cap then applies, as the `without_the_exemption_*` tests show), once AI wage bills sit inside
 /// their budgets.
-const AI_HIRES_EXEMPT_FROM_THE_WAGE_CAP: bool = true;
+const AI_HIRES_EXEMPT_FROM_THE_WAGE_CAP: bool = false;
 
 /// Run every AI club's staff review that falls on this weekday.
 pub(crate) fn apply_ai_staff_hiring(game: &mut Game, weekday_num: u32) {
