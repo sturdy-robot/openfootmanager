@@ -109,9 +109,40 @@ fn print_reputation_deciles(season: usize, rows: &[ClubSeason]) {
     }
 }
 
+/// The AI clubs furthest from and nearest to covering their wages, with what sets their gate.
+fn print_extremes(season: usize, rows: &[ClubSeason]) {
+    let mut ai: Vec<&ClubSeason> = rows
+        .iter()
+        .filter(|row| row.group != ClubGroup::User && row.wage_to_revenue().is_some())
+        .collect();
+    ai.sort_by(|a, b| {
+        a.wage_to_revenue()
+            .unwrap_or(0.0)
+            .total_cmp(&b.wage_to_revenue().unwrap_or(0.0))
+    });
+    let line = |kind: &str, club: &ClubSeason| {
+        eprintln!(
+            "EXT S{season} {kind:<5} wage/revenue {:.2} | reputation {:>4} tier {:>2} capacity {:>6} | gate {:>9} wages {:>9}",
+            club.wage_to_revenue().unwrap_or(0.0),
+            club.reputation,
+            club.division_priority,
+            club.stadium_capacity,
+            club.of(CashKind::Matchday),
+            club.wages(),
+        );
+    };
+    for club in ai.iter().take(8) {
+        line("best", club);
+    }
+    for club in ai.iter().rev().take(14) {
+        line("worst", club);
+    }
+}
+
 fn print_season(season: usize, rows: &[ClubSeason]) {
     if season <= 2 {
         print_reputation_deciles(season, rows);
+        print_extremes(season, rows);
     }
     let label = format!("S{season}");
     let of_group = |group: ClubGroup| -> Vec<&ClubSeason> {

@@ -52,6 +52,8 @@ pub struct ClubSeason {
     pub reputation: u32,
     /// Its division's `priority`: 1 is the top flight.
     pub division_priority: u32,
+    /// The seats of its ground.
+    pub stadium_capacity: u32,
 }
 
 impl ClubSeason {
@@ -151,6 +153,7 @@ pub fn season_rows(game: &Game, from: usize) -> Vec<ClubSeason> {
                 closing_cash: team.finance,
                 reputation: team.reputation,
                 division_priority: division.priority,
+                stadium_capacity: team.stadium_capacity,
             });
         }
     }
