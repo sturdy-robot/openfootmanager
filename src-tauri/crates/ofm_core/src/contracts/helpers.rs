@@ -92,9 +92,9 @@ pub(crate) fn expected_wage(player: &Player, team: &Team, current_date: NaiveDat
     }
 
     if remaining_days <= 180 {
-        wage *= 1.10;
+        wage *= 1.0; // EXPERIMENT V1: expiry premium removed
     } else if remaining_days <= 365 {
-        wage *= 1.05;
+        wage *= 1.0;
     }
 
     // EXPERIMENT: nearest 500, never under the minimum wage.
