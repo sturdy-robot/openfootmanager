@@ -86,7 +86,9 @@ describe("buildTrayLines", () => {
   it("words a role change from the role he has to the new one", () => {
     const [line] = buildTrayLines(inputs([{ kind: "role", playerId: "x", role: "Carrilero" }]));
 
-    expect(line.text).toBe("#16 Stevens: tactics.playerRoles.Mezzala → tactics.playerRoles.Carrilero");
+    expect(line.text).toBe(
+      "#16 Stevens: tactics.playerRoles.Mezzala → tactics.playerRoles.Carrilero",
+    );
     expect(line.facts).toBe("");
   });
 });
