@@ -2919,7 +2919,8 @@
     "pausedResumesAt": "In pausa · riprende a {{speed}}",
     "playingAt": "In corso a {{speed}}",
     "spaceKey": "Spazio",
-    "shapeNotChanged": "Non modificato: {{reason}}"
+    "shapeNotChanged": "Non modificato: {{reason}}",
+    "firstHalfSummary": "Primo tempo"
   },
   "notifications": {
     "attentionRequired": "Attenzione Richiesta",

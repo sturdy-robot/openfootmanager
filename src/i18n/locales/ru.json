@@ -2900,7 +2900,8 @@
     "pausedResumesAt": "Пауза · продолжится: {{speed}}",
     "playingAt": "Идёт: {{speed}}",
     "spaceKey": "Пробел",
-    "shapeNotChanged": "Не изменено: {{reason}}"
+    "shapeNotChanged": "Не изменено: {{reason}}",
+    "firstHalfSummary": "Первый тайм"
   },
   "endOfSeason": {
     "seasonComplete": "Сезон завершён",

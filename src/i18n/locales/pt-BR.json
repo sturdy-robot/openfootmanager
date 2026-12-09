@@ -2843,7 +2843,8 @@
     "pausedResumesAt": "Pausado · retoma em {{speed}}",
     "playingAt": "Jogando em {{speed}}",
     "spaceKey": "Espaço",
-    "shapeNotChanged": "Não foi alterado: {{reason}}"
+    "shapeNotChanged": "Não foi alterado: {{reason}}",
+    "firstHalfSummary": "Primeiro tempo"
   },
   "endOfSeason": {
     "seasonComplete": "Temporada Encerrada",

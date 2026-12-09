@@ -2900,7 +2900,8 @@
     "pausedResumesAt": "Pausiert · weiter mit {{speed}}",
     "playingAt": "Läuft mit {{speed}}",
     "spaceKey": "Leertaste",
-    "shapeNotChanged": "Nicht geändert: {{reason}}"
+    "shapeNotChanged": "Nicht geändert: {{reason}}",
+    "firstHalfSummary": "Erste Halbzeit"
   },
   "endOfSeason": {
     "seasonComplete": "Saison beendet",
