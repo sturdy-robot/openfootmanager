@@ -27,20 +27,42 @@ const BENCH_COLUMNS = "grid-cols-[1.75rem_2.5rem_minmax(0,1fr)_8rem_2.5rem]";
 const ROW_CLASS =
   "grid h-row w-full items-center gap-2 border-b border-line px-3 text-left text-body text-fg transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:bg-selected-tint aria-pressed:ring-2 aria-pressed:ring-inset aria-pressed:ring-selected";
 
-/** One tab stop for a list of row buttons, and the up and down arrows between them. */
-function useRovingRows(count: number, activeIndex: number) {
+/**
+ * One tab stop for a list of row buttons, and the up and down arrows between them. A row that
+ * cannot be pressed is never the stop and is stepped over: focus cannot rest on a disabled button,
+ * so a stop on one would leave the table with none and the arrows stuck behind it.
+ */
+function useRovingRows(disabled: readonly boolean[], preferredIndex: number) {
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const count = disabled.length;
+  const firstEnabled = disabled.findIndex((isDisabled) => !isDisabled);
+  const activeIndex =
+    preferredIndex >= 0 && preferredIndex < count && !disabled[preferredIndex]
+      ? preferredIndex
+      : firstEnabled;
+
+  // The nearest row that can be pressed, looking from `from` in direction `step`.
+  const enabledFrom = (from: number, step: 1 | -1): number | null => {
+    for (let index = from; index >= 0 && index < count; index += step) {
+      if (!disabled[index]) return index;
+    }
+    return null;
+  };
+
   return {
     ref: (index: number) => (element: HTMLButtonElement | null) => {
       rows.current[index] = element;
     },
     tabIndex: (index: number) => (index === activeIndex ? 0 : -1),
     onKeyDown: (index: number) => (event: KeyboardEvent) => {
-      const next = rovingTarget(event.key, index, count, { upDown: true, wrap: false });
-      if (next !== null) {
-        event.preventDefault();
-        rows.current[next]?.focus();
-      }
+      const raw = rovingTarget(event.key, index, count, { upDown: true, wrap: false });
+      if (raw === null) return;
+      event.preventDefault();
+      let target: number | null;
+      if (event.key === "Home") target = enabledFrom(0, 1);
+      else if (event.key === "End") target = enabledFrom(count - 1, -1);
+      else target = raw === index ? null : enabledFrom(raw, raw > index ? 1 : -1);
+      if (target !== null) rows.current[target]?.focus();
     },
   };
 }
@@ -155,7 +177,10 @@ export function XiTable({
     [formation],
   );
   const selectedIndex = players.findIndex((player) => player.id === selectedId);
-  const roving = useRovingRows(players.length, selectedIndex >= 0 ? selectedIndex : 0);
+  const roving = useRovingRows(
+    players.map((player) => sentOff.includes(player.id)),
+    selectedIndex,
+  );
 
   return (
     <TableCard title={t("substitutions.onThePitch")} hint={t("substitutions.pressPlayerHint")}>
@@ -282,11 +307,14 @@ export function BenchTable({
   const { t } = useTranslation();
   const tierOf = useRatingTiers();
   const rowName = useRowName();
-  const roving = useRovingRows(players.length, 0);
   const positionTable = usePositionTable();
   // The one ordering of every match-day list, so the replacement for a position is found where the
   // eye expects it (#371).
   const ordered = sortByPositionGroup(players, positionTable);
+  const roving = useRovingRows(
+    ordered.map((player) => !canChoose || substitutedOffIds.has(player.id)),
+    0,
+  );
 
   return (
     <TableCard
