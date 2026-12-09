@@ -38,8 +38,22 @@ describe("useLivePlayerStatus", () => {
 
     const { result } = renderHook(() => useLivePlayerStatus("minute-58"));
 
-    await waitFor(() => expect(result.current("p1")?.band).toBe("Exhausted"));
-    expect(result.current("nobody")).toBeUndefined();
+    await waitFor(() => expect(result.current.conditionOf("p1")?.band).toBe("Exhausted"));
+    expect(result.current.conditionOf("nobody")).toBeUndefined();
+  });
+
+  /**
+   * Given the backend holds a morale for a player
+   * When the hook is mounted
+   * Then moraleOf answers his own number, and nothing for a player it does not know.
+   */
+  it("answers a player's morale from the backend's figures", async () => {
+    service.answer = () => Promise.resolve({ players: { p1: tired } });
+
+    const { result } = renderHook(() => useLivePlayerStatus("minute-58"));
+
+    await waitFor(() => expect(result.current.moraleOf("p1")).toBe(55));
+    expect(result.current.moraleOf("nobody")).toBeUndefined();
   });
 
   /**
@@ -70,6 +84,7 @@ describe("useLivePlayerStatus", () => {
     const { result } = renderHook(() => useLivePlayerStatus("minute-58"));
 
     await waitFor(() => expect(logged).toHaveBeenCalled());
-    expect(result.current("p1")).toBeUndefined();
+    expect(result.current.conditionOf("p1")).toBeUndefined();
+    expect(result.current.moraleOf("p1")).toBeUndefined();
   });
 });

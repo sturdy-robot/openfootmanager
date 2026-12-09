@@ -3,6 +3,7 @@
 // Nothing in it reaches the engine: Confirm hands the plan to the screen, which sends it. Leaving
 // with changes staged is answered here too, so a close never loses them silently.
 import { X } from "lucide-react";
+import { type KeyboardEvent, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { resolveBackendError } from "../../../utils/backendI18n";
@@ -51,6 +52,21 @@ export function ChangesTray({
   onLeaveKeep,
 }: ChangesTrayProps) {
   const { t } = useTranslation();
+  const leaveTitle = t("substitutions.leaveTitle", { count: lines.length });
+  // The prompt takes focus when it opens: the close button that asked for it is outside it, and the
+  // footer it replaces may have held focus.
+  const prompt = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (leaving) prompt.current?.querySelector<HTMLButtonElement>("[data-keep-editing]")?.focus();
+  }, [leaving]);
+
+  // Delete (or Backspace) on a line's own button takes that line back, as its X does.
+  const takeBackOnDelete = (event: KeyboardEvent, change: StagedChange) => {
+    if (event.key === "Delete" || event.key === "Backspace") {
+      event.preventDefault();
+      if (!busy) onUnstage(change);
+    }
+  };
 
   return (
     <section className="flex min-h-0 flex-col gap-2 rounded-xl border border-line bg-panel p-3">
@@ -79,17 +95,15 @@ export function ChangesTray({
       ) : null}
 
       {leaving ? (
-        <div role="alert" className={ALERT_CLASS}>
-          <span className="min-w-0 flex-1 font-semibold">
-            {t("substitutions.leaveTitle", { count: lines.length })}
-          </span>
-          <Button size="sm" onClick={onLeaveConfirm}>
+        <div ref={prompt} role="alertdialog" aria-label={leaveTitle} className={ALERT_CLASS}>
+          <span className="min-w-0 flex-1 font-semibold">{leaveTitle}</span>
+          <Button size="sm" disabled={busy} onClick={onLeaveConfirm}>
             {t("substitutions.confirmAndClose")}
           </Button>
-          <Button size="sm" variant="outline" onClick={onLeaveDiscard}>
+          <Button size="sm" variant="outline" disabled={busy} onClick={onLeaveDiscard}>
             {t("substitutions.discard")}
           </Button>
-          <Button size="sm" variant="outline" onClick={onLeaveKeep}>
+          <Button size="sm" variant="outline" data-keep-editing onClick={onLeaveKeep}>
             {t("substitutions.keepEditing")}
           </Button>
         </div>
@@ -111,9 +125,10 @@ export function ChangesTray({
                 </span>
                 <button
                   type="button"
-                  aria-label={t("substitutions.removeChange")}
+                  aria-label={t("substitutions.removeChange", { change: text })}
                   disabled={busy}
                   onClick={() => onUnstage(change)}
+                  onKeyDown={(event) => takeBackOnDelete(event, change)}
                   className="rounded-md p-1 text-fg-muted hover:bg-hover hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-50"
                 >
                   <X aria-hidden="true" className="size-4" />

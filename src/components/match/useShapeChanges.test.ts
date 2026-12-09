@@ -68,7 +68,21 @@ describe("useShapeChanges", () => {
   });
 
   /**
-   * Given a manager who only watches (no side)
+   * Given the engine's refusal reaching the screen as an Error rather than a bare string
+   * When the manager changes the formation
+   * Then the kept refusal is the message itself, so it still resolves to its translation.
+   */
+  it("keeps the message of a refusal that arrives as an Error", async () => {
+    mockedSend.mockRejectedValue(new Error("be.error.liveMatch.unknownFormation"));
+    const { result } = renderHook(() => useShapeChanges("Home", vi.fn()));
+
+    await act(() => result.current.changeFormation("9-9-9"));
+
+    expect(result.current.failure).toBe("be.error.liveMatch.unknownFormation");
+  });
+
+  /**
+   * Given a spectator (no side)
    * When a change is asked for
    * Then nothing is sent and nothing is shown.
    */

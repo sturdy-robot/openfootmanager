@@ -228,6 +228,7 @@ All frontend↔backend communication goes through Tauri's `invoke()` mechanism. 
 | `apply_match_command` | command | `MatchSnapshot` | Send a tactical command |
 | `get_match_snapshot` | — | `MatchSnapshot` | Get current match state |
 | `get_live_player_status` | — | `LiveClubStatus` | The matchday eleven and bench of the user's club (not every player at the club), by player id: each one's live condition (band, word, tone) and his own morale (a player, not a club-wide value). A player the club holds no morale record for is left out, so callers must handle a missing id. Empty when the user only watches |
+| `get_role_after_substitution` | `player_off_id`, `player_on_id` | `PlayerRole` | The role a substitute on the user's bench would have on coming on for one of the user's starters, as the engine's substitution would leave him (the vacated slot decides it); asks, changes nothing. Refusals are the substitution's own `be.error.liveMatch.*` keys |
 | `finish_live_match` | — | `Game` | Apply results and clean up |
 
 ### Team Management Commands

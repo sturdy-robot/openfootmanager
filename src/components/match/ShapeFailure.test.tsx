@@ -27,7 +27,7 @@ describe("ShapeFailure", () => {
 
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("match.shapeNotChanged");
-    expect(alert).toHaveTextContent(/reason/);
+    expect(alert).toHaveTextContent('"reason":"No active live match"');
     expect(alert).not.toHaveTextContent("be.error.noActiveLiveMatch");
   });
 
