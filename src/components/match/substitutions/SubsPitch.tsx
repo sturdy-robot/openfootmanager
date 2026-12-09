@@ -3,6 +3,7 @@
 //
 // It is its own component and leaves `FormationPitch` alone: the pre-match screen keeps that one.
 // It reads the slot layout from it, so the two draw a formation the same way.
+import { Activity } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -67,7 +68,7 @@ export function SubsPitch({
     <div
       role="group"
       aria-label={t("substitutions.pitchLabel")}
-      className="relative size-full overflow-hidden rounded-xl bg-gradient-to-b from-primary-500 to-primary-700"
+      className="relative size-full overflow-hidden rounded-xl bg-gradient-to-b from-turf-near to-turf-far"
     >
       <Markings />
       {slots.map(({ player, x, y }, index) => {
@@ -109,7 +110,7 @@ export function SubsPitch({
             className="group absolute flex w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-0.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <span
-              className={`relative flex size-9 items-center justify-center rounded-full border-4 bg-navy-900 text-caption font-bold tabular-nums text-on-brand ${ring} ${
+              className={`relative flex size-9 items-center justify-center rounded-full border-4 bg-chrome text-caption font-bold tabular-nums text-chrome-fg ${ring} ${
                 replacement ? "border-dashed" : ""
               } ${player.id === selectedId ? "ring-2 ring-on-brand" : ""}`}
             >
@@ -123,18 +124,18 @@ export function SubsPitch({
               {knockMinute === undefined ? null : (
                 <span
                   aria-hidden="true"
-                  className="absolute -left-2 -top-2 flex size-4 items-center justify-center rounded-full bg-warning-tint text-caption font-bold text-warning"
+                  className="absolute -left-2 -top-2 flex size-4 items-center justify-center rounded-full bg-warning-tint text-warning"
                 >
-                  +
+                  <Activity className="size-3" />
                 </span>
               )}
               {replacement ? (
-                <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-info-solid px-1.5 text-caption font-bold text-on-brand">
-                  {`→ #${replacement.number ?? replacement.name}`}
+                <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-selected-fill px-1.5 text-caption font-bold text-on-brand">
+                  {replacement.number == null ? `→ ${replacement.name}` : `→ #${replacement.number}`}
                 </span>
               ) : null}
             </span>
-            <span className="max-w-16 truncate rounded-xs bg-navy-900/70 px-1 text-caption font-bold text-on-brand">
+            <span className="max-w-16 truncate rounded-xs bg-chrome px-1 text-caption font-bold text-chrome-fg">
               {player.name}
             </span>
           </button>

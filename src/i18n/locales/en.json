@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Choose who comes off first",
     "staged": "Staged",
     "alreadyOff": "Already substituted off",
-    "flagsColumn": "Flags",
     "changesTitle": "Changes",
     "stagedCount": "Staged: {{count}}",
     "leftAfter": "Substitutions left after these: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Confirm and close",
     "discard": "Discard",
     "keepEditing": "Keep editing",
-    "removeChange": "Remove this change",
+    "removeChange": "Remove change: {{change}}",
     "discardAll": "Discard all",
     "confirmCount": "Confirm ({{count}})",
     "nothingStaged": "Nothing staged yet",
@@ -4845,10 +4844,11 @@
     "tabShape": "Shape",
     "noSubsLeft": "No substitutions left",
     "appliesNow": "Applies now",
-    "lineStays": "The role stays",
-    "lineResets": "The role resets to Standard",
-    "lineLabel": "Line",
     "previewTitle": "Preview",
-    "roleComingOff": "He is coming off, so his role cannot change"
+    "roleComingOff": "He is coming off, so his role cannot change",
+    "roleOnComingOn": "Role on coming on: {{role}}",
+    "otherLine": "Other line",
+    "moraleColumn": "Morale",
+    "moraleValue": "Morale {{value}}"
   }
 }

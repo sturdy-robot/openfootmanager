@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Сначала выберите, кто уходит",
     "staged": "В списке",
     "alreadyOff": "Уже заменён",
-    "flagsColumn": "Отметки",
     "changesTitle": "Изменения",
     "stagedCount": "В списке: {{count}}",
     "leftAfter": "Замен останется после этих: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Подтвердить и закрыть",
     "discard": "Отменить",
     "keepEditing": "Продолжить",
-    "removeChange": "Убрать это изменение",
+    "removeChange": "Убрать изменение: {{change}}",
     "discardAll": "Отменить все",
     "confirmCount": "Подтвердить ({{count}})",
     "nothingStaged": "Пока ничего не выбрано",
@@ -4845,10 +4844,11 @@
     "tabShape": "Схема",
     "noSubsLeft": "Замен не осталось",
     "appliesNow": "Действует сразу",
-    "lineStays": "Роль сохраняется",
-    "lineResets": "Роль сбрасывается на «Стандарт»",
-    "lineLabel": "Линия",
     "previewTitle": "Предпросмотр",
-    "roleComingOff": "Он уходит, поэтому роль изменить нельзя"
+    "roleComingOff": "Он уходит, поэтому роль изменить нельзя",
+    "roleOnComingOn": "Роль на поле: {{role}}",
+    "otherLine": "Другая линия",
+    "moraleColumn": "Мораль",
+    "moraleValue": "Мораль {{value}}"
   }
 }

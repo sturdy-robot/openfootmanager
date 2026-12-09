@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Selecionar primeiro quem sai",
     "staged": "Pendente",
     "alreadyOff": "Já substituído",
-    "flagsColumn": "Marcas",
     "changesTitle": "Mudanças",
     "stagedCount": "Pendentes: {{count}}",
     "leftAfter": "Substituições que sobram depois destas: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Confirmar e fechar",
     "discard": "Descartar",
     "keepEditing": "Continuar editando",
-    "removeChange": "Remover esta mudança",
+    "removeChange": "Remover mudança: {{change}}",
     "discardAll": "Descartar tudo",
     "confirmCount": "Confirmar ({{count}})",
     "nothingStaged": "Nada pendente ainda",
@@ -4845,10 +4844,11 @@
     "tabShape": "Estrutura",
     "noSubsLeft": "Não restam substituições",
     "appliesNow": "Aplica na hora",
-    "lineStays": "O papel se mantém",
-    "lineResets": "O papel volta ao Padrão",
-    "lineLabel": "Linha",
     "previewTitle": "Pré-visualização",
-    "roleComingOff": "Vai sair, então o papel não pode mudar"
+    "roleComingOff": "Vai sair, então o papel não pode mudar",
+    "roleOnComingOn": "Papel ao entrar: {{role}}",
+    "otherLine": "Outra linha",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }

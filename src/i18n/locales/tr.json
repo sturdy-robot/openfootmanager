@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Önce kimin çıkacağını seçin",
     "staged": "Beklemede",
     "alreadyOff": "Zaten oyundan alındı",
-    "flagsColumn": "İşaretler",
     "changesTitle": "Değişiklikler",
     "stagedCount": "Beklemede: {{count}}",
     "leftAfter": "Bunlardan sonra kalan değişiklik hakkı: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Onayla ve kapat",
     "discard": "Vazgeç",
     "keepEditing": "Düzenlemeye devam et",
-    "removeChange": "Bu değişikliği kaldır",
+    "removeChange": "Değişikliği kaldır: {{change}}",
     "discardAll": "Hepsinden vazgeç",
     "confirmCount": "Onayla ({{count}})",
     "nothingStaged": "Henüz bir şey beklemede değil",
@@ -4845,10 +4844,11 @@
     "tabShape": "Diziliş",
     "noSubsLeft": "Değişiklik hakkı kalmadı",
     "appliesNow": "Hemen uygulanır",
-    "lineStays": "Rol aynı kalır",
-    "lineResets": "Rol Standart'a döner",
-    "lineLabel": "Hat",
     "previewTitle": "Önizleme",
-    "roleComingOff": "Çıkıyor, bu yüzden rolü değiştirilemez"
+    "roleComingOff": "Çıkıyor, bu yüzden rolü değiştirilemez",
+    "roleOnComingOn": "Oyuna girince rol: {{role}}",
+    "otherLine": "Başka hat",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }

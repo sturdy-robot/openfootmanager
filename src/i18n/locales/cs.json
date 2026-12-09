@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Nejdřív vyberte, kdo odejde",
     "staged": "Připraveno",
     "alreadyOff": "Už byl střídán",
-    "flagsColumn": "Značky",
     "changesTitle": "Změny",
     "stagedCount": "Připraveno: {{count}}",
     "leftAfter": "Střídání zbývá po těchto: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Potvrdit a zavřít",
     "discard": "Zahodit",
     "keepEditing": "Pokračovat v úpravách",
-    "removeChange": "Odebrat tuto změnu",
+    "removeChange": "Odebrat změnu: {{change}}",
     "discardAll": "Zahodit vše",
     "confirmCount": "Potvrdit ({{count}})",
     "nothingStaged": "Zatím nic není připraveno",
@@ -4845,10 +4844,11 @@
     "tabShape": "Rozestavení",
     "noSubsLeft": "Žádná střídání nezbývají",
     "appliesNow": "Platí ihned",
-    "lineStays": "Role zůstává",
-    "lineResets": "Role se vrátí na Standardní",
-    "lineLabel": "Řada",
     "previewTitle": "Náhled",
-    "roleComingOff": "Odchází, takže jeho roli nelze změnit"
+    "roleComingOff": "Odchází, takže jeho roli nelze změnit",
+    "roleOnComingOn": "Role po nastoupení: {{role}}",
+    "otherLine": "Jiná řada",
+    "moraleColumn": "Morálka",
+    "moraleValue": "Morálka {{value}}"
   }
 }

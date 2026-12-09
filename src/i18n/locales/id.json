@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Pilih dulu siapa yang keluar",
     "staged": "Menunggu",
     "alreadyOff": "Sudah diganti",
-    "flagsColumn": "Tanda",
     "changesTitle": "Perubahan",
     "stagedCount": "Menunggu: {{count}}",
     "leftAfter": "Sisa pergantian setelah ini: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Konfirmasi dan tutup",
     "discard": "Buang",
     "keepEditing": "Lanjut mengedit",
-    "removeChange": "Hapus perubahan ini",
+    "removeChange": "Hapus perubahan: {{change}}",
     "discardAll": "Buang semua",
     "confirmCount": "Konfirmasi ({{count}})",
     "nothingStaged": "Belum ada yang menunggu",
@@ -4845,10 +4844,11 @@
     "tabShape": "Susunan",
     "noSubsLeft": "Tidak ada pergantian tersisa",
     "appliesNow": "Berlaku langsung",
-    "lineStays": "Peran tetap",
-    "lineResets": "Peran kembali ke Standar",
-    "lineLabel": "Lini",
     "previewTitle": "Pratinjau",
-    "roleComingOff": "Dia akan keluar, jadi perannya tidak bisa diubah"
+    "roleComingOff": "Dia akan keluar, jadi perannya tidak bisa diubah",
+    "roleOnComingOn": "Peran saat masuk: {{role}}",
+    "otherLine": "Lini lain",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }

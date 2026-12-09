@@ -4828,7 +4828,6 @@
     "chooseWhoComesOff": "Seleccionar primero quién sale",
     "staged": "Pendiente",
     "alreadyOff": "Ya sustituido",
-    "flagsColumn": "Marcas",
     "changesTitle": "Cambios",
     "stagedCount": "Pendientes: {{count}}",
     "leftAfter": "Cambios que quedan después de estos: {{count}}",
@@ -4837,7 +4836,7 @@
     "confirmAndClose": "Confirmar y cerrar",
     "discard": "Descartar",
     "keepEditing": "Seguir editando",
-    "removeChange": "Quitar este cambio",
+    "removeChange": "Quitar cambio: {{change}}",
     "discardAll": "Descartar todo",
     "confirmCount": "Confirmar ({{count}})",
     "nothingStaged": "Aún no hay nada pendiente",
@@ -4845,10 +4844,11 @@
     "tabShape": "Forma",
     "noSubsLeft": "No quedan cambios",
     "appliesNow": "Se aplica al instante",
-    "lineStays": "El rol se mantiene",
-    "lineResets": "El rol vuelve a Estándar",
-    "lineLabel": "Línea",
     "previewTitle": "Vista previa",
-    "roleComingOff": "Sale del campo, así que su rol no puede cambiar"
+    "roleComingOff": "Sale del campo, así que su rol no puede cambiar",
+    "roleOnComingOn": "Rol al entrar: {{role}}",
+    "otherLine": "Otra línea",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }
