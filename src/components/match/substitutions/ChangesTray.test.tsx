@@ -207,7 +207,9 @@ describe("ChangesTray", () => {
     const onLeaveKeep = vi.fn();
     tray({ leaving: true, onLeaveConfirm, onLeaveDiscard, onLeaveKeep });
 
-    expect(screen.getByRole("alertdialog")).toHaveTextContent(/substitutions\.leaveTitle.*"count":2/);
+    expect(screen.getByRole("alertdialog")).toHaveTextContent(
+      /substitutions\.leaveTitle.*"count":2/,
+    );
     fireEvent.click(screen.getByRole("button", { name: "substitutions.confirmAndClose" }));
     fireEvent.click(screen.getByRole("button", { name: "substitutions.discard" }));
     fireEvent.click(screen.getByRole("button", { name: "substitutions.keepEditing" }));
