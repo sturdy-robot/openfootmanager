@@ -454,7 +454,9 @@ describe("SubstitutionsDialog", () => {
    * Then nobody stays selected: the starter just taken off is no longer on the pitch.
    */
   it("lets go of the selection after a confirmation", async () => {
-    mockedSend.mockResolvedValueOnce(snapshot(1)).mockRejectedValueOnce("be.error.liveMatch.playerNotOnBench");
+    mockedSend
+      .mockResolvedValueOnce(snapshot(1))
+      .mockRejectedValueOnce("be.error.liveMatch.playerNotOnBench");
     dialog();
     stageStopperForStevens();
     fireEvent.click(within(xi()).getByRole("button", { name: /Nkosi/ }));
