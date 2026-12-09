@@ -135,9 +135,12 @@ describe("HalfTimeBreak", () => {
       fireEvent.click(screen.getByRole("button", { name: "match.makeSubstitution" }));
 
       fireEvent.click(
-        within(screen.getByRole("group", { name: "substitutions.onThePitch" })).getByRole("button", {
-          name: /Alice/,
-        }),
+        within(screen.getByRole("group", { name: "substitutions.onThePitch" })).getByRole(
+          "button",
+          {
+            name: /Alice/,
+          },
+        ),
       );
       fireEvent.click(
         within(screen.getByRole("group", { name: "match.bench" })).getByRole("button", {
