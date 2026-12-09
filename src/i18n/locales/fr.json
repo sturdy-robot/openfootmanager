@@ -4865,7 +4865,6 @@
     "chooseWhoComesOff": "Choisir d'abord qui sort",
     "staged": "En attente",
     "alreadyOff": "Déjà remplacé",
-    "flagsColumn": "Marques",
     "changesTitle": "Changements",
     "stagedCount": "En attente : {{count}}",
     "leftAfter": "Remplacements restants après ceux-ci : {{count}}",
@@ -4874,7 +4873,7 @@
     "confirmAndClose": "Confirmer et fermer",
     "discard": "Abandonner",
     "keepEditing": "Continuer",
-    "removeChange": "Retirer ce changement",
+    "removeChange": "Retirer le changement : {{change}}",
     "discardAll": "Tout abandonner",
     "confirmCount": "Confirmer ({{count}})",
     "nothingStaged": "Rien en attente pour l'instant",
@@ -4882,10 +4881,11 @@
     "tabShape": "Forme",
     "noSubsLeft": "Plus de remplacements",
     "appliesNow": "S'applique tout de suite",
-    "lineStays": "Le rôle reste",
-    "lineResets": "Le rôle revient à Standard",
-    "lineLabel": "Ligne",
     "previewTitle": "Aperçu",
-    "roleComingOff": "Il sort, son rôle ne peut donc pas changer"
+    "roleComingOff": "Il sort, son rôle ne peut donc pas changer",
+    "roleOnComingOn": "Rôle en entrant : {{role}}",
+    "otherLine": "Autre ligne",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }

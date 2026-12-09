@@ -4865,7 +4865,6 @@
     "chooseWhoComesOff": "Zuerst wählen, wer rausgeht",
     "staged": "Vorgemerkt",
     "alreadyOff": "Bereits ausgewechselt",
-    "flagsColumn": "Hinweise",
     "changesTitle": "Änderungen",
     "stagedCount": "Vorgemerkt: {{count}}",
     "leftAfter": "Verbleibende Wechsel danach: {{count}}",
@@ -4874,7 +4873,7 @@
     "confirmAndClose": "Bestätigen und schließen",
     "discard": "Verwerfen",
     "keepEditing": "Weiter bearbeiten",
-    "removeChange": "Diese Änderung entfernen",
+    "removeChange": "Änderung entfernen: {{change}}",
     "discardAll": "Alle verwerfen",
     "confirmCount": "Bestätigen ({{count}})",
     "nothingStaged": "Noch nichts vorgemerkt",
@@ -4882,10 +4881,11 @@
     "tabShape": "Aufstellung",
     "noSubsLeft": "Keine Wechsel mehr",
     "appliesNow": "Gilt sofort",
-    "lineStays": "Die Rolle bleibt",
-    "lineResets": "Die Rolle wird auf Standard zurückgesetzt",
-    "lineLabel": "Reihe",
     "previewTitle": "Vorschau",
-    "roleComingOff": "Er geht runter, seine Rolle lässt sich nicht ändern"
+    "roleComingOff": "Er geht runter, seine Rolle lässt sich nicht ändern",
+    "roleOnComingOn": "Rolle beim Einwechseln: {{role}}",
+    "otherLine": "Andere Reihe",
+    "moraleColumn": "Moral",
+    "moraleValue": "Moral {{value}}"
   }
 }
