@@ -257,9 +257,7 @@ describe("XiTable", () => {
     expect(screen.getByRole("button", { name: /Fullback/ })).toHaveAccessibleName(
       /substitutions\.moraleValue.*62/,
     );
-    expect(screen.getByRole("button", { name: /Keeper/ })).not.toHaveAccessibleName(
-      /moraleValue/,
-    );
+    expect(screen.getByRole("button", { name: /Keeper/ })).not.toHaveAccessibleName(/moraleValue/);
   });
 
   /**

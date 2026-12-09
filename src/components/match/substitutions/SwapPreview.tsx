@@ -18,7 +18,13 @@ export interface PlayerFactsSources {
 }
 
 /** One player and what is known of him now, in one line. */
-function PlayerFacts({ player, sources }: { player: EnginePlayerData; sources: PlayerFactsSources }) {
+function PlayerFacts({
+  player,
+  sources,
+}: {
+  player: EnginePlayerData;
+  sources: PlayerFactsSources;
+}) {
   const { t } = useTranslation();
   const { view, conditionOf, moraleOf, numberOf } = sources;
   const number = numberOf(player.id);
@@ -70,7 +76,9 @@ export function SwapPreview({
   const roleId = useId();
   const swapFacts = [
     otherLine ? t("substitutions.otherLine") : "",
-    roleAfter ? t("substitutions.roleOnComingOn", { role: t(`tactics.playerRoles.${roleAfter}`) }) : "",
+    roleAfter
+      ? t("substitutions.roleOnComingOn", { role: t(`tactics.playerRoles.${roleAfter}`) })
+      : "",
   ].filter((fact) => fact !== "");
   return (
     <section
@@ -85,7 +93,9 @@ export function SwapPreview({
           </span>
           <PlayerFacts player={incoming} sources={sources} />
           {swapFacts.length > 0 ? (
-            <span className="text-caption font-semibold text-fg-muted">{swapFacts.join(" · ")}</span>
+            <span className="text-caption font-semibold text-fg-muted">
+              {swapFacts.join(" · ")}
+            </span>
           ) : null}
         </>
       ) : null}
@@ -93,7 +103,13 @@ export function SwapPreview({
         <span className="text-caption text-fg-muted">
           {t("match.roleFor", { player: selected.name })}
         </span>
-        <RoleSelect id={roleId} player={selected} role={role} disabled={comingOff} onRole={onRole} />
+        <RoleSelect
+          id={roleId}
+          player={selected}
+          role={role}
+          disabled={comingOff}
+          onRole={onRole}
+        />
       </label>
     </section>
   );

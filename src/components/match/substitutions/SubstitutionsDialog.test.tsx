@@ -465,7 +465,9 @@ describe("SubstitutionsDialog", () => {
 
     await screen.findByRole("alert");
     expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
-    expect(screen.queryByRole("region", { name: "substitutions.previewTitle" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "substitutions.previewTitle" }),
+    ).not.toBeInTheDocument();
   });
 
   /**
