@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { GameStateData } from "../../store/gameStore";
 import {
@@ -63,13 +63,7 @@ export default function HalfTimeBreak({
     }[]
   >([]);
 
-  const playerJerseyMap = useMemo(() => {
-    const numbers = new Map<string, number>();
-    for (const player of gameState.players) {
-      if (player.jersey_number != null) numbers.set(player.id, player.jersey_number);
-    }
-    return numbers;
-  }, [gameState.players]);
+  const playerJerseyMap = useJerseyNumbers(gameState.players);
 
   const homeFullTeam = gameState.teams.find((t) => t.id === snapshot.home_team.id);
   const awayFullTeam = gameState.teams.find((t) => t.id === snapshot.away_team.id);
