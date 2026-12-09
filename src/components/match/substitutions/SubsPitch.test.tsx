@@ -147,6 +147,18 @@ describe("SubsPitch", () => {
   });
 
   /**
+   * Given a replacement with no shirt number
+   * When the pitch is drawn
+   * Then the chip names him: it does not print a number sign before a name.
+   */
+  it("names the replacement on the chip when he has no shirt number", () => {
+    pitch({ comingOn: { M2: { name: "Stevens", number: null } } });
+
+    expect(screen.getByText("→ Stevens")).toBeInTheDocument();
+    expect(screen.queryByText("→ #Stevens")).not.toBeInTheDocument();
+  });
+
+  /**
    * Given a selected player
    * When the pitch is drawn and another token is pressed
    * Then the selected one is pressed, and the screen is told which one was chosen.

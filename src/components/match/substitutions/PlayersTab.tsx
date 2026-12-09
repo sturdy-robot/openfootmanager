@@ -1,0 +1,98 @@
+// The Players tab: the pitch and the two tables side by side where there is room, the tables stacked
+// beside the pitch where there is not (the container is the dialog's content, so the choice follows
+// the dialog's width, not the window's).
+import type { ConditionStatus, PlayerRole } from "../../../store/types";
+import type { EnginePlayerData } from "../types";
+import { BenchTable, XiTable } from "./PlayerTables";
+import type { SideView } from "./sideView";
+import { SubsPitch } from "./SubsPitch";
+import { SwapPreview } from "./SwapPreview";
+
+export interface PlayersTabProps {
+  view: SideView;
+  sentOff: string[];
+  conditionOf: (playerId: string) => ConditionStatus | undefined;
+  moraleOf: (playerId: string) => number | undefined;
+  numberOf: (playerId: string) => number | null | undefined;
+  /** The bench player each starter lined up to come off is replaced by, by the starter's id. */
+  comingOn: Record<string, { name: string; number: number | null | undefined }>;
+  stagedOnIds: ReadonlySet<string>;
+  substitutedOffIds: ReadonlySet<string>;
+  selectedId: string | null;
+  onSelect: (playerId: string) => void;
+  canChoose: boolean;
+  blockedReason: string | undefined;
+  onChoose: (playerId: string) => void;
+  onPreview: (playerId: string | null) => void;
+  /** The starter chosen, with what the preview shows of him and the bench player under the pointer. */
+  selected: EnginePlayerData | undefined;
+  incoming: EnginePlayerData | undefined;
+  roleAfter: PlayerRole | undefined;
+  otherLine: boolean;
+  selectedRole: string;
+  selectedComingOff: boolean;
+  onRole: (role: PlayerRole) => void;
+}
+
+export function PlayersTab(props: PlayersTabProps) {
+  const { view, sentOff, conditionOf, moraleOf, numberOf, comingOn, selectedId } = props;
+  return (
+    <div className="grid size-full min-h-0 grid-cols-[12rem_minmax(0,1fr)] gap-3 @5xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="min-h-0">
+        <SubsPitch
+          formation={view.team.formation}
+          players={view.team.players}
+          sentOff={sentOff}
+          conditionOf={conditionOf}
+          yellows={view.yellows}
+          knocks={view.knocks}
+          numberOf={numberOf}
+          comingOn={comingOn}
+          selectedId={selectedId}
+          onSelect={props.onSelect}
+        />
+      </div>
+      <div className="grid min-h-0 grid-rows-2 gap-3 @5xl:contents">
+        <XiTable
+          formation={view.team.formation}
+          players={view.team.players}
+          sentOff={sentOff}
+          conditionOf={conditionOf}
+          moraleOf={moraleOf}
+          yellows={view.yellows}
+          knocks={view.knocks}
+          numberOf={numberOf}
+          comingOn={comingOn}
+          selectedId={selectedId}
+          onSelect={props.onSelect}
+        />
+        <div className="flex min-h-0 flex-col gap-3">
+          <BenchTable
+            players={view.bench}
+            conditionOf={conditionOf}
+            moraleOf={moraleOf}
+            numberOf={numberOf}
+            stagedOnIds={props.stagedOnIds}
+            substitutedOffIds={props.substitutedOffIds}
+            canChoose={props.canChoose}
+            blockedReason={props.blockedReason}
+            onChoose={props.onChoose}
+            onPreview={props.onPreview}
+          />
+          {props.selected ? (
+            <SwapPreview
+              selected={props.selected}
+              incoming={props.incoming}
+              sources={{ view, conditionOf, moraleOf, numberOf }}
+              roleAfter={props.roleAfter}
+              otherLine={props.otherLine}
+              role={props.selectedRole}
+              comingOff={props.selectedComingOff}
+              onRole={props.onRole}
+            />
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

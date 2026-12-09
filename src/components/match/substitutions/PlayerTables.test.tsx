@@ -59,6 +59,7 @@ function xiTable(overrides: Partial<ComponentProps<typeof XiTable>> = {}) {
       players={ELEVEN}
       sentOff={[]}
       conditionOf={conditionFor}
+      moraleOf={(id) => (id === "d1" ? 62 : undefined)}
       yellows={{}}
       knocks={{}}
       numberOf={(id) => ELEVEN.findIndex((p) => p.id === id) + 1}
@@ -81,6 +82,7 @@ function benchTable(overrides: Partial<ComponentProps<typeof BenchTable>> = {}) 
     <BenchTable
       players={BENCH}
       conditionOf={() => status("Fresh", "good")}
+      moraleOf={() => 48}
       numberOf={(id) => 13 + BENCH.findIndex((p) => p.id === id)}
       stagedOnIds={new Set()}
       substitutedOffIds={new Set()}
@@ -242,6 +244,34 @@ describe("XiTable", () => {
     fireEvent.keyDown(stop, { key: "Home" });
 
     expect(screen.getByRole("button", { name: /Fullback/ })).toHaveFocus();
+  });
+
+  /**
+   * Given the backend has a morale for one player and none for the others
+   * When the table is drawn
+   * Then his row names it and shows the number, and the others show a dash.
+   */
+  it("shows each player's morale as the backend gives it", () => {
+    xiTable();
+
+    expect(screen.getByRole("button", { name: /Fullback/ })).toHaveAccessibleName(
+      /substitutions\.moraleValue.*62/,
+    );
+    expect(screen.getByRole("button", { name: /Keeper/ })).not.toHaveAccessibleName(
+      /moraleValue/,
+    );
+  });
+
+  /**
+   * Given a starter lined up to come off for a bench player with no shirt number
+   * When the table is drawn
+   * Then the chip names the player: it does not print a number sign before a name.
+   */
+  it("names the replacement on the chip when he has no shirt number", () => {
+    xiTable({ comingOn: { d2: { name: "Stevens", number: null } } });
+
+    expect(screen.getByText("→ Stevens")).toBeInTheDocument();
+    expect(screen.queryByText("→ #Stevens")).not.toBeInTheDocument();
   });
 });
 
