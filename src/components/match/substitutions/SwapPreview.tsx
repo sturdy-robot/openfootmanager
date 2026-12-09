@@ -1,0 +1,100 @@
+// The chosen starter, and the bench player under the pointer: what a swap would trade, in facts
+// (condition, overall, morale, a card, a knock), the role the engine says the substitute would have,
+// and the starter's own role. Nothing here decides; the screen hands it the backend's figures.
+import { useId } from "react";
+import { useTranslation } from "react-i18next";
+
+import type { ConditionStatus, PlayerRole } from "../../../store/types";
+import type { EnginePlayerData } from "../types";
+import { RoleSelect } from "./RoleSelect";
+import type { SideView } from "./sideView";
+import { conditionWords } from "./trayLines";
+
+export interface PlayerFactsSources {
+  view: SideView;
+  conditionOf: (playerId: string) => ConditionStatus | undefined;
+  moraleOf: (playerId: string) => number | undefined;
+  numberOf: (playerId: string) => number | null | undefined;
+}
+
+/** One player and what is known of him now, in one line. */
+function PlayerFacts({ player, sources }: { player: EnginePlayerData; sources: PlayerFactsSources }) {
+  const { t } = useTranslation();
+  const { view, conditionOf, moraleOf, numberOf } = sources;
+  const number = numberOf(player.id);
+  const morale = moraleOf(player.id);
+  const knock = view.knocks[player.id];
+  const facts = [
+    conditionWords(conditionOf(player.id), player.condition),
+    t("common.overallRating", { value: Math.round(player.ovr) }),
+    morale === undefined ? "" : t("substitutions.moraleValue", { value: Math.round(morale) }),
+    (view.yellows[player.id] ?? 0) > 0 ? t("match.eventTypes.YellowCard") : "",
+    knock === undefined ? "" : t("substitutions.knockAt", { minute: knock }),
+  ].filter((fact) => fact !== "");
+  return (
+    <div className="flex min-w-0 flex-col">
+      <span className="truncate font-semibold">
+        {number == null ? player.name : `#${number} ${player.name}`}
+      </span>
+      <span className="text-caption text-fg-muted">{facts.join(" · ")}</span>
+    </div>
+  );
+}
+
+export interface SwapPreviewProps {
+  selected: EnginePlayerData;
+  /** The bench player under the pointer or the focus, if any. */
+  incoming: EnginePlayerData | undefined;
+  sources: PlayerFactsSources;
+  /** The role the engine says `incoming` would have on coming on for `selected`. */
+  roleAfter: PlayerRole | undefined;
+  /** Whether the bench player and the starter are on different lines, by the backend's table. */
+  otherLine: boolean;
+  /** The role staged for the starter, if any, else the one he has. */
+  role: string;
+  comingOff: boolean;
+  onRole: (role: PlayerRole) => void;
+}
+
+export function SwapPreview({
+  selected,
+  incoming,
+  sources,
+  roleAfter,
+  otherLine,
+  role,
+  comingOff,
+  onRole,
+}: SwapPreviewProps) {
+  const { t } = useTranslation();
+  const roleId = useId();
+  const swapFacts = [
+    otherLine ? t("substitutions.otherLine") : "",
+    roleAfter ? t("substitutions.roleOnComingOn", { role: t(`tactics.playerRoles.${roleAfter}`) }) : "",
+  ].filter((fact) => fact !== "");
+  return (
+    <section
+      aria-label={t("substitutions.previewTitle")}
+      className="flex flex-col gap-2 rounded-xl border border-line bg-panel p-3 text-body"
+    >
+      <PlayerFacts player={selected} sources={sources} />
+      {incoming ? (
+        <>
+          <span aria-hidden="true" className="text-caption text-fg-subtle">
+            →
+          </span>
+          <PlayerFacts player={incoming} sources={sources} />
+          {swapFacts.length > 0 ? (
+            <span className="text-caption font-semibold text-fg-muted">{swapFacts.join(" · ")}</span>
+          ) : null}
+        </>
+      ) : null}
+      <label htmlFor={roleId} className="flex items-center gap-2">
+        <span className="text-caption text-fg-muted">
+          {t("match.roleFor", { player: selected.name })}
+        </span>
+        <RoleSelect id={roleId} player={selected} role={role} disabled={comingOff} onRole={onRole} />
+      </label>
+    </section>
+  );
+}

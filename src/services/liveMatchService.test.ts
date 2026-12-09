@@ -2,7 +2,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { type GameStateData, useGameStore } from "../store/gameStore";
-import { getLivePlayerStatus, getMatchSnapshot, stepLiveMatch } from "./liveMatchService";
+import {
+  getLivePlayerStatus,
+  getMatchSnapshot,
+  getRoleAfterSubstitution,
+  stepLiveMatch,
+} from "./liveMatchService";
 
 vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 
@@ -53,5 +58,20 @@ describe("liveMatchService", () => {
 
     await expect(getLivePlayerStatus()).resolves.toBe(status);
     expect(mockedInvoke).toHaveBeenCalledWith("get_live_player_status");
+  });
+
+  /**
+   * Given a starter and a substitute on the user's bench
+   * When the screen asks what role the substitute would have on coming on
+   * Then the backend's role command answers, asked with both ids.
+   */
+  it("asks the backend what role a substitute would have on coming on", async () => {
+    mockedInvoke.mockResolvedValueOnce("Standard");
+
+    await expect(getRoleAfterSubstitution("off", "on")).resolves.toBe("Standard");
+    expect(mockedInvoke).toHaveBeenCalledWith("get_role_after_substitution", {
+      playerOffId: "off",
+      playerOnId: "on",
+    });
   });
 });

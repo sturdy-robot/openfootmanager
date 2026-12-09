@@ -69,26 +69,85 @@ describe("ChangesTray", () => {
     const onUnstage = vi.fn();
     tray({ onUnstage });
 
-    fireEvent.click(screen.getAllByRole("button", { name: "substitutions.removeChange" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: /substitutions\.removeChange/ })[0]);
 
     expect(onUnstage).toHaveBeenCalledWith(SWAP);
   });
 
   /**
    * Given staged changes
-   * When Confirm and Discard all are pressed
-   * Then each is reported, and Confirm names how many it will send.
+   * When Confirm is pressed
+   * Then the screen is told, and the button names how many changes it will send.
    */
-  it("confirms and discards", () => {
+  it("confirms the staged changes", () => {
     const onConfirm = vi.fn();
-    const onDiscardAll = vi.fn();
-    tray({ onConfirm, onDiscardAll });
+    tray({ onConfirm });
 
     fireEvent.click(screen.getByRole("button", { name: /substitutions\.confirmCount.*"count":2/ }));
-    fireEvent.click(screen.getByRole("button", { name: "substitutions.discardAll" }));
 
     expect(onConfirm).toHaveBeenCalledTimes(1);
+  });
+
+  /**
+   * Given staged changes
+   * When Discard all is pressed
+   * Then the screen is told.
+   */
+  it("discards every staged change", () => {
+    const onDiscardAll = vi.fn();
+    tray({ onDiscardAll });
+
+    fireEvent.click(screen.getByRole("button", { name: "substitutions.discardAll" }));
+
     expect(onDiscardAll).toHaveBeenCalledTimes(1);
+  });
+
+  /**
+   * Given three lines staged
+   * When the remove buttons are read
+   * Then each one names its own line, so a screen reader can tell them apart.
+   */
+  it("names each remove button after its line", () => {
+    tray();
+
+    expect(
+      screen.getByRole("button", { name: /substitutions\.removeChange.*#10 Maes → #16 Stevens/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /substitutions\.removeChange.*#5 Simon/ }),
+    ).toBeInTheDocument();
+  });
+
+  /**
+   * Given a staged line's remove button with the focus
+   * When Delete is pressed
+   * Then that line is taken back, as its X does.
+   */
+  it("takes a line back on Delete", () => {
+    const onUnstage = vi.fn();
+    tray({ onUnstage });
+
+    fireEvent.keyDown(screen.getAllByRole("button", { name: /substitutions\.removeChange/ })[1], {
+      key: "Delete",
+    });
+
+    expect(onUnstage).toHaveBeenCalledWith(ROLE);
+  });
+
+  /**
+   * Given a confirmation in flight
+   * When Delete is pressed on a line
+   * Then nothing is taken back: the plan is being sent.
+   */
+  it("does not take a line back on Delete while a confirmation is in flight", () => {
+    const onUnstage = vi.fn();
+    tray({ busy: true, onUnstage });
+
+    fireEvent.keyDown(screen.getAllByRole("button", { name: /substitutions\.removeChange/ })[0], {
+      key: "Delete",
+    });
+
+    expect(onUnstage).not.toHaveBeenCalled();
   });
 
   /**
@@ -148,7 +207,7 @@ describe("ChangesTray", () => {
     const onLeaveKeep = vi.fn();
     tray({ leaving: true, onLeaveConfirm, onLeaveDiscard, onLeaveKeep });
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/substitutions\.leaveTitle.*"count":2/);
+    expect(screen.getByRole("alertdialog")).toHaveTextContent(/substitutions\.leaveTitle.*"count":2/);
     fireEvent.click(screen.getByRole("button", { name: "substitutions.confirmAndClose" }));
     fireEvent.click(screen.getByRole("button", { name: "substitutions.discard" }));
     fireEvent.click(screen.getByRole("button", { name: "substitutions.keepEditing" }));
@@ -159,5 +218,29 @@ describe("ChangesTray", () => {
     expect(
       screen.queryByRole("button", { name: "substitutions.discardAll" }),
     ).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given the manager is leaving with changes staged
+   * When the prompt opens
+   * Then focus is on Keep editing, inside the prompt.
+   */
+  it("moves focus to Keep editing when it asks about leaving", () => {
+    tray({ leaving: true });
+
+    expect(screen.getByRole("button", { name: "substitutions.keepEditing" })).toHaveFocus();
+  });
+
+  /**
+   * Given a confirmation in flight and the leave prompt open
+   * When the prompt is drawn
+   * Then Confirm and close and Discard cannot be pressed: the changes are being sent.
+   */
+  it("cannot confirm or discard from the leave prompt while a confirmation is in flight", () => {
+    tray({ leaving: true, busy: true });
+
+    expect(screen.getByRole("button", { name: "substitutions.confirmAndClose" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "substitutions.discard" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "substitutions.keepEditing" })).toBeEnabled();
   });
 });

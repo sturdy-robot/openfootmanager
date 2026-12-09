@@ -21,6 +21,14 @@ vi.mock("../../../hooks/usePositionGroups", async () => {
   return cannedPositionsModule();
 });
 vi.mock("../matchCommands", () => ({ sendMatchCommand: vi.fn() }));
+// A plain double: the engine's answer for the role a substitute would have on coming on.
+const engine = vi.hoisted(() => ({ roleAfter: "Standard", asked: [] as [string, string][] }));
+vi.mock("../../../services/liveMatchService", () => ({
+  getRoleAfterSubstitution: (offId: string, onId: string) => {
+    engine.asked.push([offId, onId]);
+    return Promise.resolve(engine.roleAfter);
+  },
+}));
 
 const mockedSend = vi.mocked(sendMatchCommand);
 
@@ -82,7 +90,10 @@ function dialog(overrides: Partial<ComponentProps<typeof SubstitutionsDialog>> =
   const props: ComponentProps<typeof SubstitutionsDialog> = {
     snapshot: snapshot(),
     side: "Home",
+    revision: "r1",
     conditionOf: (id) => (id === "m1" ? status("Exhausted", "low") : status("Fresh", "good")),
+    moraleOf: (id) => (id === "m1" ? 41 : 70),
+    shapeFailure: null,
     numberOf: (id) => {
       const index = [...ELEVEN, ...BENCH].findIndex((p) => p.id === id);
       return index < 0 ? null : index + 1;
@@ -90,7 +101,6 @@ function dialog(overrides: Partial<ComponentProps<typeof SubstitutionsDialog>> =
     onSnapshot: () => undefined,
     onFormationChange: () => undefined,
     onPlayStyleChange: () => undefined,
-    shapeFailure: null,
     onClose: () => undefined,
     ...overrides,
   };
@@ -106,6 +116,8 @@ function stageStopperForStevens() {
 }
 
 beforeEach(() => {
+  engine.roleAfter = "Standard";
+  engine.asked = [];
   mockedSend.mockReset();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -183,10 +195,10 @@ describe("SubstitutionsDialog", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "common.close" }));
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/substitutions\.leaveTitle/);
+    expect(screen.getByRole("alertdialog")).toHaveTextContent(/substitutions\.leaveTitle/);
     expect(onClose).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "substitutions.keepEditing" }));
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
     expect(screen.getByText(/Stopper.*→.*Stevens/)).toBeInTheDocument();
   });
 
@@ -274,40 +286,200 @@ describe("SubstitutionsDialog", () => {
   });
 
   /**
-   * Given a midfielder chosen to come off
-   * When a goalkeeper and then a midfielder are looked at on the bench
-   * Then the preview says a goalkeeper in his place resets the role, and a midfielder keeps it.
+   * Given a midfielder chosen to come off and the engine saying a bench player would keep Standard
+   * When the player is looked at on the bench
+   * Then the preview says the engine's role, and that a goalkeeper is on another line; a
+   *      midfielder is not.
    */
-  it("says in the preview whether the role stays or resets", () => {
+  it("shows the engine's role and the line in the preview", async () => {
     dialog();
     fireEvent.click(within(xi()).getByRole("button", { name: /Winger/ }));
 
     fireEvent.mouseEnter(within(bench()).getByRole("button", { name: /Barbosa/ }));
-    expect(screen.getByText("substitutions.lineResets")).toBeInTheDocument();
+
+    const preview = screen.getByRole("region", { name: "substitutions.previewTitle" });
+    await waitFor(() =>
+      expect(preview).toHaveTextContent(/substitutions\.otherLine.*substitutions\.roleOnComingOn/),
+    );
+    expect(engine.asked).toContainEqual(["m1", "b1"]);
+    fireEvent.mouseEnter(within(bench()).getByRole("button", { name: /Stevens/ }));
+    await waitFor(() => expect(preview).toHaveTextContent(/Stevens/));
+    expect(preview).not.toHaveTextContent("substitutions.otherLine");
+  });
+
+  /**
+   * Given a starter chosen to come off, with a card, and a bench player under the pointer
+   * When the preview is drawn
+   * Then it shows each one's condition, overall, morale, card and knock, so the manager sees what
+   *      the swap trades before pressing.
+   */
+  it("shows condition, overall, morale and cards for both players in the preview", () => {
+    dialog({
+      snapshot: {
+        ...snapshot(),
+        events: [{ event_type: "Injury", minute: 52, player_id: "d3" }],
+      } as unknown as MatchSnapshot,
+    });
+    fireEvent.click(within(xi()).getByRole("button", { name: /Booked/ }));
 
     fireEvent.mouseEnter(within(bench()).getByRole("button", { name: /Stevens/ }));
-    expect(screen.getByText("substitutions.lineStays")).toBeInTheDocument();
+
+    const preview = screen.getByRole("region", { name: "substitutions.previewTitle" });
+    expect(preview).toHaveTextContent(/Booked/);
+    expect(preview).toHaveTextContent("match.eventTypes.YellowCard");
+    expect(preview).toHaveTextContent(/substitutions\.knockAt.*"minute":52/);
+    expect(preview).toHaveTextContent(/substitutions\.moraleValue.*"value":70/);
+    expect(preview).toHaveTextContent(/common\.overallRating.*"value":76/);
+    expect(preview).toHaveTextContent(/Stevens/);
+    expect(preview).toHaveTextContent(/common\.overallRating.*"value":74/);
   });
 
   /**
    * Given every substitution used
    * When the dialog is drawn
-   * Then the bench cannot be pressed and says no substitution is left, while the Shape tab still
-   *      changes the formation and the play style at once.
+   * Then no bench row can be pressed, and the bench says no substitution is left.
    */
-  it("keeps the Shape tab working after the last substitution", () => {
-    const onFormationChange = vi.fn();
-    const onPlayStyleChange = vi.fn();
-    dialog({ snapshot: snapshot(5), onFormationChange, onPlayStyleChange });
+  it("shuts the bench and says so after the last substitution", () => {
+    dialog({ snapshot: snapshot(5) });
 
     for (const row of within(bench()).getAllByRole("button")) expect(row).toBeDisabled();
     expect(screen.getByText("substitutions.noSubsLeft")).toBeInTheDocument();
+  });
+
+  /**
+   * Given every substitution used
+   * When the Shape tab is opened and a play style chosen
+   * Then it still changes at once, and the tab says so.
+   */
+  it("changes the play style at once on the Shape tab after the last substitution", () => {
+    const onPlayStyleChange = vi.fn();
+    dialog({ snapshot: snapshot(5), onPlayStyleChange });
 
     fireEvent.click(screen.getByRole("tab", { name: "substitutions.tabShape" }));
     fireEvent.click(screen.getByRole("radio", { name: "common.playStyles.Attacking" }));
 
     expect(onPlayStyleChange).toHaveBeenCalledWith("Attacking");
     expect(screen.getByText("substitutions.appliesNow")).toBeInTheDocument();
+  });
+
+  /**
+   * Given the Shape tab
+   * When another formation is chosen
+   * Then the formation change is asked for at once.
+   */
+  it("changes the formation at once on the Shape tab", () => {
+    const onFormationChange = vi.fn();
+    dialog({ onFormationChange });
+    fireEvent.click(screen.getByRole("tab", { name: "substitutions.tabShape" }));
+
+    fireEvent.click(screen.getByRole("combobox", { name: "tactics.formation" }));
+    fireEvent.click(screen.getByRole("option", { name: "4-3-3" }));
+
+    expect(onFormationChange).toHaveBeenCalledWith("4-3-3");
+  });
+
+  /**
+   * Given a role chosen for a starter on the Shape tab
+   * When it is chosen
+   * Then it is staged in the tray and nothing is sent until Confirm.
+   */
+  it("stages a role chosen on the Shape tab and sends nothing yet", () => {
+    dialog();
+    fireEvent.click(screen.getByRole("tab", { name: "substitutions.tabShape" }));
+
+    fireEvent.click(screen.getByRole("combobox", { name: /match\.roleFor.*Stopper/ }));
+    fireEvent.click(screen.getByRole("option", { name: "tactics.playerRoles.Stopper" }));
+
+    expect(screen.getByText(/Stopper:.*→/)).toBeInTheDocument();
+    expect(mockedSend).not.toHaveBeenCalled();
+  });
+
+  /**
+   * Given a swap staged and the dialog asked to close
+   * When the backdrop is pressed
+   * Then it asks what to do instead of closing, as Escape does.
+   */
+  it("asks before closing when the backdrop is pressed with a change staged", () => {
+    const onClose = vi.fn();
+    dialog({ onClose });
+    stageStopperForStevens();
+    const backdrop = screen.getByTestId("dialog-backdrop");
+
+    fireEvent.mouseDown(backdrop);
+    fireEvent.click(backdrop);
+
+    expect(screen.getByRole("alertdialog")).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  /**
+   * Given a confirmation in flight from the leave prompt
+   * When Discard and then Escape are tried
+   * Then the dialog does not close: the changes are being sent, and closing would not stop them.
+   */
+  it("cannot be discarded or escaped while a confirmation is in flight", () => {
+    const onClose = vi.fn();
+    mockedSend.mockReturnValue(new Promise(() => undefined));
+    dialog({ onClose });
+    stageStopperForStevens();
+    fireEvent.click(screen.getByRole("button", { name: "common.close" }));
+    fireEvent.click(screen.getByRole("button", { name: "substitutions.confirmAndClose" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "substitutions.discard" }));
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: "common.close" }));
+
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "common.close" })).toBeDisabled();
+  });
+
+  /**
+   * Given a swap staged and its line in the tray
+   * When Delete is pressed on the line's remove button
+   * Then the line is taken back.
+   */
+  it("takes a staged line back on Delete", () => {
+    dialog();
+    stageStopperForStevens();
+
+    fireEvent.keyDown(screen.getByRole("button", { name: /substitutions\.removeChange/ }), {
+      key: "Delete",
+    });
+
+    expect(screen.queryByText(/Stopper.*→.*Stevens/)).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given two swaps staged and the engine taking the first and refusing the second
+   * When Confirm is pressed
+   * Then nobody stays selected: the starter just taken off is no longer on the pitch.
+   */
+  it("lets go of the selection after a confirmation", async () => {
+    mockedSend.mockResolvedValueOnce(snapshot(1)).mockRejectedValueOnce("be.error.liveMatch.x");
+    dialog();
+    stageStopperForStevens();
+    fireEvent.click(within(xi()).getByRole("button", { name: /Nkosi/ }));
+    fireEvent.click(within(bench()).getByRole("button", { name: /Maes/ }));
+    fireEvent.click(within(xi()).getByRole("button", { name: /Stopper/ }));
+
+    fireEvent.click(screen.getByRole("button", { name: /substitutions\.confirmCount/ }));
+
+    await screen.findByRole("alert");
+    expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+    expect(screen.queryByRole("region", { name: "substitutions.previewTitle" })).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given a swap staged by pressing a bench row
+   * When the staging is done
+   * Then focus is on the starter's row, not lost with the bench rows that just shut.
+   */
+  it("moves focus to the starter's row after staging a swap", () => {
+    dialog();
+
+    stageStopperForStevens();
+
+    expect(within(xi()).getByRole("button", { name: /Stopper/ })).toHaveFocus();
   });
 
   /**

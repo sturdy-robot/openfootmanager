@@ -4,6 +4,7 @@
 // accessible name that says everything the row shows (who, where, how fit, how rated, any card or
 // knock), the grid only lines the cells up. Each table is one tab stop and the arrows move between
 // its rows. Every figure's band and tone is the backend's; nothing here compares a number.
+import { Activity } from "lucide-react";
 import { useMemo, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -21,26 +22,52 @@ import { rovingTarget } from "../../ui/roving";
 import { sortByPositionGroup } from "../sortByPositionGroup";
 import type { EnginePlayerData } from "../types";
 
-const XI_COLUMNS = "grid-cols-[1.75rem_2.5rem_minmax(0,1fr)_3.25rem_8rem_2.5rem]";
-const BENCH_COLUMNS = "grid-cols-[1.75rem_2.5rem_minmax(0,1fr)_8rem_2.5rem]";
+// One set of columns for both tables: number, line, name (with its card and knock marks), morale,
+// condition, overall. The condition bar is dropped where the container is wide but short of room
+// for the name: the word and the number stay (the container is the dialog's players tab).
+const ROW_COLUMNS =
+  "grid-cols-[1.5rem_2.25rem_minmax(0,1fr)_2.5rem_8rem_2.25rem] @5xl:grid-cols-[1.5rem_2.25rem_minmax(0,1fr)_2.5rem_5.5rem_2.25rem]";
+const METER_BAR = "w-11 @5xl:hidden";
 
 const ROW_CLASS =
   "grid h-row w-full items-center gap-2 border-b border-line px-3 text-left text-body text-fg transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-60 aria-pressed:bg-selected-tint aria-pressed:ring-2 aria-pressed:ring-inset aria-pressed:ring-selected";
 
-/** One tab stop for a list of row buttons, and the up and down arrows between them. */
-function useRovingRows(count: number, activeIndex: number) {
+/**
+ * One tab stop for a list of row buttons, and the up and down arrows between them. A row that
+ * cannot be pressed is never the stop and is stepped over: focus cannot rest on a disabled button,
+ * so a stop on one would leave the table with none and the arrows stuck behind it.
+ */
+function useRovingRows(disabled: readonly boolean[], preferredIndex: number) {
   const rows = useRef<(HTMLButtonElement | null)[]>([]);
+  const count = disabled.length;
+  const firstEnabled = disabled.findIndex((isDisabled) => !isDisabled);
+  const activeIndex =
+    preferredIndex >= 0 && preferredIndex < count && !disabled[preferredIndex]
+      ? preferredIndex
+      : firstEnabled;
+
+  // The nearest row that can be pressed, looking from `from` in direction `step`.
+  const enabledFrom = (from: number, step: 1 | -1): number | null => {
+    for (let index = from; index >= 0 && index < count; index += step) {
+      if (!disabled[index]) return index;
+    }
+    return null;
+  };
+
   return {
     ref: (index: number) => (element: HTMLButtonElement | null) => {
       rows.current[index] = element;
     },
     tabIndex: (index: number) => (index === activeIndex ? 0 : -1),
     onKeyDown: (index: number) => (event: KeyboardEvent) => {
-      const next = rovingTarget(event.key, index, count, { upDown: true, wrap: false });
-      if (next !== null) {
-        event.preventDefault();
-        rows.current[next]?.focus();
-      }
+      const raw = rovingTarget(event.key, index, count, { upDown: true, wrap: false });
+      if (raw === null) return;
+      event.preventDefault();
+      let target: number | null;
+      if (event.key === "Home") target = enabledFrom(0, 1);
+      else if (event.key === "End") target = enabledFrom(count - 1, -1);
+      else target = raw === index ? null : enabledFrom(raw, raw > index ? 1 : -1);
+      if (target !== null) rows.current[target]?.focus();
     },
   };
 }
@@ -49,7 +76,7 @@ function Header({ columns, labels }: { columns: string; labels: string[] }) {
   return (
     <div
       aria-hidden="true"
-      className={`grid h-9 items-center gap-2 border-b border-line bg-sunken px-3 text-caption text-fg-subtle ${columns}`}
+      className={`grid h-row items-center gap-2 border-b border-line bg-sunken px-3 text-caption text-fg-subtle ${columns}`}
     >
       {labels.map((label, index) => (
         <span key={`${label}-${index}`}>{label}</span>
@@ -58,15 +85,31 @@ function Header({ columns, labels }: { columns: string; labels: string[] }) {
   );
 }
 
+/** A card and a knock beside a name: marks only; the row's name says them in words. */
 function Flags({ booked, knockMinute }: { booked: boolean; knockMinute: number | undefined }) {
   return (
-    <span className="flex items-center gap-1">
-      {booked ? <span className="h-3.5 w-2.5 rounded-xs bg-warning-solid" /> : null}
+    <>
+      {booked ? (
+        <span aria-hidden="true" className="h-3.5 w-2.5 shrink-0 rounded-xs bg-warning-solid" />
+      ) : null}
       {knockMinute === undefined ? null : (
-        <span className="rounded-md bg-warning-tint px-1 text-caption font-bold text-warning">
-          K
-        </span>
+        <Activity aria-hidden="true" className="size-3.5 shrink-0 text-warning" />
       )}
+    </>
+  );
+}
+
+/** A player's morale as a number with a thin muted bar; a dash when the backend has none for him. */
+function MoraleCell({ value }: { value: number | undefined }) {
+  if (value === undefined) {
+    return <span className="text-caption text-fg-subtle">–</span>;
+  }
+  return (
+    <span className="flex flex-col items-end gap-0.5 text-caption tabular-nums text-fg-muted">
+      {Math.round(value)}
+      <span className="h-0.5 w-full overflow-hidden rounded-full bg-line">
+        <span className="block h-full bg-fg-subtle" style={{ width: `${Math.min(100, value)}%` }} />
+      </span>
     </span>
   );
 }
@@ -81,6 +124,7 @@ function useRowName() {
     status: ConditionStatus | undefined;
     condition: number;
     ovr: number;
+    morale: number | undefined;
     extra: (string | false | null | undefined)[];
   }) =>
     [
@@ -94,6 +138,7 @@ function useRowName() {
         .filter((part) => part !== "")
         .join(" "),
       t("common.overallRating", { value: Math.round(parts.ovr) }),
+      parts.morale === undefined ? "" : t("substitutions.moraleValue", { value: Math.round(parts.morale) }),
       ...parts.extra,
     ]
       .filter((part) => part !== "" && part !== false && part != null)
@@ -111,7 +156,7 @@ function TableCard({
 }) {
   return (
     <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-line bg-panel">
-      <header className="flex h-10 shrink-0 items-center justify-between gap-2 border-b border-line px-3">
+      <header className="flex h-panel-header shrink-0 items-center justify-between gap-2 border-b border-line px-3">
         <h3 className="font-heading text-lead font-semibold uppercase tracking-label">{title}</h3>
         {hint ? <span className="truncate text-caption text-fg-subtle">{hint}</span> : null}
       </header>
@@ -126,6 +171,7 @@ export interface XiTableProps {
   players: EnginePlayerData[];
   sentOff: string[];
   conditionOf: (playerId: string) => ConditionStatus | undefined;
+  moraleOf: (playerId: string) => number | undefined;
   yellows: Record<string, number>;
   knocks: Record<string, number>;
   numberOf: (playerId: string) => number | null | undefined;
@@ -140,6 +186,7 @@ export function XiTable({
   players,
   sentOff,
   conditionOf,
+  moraleOf,
   yellows,
   knocks,
   numberOf,
@@ -155,17 +202,20 @@ export function XiTable({
     [formation],
   );
   const selectedIndex = players.findIndex((player) => player.id === selectedId);
-  const roving = useRovingRows(players.length, selectedIndex >= 0 ? selectedIndex : 0);
+  const roving = useRovingRows(
+    players.map((player) => sentOff.includes(player.id)),
+    selectedIndex,
+  );
 
   return (
     <TableCard title={t("substitutions.onThePitch")} hint={t("substitutions.pressPlayerHint")}>
       <Header
-        columns={XI_COLUMNS}
+        columns={ROW_COLUMNS}
         labels={[
           "#",
           t("common.position"),
           t("common.player"),
-          t("substitutions.flagsColumn"),
+          t("substitutions.moraleColumn"),
           t("common.condition"),
           t("common.ovr"),
         ]}
@@ -188,6 +238,7 @@ export function XiTable({
             <button
               key={player.id}
               ref={roving.ref(index)}
+              data-xi-row={player.id}
               type="button"
               disabled={isSentOff}
               aria-pressed={player.id === selectedId}
@@ -201,6 +252,7 @@ export function XiTable({
                 status,
                 condition: player.condition,
                 ovr: player.ovr,
+                morale: moraleOf(player.id),
                 extra: [
                   booked && t("match.eventTypes.YellowCard"),
                   knockMinute !== undefined && t("substitutions.knockAt", { minute: knockMinute }),
@@ -208,7 +260,7 @@ export function XiTable({
                   replacement && t("substitutions.replacedBy", { name: replacement.name }),
                 ],
               })}
-              className={`${ROW_CLASS} ${XI_COLUMNS}`}
+              className={`${ROW_CLASS} ${ROW_COLUMNS}`}
             >
               <span aria-hidden="true" className="text-caption tabular-nums text-fg-subtle">
                 {number ?? ""}
@@ -222,11 +274,11 @@ export function XiTable({
               </span>
               <span aria-hidden="true" className="flex min-w-0 items-center gap-2 font-semibold">
                 <span className="truncate">{player.name}</span>
+                <Flags booked={booked} knockMinute={knockMinute} />
                 {replacement ? (
-                  <Badge
-                    variant="primary"
-                    size="sm"
-                  >{`→ #${replacement.number ?? replacement.name}`}</Badge>
+                  <Badge variant="primary" size="sm">
+                    {replacement.number == null ? `→ ${replacement.name}` : `→ #${replacement.number}`}
+                  </Badge>
                 ) : null}
                 {isSentOff ? (
                   <Badge variant="danger" size="sm">
@@ -235,10 +287,10 @@ export function XiTable({
                 ) : null}
               </span>
               <span aria-hidden="true">
-                <Flags booked={booked} knockMinute={knockMinute} />
+                <MoraleCell value={moraleOf(player.id)} />
               </span>
               <span aria-hidden="true">
-                <ConditionMeter value={player.condition} status={status} />
+                <ConditionMeter value={player.condition} status={status} barClassName={METER_BAR} />
               </span>
               <span aria-hidden="true">
                 <RatingChip value={player.ovr} tier={tierOf(player.ovr)} />
@@ -254,6 +306,7 @@ export function XiTable({
 export interface BenchTableProps {
   players: EnginePlayerData[];
   conditionOf: (playerId: string) => ConditionStatus | undefined;
+  moraleOf: (playerId: string) => number | undefined;
   numberOf: (playerId: string) => number | null | undefined;
   /** The bench players already lined up to come on. */
   stagedOnIds: ReadonlySet<string>;
@@ -271,6 +324,7 @@ export interface BenchTableProps {
 export function BenchTable({
   players,
   conditionOf,
+  moraleOf,
   numberOf,
   stagedOnIds,
   substitutedOffIds,
@@ -282,11 +336,14 @@ export function BenchTable({
   const { t } = useTranslation();
   const tierOf = useRatingTiers();
   const rowName = useRowName();
-  const roving = useRovingRows(players.length, 0);
   const positionTable = usePositionTable();
   // The one ordering of every match-day list, so the replacement for a position is found where the
   // eye expects it (#371).
   const ordered = sortByPositionGroup(players, positionTable);
+  const roving = useRovingRows(
+    ordered.map((player) => !canChoose || substitutedOffIds.has(player.id)),
+    0,
+  );
 
   return (
     <TableCard
@@ -294,11 +351,12 @@ export function BenchTable({
       hint={canChoose ? undefined : (blockedReason ?? t("substitutions.chooseWhoComesOff"))}
     >
       <Header
-        columns={BENCH_COLUMNS}
+        columns={ROW_COLUMNS}
         labels={[
           "#",
           t("common.position"),
           t("common.player"),
+          t("substitutions.moraleColumn"),
           t("common.condition"),
           t("common.ovr"),
         ]}
@@ -331,12 +389,13 @@ export function BenchTable({
                 status,
                 condition: player.condition,
                 ovr: player.ovr,
+                morale: moraleOf(player.id),
                 extra: [
                   isStaged && t("substitutions.staged"),
                   isOff && t("substitutions.alreadyOff"),
                 ],
               })}
-              className={`${ROW_CLASS} ${BENCH_COLUMNS}`}
+              className={`${ROW_CLASS} ${ROW_COLUMNS}`}
             >
               <span aria-hidden="true" className="text-caption tabular-nums text-fg-subtle">
                 {number ?? ""}
@@ -362,7 +421,10 @@ export function BenchTable({
                 ) : null}
               </span>
               <span aria-hidden="true">
-                <ConditionMeter value={player.condition} status={status} />
+                <MoraleCell value={moraleOf(player.id)} />
+              </span>
+              <span aria-hidden="true">
+                <ConditionMeter value={player.condition} status={status} barClassName={METER_BAR} />
               </span>
               <span aria-hidden="true">
                 <RatingChip value={player.ovr} tier={tierOf(player.ovr)} />

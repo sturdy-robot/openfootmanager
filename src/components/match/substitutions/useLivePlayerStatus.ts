@@ -6,14 +6,16 @@ import type { LiveClubStatus } from "../../../store/generated/LiveClubStatus";
 import type { ConditionStatus } from "../../../store/types";
 
 /**
- * `conditionOf(playerId)`: the backend's band, word and tone for that player's condition now, or
- * undefined for one it does not know (and before the first answer). The figures are read again
- * whenever `revision` changes: pass something that changes with the match (its minute and the
- * substitutions made), so a band never outlives the number beside it.
+ * What the backend says of the user's players now: `conditionOf(playerId)` is his condition band,
+ * word and tone, `moraleOf(playerId)` the club's morale for him (a number, until the morale-band
+ * ruling); both undefined for a player it does not know, and before the first answer. The figures
+ * are read again whenever `revision` changes: pass something that changes with the match (its
+ * minute and the substitutions made), so a band never outlives the number beside it.
  */
-export function useLivePlayerStatus(
-  revision: string,
-): (playerId: string) => ConditionStatus | undefined {
+export function useLivePlayerStatus(revision: string): {
+  conditionOf: (playerId: string) => ConditionStatus | undefined;
+  moraleOf: (playerId: string) => number | undefined;
+} {
   const [status, setStatus] = useState<LiveClubStatus | null>(null);
 
   // `revision` is the trigger: the effect does not read it, it only has to run when it changes.
@@ -33,5 +35,10 @@ export function useLivePlayerStatus(
     };
   }, [revision]);
 
-  return useCallback((playerId: string) => status?.players[playerId]?.condition, [status]);
+  const conditionOf = useCallback(
+    (playerId: string) => status?.players[playerId]?.condition,
+    [status],
+  );
+  const moraleOf = useCallback((playerId: string) => status?.players[playerId]?.morale, [status]);
+  return { conditionOf, moraleOf };
 }

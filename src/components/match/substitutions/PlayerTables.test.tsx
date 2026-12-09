@@ -59,6 +59,7 @@ function xiTable(overrides: Partial<ComponentProps<typeof XiTable>> = {}) {
       players={ELEVEN}
       sentOff={[]}
       conditionOf={conditionFor}
+      moraleOf={(id) => (id === "d1" ? 62 : undefined)}
       yellows={{}}
       knocks={{}}
       numberOf={(id) => ELEVEN.findIndex((p) => p.id === id) + 1}
@@ -81,6 +82,7 @@ function benchTable(overrides: Partial<ComponentProps<typeof BenchTable>> = {}) 
     <BenchTable
       players={BENCH}
       conditionOf={() => status("Fresh", "good")}
+      moraleOf={() => 48}
       numberOf={(id) => 13 + BENCH.findIndex((p) => p.id === id)}
       stagedOnIds={new Set()}
       substitutedOffIds={new Set()}
@@ -197,9 +199,99 @@ describe("XiTable", () => {
     expect(row).toBeDisabled();
     expect(row).toHaveAccessibleName(/match\.eventTypes\.RedCard/);
   });
+
+  const tabStops = () =>
+    screen.getAllByRole("button").filter((button) => button.getAttribute("tabindex") === "0");
+
+  /**
+   * Given the keeper (the first row) was sent off and nothing is selected
+   * When the table is drawn
+   * Then its one tab stop is the first row that can be pressed, not the keeper's disabled one.
+   */
+  it("makes the first enabled row the tab stop when the first row is sent off", () => {
+    xiTable({ sentOff: ["gk"] });
+
+    expect(tabStops()).toHaveLength(1);
+    expect(tabStops()[0]).toBeEnabled();
+    expect(tabStops()[0]).toHaveAccessibleName(/Fullback/);
+  });
+
+  /**
+   * Given a sent-off player (the third row) between two others
+   * When the down arrow is pressed on the row above him
+   * Then focus goes past him to the next row that can be pressed.
+   */
+  it("moves the arrows past a sent-off row", () => {
+    xiTable({ sentOff: ["d2"], selectedId: "d1" });
+
+    const stop = tabStops()[0];
+    stop.focus();
+    fireEvent.keyDown(stop, { key: "ArrowDown" });
+
+    expect(screen.getByRole("button", { name: /Booked/ })).toHaveFocus();
+  });
+
+  /**
+   * Given the keeper was sent off
+   * When Home is pressed on a row
+   * Then focus goes to the first row that can be pressed.
+   */
+  it("sends Home to the first enabled row", () => {
+    xiTable({ sentOff: ["gk"], selectedId: "d3" });
+
+    const stop = tabStops()[0];
+    stop.focus();
+    fireEvent.keyDown(stop, { key: "Home" });
+
+    expect(screen.getByRole("button", { name: /Fullback/ })).toHaveFocus();
+  });
+
+  /**
+   * Given the backend has a morale for one player and none for the others
+   * When the table is drawn
+   * Then his row names it and shows the number, and the others show a dash.
+   */
+  it("shows each player's morale as the backend gives it", () => {
+    xiTable();
+
+    expect(screen.getByRole("button", { name: /Fullback/ })).toHaveAccessibleName(
+      /substitutions\.moraleValue.*62/,
+    );
+    expect(screen.getByRole("button", { name: /Keeper/ })).not.toHaveAccessibleName(
+      /moraleValue/,
+    );
+  });
+
+  /**
+   * Given a starter lined up to come off for a bench player with no shirt number
+   * When the table is drawn
+   * Then the chip names the player: it does not print a number sign before a name.
+   */
+  it("names the replacement on the chip when he has no shirt number", () => {
+    xiTable({ comingOn: { d2: { name: "Stevens", number: null } } });
+
+    expect(screen.getByText("→ Stevens")).toBeInTheDocument();
+    expect(screen.queryByText("→ #Stevens")).not.toBeInTheDocument();
+  });
 });
 
 describe("BenchTable", () => {
+  /**
+   * Given a goalkeeper already substituted off who sorts first on the bench, and a starter chosen
+   * When the table is drawn
+   * Then its one tab stop is the first row that can be pressed, not his disabled one.
+   */
+  it("makes the first enabled row the tab stop when the first row is a player already off", () => {
+    benchTable({ substitutedOffIds: new Set(["b1"]) });
+
+    const stops = screen
+      .getAllByRole("button")
+      .filter((button) => button.getAttribute("tabindex") === "0");
+    expect(stops).toHaveLength(1);
+    expect(stops[0]).toBeEnabled();
+    expect(stops[0]).toHaveAccessibleName(/Maes/);
+  });
+
   /**
    * Given a bench handed over as a midfielder, a forward, a goalkeeper and a defender (#371)
    * When the table is drawn
