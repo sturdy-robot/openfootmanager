@@ -84,12 +84,10 @@ impl LiveMatchState {
         // cost a substitution and put nobody in goal. This is the same code
         // path the player's own substitutions take, so it fixes the same
         // change made by hand from the touchline.
-        if !goes_in_goal {
-            player_on.position = player_off.position;
-        }
-        if !self.slot_admits_role(side, off_idx, player_on.position, player_on.role) {
-            player_on.role = PlayerRole::Standard;
-        }
+        let (position, role) =
+            self.arrival(side, off_idx, player_off.position, &player_on, goes_in_goal);
+        player_on.position = position;
+        player_on.role = role;
 
         // Initialize condition for incoming player
         self.player_conditions
@@ -135,15 +133,54 @@ impl LiveMatchState {
     /// The role `player_on_id`, on `side`'s bench, would have on coming on for `player_off_id`: the
     /// one the substitution itself would leave him with, asked without making it. The vacated
     /// slot decides it (`slot_admits_role`): a role it does not admit becomes Standard.
-    ///
-    /// Scaffold for the red tests: it answers Standard.
     pub fn role_after_coming_on(
         &self,
-        _side: Side,
-        _player_off_id: &str,
-        _player_on_id: &str,
+        side: Side,
+        player_off_id: &str,
+        player_on_id: &str,
     ) -> Result<PlayerRole, String> {
-        Ok(PlayerRole::Standard)
+        let off_idx = self
+            .team(side)
+            .players
+            .iter()
+            .position(|p| p.id == player_off_id)
+            .ok_or("be.error.liveMatch.playerNotOnPitch")?;
+        let player_on = self
+            .bench(side)
+            .iter()
+            .find(|p| p.id == player_on_id)
+            .ok_or("be.error.liveMatch.playerNotOnBench")?;
+        let goes_in_goal =
+            self.keeper_on_the_pitch(side).is_none() && player_on.position == Position::Goalkeeper;
+        let off_position = self.team(side).players[off_idx].position;
+        Ok(self
+            .arrival(side, off_idx, off_position, player_on, goes_in_goal)
+            .1)
+    }
+
+    /// The position and role a substitute has on taking over the slot at `off_idx`, whose player
+    /// played `off_position`: the slot's position (his own in goal), and his role unless the slot
+    /// does not admit it. The one rule of what a substitution leaves a substitute with, shared by
+    /// the substitution and the question that asks it first.
+    fn arrival(
+        &self,
+        side: Side,
+        off_idx: usize,
+        off_position: Position,
+        player_on: &PlayerData,
+        goes_in_goal: bool,
+    ) -> (Position, PlayerRole) {
+        let position = if goes_in_goal {
+            player_on.position
+        } else {
+            off_position
+        };
+        let role = if self.slot_admits_role(side, off_idx, position, player_on.role) {
+            player_on.role
+        } else {
+            PlayerRole::Standard
+        };
+        (position, role)
     }
 
     pub(super) fn slot_admits_role(
