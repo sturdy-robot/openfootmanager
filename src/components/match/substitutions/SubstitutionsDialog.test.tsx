@@ -455,7 +455,9 @@ describe("SubstitutionsDialog", () => {
    * Then nobody stays selected: the starter just taken off is no longer on the pitch.
    */
   it("lets go of the selection after a confirmation", async () => {
-    mockedSend.mockResolvedValueOnce(snapshot(1)).mockRejectedValueOnce("be.error.liveMatch.x");
+    mockedSend
+      .mockResolvedValueOnce(snapshot(1))
+      .mockRejectedValueOnce("be.error.liveMatch.playerNotOnBench");
     dialog();
     stageStopperForStevens();
     fireEvent.click(within(xi()).getByRole("button", { name: /Nkosi/ }));
@@ -465,8 +467,16 @@ describe("SubstitutionsDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: /substitutions\.confirmCount/ }));
 
     await screen.findByRole("alert");
-    expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
-    expect(screen.queryByRole("region", { name: "substitutions.previewTitle" })).not.toBeInTheDocument();
+    expect(within(xi()).queryAllByRole("button", { pressed: true })).toHaveLength(0);
+    expect(
+      within(screen.getByRole("group", { name: "substitutions.pitchLabel" })).queryAllByRole(
+        "button",
+        { pressed: true },
+      ),
+    ).toHaveLength(0);
+    expect(
+      screen.queryByRole("region", { name: "substitutions.previewTitle" }),
+    ).not.toBeInTheDocument();
   });
 
   /**

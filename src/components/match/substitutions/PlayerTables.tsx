@@ -138,7 +138,9 @@ function useRowName() {
         .filter((part) => part !== "")
         .join(" "),
       t("common.overallRating", { value: Math.round(parts.ovr) }),
-      parts.morale === undefined ? "" : t("substitutions.moraleValue", { value: Math.round(parts.morale) }),
+      parts.morale === undefined
+        ? ""
+        : t("substitutions.moraleValue", { value: Math.round(parts.morale) }),
       ...parts.extra,
     ]
       .filter((part) => part !== "" && part !== false && part != null)
@@ -277,7 +279,9 @@ export function XiTable({
                 <Flags booked={booked} knockMinute={knockMinute} />
                 {replacement ? (
                   <Badge variant="primary" size="sm">
-                    {replacement.number == null ? `→ ${replacement.name}` : `→ #${replacement.number}`}
+                    {replacement.number == null
+                      ? `→ ${replacement.name}`
+                      : `→ #${replacement.number}`}
                   </Badge>
                 ) : null}
                 {isSentOff ? (

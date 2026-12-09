@@ -131,7 +131,9 @@ export function SubsPitch({
               )}
               {replacement ? (
                 <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-selected-fill px-1.5 text-caption font-bold text-on-brand">
-                  {replacement.number == null ? `→ ${replacement.name}` : `→ #${replacement.number}`}
+                  {replacement.number == null
+                    ? `→ ${replacement.name}`
+                    : `→ #${replacement.number}`}
                 </span>
               ) : null}
             </span>

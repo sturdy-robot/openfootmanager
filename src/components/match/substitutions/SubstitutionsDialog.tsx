@@ -80,7 +80,10 @@ export function SubstitutionsDialog({
   const { plan } = staged;
 
   const everyone = useMemo(
-    () => new Map<string, EnginePlayerData>([...view.team.players, ...view.bench].map((p) => [p.id, p])),
+    () =>
+      new Map<string, EnginePlayerData>(
+        [...view.team.players, ...view.bench].map((p) => [p.id, p]),
+      ),
     [view.team.players, view.bench],
   );
   const substitutedOffIds = useMemo(
@@ -209,9 +212,7 @@ export function SubstitutionsDialog({
             onFormationChange={onFormationChange}
             onPlayStyleChange={onPlayStyleChange}
             shapeFailure={shapeFailure}
-            onRole={(player, role) =>
-              staged.stageRole(player.id, role, player.role as PlayerRole)
-            }
+            onRole={(player, role) => staged.stageRole(player.id, role, player.role as PlayerRole)}
           />
         </TabPanel>
         <ChangesTray
