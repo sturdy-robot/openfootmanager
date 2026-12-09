@@ -35,6 +35,7 @@ pub(crate) fn open_stint(game: &mut Game, manager_id: &str, club_id: &str, on: &
                 manager_id: manager_id.to_string(),
                 club_id: club_id.to_string(),
                 started_on: on.to_string(),
+                league_matches_judged: Some(0),
                 ..Stint::default()
             });
             id
@@ -120,9 +121,39 @@ fn open_stints_for_managers_in_post(game: &mut Game, start: StintStart) -> bool 
         .collect();
     let opened = !missing.is_empty();
     for (manager_id, club_id, started_on) in missing {
-        open_stint(game, &manager_id, &club_id, &started_on);
+        let id = open_stint(game, &manager_id, &club_id, &started_on);
+        if started_on < today {
+            mark_under_way(game, id);
+        }
     }
     opened
+}
+
+/// Marks stint `stint_id` as a spell already under way before the board counted its league
+/// matches, so it is past its dismissal grace: the manager has been in charge since before today.
+fn mark_under_way(game: &mut Game, stint_id: u64) {
+    if let Some(stint) = game
+        .board
+        .stints
+        .iter_mut()
+        .find(|stint| stint.id == stint_id)
+    {
+        stint.league_matches_judged = None;
+    }
+}
+
+/// Counts one more judged league match for the open stint `stint_id`, the matches the board's
+/// dismissal grace is measured in. A stint already past its grace (`None`) stays so.
+pub(crate) fn count_judged_league_match(game: &mut Game, stint_id: u64) {
+    if let Some(judged) = game
+        .board
+        .stints
+        .iter_mut()
+        .find(|stint| stint.id == stint_id && stint.ended_on.is_none())
+        .and_then(|stint| stint.league_matches_judged.as_mut())
+    {
+        *judged = judged.saturating_add(1);
+    }
 }
 
 /// Brings a game written before the board existed up to the current state, one step at a time.
@@ -206,6 +237,10 @@ pub(crate) fn reconcile_open_stints(game: &mut Game) {
             .find(|stint| stint.id == stint_id)
         {
             let started_on = spell_start.unwrap_or_else(|| stint.started_on.clone());
+            // A spell that began before today was under way before the board counted it.
+            if started_on < today {
+                stint.league_matches_judged = None;
+            }
             stint.started_on = started_on.min(today.clone());
         }
     }
@@ -421,6 +456,78 @@ mod tests {
             .unwrap();
         entry.start_date = started_on.into();
         ai_id
+    }
+
+    /// Given an unemployed user and a vacant club
+    /// When the user is hired there
+    /// Then his stint counts judged league matches from nought: his dismissal grace starts now
+    #[test]
+    fn a_stint_opened_at_an_appointment_counts_from_nought() {
+        let mut game = game_with_clubs(&["alpha"]);
+        game.manager.team_id = None;
+
+        crate::job_offers::hire_manager(&mut game, "alpha", "2026-09-01").unwrap();
+
+        assert_eq!(
+            stint_of(&game, "mgr", "alpha").league_matches_judged,
+            Some(0)
+        );
+    }
+
+    /// Given an AI manager in charge of his club since 1 July 2026, with no stint, as in a save
+    ///       from before the board existed, loaded on 1 September 2026
+    /// When the game is adopted
+    /// Then his stint is past its dismissal grace: his spell was under way before the board
+    ///      counted it
+    #[test]
+    fn a_manager_adopted_in_post_since_before_today_is_past_his_grace() {
+        let mut game = game_with_clubs(&["alpha"]);
+        let ai_id = ai_manager_at(&mut game, "alpha", "2026-07-01");
+        game.board = BoardState::default();
+
+        adopt(&mut game);
+
+        assert_eq!(stint_of(&game, &ai_id, "alpha").league_matches_judged, None);
+    }
+
+    /// Given a seeded AI manager whose stint opened today, counting from nought, and whose spell
+    ///       the world's history then backdates to 1 July 2025
+    /// When the open stints are brought into line with the spells
+    /// Then his stint starts on 1 July 2025 and is past its dismissal grace
+    #[test]
+    fn a_stint_its_spell_backdates_is_past_its_grace() {
+        let mut game = game_with_clubs(&["alpha"]);
+        let ai_id = ai_manager_at(&mut game, "alpha", "2025-07-01");
+        assert_eq!(
+            stint_of(&game, &ai_id, "alpha").league_matches_judged,
+            Some(0)
+        );
+
+        reconcile_open_stints(&mut game);
+
+        let stint = stint_of(&game, &ai_id, "alpha");
+        assert_eq!(stint.started_on, "2025-07-01");
+        assert_eq!(stint.league_matches_judged, None);
+    }
+
+    /// Given a manager's open stint seven league matches in
+    /// When the season rolls over and the old stints are pruned
+    /// Then his count is kept: the grace counts a stint's matches, not a season's
+    #[test]
+    fn the_judged_count_survives_the_rollover() {
+        let mut game = game_with_clubs(&["alpha"]);
+        let ai_id = ai_manager_at(&mut game, "alpha", "2026-09-01");
+        let stint_id = stint_of(&game, &ai_id, "alpha").id;
+        for _ in 0..7 {
+            count_judged_league_match(&mut game, stint_id);
+        }
+
+        prune_stints(&mut game, 2026);
+
+        assert_eq!(
+            stint_of(&game, &ai_id, "alpha").league_matches_judged,
+            Some(7)
+        );
     }
 
     /// Given a save whose AI manager took his club on 1 March 2027, and a new career from it
