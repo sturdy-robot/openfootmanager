@@ -185,11 +185,11 @@ fn process_day_fires_an_ai_manager_whose_board_has_run_out_of_patience() {
     assert_eq!(game.manager.team_id.as_deref(), Some("team1"));
 }
 
-/// Given an AI manager on a final warning, his board at 5, three league matches into his stint
+/// Given an AI manager on a final warning, the board at 5, three league matches into a stint
 /// When a day with no match is processed
-/// Then he keeps his job: no manager is dismissed in his stint's first ten league matches
+/// Then the manager keeps the job: no manager is dismissed in a stint's first ten league matches
 #[test]
-fn process_day_keeps_an_ai_manager_in_his_first_ten_league_matches() {
+fn process_day_keeps_an_ai_manager_in_a_stints_first_ten_league_matches() {
     let mut game = make_game_without_match_today();
     let mut ai_manager = Manager::new(
         "mgr2".to_string(),

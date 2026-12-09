@@ -8,7 +8,7 @@ use std::collections::HashMap;
 pub(crate) const WARN_THRESHOLD: u8 = 25;
 const FINAL_WARN_THRESHOLD: u8 = 18;
 const FIRE_THRESHOLD: u8 = 10;
-/// League matches a manager's stint is judged on before the board may dismiss him (#1513): one
+/// League matches a manager's stint is judged on before the board may dismiss them (#1513): one
 /// rule for the user and every AI manager. The warnings still go out during the grace. The
 /// maintainer's starting value (9 Dec 2026); the final calibration re-tunes it.
 const DISMISSAL_GRACE_LEAGUE_MATCHES: u32 = 10;
@@ -459,13 +459,13 @@ mod tests {
         manager
     }
 
-    /// Given the user nine league matches into his stint at team1, his board at 5 and a warning
+    /// Given the user nine league matches into a stint at team1, the board at 5 and a warning
     ///       already given
-    /// When the board checks him
-    /// Then he is not sacked, since no manager is dismissed in his stint's first ten league
+    /// When the board checks the user
+    /// Then the user is not sacked, since no manager is dismissed in a stint's first ten league
     ///      matches, and the board's final warning still goes out
     #[test]
-    fn the_user_is_not_sacked_in_his_first_ten_league_matches() {
+    fn the_user_is_not_sacked_in_a_stints_first_ten_league_matches() {
         let mut game = make_game(5);
         game.manager.warning_stage = STAGE_WARNING;
         on_a_stint_judged_for(&mut game, "mgr1", "team1", 9);
@@ -482,9 +482,9 @@ mod tests {
         );
     }
 
-    /// Given the user ten league matches into his stint, his board at 5 and on a final warning
-    /// When the board checks him
-    /// Then the grace is over and the board sacks him
+    /// Given the user ten league matches into a stint, the board at 5 and on a final warning
+    /// When the board checks the user
+    /// Then the grace is over and the board sacks the user
     #[test]
     fn the_user_is_sacked_once_ten_league_matches_are_judged() {
         let mut game = make_game(5);
@@ -495,10 +495,10 @@ mod tests {
         assert!(game.manager.team_id.is_none());
     }
 
-    /// Given two AI managers at 5 on a final warning, one nine league matches into his stint and
+    /// Given two AI managers at 5 on a final warning, one nine league matches into a stint and
     ///       one ten
     /// When the boards check them
-    /// Then the first keeps his job and the second is sacked: the user's grace, by the same rule
+    /// Then the first keeps the job and the second is sacked: the user's grace, by the same rule
     #[test]
     fn an_ai_manager_has_the_same_grace_as_the_user() {
         let mut game = make_game(60);
@@ -524,8 +524,8 @@ mod tests {
 
     /// Given the user on a final warning at 5, on a spell already under way when the board began
     ///       counting league matches (a save from before the count)
-    /// When the board checks him
-    /// Then he is past the grace and is sacked, as before the grace existed
+    /// When the board checks the user
+    /// Then the user is past the grace and is sacked, as before the grace existed
     #[test]
     fn a_spell_under_way_before_the_count_is_past_its_grace() {
         let mut game = make_game(5);
@@ -679,6 +679,8 @@ mod tests {
         let mut game = make_game(5);
         game.manager.warning_stage = STAGE_FINAL;
         let stint_id = crate::board_state::open_stint(&mut game, "mgr1", "team1", "2026-07-01");
+        // Fifteen weeks into the spell, the dismissal grace is long over.
+        on_a_stint_judged_for(&mut game, "mgr1", "team1", DISMISSAL_GRACE_LEAGUE_MATCHES);
 
         check_manager_firing(&mut game);
 

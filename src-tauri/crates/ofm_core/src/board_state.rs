@@ -460,7 +460,8 @@ mod tests {
 
     /// Given an unemployed user and a vacant club
     /// When the user is hired there
-    /// Then his stint counts judged league matches from nought: his dismissal grace starts now
+    /// Then the user's stint counts judged league matches from nought: the dismissal grace
+    ///      starts now
     #[test]
     fn a_stint_opened_at_an_appointment_counts_from_nought() {
         let mut game = game_with_clubs(&["alpha"]);
@@ -474,13 +475,14 @@ mod tests {
         );
     }
 
-    /// Given an AI manager in charge of his club since 1 July 2026, with no stint, as in a save
+    /// Given an AI manager in charge of a club since 1 July 2026, with no stint, as in a save
     ///       from before the board existed, loaded on 1 September 2026
     /// When the game is adopted
-    /// Then his stint is past its dismissal grace: his spell was under way before the board
+    /// Then that manager's stint is past its dismissal grace: the spell was under way before the
+    ///      board
     ///      counted it
     #[test]
-    fn a_manager_adopted_in_post_since_before_today_is_past_his_grace() {
+    fn a_manager_adopted_in_post_since_before_today_is_past_the_grace() {
         let mut game = game_with_clubs(&["alpha"]);
         let ai_id = ai_manager_at(&mut game, "alpha", "2026-07-01");
         game.board = BoardState::default();
@@ -493,7 +495,7 @@ mod tests {
     /// Given a seeded AI manager whose stint opened today, counting from nought, and whose spell
     ///       the world's history then backdates to 1 July 2025
     /// When the open stints are brought into line with the spells
-    /// Then his stint starts on 1 July 2025 and is past its dismissal grace
+    /// Then the stint starts on 1 July 2025 and is past its dismissal grace
     #[test]
     fn a_stint_its_spell_backdates_is_past_its_grace() {
         let mut game = game_with_clubs(&["alpha"]);
@@ -512,7 +514,7 @@ mod tests {
 
     /// Given a manager's open stint seven league matches in
     /// When the season rolls over and the old stints are pruned
-    /// Then his count is kept: the grace counts a stint's matches, not a season's
+    /// Then the count is kept: the grace counts a stint's matches, not a season's
     #[test]
     fn the_judged_count_survives_the_rollover() {
         let mut game = game_with_clubs(&["alpha"]);
