@@ -1,0 +1,149 @@
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling linux-raw-sys v0.12.1
+   Compiling strsim v0.11.1
+   Compiling futures-util v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling darling_core v0.23.0
+   Compiling rustix v1.1.4
+   Compiling wait-timeout v0.2.1
+   Compiling bit-vec v0.10.1
+   Compiling quick-error v1.2.3
+   Compiling bit-set v0.11.1
+   Compiling rand_xorshift v0.5.0
+   Compiling core_detect v1.0.0
+   Compiling unarray v0.1.4
+   Compiling season-harness v0.3.0 (/home/user/openfootmanager/src-tauri/crates/season-harness)
+   Compiling futures-executor v0.3.34
+   Compiling glib v0.18.5
+   Compiling tempfile v3.27.0
+   Compiling rusty-fork v0.3.1
+   Compiling proptest v1.12.0
+   Compiling gio v0.18.4
+   Compiling darling_macro v0.23.0
+   Compiling cairo-rs v0.18.5
+   Compiling darling v0.23.0
+   Compiling serde_with_macros v3.22.0
+   Compiling atk v0.18.2
+   Compiling javascriptcore-rs v1.1.2
+   Compiling hyper v1.11.0
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.20
+   Compiling gdk-pixbuf v0.18.5
+   Compiling pango v0.18.3
+   Compiling soup3 v0.5.0
+   Compiling serde_with v3.22.0
+   Compiling tauri-utils v2.9.3
+   Compiling gdk v0.18.2
+   Compiling gtk v0.18.2
+   Compiling tauri-plugin v2.6.3
+   Compiling tauri-build v2.6.3
+   Compiling webkit2gtk v2.0.2
+   Compiling gdkx11 v0.18.2
+   Compiling tao v0.35.3
+   Compiling hyper-rustls v0.27.10
+   Compiling tauri-codegen v2.6.3
+   Compiling wry v0.55.1
+   Compiling tauri-runtime v2.11.3
+   Compiling tower-http v0.6.11
+   Compiling reqwest v0.13.4
+   Compiling muda v0.19.3
+   Compiling tauri-runtime-wry v2.11.4
+   Compiling polling v3.11.0
+   Compiling async-io v2.6.0
+   Compiling async-signal v0.2.14
+   Compiling tauri v2.11.5
+   Compiling tauri-plugin-fs v2.5.1
+   Compiling async-process v2.5.0
+   Compiling tauri-plugin-opener v2.5.4
+   Compiling tauri-macros v2.6.3
+   Compiling tauri-plugin-dialog v2.7.2
+   Compiling tauri-plugin-updater v2.12.0
+   Compiling tauri-plugin-log v2.9.0
+   Compiling zbus v5.19.0
+   Compiling xattr v1.6.1
+   Compiling tar v0.4.46
+   Compiling openfootmanager v0.3.0 (/home/user/openfootmanager/src-tauri)
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling gethostname v1.1.0
+   Compiling x11rb-protocol v0.13.2
+   Compiling anstyle v1.0.14
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling colorchoice v1.0.5
+   Compiling anstyle-query v1.1.5
+   Compiling anstream v1.0.0
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.6
+   Compiling tauri-plugin-single-instance v2.4.5
+   Compiling x11rb v0.13.2
+   Compiling crossterm v0.29.0
+   Compiling clap_derive v4.6.4
+   Compiling lazy_static v1.5.0
+   Compiling unicode-width v0.2.2
+   Compiling comfy-table v7.2.2
+   Compiling colored v2.2.0
+   Compiling mcp-e2e v0.1.0 (/home/user/openfootmanager/src-tauri/crates/mcp-e2e)
+   Compiling clap v4.6.6
+   Compiling sim-bench v0.1.0 (/home/user/openfootmanager/src-tauri/crates/sim-bench)
+   Compiling ofm-cli v0.1.0 (/home/user/openfootmanager/src-tauri/crates/ofm-cli)
+   Compiling ofm_core v0.3.0 (/home/user/openfootmanager/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling db v0.3.0 (/home/user/openfootmanager/src-tauri/crates/db)
+error[E0106]: missing lifetime specifier
+   --> crates/season-harness/tests/measure_season_review.rs:128:61
+    |
+128 | fn place_in(league: &League, club_id: &str) -> Option<(u32, &StandingEntry)> {
+    |                     -------           ----                  ^ expected named lifetime parameter
+    |
+    = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `league` or `club_id`
+help: consider introducing a named lifetime parameter
+    |
+128 | fn place_in<'a>(league: &'a League, club_id: &'a str) -> Option<(u32, &'a StandingEntry)> {
+    |            ++++          ++                   ++                       ++
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `season-harness` (test "measure_season_review") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

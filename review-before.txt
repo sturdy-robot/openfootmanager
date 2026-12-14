@@ -1,0 +1,78 @@
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling ofm_core v0.3.0 (/home/user/openfootmanager/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling season-harness v0.3.0 (/home/user/openfootmanager/src-tauri/crates/season-harness)
+    Finished `release` profile [optimized] target(s) in 2m 51s
+     Running tests/measure_season_review.rs (target/release/deps/measure_season_review-de9362ec91e22904)
+
+running 1 test
+SACKING seed 21 run_season 1 club 190c6618-f685-482b-945f-e00ad30926d9 on 2033-07-01 decile - met - on_course -
+SACKING seed 21 run_season 3 club 07c6a14b-9549-4c0a-b48e-a9163984edf8 on 2035-05-14 decile - met - on_course -
+SACKING seed 21 run_season 3 club 5fa0fbe1-d274-43d6-948f-460a7b8a4472 on 2035-10-01 decile 8 met - on_course false
+SACKING seed 21 run_season 3 club 55ff1cb9-789c-4d03-8f97-e9be64530c6b on 2035-12-26 decile 4 met - on_course false
+SACKING seed 21 run_season 3 club f568e4f8-4ac8-48f0-9256-f8f839bdf703 on 2036-04-09 decile 5 met - on_course false
+SACKING seed 22 run_season 1 club b757b7d2-0f23-49fd-a783-6e351c9262f2 on 2033-07-01 decile - met - on_course -
+SACKING seed 22 run_season 2 club 16c4a645-4172-4bd3-b96d-f7a547c975a2 on 2035-03-13 decile 2 met - on_course false
+SACKING seed 22 run_season 2 club 42c84d0b-d42f-474d-a0f6-12ffe9b0a77a on 2035-03-27 decile 2 met - on_course false
+SACKING seed 22 run_season 3 club 39ade40c-db1c-4460-be69-287e92898cd8 on 2035-05-21 decile - met - on_course -
+SACKING seed 22 run_season 3 club 300bd428-ae67-4b94-8aa0-b55110842853 on 2035-08-08 decile 8 met - on_course true
+SACKING seed 22 run_season 3 club 1fbce6b5-b2e2-4ba3-9cc4-0a6a495a2e9a on 2035-08-15 decile 8 met - on_course true
+SACKING seed 22 run_season 3 club aca6505d-07d6-4d33-9d64-1ffb899d8b48 on 2035-10-06 decile 9 met - on_course true
+SACKING seed 22 run_season 3 club 367cc16c-66b8-4ae5-8a5d-2b899c3adcca on 2036-03-12 decile 2 met - on_course false
+SACKING seed 23 run_season 1 club 02c0fff1-e674-4b05-a1bc-42396abb80fc on 2033-07-01 decile - met - on_course -
+SACKING seed 23 run_season 2 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb on 2035-01-02 decile 3 met - on_course false
+test measure_season_review has been running for over 60 seconds
+SACKING seed 23 run_season 3 club 23452458-21f2-444a-807a-31443fdf87d3 on 2035-10-25 decile 6 met - on_course false
+SACKING seed 23 run_season 3 club 5daa07a1-215f-47af-a64d-b4310c4b5fcc on 2035-10-31 decile 9 met - on_course true
+SACKING seed 23 run_season 3 club f4954aaa-8992-46b4-9b5d-94167e85fa3e on 2036-01-09 decile 9 met - on_course false
+SACKING seed 23 run_season 3 club e9c9c91c-8a1e-41ae-8197-c06d48ecaf7e on 2036-02-06 decile 4 met - on_course false
+SACKING seed 23 run_season 3 club 61bf4d28-d2e8-4557-abee-1874b23fd59d on 2036-02-06 decile 7 met - on_course false
+SACKING seed 24 run_season 1 club 7276edd9-6375-4d5e-8549-86eddb4b94da on 2033-07-01 decile - met - on_course -
+SACKING seed 24 run_season 2 club 55e15cf5-d652-4d14-84fe-7f829b14184c on 2034-10-02 decile 6 met - on_course false
+SACKING seed 24 run_season 2 club e3ae573d-eea8-458c-ada7-f918a798e6f4 on 2034-10-03 decile 9 met - on_course true
+SACKING seed 24 run_season 2 club c95293a9-f37d-4280-a0be-2bf746c56b2a on 2035-02-13 decile 8 met - on_course false
+SACKING seed 24 run_season 2 club 88c8834b-3c44-4ed2-828c-6cab51aec1b6 on 2035-03-06 decile 6 met - on_course true
+SACKING seed 24 run_season 2 club cfd379e9-6d7d-4cd2-b25a-02df9c203c42 on 2035-04-03 decile 4 met - on_course false
+SACKING seed 24 run_season 3 club 7cfdd414-13c5-4185-a7ae-5d084a751e85 on 2035-12-12 decile 8 met - on_course false
+SACKING seed 24 run_season 3 club 6281997d-117d-42e9-917d-92e2774aa57c on 2036-02-20 decile 5 met - on_course false
+REVIEW_SUMMARY decile - reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 6 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 2 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 3 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 3 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 1 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 4 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 3 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 5 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 2 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 6 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 3 sacked_after_meeting 0 sacked_on_course 1
+REVIEW_SUMMARY decile 7 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 1 sacked_after_meeting 0 sacked_on_course 0
+REVIEW_SUMMARY decile 8 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 5 sacked_after_meeting 0 sacked_on_course 2
+REVIEW_SUMMARY decile 9 reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 4 sacked_after_meeting 0 sacked_on_course 3
+test measure_season_review ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 90.81s
+
