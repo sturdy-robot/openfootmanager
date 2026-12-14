@@ -1,0 +1,1346 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling serde v1.0.229
+   Compiling version_check v0.9.5
+   Compiling autocfg v1.5.1
+   Compiling generic-array v0.14.7
+   Compiling libc v0.2.189
+   Compiling rand_core v0.10.1
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.3
+   Compiling getrandom v0.4.3
+   Compiling zmij v1.0.23
+   Compiling typenum v1.20.1
+   Compiling serde_json v1.0.151
+   Compiling crc32fast v1.5.0
+   Compiling itoa v1.0.18
+   Compiling zerocopy v0.8.56
+   Compiling thiserror v2.0.20
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.20
+   Compiling equivalent v1.0.2
+   Compiling cpufeatures v0.3.0
+   Compiling termcolor v1.4.1
+   Compiling iana-time-zone v0.1.65
+   Compiling hashbrown v0.17.1
+   Compiling chacha20 v0.10.1
+   Compiling indexmap v2.14.0
+   Compiling block-buffer v0.10.4
+   Compiling chrono v0.4.45
+   Compiling crypto-common v0.1.7
+   Compiling zlib-rs v0.6.8
+   Compiling ts-rs-macros v12.0.1
+   Compiling log v0.4.33
+   Compiling simd-adler32 v0.3.10
+   Compiling bumpalo v3.20.3
+   Compiling zopfli v0.8.3
+   Compiling flate2 v1.1.9
+   Compiling ppv-lite86 v0.2.21
+   Compiling ts-rs v12.0.1
+   Compiling digest v0.10.7
+   Compiling rand v0.10.2
+   Compiling cpufeatures v0.2.17
+   Compiling ryu v1.0.23
+   Compiling typed-path v0.12.4
+   Compiling unsafe-libyaml v0.2.11
+   Compiling engine v0.3.0 (/home/user/openfootmanager/src-tauri/crates/engine)
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling zip v9.0.5
+   Compiling domain v0.3.0 (/home/user/openfootmanager/src-tauri/crates/domain)
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling sha2 v0.10.9
+   Compiling rand_chacha v0.10.0
+   Compiling uuid v1.24.1
+   Compiling hex v0.4.3
+   Compiling base64 v0.22.1
+   Compiling ofm_core v0.3.0 (/home/user/openfootmanager/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling season-harness v0.3.0 (/home/user/openfootmanager/src-tauri/crates/season-harness)
+    Finished `release` profile [optimized] target(s) in 2m 56s
+     Running tests/measure_season_review.rs (target/release/deps/measure_season_review-de9362ec91e22904)
+
+running 1 test
+SACKING seed 21 run_season 1 club 190c6618-f685-482b-945f-e00ad30926d9 on 2033-07-01 decile - met - on_pace - on_course true
+REVIEW seed 21 run_season 1 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-apertura season 2033 decile 1 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-apertura season 2033 decile 1 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-apertura season 2033 decile 3 verdict missed points_short 3 change -2
+REVIEW seed 21 run_season 1 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-apertura season 2033 decile 5 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-apertura season 2033 decile 3 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-apertura season 2033 decile 5 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 21 run_season 1 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-apertura season 2033 decile 9 verdict missed points_short 5 change -3
+REVIEW seed 21 run_season 1 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-apertura season 2033 decile 4 verdict missed points_short 8 change -5
+REVIEW seed 21 run_season 1 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-clausura season 2033 decile 1 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 1 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-clausura season 2033 decile 2 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 1 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-clausura season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-clausura season 2033 decile 6 verdict missed points_short 4 change -6
+REVIEW seed 21 run_season 1 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-clausura season 2033 decile 7 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 1 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-clausura season 2033 decile 4 verdict missed points_short 10 change -15
+REVIEW seed 21 run_season 1 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-clausura season 2033 decile 3 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 1 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-clausura season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 5c60c8f5-d49d-4bd1-aa01-3fd67a6560d8 league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 68050b03-9c60-476b-8b5b-e80aa0c37e61 league eng-d1 season 2033 decile 1 verdict missed points_short 12 change -15
+REVIEW seed 21 run_season 1 club 0b6e9272-178e-4285-9855-0bef3d096107 league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 7997ed76-87c7-4ef9-ad41-e2d26cd41c74 league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 9da08d1a-3876-4471-ad55-c130dfd9f0c0 league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 2eaabd92-569f-48b6-850d-b86973445522 league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club cc3d3fc4-321f-41cb-b3e2-06f192f9eae7 league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club e33d4549-a67d-4714-962f-8ddcb81348ce league eng-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 3255c58c-4c5c-4369-bf10-bc98048c4df2 league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 3c6a59d0-08a0-4936-97f2-189470839fe5 league eng-d1 season 2033 decile 9 verdict missed points_short 19 change -15
+REVIEW seed 21 run_season 1 club 3fa1c7ec-d282-4968-a9c4-d61f2b0a0eb3 league eng-d1 season 2033 decile 7 verdict missed points_short 20 change -15
+REVIEW seed 21 run_season 1 club 41053ef9-e9ef-4b7d-89a6-58fe0bab8e87 league eng-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 688396b5-935c-4398-ad4e-f999a197587d league eng-d1 season 2033 decile 4 verdict missed points_short 15 change -15
+REVIEW seed 21 run_season 1 club f2def99e-eaf3-4256-9ed9-c1875b672d10 league eng-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club edb05bb7-ad79-4423-ada2-818788bf7c5e league eng-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 3210a9ac-8ac9-44d1-9c5c-79c427ccd127 league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club fd231bab-8382-41db-9c96-8a87e8d2fdef league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club e20f3cbd-5ff6-493a-8101-47ad1b6ccf12 league eng-d1 season 2033 decile 5 verdict near_miss points_short 5 change 0
+REVIEW seed 21 run_season 1 club f8c63903-7e72-4cba-9eb0-36a4e054aefd league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club b19f0339-a79b-47a8-97fc-d84291f956da league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club c6875fa2-cfbc-4d00-b69b-752e8da8ca1d league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 4470723a-60ef-45c3-82bf-e223203393fa league eng-d1 season 2033 decile 10 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 1 club 71a0634c-064a-4e0f-abdc-99dabe7af51a league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 09b9da65-b130-41dc-a8c0-3b72d54e11e7 league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club be44c937-a6e2-46e5-b34f-1ca0bb66333c league eng-d2 season 2033 decile 8 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 1 club c5fae91c-e556-4858-b249-c45711c1e675 league eng-d2 season 2033 decile 8 verdict near_miss points_short 6 change 0
+REVIEW seed 21 run_season 1 club 066f4d11-029c-4535-937d-0999c37830bc league eng-d2 season 2033 decile 2 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 1 club 16000328-3337-4da2-90bf-fdab90942c8a league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 55ff1cb9-789c-4d03-8f97-e9be64530c6b league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club c7a94107-e2b4-43cf-94f5-c01780bef856 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 1f51d973-9a40-4877-b9bd-16daf105c48c league eng-d2 season 2033 decile 2 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 1 club b519ae38-072b-4bc4-9e93-4fadc1c878f6 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club ce9ded02-e728-4cf2-8154-8b13335a9b1a league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 365f6795-1c20-4cfb-98fc-7cfeb53cf6d6 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 8da4d760-4ed6-408f-a6db-9139ef2cd264 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club c7bcd6ca-b3be-409f-b04b-981c126a45a9 league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 5a938738-bb19-4ce6-8087-975c028c4aa3 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 01dd9381-eb2e-4d57-bb77-24777c83c707 league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club aed025e8-5a8c-48ac-9f82-e914e267a01e league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club fb39121d-29bd-4d8a-be50-b5111469ae47 league pt-d1 season 2033 decile 1 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 1 club cf7c0c4e-a035-4b1a-9080-c05c4fd1a7d0 league pt-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 81de0d93-b9e9-4e06-9443-dda2f55016b7 league pt-d1 season 2033 decile 2 verdict missed points_short 12 change -15
+REVIEW seed 21 run_season 1 club 29fc531c-d499-4d6b-aa6f-311c31e513cc league pt-d1 season 2033 decile 1 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 1 club a2a3f155-1a61-45a9-a8ae-2fe44b6484ee league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 85749d1d-fd9a-4285-9bb4-ca4aa403be0d league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 90198e2e-edd4-4653-a0e2-4f2d8c95bc68 league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 96bad180-c6b0-4bba-93a0-a517a0eebddc league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 5fa0fbe1-d274-43d6-948f-460a7b8a4472 league pt-d1 season 2033 decile 5 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 1 club 8597be09-c1ba-41da-bc58-a405ab1bca25 league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club f568e4f8-4ac8-48f0-9256-f8f839bdf703 league pt-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 3e7cfaf0-912b-42c8-9247-60e11e6b90d1 league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club fa031d83-fe5a-43c2-8943-307dd96c9c46 league pt-d1 season 2033 decile 9 verdict near_miss points_short 1 change 0
+REVIEW seed 21 run_season 1 club 251f614e-9673-4b74-92c5-2cb209f4c423 league pt-d1 season 2033 decile 7 verdict missed points_short 6 change -9
+REVIEW seed 21 run_season 1 club 32fa556d-d81a-4d31-a6ec-b46509ea144d league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 80f9a9f9-8d6c-4e0e-b65c-eeb13715684a league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club c733f29c-bd4b-4952-b90d-de1ca455521a league pt-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 46371d2d-4234-4976-95ca-e36e22d9c907 league pt-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 07c6a14b-9549-4c0a-b48e-a9163984edf8 league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 5f685fc3-153f-4917-9d1c-e2ce5d1d5e82 league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 1 club 190c6618-f685-482b-945f-e00ad30926d9 league eng-d1 season 2033 decile 4 verdict met points_short 0 change 15
+SACKING seed 21 run_season 1 club 3c6a59d0-08a0-4936-97f2-189470839fe5 on 2034-04-17 decile 9 met - on_pace false on_course false
+SACKING seed 21 run_season 1 club 3fa1c7ec-d282-4968-a9c4-d61f2b0a0eb3 on 2034-04-17 decile 7 met - on_pace false on_course false
+REVIEW seed 21 run_season 2 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-apertura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-apertura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-apertura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-apertura season 2034 decile 5 verdict missed points_short 10 change -15
+REVIEW seed 21 run_season 2 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-apertura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-apertura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-apertura season 2034 decile 4 verdict missed points_short 4 change -6
+REVIEW seed 21 run_season 2 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-apertura season 2034 decile 9 verdict near_miss points_short 4 change 0
+REVIEW seed 21 run_season 2 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-apertura season 2034 decile 6 verdict missed points_short 5 change -8
+REVIEW seed 21 run_season 2 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-apertura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-clausura season 2034 decile 1 verdict missed points_short 19 change -15
+REVIEW seed 21 run_season 2 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-clausura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-clausura season 2034 decile 5 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 2 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-clausura season 2034 decile 5 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 2 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-clausura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-clausura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-clausura season 2034 decile 4 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 2 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-clausura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-clausura season 2034 decile 6 verdict missed points_short 4 change -6
+REVIEW seed 21 run_season 2 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-clausura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 5c60c8f5-d49d-4bd1-aa01-3fd67a6560d8 league eng-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 68050b03-9c60-476b-8b5b-e80aa0c37e61 league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 0b6e9272-178e-4285-9855-0bef3d096107 league eng-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 7997ed76-87c7-4ef9-ad41-e2d26cd41c74 league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 9da08d1a-3876-4471-ad55-c130dfd9f0c0 league eng-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 2eaabd92-569f-48b6-850d-b86973445522 league eng-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club cc3d3fc4-321f-41cb-b3e2-06f192f9eae7 league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club e33d4549-a67d-4714-962f-8ddcb81348ce league eng-d1 season 2034 decile 4 verdict missed points_short 25 change -15
+REVIEW seed 21 run_season 2 club 3255c58c-4c5c-4369-bf10-bc98048c4df2 league eng-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 41053ef9-e9ef-4b7d-89a6-58fe0bab8e87 league eng-d1 season 2034 decile 6 verdict missed points_short 11 change -15
+REVIEW seed 21 run_season 2 club 688396b5-935c-4398-ad4e-f999a197587d league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club f2def99e-eaf3-4256-9ed9-c1875b672d10 league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club edb05bb7-ad79-4423-ada2-818788bf7c5e league eng-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 3210a9ac-8ac9-44d1-9c5c-79c427ccd127 league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club fd231bab-8382-41db-9c96-8a87e8d2fdef league eng-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club e20f3cbd-5ff6-493a-8101-47ad1b6ccf12 league eng-d1 season 2034 decile 6 verdict missed points_short 11 change -15
+REVIEW seed 21 run_season 2 club f8c63903-7e72-4cba-9eb0-36a4e054aefd league eng-d1 season 2034 decile 10 verdict missed points_short 24 change -15
+REVIEW seed 21 run_season 2 club b19f0339-a79b-47a8-97fc-d84291f956da league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c6875fa2-cfbc-4d00-b69b-752e8da8ca1d league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 4470723a-60ef-45c3-82bf-e223203393fa league eng-d2 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 71a0634c-064a-4e0f-abdc-99dabe7af51a league eng-d2 season 2034 decile 4 verdict missed points_short 10 change -15
+REVIEW seed 21 run_season 2 club 09b9da65-b130-41dc-a8c0-3b72d54e11e7 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club be44c937-a6e2-46e5-b34f-1ca0bb66333c league eng-d2 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c5fae91c-e556-4858-b249-c45711c1e675 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 066f4d11-029c-4535-937d-0999c37830bc league eng-d2 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 16000328-3337-4da2-90bf-fdab90942c8a league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 55ff1cb9-789c-4d03-8f97-e9be64530c6b league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c7a94107-e2b4-43cf-94f5-c01780bef856 league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 1f51d973-9a40-4877-b9bd-16daf105c48c league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club b519ae38-072b-4bc4-9e93-4fadc1c878f6 league eng-d2 season 2034 decile 7 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 2 club ce9ded02-e728-4cf2-8154-8b13335a9b1a league eng-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 365f6795-1c20-4cfb-98fc-7cfeb53cf6d6 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 8da4d760-4ed6-408f-a6db-9139ef2cd264 league eng-d2 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c7bcd6ca-b3be-409f-b04b-981c126a45a9 league eng-d1 season 2034 decile 10 verdict missed points_short 11 change -15
+REVIEW seed 21 run_season 2 club 5a938738-bb19-4ce6-8087-975c028c4aa3 league eng-d2 season 2034 decile 9 verdict missed points_short 7 change -11
+REVIEW seed 21 run_season 2 club 01dd9381-eb2e-4d57-bb77-24777c83c707 league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club aed025e8-5a8c-48ac-9f82-e914e267a01e league eng-d2 season 2034 decile 10 verdict missed points_short 15 change -15
+REVIEW seed 21 run_season 2 club fb39121d-29bd-4d8a-be50-b5111469ae47 league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club cf7c0c4e-a035-4b1a-9080-c05c4fd1a7d0 league pt-d1 season 2034 decile 3 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 2 club 81de0d93-b9e9-4e06-9443-dda2f55016b7 league pt-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 29fc531c-d499-4d6b-aa6f-311c31e513cc league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club a2a3f155-1a61-45a9-a8ae-2fe44b6484ee league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 85749d1d-fd9a-4285-9bb4-ca4aa403be0d league pt-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 90198e2e-edd4-4653-a0e2-4f2d8c95bc68 league pt-d1 season 2034 decile 2 verdict missed points_short 15 change -15
+REVIEW seed 21 run_season 2 club 96bad180-c6b0-4bba-93a0-a517a0eebddc league pt-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 5fa0fbe1-d274-43d6-948f-460a7b8a4472 league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 8597be09-c1ba-41da-bc58-a405ab1bca25 league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club f568e4f8-4ac8-48f0-9256-f8f839bdf703 league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 3e7cfaf0-912b-42c8-9247-60e11e6b90d1 league pt-d1 season 2034 decile 5 verdict missed points_short 4 change -6
+REVIEW seed 21 run_season 2 club fa031d83-fe5a-43c2-8943-307dd96c9c46 league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 251f614e-9673-4b74-92c5-2cb209f4c423 league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 32fa556d-d81a-4d31-a6ec-b46509ea144d league pt-d1 season 2034 decile 10 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 2 club 80f9a9f9-8d6c-4e0e-b65c-eeb13715684a league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club c733f29c-bd4b-4952-b90d-de1ca455521a league pt-d1 season 2034 decile 8 verdict missed points_short 11 change -15
+REVIEW seed 21 run_season 2 club 46371d2d-4234-4976-95ca-e36e22d9c907 league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 07c6a14b-9549-4c0a-b48e-a9163984edf8 league pt-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 5f685fc3-153f-4917-9d1c-e2ce5d1d5e82 league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 190c6618-f685-482b-945f-e00ad30926d9 league eng-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 3c6a59d0-08a0-4936-97f2-189470839fe5 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 2 club 3fa1c7ec-d282-4968-a9c4-d61f2b0a0eb3 league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+SACKING seed 21 run_season 2 club e20f3cbd-5ff6-493a-8101-47ad1b6ccf12 on 2035-04-17 decile 6 met - on_pace false on_course false
+REVIEW seed 21 run_season 3 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-apertura season 2035 decile 6 verdict missed points_short 5 change -8
+REVIEW seed 21 run_season 3 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-apertura season 2035 decile 3 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 3 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-apertura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-apertura season 2035 decile 5 verdict missed points_short 9 change -14
+REVIEW seed 21 run_season 3 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-apertura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-apertura season 2035 decile 8 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 3 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-apertura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 2c2885c7-9322-4a2c-a7e3-c8edcd8cea8c league ar-d1-clausura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 1dd52627-32e5-4c40-b100-53a00f562294 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club e365f13e-96cb-4e64-b4b8-ca7e52c0f835 league ar-d1-clausura season 2035 decile 6 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 3 club c87a6ac1-f452-4c79-ba89-dbf15f45fef4 league ar-d1-clausura season 2035 decile 3 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 3 club 57a5041c-0043-4903-a9eb-f76a94b1d3f3 league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 0aa703d6-1136-4b06-b094-ff94e3f61af8 league ar-d1-clausura season 2035 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 3 club a4688cb4-019f-4b6d-978f-dde3d732f2c2 league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club a3bd0983-65e6-4607-a031-bf7fa85f7f53 league ar-d1-clausura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 666350b5-f07a-42e6-b8d0-219139f0b879 league ar-d1-clausura season 2035 decile 2 verdict missed points_short 16 change -15
+REVIEW seed 21 run_season 3 club 8c615480-546d-45c1-99b7-a2aa0205a746 league ar-d1-clausura season 2035 decile 3 verdict missed points_short 2 change -3
+REVIEW seed 21 run_season 3 club 5cb36df3-5bab-41ec-918a-8544ece7cd67 league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f58d90fd-9cf8-4856-b6a6-178488765a24 league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 23a8eb0c-c999-4423-b505-a8f4b1b7b791 league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club dc2e6c4f-8904-4f9d-9e3d-c43062ce3d43 league ar-d1-clausura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club af3c816b-8530-479f-bbd9-e52d74f41048 league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 719d0d3f-e190-4a9b-aeb0-1b3d2e461596 league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f7b22f3c-b6bd-4de8-8038-412721a870a1 league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 0a38e83e-02fb-41f7-a2cf-57ab17958274 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 80ba93c6-212a-4188-b12b-62ca1f8067cb league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 2b4f8743-d56a-4b1c-8370-15ac9db9e45a league ar-d1-clausura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 5c60c8f5-d49d-4bd1-aa01-3fd67a6560d8 league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 68050b03-9c60-476b-8b5b-e80aa0c37e61 league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 0b6e9272-178e-4285-9855-0bef3d096107 league eng-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 7997ed76-87c7-4ef9-ad41-e2d26cd41c74 league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 9da08d1a-3876-4471-ad55-c130dfd9f0c0 league eng-d1 season 2035 decile 2 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 3 club 2eaabd92-569f-48b6-850d-b86973445522 league eng-d1 season 2035 decile 1 verdict missed points_short 19 change -15
+REVIEW seed 21 run_season 3 club cc3d3fc4-321f-41cb-b3e2-06f192f9eae7 league eng-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club e33d4549-a67d-4714-962f-8ddcb81348ce league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 3255c58c-4c5c-4369-bf10-bc98048c4df2 league eng-d1 season 2035 decile 4 verdict missed points_short 3 change -5
+REVIEW seed 21 run_season 3 club 41053ef9-e9ef-4b7d-89a6-58fe0bab8e87 league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 688396b5-935c-4398-ad4e-f999a197587d league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f2def99e-eaf3-4256-9ed9-c1875b672d10 league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club edb05bb7-ad79-4423-ada2-818788bf7c5e league eng-d1 season 2035 decile 9 verdict missed points_short 20 change -15
+REVIEW seed 21 run_season 3 club 3210a9ac-8ac9-44d1-9c5c-79c427ccd127 league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club fd231bab-8382-41db-9c96-8a87e8d2fdef league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f8c63903-7e72-4cba-9eb0-36a4e054aefd league eng-d2 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club b19f0339-a79b-47a8-97fc-d84291f956da league eng-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c6875fa2-cfbc-4d00-b69b-752e8da8ca1d league eng-d2 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 4470723a-60ef-45c3-82bf-e223203393fa league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 71a0634c-064a-4e0f-abdc-99dabe7af51a league eng-d2 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 09b9da65-b130-41dc-a8c0-3b72d54e11e7 league eng-d2 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club be44c937-a6e2-46e5-b34f-1ca0bb66333c league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c5fae91c-e556-4858-b249-c45711c1e675 league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 066f4d11-029c-4535-937d-0999c37830bc league eng-d1 season 2035 decile 8 verdict missed points_short 23 change -15
+REVIEW seed 21 run_season 3 club 16000328-3337-4da2-90bf-fdab90942c8a league eng-d1 season 2035 decile 6 verdict missed points_short 26 change -15
+REVIEW seed 21 run_season 3 club 55ff1cb9-789c-4d03-8f97-e9be64530c6b league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c7a94107-e2b4-43cf-94f5-c01780bef856 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 1f51d973-9a40-4877-b9bd-16daf105c48c league eng-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club b519ae38-072b-4bc4-9e93-4fadc1c878f6 league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club ce9ded02-e728-4cf2-8154-8b13335a9b1a league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 365f6795-1c20-4cfb-98fc-7cfeb53cf6d6 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 8da4d760-4ed6-408f-a6db-9139ef2cd264 league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c7bcd6ca-b3be-409f-b04b-981c126a45a9 league eng-d2 season 2035 decile 10 verdict missed points_short 5 change -8
+REVIEW seed 21 run_season 3 club 5a938738-bb19-4ce6-8087-975c028c4aa3 league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 01dd9381-eb2e-4d57-bb77-24777c83c707 league eng-d2 season 2035 decile 10 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 3 club aed025e8-5a8c-48ac-9f82-e914e267a01e league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club fb39121d-29bd-4d8a-be50-b5111469ae47 league pt-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club cf7c0c4e-a035-4b1a-9080-c05c4fd1a7d0 league pt-d1 season 2035 decile 1 verdict missed points_short 1 change -2
+REVIEW seed 21 run_season 3 club 81de0d93-b9e9-4e06-9443-dda2f55016b7 league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 29fc531c-d499-4d6b-aa6f-311c31e513cc league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club a2a3f155-1a61-45a9-a8ae-2fe44b6484ee league pt-d1 season 2035 decile 3 verdict missed points_short 8 change -12
+REVIEW seed 21 run_season 3 club 85749d1d-fd9a-4285-9bb4-ca4aa403be0d league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 90198e2e-edd4-4653-a0e2-4f2d8c95bc68 league pt-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 96bad180-c6b0-4bba-93a0-a517a0eebddc league pt-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 5fa0fbe1-d274-43d6-948f-460a7b8a4472 league pt-d1 season 2035 decile 8 verdict missed points_short 6 change -9
+REVIEW seed 21 run_season 3 club 8597be09-c1ba-41da-bc58-a405ab1bca25 league pt-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club f568e4f8-4ac8-48f0-9256-f8f839bdf703 league pt-d1 season 2035 decile 5 verdict missed points_short 10 change -15
+REVIEW seed 21 run_season 3 club 3e7cfaf0-912b-42c8-9247-60e11e6b90d1 league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club fa031d83-fe5a-43c2-8943-307dd96c9c46 league pt-d1 season 2035 decile 7 verdict missed points_short 4 change -6
+REVIEW seed 21 run_season 3 club 251f614e-9673-4b74-92c5-2cb209f4c423 league pt-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 32fa556d-d81a-4d31-a6ec-b46509ea144d league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 80f9a9f9-8d6c-4e0e-b65c-eeb13715684a league pt-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club c733f29c-bd4b-4952-b90d-de1ca455521a league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 46371d2d-4234-4976-95ca-e36e22d9c907 league pt-d1 season 2035 decile 9 verdict missed points_short 9 change -14
+REVIEW seed 21 run_season 3 club 07c6a14b-9549-4c0a-b48e-a9163984edf8 league pt-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 5f685fc3-153f-4917-9d1c-e2ce5d1d5e82 league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 21 run_season 3 club 190c6618-f685-482b-945f-e00ad30926d9 league eng-d1 season 2035 decile 2 verdict missed points_short 7 change -11
+REVIEW seed 21 run_season 3 club 3c6a59d0-08a0-4936-97f2-189470839fe5 league eng-d2 season 2035 decile 2 verdict missed points_short 10 change -15
+REVIEW seed 21 run_season 3 club 3fa1c7ec-d282-4968-a9c4-d61f2b0a0eb3 league eng-d2 season 2035 decile 1 verdict missed points_short 9 change -14
+REVIEW seed 21 run_season 3 club e20f3cbd-5ff6-493a-8101-47ad1b6ccf12 league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+SACKING seed 21 run_season 3 club 5fa0fbe1-d274-43d6-948f-460a7b8a4472 on 2036-04-16 decile 8 met - on_pace false on_course false
+SACKING seed 22 run_season 1 club b757b7d2-0f23-49fd-a783-6e351c9262f2 on 2033-07-01 decile - met - on_pace - on_course true
+REVIEW seed 22 run_season 1 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-apertura season 2033 decile 1 verdict missed points_short 2 change -1
+REVIEW seed 22 run_season 1 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-apertura season 2033 decile 3 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-apertura season 2033 decile 5 verdict missed points_short 3 change -2
+REVIEW seed 22 run_season 1 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-apertura season 2033 decile 1 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-apertura season 2033 decile 5 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-apertura season 2033 decile 10 verdict missed points_short 1 change -1
+REVIEW seed 22 run_season 1 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-apertura season 2033 decile 3 verdict missed points_short 1 change -1
+REVIEW seed 22 run_season 1 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 22 run_season 1 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-apertura season 2033 decile 9 verdict missed points_short 6 change -4
+REVIEW seed 22 run_season 1 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-clausura season 2033 decile 3 verdict missed points_short 11 change -15
+REVIEW seed 22 run_season 1 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-clausura season 2033 decile 7 verdict missed points_short 3 change -5
+REVIEW seed 22 run_season 1 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-clausura season 2033 decile 8 verdict missed points_short 9 change -14
+REVIEW seed 22 run_season 1 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-clausura season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-clausura season 2033 decile 3 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 1 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 367cc16c-66b8-4ae5-8a5d-2b899c3adcca league eng-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 3c4ed7ad-d570-4448-b1c6-4e8a5ce6cb1d league eng-d1 season 2033 decile 5 verdict missed points_short 8 change -12
+REVIEW seed 22 run_season 1 club ea9cc60c-8e46-45fa-b006-f79838cb6b28 league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club f136b547-8f16-46dd-9742-25f74135a368 league eng-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club f5a12b47-a397-46c6-89f8-649990db23fc league eng-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club bccaca1e-80ce-4fa7-b89b-177f25098861 league eng-d1 season 2033 decile 6 verdict missed points_short 12 change -15
+REVIEW seed 22 run_season 1 club c2390e10-35dd-41f5-94cb-d0085f889e2f league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club c13d4038-d49b-42a7-9441-ed5764d684bf league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 753d1a57-a5a4-4ae4-88b7-e9537d59fefd league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 4c72411b-ee9e-4994-8845-ae799205afcc league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club c43e7ba9-07d1-414e-918e-682c10d7f201 league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club a8e1e710-94c4-4892-86ed-fc69f131660a league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 69009d03-0a28-4680-858e-a63eedc30bfe league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 42c84d0b-d42f-474d-a0f6-12ffe9b0a77a league eng-d1 season 2033 decile 4 verdict missed points_short 12 change -15
+REVIEW seed 22 run_season 1 club d23855ee-93d6-485d-86df-29c5c2ca73a6 league eng-d1 season 2033 decile 1 verdict missed points_short 22 change -15
+REVIEW seed 22 run_season 1 club 75fc9993-4da6-44c3-a357-65bee54bbb5b league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 1d1b9436-5964-4351-b1ac-944caea21aa5 league eng-d1 season 2033 decile 8 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 1 club 9eeb63cd-0291-4b25-9a58-16c5171433ef league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 548ca29c-4c5f-4c3a-985b-3fe0a0ddaec7 league eng-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 338ea461-77a9-4ed0-ba71-bba31384fd85 league eng-d1 season 2033 decile 10 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 1 club 8bcb7ca4-7edd-48e0-bc64-787592aadb77 league eng-d2 season 2033 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 22 run_season 1 club 94a609cc-4772-4d32-b163-0c32c55a7b5c league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 26cf4be7-fbcd-407b-81fb-c83fd84ce40f league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club d25d10bf-ec45-4d97-91d5-046bac2507f1 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 8a1816af-22fe-4c47-8fd4-afc92d819484 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club dd2c8230-772e-49c4-9595-bd74e60768a0 league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club f041e25c-0d39-4fa9-a432-8cbd6b2179c1 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 9b32b2ea-52c1-467d-a890-9334d495864d league eng-d2 season 2033 decile 4 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 1 club d8618da5-1e2a-42c6-9905-40f647229aac league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club d4f8bde2-2c86-47e7-bff3-d42731b4c868 league eng-d2 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club c5b93023-bec3-40b2-839a-71785606bf78 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 9e9b113e-09c2-4ebc-ab07-eb0fc1bc577d league eng-d2 season 2033 decile 2 verdict missed points_short 1 change -2
+REVIEW seed 22 run_season 1 club a0125f4f-1812-4f18-865d-7f28f4db5516 league eng-d2 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club b24f1972-5c25-4454-b3f1-91232059bb26 league eng-d2 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club c337819c-36d9-489a-be6d-328a322e9219 league eng-d2 season 2033 decile 7 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 1 club 622b3db6-b7ab-4984-a916-ef9fa1c2fa41 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 1fbce6b5-b2e2-4ba3-9cc4-0a6a495a2e9a league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club d96175cf-dd74-4164-b033-cf677a30a8a0 league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 8d716656-d281-4d43-856f-48c60fcb6448 league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 60d11a92-f0f8-4e68-84e7-cd2c9de3075f league pt-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 83d909e3-0749-4d79-99f8-bf50cb79fda7 league pt-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 0a379fc0-66fa-4584-90cb-c985bcbf7828 league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 923035f2-7f00-4e62-b9a0-361c2b926fe4 league pt-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 8fd7240c-0df7-4932-b782-2b263c9604dd league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 0aee8381-af66-4988-84a3-ed4947fb5d7c league pt-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 3a6275e2-dfbf-4005-af5a-897e4fd4f1e2 league pt-d1 season 2033 decile 5 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 1 club 16c4a645-4172-4bd3-b96d-f7a547c975a2 league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 12781cf3-5646-4492-8272-eaf7abe84e5d league pt-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club ff4a48dd-de5d-44a2-add0-17c3a8b04946 league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 253f661c-0e2f-4d23-b88f-9611735108a5 league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club aca6505d-07d6-4d33-9d64-1ffb899d8b48 league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club fff8d9bc-7547-45e2-aca8-6875e0113e6a league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 6ad12d39-d70b-4721-a97d-1ce04ace494c league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 13833a62-2fd2-43a4-9faf-de9a1ec30993 league pt-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 4f499c4d-f005-4eed-a439-905c98e2b22b league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 39ade40c-db1c-4460-be69-287e92898cd8 league pt-d1 season 2033 decile 8 verdict missed points_short 12 change -15
+REVIEW seed 22 run_season 1 club 300bd428-ae67-4b94-8aa0-b55110842853 league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club aff9344e-678e-4e6e-b808-1a60bd386c23 league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club 17f09dd0-1864-4485-b2e1-f411c04203bd league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 1 club b757b7d2-0f23-49fd-a783-6e351c9262f2 league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+SACKING seed 22 run_season 1 club d23855ee-93d6-485d-86df-29c5c2ca73a6 on 2034-04-17 decile 1 met - on_pace false on_course false
+REVIEW seed 22 run_season 2 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-apertura season 2034 decile 1 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 2 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-apertura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-apertura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-apertura season 2034 decile 7 verdict missed points_short 21 change -15
+REVIEW seed 22 run_season 2 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-apertura season 2034 decile 5 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 2 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-apertura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-apertura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-apertura season 2034 decile 6 verdict missed points_short 1 change -2
+REVIEW seed 22 run_season 2 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+SACKING seed 22 run_season 2 club 42c84d0b-d42f-474d-a0f6-12ffe9b0a77a on 2035-02-06 decile 2 met - on_pace true on_course false
+REVIEW seed 22 run_season 2 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-clausura season 2034 decile 1 verdict missed points_short 8 change -12
+REVIEW seed 22 run_season 2 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-clausura season 2034 decile 3 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 2 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-clausura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-clausura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-clausura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-clausura season 2034 decile 7 verdict missed points_short 5 change -8
+REVIEW seed 22 run_season 2 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-clausura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-clausura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-clausura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+SACKING seed 22 run_season 2 club 39ade40c-db1c-4460-be69-287e92898cd8 on 2035-04-10 decile 5 met - on_pace true on_course false
+REVIEW seed 22 run_season 2 club 367cc16c-66b8-4ae5-8a5d-2b899c3adcca league eng-d1 season 2034 decile 5 verdict missed points_short 18 change -15
+REVIEW seed 22 run_season 2 club 3c4ed7ad-d570-4448-b1c6-4e8a5ce6cb1d league eng-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club ea9cc60c-8e46-45fa-b006-f79838cb6b28 league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club f136b547-8f16-46dd-9742-25f74135a368 league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club f5a12b47-a397-46c6-89f8-649990db23fc league eng-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club bccaca1e-80ce-4fa7-b89b-177f25098861 league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club c2390e10-35dd-41f5-94cb-d0085f889e2f league eng-d1 season 2034 decile 2 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 2 club c13d4038-d49b-42a7-9441-ed5764d684bf league eng-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 753d1a57-a5a4-4ae4-88b7-e9537d59fefd league eng-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 4c72411b-ee9e-4994-8845-ae799205afcc league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club c43e7ba9-07d1-414e-918e-682c10d7f201 league eng-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club a8e1e710-94c4-4892-86ed-fc69f131660a league eng-d1 season 2034 decile 8 verdict missed points_short 16 change -15
+REVIEW seed 22 run_season 2 club 69009d03-0a28-4680-858e-a63eedc30bfe league eng-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 75fc9993-4da6-44c3-a357-65bee54bbb5b league eng-d1 season 2034 decile 9 verdict missed points_short 8 change -12
+REVIEW seed 22 run_season 2 club 1d1b9436-5964-4351-b1ac-944caea21aa5 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 9eeb63cd-0291-4b25-9a58-16c5171433ef league eng-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 548ca29c-4c5f-4c3a-985b-3fe0a0ddaec7 league eng-d1 season 2034 decile 9 verdict missed points_short 15 change -15
+REVIEW seed 22 run_season 2 club 338ea461-77a9-4ed0-ba71-bba31384fd85 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 8bcb7ca4-7edd-48e0-bc64-787592aadb77 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 94a609cc-4772-4d32-b163-0c32c55a7b5c league eng-d2 season 2034 decile 4 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 2 club 26cf4be7-fbcd-407b-81fb-c83fd84ce40f league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d25d10bf-ec45-4d97-91d5-046bac2507f1 league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 8a1816af-22fe-4c47-8fd4-afc92d819484 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club dd2c8230-772e-49c4-9595-bd74e60768a0 league eng-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club f041e25c-0d39-4fa9-a432-8cbd6b2179c1 league eng-d2 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 9b32b2ea-52c1-467d-a890-9334d495864d league eng-d2 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d8618da5-1e2a-42c6-9905-40f647229aac league eng-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d4f8bde2-2c86-47e7-bff3-d42731b4c868 league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club c5b93023-bec3-40b2-839a-71785606bf78 league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 9e9b113e-09c2-4ebc-ab07-eb0fc1bc577d league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club a0125f4f-1812-4f18-865d-7f28f4db5516 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club b24f1972-5c25-4454-b3f1-91232059bb26 league eng-d2 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club c337819c-36d9-489a-be6d-328a322e9219 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 622b3db6-b7ab-4984-a916-ef9fa1c2fa41 league eng-d2 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 1fbce6b5-b2e2-4ba3-9cc4-0a6a495a2e9a league eng-d2 season 2034 decile 8 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 2 club d96175cf-dd74-4164-b033-cf677a30a8a0 league eng-d1 season 2034 decile 10 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 2 club 8d716656-d281-4d43-856f-48c60fcb6448 league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 60d11a92-f0f8-4e68-84e7-cd2c9de3075f league pt-d1 season 2034 decile 4 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 2 club 83d909e3-0749-4d79-99f8-bf50cb79fda7 league pt-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 0a379fc0-66fa-4584-90cb-c985bcbf7828 league pt-d1 season 2034 decile 1 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 2 club 923035f2-7f00-4e62-b9a0-361c2b926fe4 league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 8fd7240c-0df7-4932-b782-2b263c9604dd league pt-d1 season 2034 decile 7 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 2 club 0aee8381-af66-4988-84a3-ed4947fb5d7c league pt-d1 season 2034 decile 3 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 2 club 3a6275e2-dfbf-4005-af5a-897e4fd4f1e2 league pt-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 16c4a645-4172-4bd3-b96d-f7a547c975a2 league pt-d1 season 2034 decile 2 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 2 club 12781cf3-5646-4492-8272-eaf7abe84e5d league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club ff4a48dd-de5d-44a2-add0-17c3a8b04946 league pt-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 253f661c-0e2f-4d23-b88f-9611735108a5 league pt-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club aca6505d-07d6-4d33-9d64-1ffb899d8b48 league pt-d1 season 2034 decile 8 verdict near_miss points_short 1 change 0
+REVIEW seed 22 run_season 2 club fff8d9bc-7547-45e2-aca8-6875e0113e6a league pt-d1 season 2034 decile 9 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 2 club 6ad12d39-d70b-4721-a97d-1ce04ace494c league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 13833a62-2fd2-43a4-9faf-de9a1ec30993 league pt-d1 season 2034 decile 6 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 2 club 4f499c4d-f005-4eed-a439-905c98e2b22b league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 300bd428-ae67-4b94-8aa0-b55110842853 league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club aff9344e-678e-4e6e-b808-1a60bd386c23 league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 17f09dd0-1864-4485-b2e1-f411c04203bd league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club b757b7d2-0f23-49fd-a783-6e351c9262f2 league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club d23855ee-93d6-485d-86df-29c5c2ca73a6 league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 2 club 42c84d0b-d42f-474d-a0f6-12ffe9b0a77a league eng-d1 season 2034 decile 2 verdict met points_short 0 change 2
+REVIEW seed 22 run_season 2 club 39ade40c-db1c-4460-be69-287e92898cd8 league pt-d1 season 2034 decile 5 verdict met points_short 0 change 0
+SACKING seed 22 run_season 2 club 16c4a645-4172-4bd3-b96d-f7a547c975a2 on 2035-04-17 decile 2 met - on_pace false on_course false
+SACKING seed 22 run_season 3 club 1fbce6b5-b2e2-4ba3-9cc4-0a6a495a2e9a on 2035-09-26 decile 8 met - on_pace true on_course false
+SACKING seed 22 run_season 3 club aca6505d-07d6-4d33-9d64-1ffb899d8b48 on 2036-01-02 decile 9 met - on_pace false on_course false
+REVIEW seed 22 run_season 3 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-apertura season 2035 decile 3 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 3 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-apertura season 2035 decile 2 verdict missed points_short 5 change -8
+REVIEW seed 22 run_season 3 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-apertura season 2035 decile 6 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 3 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-apertura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-apertura season 2035 decile 4 verdict missed points_short 1 change -2
+REVIEW seed 22 run_season 3 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-apertura season 2035 decile 4 verdict missed points_short 5 change -8
+REVIEW seed 22 run_season 3 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+SACKING seed 22 run_season 3 club 367cc16c-66b8-4ae5-8a5d-2b899c3adcca on 2036-01-30 decile 1 met - on_pace false on_course false
+SACKING seed 22 run_season 3 club 4c72411b-ee9e-4994-8845-ae799205afcc on 2036-02-20 decile 2 met - on_pace false on_course false
+REVIEW seed 22 run_season 3 club 270cdf52-eb11-403e-9f4c-cc012b99dc1b league ar-d1-clausura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club bd8ace52-76a1-47fb-aed3-b736842ae55e league ar-d1-clausura season 2035 decile 1 verdict missed points_short 5 change -8
+REVIEW seed 22 run_season 3 club cdd470e7-500c-47e3-841b-6ff9cb0e1d71 league ar-d1-clausura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 629e1b77-662d-4c53-87ec-ac74e823cff3 league ar-d1-clausura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d721c79b-5ba9-4fdc-9f01-3d011f9d8756 league ar-d1-clausura season 2035 decile 5 verdict missed points_short 12 change -15
+REVIEW seed 22 run_season 3 club 97398b3b-f3c0-47ff-9724-f12c520df119 league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 9d0995d6-59e5-403c-bb0a-eec8e08e9932 league ar-d1-clausura season 2035 decile 2 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 3 club 552b95fc-e012-499d-beb3-d6d8023167a8 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 7c811ea2-3446-4ff3-b8fa-483a1f23ea7a league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club fed84f2f-9fa9-4175-aae0-31fe14149419 league ar-d1-clausura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club be1bd70e-cded-4773-bf10-caa04302c7b3 league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 97f028df-2a88-4687-bd55-37a0c10af6cc league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 77fce367-7eec-47a4-a6db-93f1a06c614f league ar-d1-clausura season 2035 decile 8 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 3 club 2034df5c-9a8f-45d7-9e8e-0e7c0ec82ecd league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 08d2ecd3-983d-43e0-8ffa-e4813e7722c9 league ar-d1-clausura season 2035 decile 8 verdict missed points_short 5 change -8
+REVIEW seed 22 run_season 3 club 20d32e52-4d3d-45ae-945b-1139ff9630dd league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 03d6bb6d-ab10-4143-8538-e1c83389374c league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club a78e3e7a-59bf-4982-b567-fd641dc9ed93 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 4a58219f-bebd-4234-9d6c-56ab41b46d90 league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 09e0c120-c0ab-4294-84a0-9cf720744791 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 3c4ed7ad-d570-4448-b1c6-4e8a5ce6cb1d league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club ea9cc60c-8e46-45fa-b006-f79838cb6b28 league eng-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club f136b547-8f16-46dd-9742-25f74135a368 league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club f5a12b47-a397-46c6-89f8-649990db23fc league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club bccaca1e-80ce-4fa7-b89b-177f25098861 league eng-d2 season 2035 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 22 run_season 3 club c2390e10-35dd-41f5-94cb-d0085f889e2f league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club c13d4038-d49b-42a7-9441-ed5764d684bf league eng-d1 season 2035 decile 4 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 3 club 753d1a57-a5a4-4ae4-88b7-e9537d59fefd league eng-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club c43e7ba9-07d1-414e-918e-682c10d7f201 league eng-d1 season 2035 decile 6 verdict missed points_short 8 change -12
+REVIEW seed 22 run_season 3 club a8e1e710-94c4-4892-86ed-fc69f131660a league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 69009d03-0a28-4680-858e-a63eedc30bfe league eng-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 75fc9993-4da6-44c3-a357-65bee54bbb5b league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 1d1b9436-5964-4351-b1ac-944caea21aa5 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 9eeb63cd-0291-4b25-9a58-16c5171433ef league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 548ca29c-4c5f-4c3a-985b-3fe0a0ddaec7 league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 338ea461-77a9-4ed0-ba71-bba31384fd85 league eng-d2 season 2035 decile 9 verdict missed points_short 8 change -12
+REVIEW seed 22 run_season 3 club 8bcb7ca4-7edd-48e0-bc64-787592aadb77 league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 94a609cc-4772-4d32-b163-0c32c55a7b5c league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 26cf4be7-fbcd-407b-81fb-c83fd84ce40f league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d25d10bf-ec45-4d97-91d5-046bac2507f1 league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 8a1816af-22fe-4c47-8fd4-afc92d819484 league eng-d2 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club dd2c8230-772e-49c4-9595-bd74e60768a0 league eng-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club f041e25c-0d39-4fa9-a432-8cbd6b2179c1 league eng-d2 season 2035 decile 2 verdict missed points_short 2 change -3
+REVIEW seed 22 run_season 3 club 9b32b2ea-52c1-467d-a890-9334d495864d league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d8618da5-1e2a-42c6-9905-40f647229aac league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d4f8bde2-2c86-47e7-bff3-d42731b4c868 league eng-d2 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club c5b93023-bec3-40b2-839a-71785606bf78 league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 9e9b113e-09c2-4ebc-ab07-eb0fc1bc577d league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club a0125f4f-1812-4f18-865d-7f28f4db5516 league eng-d2 season 2035 decile 6 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 3 club b24f1972-5c25-4454-b3f1-91232059bb26 league eng-d1 season 2035 decile 10 verdict missed points_short 12 change -15
+REVIEW seed 22 run_season 3 club c337819c-36d9-489a-be6d-328a322e9219 league eng-d1 season 2035 decile 10 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 3 club 622b3db6-b7ab-4984-a916-ef9fa1c2fa41 league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d96175cf-dd74-4164-b033-cf677a30a8a0 league eng-d2 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 8d716656-d281-4d43-856f-48c60fcb6448 league eng-d2 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 60d11a92-f0f8-4e68-84e7-cd2c9de3075f league pt-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 83d909e3-0749-4d79-99f8-bf50cb79fda7 league pt-d1 season 2035 decile 1 verdict missed points_short 1 change -2
+REVIEW seed 22 run_season 3 club 0a379fc0-66fa-4584-90cb-c985bcbf7828 league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 923035f2-7f00-4e62-b9a0-361c2b926fe4 league pt-d1 season 2035 decile 2 verdict near_miss points_short 3 change 0
+REVIEW seed 22 run_season 3 club 8fd7240c-0df7-4932-b782-2b263c9604dd league pt-d1 season 2035 decile 3 verdict missed points_short 4 change -6
+REVIEW seed 22 run_season 3 club 0aee8381-af66-4988-84a3-ed4947fb5d7c league pt-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 3a6275e2-dfbf-4005-af5a-897e4fd4f1e2 league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 12781cf3-5646-4492-8272-eaf7abe84e5d league pt-d1 season 2035 decile 6 verdict missed points_short 7 change -11
+REVIEW seed 22 run_season 3 club ff4a48dd-de5d-44a2-add0-17c3a8b04946 league pt-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 253f661c-0e2f-4d23-b88f-9611735108a5 league pt-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club fff8d9bc-7547-45e2-aca8-6875e0113e6a league pt-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 6ad12d39-d70b-4721-a97d-1ce04ace494c league pt-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 13833a62-2fd2-43a4-9faf-de9a1ec30993 league pt-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 4f499c4d-f005-4eed-a439-905c98e2b22b league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 300bd428-ae67-4b94-8aa0-b55110842853 league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club aff9344e-678e-4e6e-b808-1a60bd386c23 league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 17f09dd0-1864-4485-b2e1-f411c04203bd league pt-d1 season 2035 decile 10 verdict near_miss points_short 3 change 0
+REVIEW seed 22 run_season 3 club b757b7d2-0f23-49fd-a783-6e351c9262f2 league eng-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club d23855ee-93d6-485d-86df-29c5c2ca73a6 league eng-d1 season 2035 decile 1 verdict missed points_short 6 change -9
+REVIEW seed 22 run_season 3 club 42c84d0b-d42f-474d-a0f6-12ffe9b0a77a league eng-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 39ade40c-db1c-4460-be69-287e92898cd8 league pt-d1 season 2035 decile 6 verdict near_miss points_short 4 change 0
+REVIEW seed 22 run_season 3 club 16c4a645-4172-4bd3-b96d-f7a547c975a2 league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 22 run_season 3 club 1fbce6b5-b2e2-4ba3-9cc4-0a6a495a2e9a league eng-d2 season 2035 decile 8 verdict met points_short 0 change 9
+REVIEW seed 22 run_season 3 club aca6505d-07d6-4d33-9d64-1ffb899d8b48 league pt-d1 season 2035 decile 9 verdict met points_short 0 change 4
+REVIEW seed 22 run_season 3 club 367cc16c-66b8-4ae5-8a5d-2b899c3adcca league eng-d2 season 2035 decile 1 verdict missed points_short 1 change 0
+REVIEW seed 22 run_season 3 club 4c72411b-ee9e-4994-8845-ae799205afcc league eng-d1 season 2035 decile 2 verdict met points_short 0 change 1
+SACKING seed 23 run_season 1 club 02c0fff1-e674-4b05-a1bc-42396abb80fc on 2033-07-01 decile - met - on_pace - on_course true
+REVIEW seed 23 run_season 1 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-apertura season 2033 decile 1 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-apertura season 2033 decile 4 verdict missed points_short 8 change -5
+REVIEW seed 23 run_season 1 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-apertura season 2033 decile 3 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-apertura season 2033 decile 1 verdict missed points_short 4 change -3
+REVIEW seed 23 run_season 1 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-apertura season 2033 decile 3 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-apertura season 2033 decile 7 verdict missed points_short 2 change -1
+REVIEW seed 23 run_season 1 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-apertura season 2033 decile 5 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-apertura season 2033 decile 5 verdict missed points_short 1 change -1
+REVIEW seed 23 run_season 1 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 23 run_season 1 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-clausura season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-clausura season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-clausura season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-clausura season 2033 decile 5 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 1 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-clausura season 2033 decile 6 verdict missed points_short 8 change -12
+REVIEW seed 23 run_season 1 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-clausura season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-clausura season 2033 decile 5 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 1 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-clausura season 2033 decile 4 verdict missed points_short 10 change -15
+REVIEW seed 23 run_season 1 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 372ed4ed-3e30-4e2c-ba7f-48978743e6d1 league eng-d1 season 2033 decile 2 verdict missed points_short 6 change -9
+REVIEW seed 23 run_season 1 club 424ef133-65eb-46ae-a9a9-ad02129069d7 league eng-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club e9c9c91c-8a1e-41ae-8197-c06d48ecaf7e league eng-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 3ab9b031-aa14-41e7-b81e-c4c57d8deb05 league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 4ade3c52-9a21-46b9-81f4-9627c19be871 league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 6b4368da-561c-474b-8d8c-d81e053bfd61 league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 331a8ad4-4997-4563-bebe-529193e2c2a4 league eng-d1 season 2033 decile 6 verdict near_miss points_short 1 change 0
+REVIEW seed 23 run_season 1 club eda06068-e8ce-44e9-9c22-ffe9b2777a0b league eng-d1 season 2033 decile 5 verdict missed points_short 22 change -15
+REVIEW seed 23 run_season 1 club 540dab7f-3be5-4c4f-80d6-43c3b6e19585 league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club dd450d4f-f612-4dc0-b444-445fcb116cb9 league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 65390bec-cdcf-4dae-920b-1b7ec916850a league eng-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club ae83b458-342c-473d-9acc-2d4b0a4f86ab league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 08adf168-80c3-40ab-afae-f1b9320dfd57 league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club e57efe64-88a8-4e75-bdf9-0490adf56d44 league eng-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 76c47fe2-0095-4533-ac83-c9be9fc30660 league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 7090c4ff-8d71-4dd0-bc78-9c639bfe634c league eng-d1 season 2033 decile 9 verdict missed points_short 13 change -15
+REVIEW seed 23 run_season 1 club 07fd6130-6b69-4062-8c30-c25073f0d2a6 league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club d6932559-b21e-4324-ab26-5683a5ca9583 league eng-d2 season 2033 decile 2 verdict missed points_short 5 change -8
+REVIEW seed 23 run_season 1 club bcb07cc0-d97e-4abf-b9a4-536362b17be4 league eng-d1 season 2033 decile 10 verdict missed points_short 8 change -12
+REVIEW seed 23 run_season 1 club dcb62e0b-8b8a-46be-bf09-29ff5094175a league eng-d1 season 2033 decile 7 verdict missed points_short 6 change -9
+REVIEW seed 23 run_season 1 club d777265c-c9f5-46d8-9b29-d29f72ecf64f league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 71944350-338b-4b53-92ba-75c47d274bd0 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club c562f0a3-9181-4a12-89c1-0ae18c43a6be league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 5b13f66d-e81e-442d-b51a-4eb322f4c7a8 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club e5fff6f3-5842-4fb4-9457-9b630507a6f2 league eng-d2 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 2fe4e8f5-dee6-48b8-87a8-dc22caebc085 league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 2543a397-b55c-4cb4-ab91-53dfa60cc508 league eng-d2 season 2033 decile 6 verdict missed points_short 8 change -12
+REVIEW seed 23 run_season 1 club 3f9d5d2a-a58e-44fd-b08a-0daba046d305 league eng-d2 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club da8a773a-9dac-46e9-a007-e8a80ebe6d2c league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club eae9b477-f088-4473-9434-89d703ee90c7 league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club f4954aaa-8992-46b4-9b5d-94167e85fa3e league eng-d2 season 2033 decile 8 verdict missed points_short 13 change -15
+REVIEW seed 23 run_season 1 club f27efc05-300a-4f31-b9c1-60cbd326acd2 league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 612479b9-aebd-4a51-b781-16b00fe8ea89 league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 262ac020-f42f-4be7-a7cb-7797676a8321 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club ebf10b5f-16c6-45b0-a8b0-4fa6a58fb8c6 league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club d81271cd-d306-4063-be9a-95ffb2317f14 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club f03beb86-9155-4875-868d-a4134c44807a league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 5c459da0-3a64-4bd2-9401-773003107dc0 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club b202f883-d5f0-4ea2-a539-72fdcd1ef74b league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club ddd82bfa-a846-4e6f-9553-20db92483047 league pt-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 61677ba2-f6ac-442b-9d3b-572d9444627c league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club c85191a9-4b56-4c18-a608-fb4cec40c939 league pt-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club c4c1a108-6f71-4353-b92f-77b495d9d05b league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club cd8167a1-e2e3-43b5-b66b-5d622ebd1cce league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 27a906b1-590a-42dc-9cd8-1b3215201514 league pt-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 23452458-21f2-444a-807a-31443fdf87d3 league pt-d1 season 2033 decile 5 verdict near_miss points_short 1 change 0
+REVIEW seed 23 run_season 1 club b7407696-5f50-4876-bb98-01b5777b7f1a league pt-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 57371776-e31d-4b4c-930a-abedc27e3df1 league pt-d1 season 2033 decile 1 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 1 club 1501aa88-02d2-4842-a595-4e8372fcef19 league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club f4d7f16b-98bd-4227-b7fc-edb4d4f3fc32 league pt-d1 season 2033 decile 8 verdict near_miss points_short 1 change 0
+REVIEW seed 23 run_season 1 club f715fdcc-b8e2-48dd-8218-724a88974258 league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club cb8e82cb-3649-46bd-81d1-435c6829782e league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 715f8280-8fb1-4726-9777-fa65af9ce5ba league pt-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 395f0e6e-b7ae-4e9c-95b2-5a14e27a6169 league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 61bf4d28-d2e8-4557-abee-1874b23fd59d league pt-d1 season 2033 decile 4 verdict missed points_short 3 change -5
+REVIEW seed 23 run_season 1 club 9a092694-17d5-4e7e-85c2-eda37b04a7fd league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club e11e0c91-4abc-4da5-b637-1c4c35b5cb54 league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 5daa07a1-215f-47af-a64d-b4310c4b5fcc league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 45be44c3-2ff6-4184-a570-c8d60444a3c4 league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 1 club 02c0fff1-e674-4b05-a1bc-42396abb80fc league eng-d1 season 2033 decile 4 verdict met points_short 0 change 15
+SACKING seed 23 run_season 1 club eda06068-e8ce-44e9-9c22-ffe9b2777a0b on 2034-04-17 decile 5 met - on_pace false on_course false
+SACKING seed 23 run_season 2 club f4954aaa-8992-46b4-9b5d-94167e85fa3e on 2034-10-29 decile 9 met - on_pace true on_course false
+REVIEW seed 23 run_season 2 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-apertura season 2034 decile 1 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-apertura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-apertura season 2034 decile 2 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-apertura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-apertura season 2034 decile 6 verdict missed points_short 7 change -11
+REVIEW seed 23 run_season 2 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-apertura season 2034 decile 8 verdict near_miss points_short 8 change 0
+REVIEW seed 23 run_season 2 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-apertura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-apertura season 2034 decile 7 verdict missed points_short 5 change -8
+REVIEW seed 23 run_season 2 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-apertura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-apertura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+SACKING seed 23 run_season 2 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba on 2035-02-20 decile 7 met false on_pace true on_course false
+REVIEW seed 23 run_season 2 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-clausura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-clausura season 2034 decile 3 verdict missed points_short 9 change -14
+REVIEW seed 23 run_season 2 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-clausura season 2034 decile 3 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-clausura season 2034 decile 4 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 2 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-clausura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-clausura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-clausura season 2034 decile 9 verdict missed points_short 8 change -12
+REVIEW seed 23 run_season 2 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-clausura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-clausura season 2034 decile 7 verdict missed points_short 3 change -1
+REVIEW seed 23 run_season 2 club 372ed4ed-3e30-4e2c-ba7f-48978743e6d1 league eng-d1 season 2034 decile 3 verdict missed points_short 11 change -15
+REVIEW seed 23 run_season 2 club 424ef133-65eb-46ae-a9a9-ad02129069d7 league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club e9c9c91c-8a1e-41ae-8197-c06d48ecaf7e league eng-d1 season 2034 decile 4 verdict missed points_short 15 change -15
+REVIEW seed 23 run_season 2 club 3ab9b031-aa14-41e7-b81e-c4c57d8deb05 league eng-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 4ade3c52-9a21-46b9-81f4-9627c19be871 league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 6b4368da-561c-474b-8d8c-d81e053bfd61 league eng-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 331a8ad4-4997-4563-bebe-529193e2c2a4 league eng-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 540dab7f-3be5-4c4f-80d6-43c3b6e19585 league eng-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club dd450d4f-f612-4dc0-b444-445fcb116cb9 league eng-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 65390bec-cdcf-4dae-920b-1b7ec916850a league eng-d1 season 2034 decile 10 verdict missed points_short 5 change -8
+REVIEW seed 23 run_season 2 club ae83b458-342c-473d-9acc-2d4b0a4f86ab league eng-d1 season 2034 decile 1 verdict missed points_short 12 change -15
+REVIEW seed 23 run_season 2 club 08adf168-80c3-40ab-afae-f1b9320dfd57 league eng-d1 season 2034 decile 7 verdict missed points_short 14 change -15
+REVIEW seed 23 run_season 2 club e57efe64-88a8-4e75-bdf9-0490adf56d44 league eng-d1 season 2034 decile 5 verdict near_miss points_short 9 change 0
+REVIEW seed 23 run_season 2 club 76c47fe2-0095-4533-ac83-c9be9fc30660 league eng-d1 season 2034 decile 7 verdict missed points_short 22 change -15
+REVIEW seed 23 run_season 2 club 7090c4ff-8d71-4dd0-bc78-9c639bfe634c league eng-d2 season 2034 decile 8 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club 07fd6130-6b69-4062-8c30-c25073f0d2a6 league eng-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d6932559-b21e-4324-ab26-5683a5ca9583 league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club bcb07cc0-d97e-4abf-b9a4-536362b17be4 league eng-d2 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club dcb62e0b-8b8a-46be-bf09-29ff5094175a league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d777265c-c9f5-46d8-9b29-d29f72ecf64f league eng-d2 season 2034 decile 1 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 2 club 71944350-338b-4b53-92ba-75c47d274bd0 league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club c562f0a3-9181-4a12-89c1-0ae18c43a6be league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 5b13f66d-e81e-442d-b51a-4eb322f4c7a8 league eng-d1 season 2034 decile 8 verdict missed points_short 20 change -15
+REVIEW seed 23 run_season 2 club e5fff6f3-5842-4fb4-9457-9b630507a6f2 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 2fe4e8f5-dee6-48b8-87a8-dc22caebc085 league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 2543a397-b55c-4cb4-ab91-53dfa60cc508 league eng-d2 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 3f9d5d2a-a58e-44fd-b08a-0daba046d305 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club da8a773a-9dac-46e9-a007-e8a80ebe6d2c league eng-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club eae9b477-f088-4473-9434-89d703ee90c7 league eng-d1 season 2034 decile 6 verdict near_miss points_short 8 change 0
+REVIEW seed 23 run_season 2 club f27efc05-300a-4f31-b9c1-60cbd326acd2 league eng-d2 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 612479b9-aebd-4a51-b781-16b00fe8ea89 league eng-d2 season 2034 decile 7 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 2 club 262ac020-f42f-4be7-a7cb-7797676a8321 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club ebf10b5f-16c6-45b0-a8b0-4fa6a58fb8c6 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club d81271cd-d306-4063-be9a-95ffb2317f14 league eng-d2 season 2034 decile 4 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club f03beb86-9155-4875-868d-a4134c44807a league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 5c459da0-3a64-4bd2-9401-773003107dc0 league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club b202f883-d5f0-4ea2-a539-72fdcd1ef74b league eng-d2 season 2034 decile 10 verdict near_miss points_short 4 change 0
+REVIEW seed 23 run_season 2 club ddd82bfa-a846-4e6f-9553-20db92483047 league pt-d1 season 2034 decile 1 verdict missed points_short 10 change -15
+REVIEW seed 23 run_season 2 club 61677ba2-f6ac-442b-9d3b-572d9444627c league pt-d1 season 2034 decile 7 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 2 club c85191a9-4b56-4c18-a608-fb4cec40c939 league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club c4c1a108-6f71-4353-b92f-77b495d9d05b league pt-d1 season 2034 decile 2 verdict missed points_short 7 change -11
+REVIEW seed 23 run_season 2 club cd8167a1-e2e3-43b5-b66b-5d622ebd1cce league pt-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 27a906b1-590a-42dc-9cd8-1b3215201514 league pt-d1 season 2034 decile 5 verdict missed points_short 3 change -5
+REVIEW seed 23 run_season 2 club 23452458-21f2-444a-807a-31443fdf87d3 league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club b7407696-5f50-4876-bb98-01b5777b7f1a league pt-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 57371776-e31d-4b4c-930a-abedc27e3df1 league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 1501aa88-02d2-4842-a595-4e8372fcef19 league pt-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club f4d7f16b-98bd-4227-b7fc-edb4d4f3fc32 league pt-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club f715fdcc-b8e2-48dd-8218-724a88974258 league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club cb8e82cb-3649-46bd-81d1-435c6829782e league pt-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 715f8280-8fb1-4726-9777-fa65af9ce5ba league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 395f0e6e-b7ae-4e9c-95b2-5a14e27a6169 league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 61bf4d28-d2e8-4557-abee-1874b23fd59d league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 9a092694-17d5-4e7e-85c2-eda37b04a7fd league pt-d1 season 2034 decile 3 verdict missed points_short 6 change -9
+REVIEW seed 23 run_season 2 club e11e0c91-4abc-4da5-b637-1c4c35b5cb54 league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 5daa07a1-215f-47af-a64d-b4310c4b5fcc league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 45be44c3-2ff6-4184-a570-c8d60444a3c4 league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 2 club 02c0fff1-e674-4b05-a1bc-42396abb80fc league eng-d1 season 2034 decile 3 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 2 club eda06068-e8ce-44e9-9c22-ffe9b2777a0b league eng-d2 season 2034 decile 1 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 2 club f4954aaa-8992-46b4-9b5d-94167e85fa3e league eng-d2 season 2034 decile 9 verdict met points_short 0 change 8
+SACKING seed 23 run_season 2 club 372ed4ed-3e30-4e2c-ba7f-48978743e6d1 on 2035-04-17 decile 3 met - on_pace false on_course false
+test measure_season_review has been running for over 60 seconds
+SACKING seed 23 run_season 3 club 08adf168-80c3-40ab-afae-f1b9320dfd57 on 2035-12-12 decile 5 met - on_pace false on_course false
+REVIEW seed 23 run_season 3 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-apertura season 2035 decile 5 verdict missed points_short 3 change -5
+REVIEW seed 23 run_season 3 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-apertura season 2035 decile 3 verdict missed points_short 9 change -14
+REVIEW seed 23 run_season 3 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-apertura season 2035 decile 3 verdict near_miss points_short 1 change 0
+REVIEW seed 23 run_season 3 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-apertura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-apertura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-apertura season 2035 decile 8 verdict missed points_short 10 change -15
+REVIEW seed 23 run_season 3 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-apertura season 2035 decile 4 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-apertura season 2035 decile 9 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+SACKING seed 23 run_season 3 club 7090c4ff-8d71-4dd0-bc78-9c639bfe634c on 2036-02-27 decile 10 met - on_pace true on_course false
+SACKING seed 23 run_season 3 club e9c9c91c-8a1e-41ae-8197-c06d48ecaf7e on 2036-03-05 decile 4 met - on_pace true on_course false
+REVIEW seed 23 run_season 3 club 688bafa4-4091-4323-9d3d-368e98cbb329 league ar-d1-clausura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club d344de50-2628-4ba7-aa1f-2d1918d25615 league ar-d1-clausura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 48164c31-b78b-49de-a614-224adc2ddab3 league ar-d1-clausura season 2035 decile 1 verdict missed points_short 12 change -15
+REVIEW seed 23 run_season 3 club 72d7d58c-86b5-4d61-ac65-1c287f4147bb league ar-d1-clausura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club fc535b7a-59f7-48bb-bcda-f5ec3bdd309a league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club aaba2119-727a-4d0d-a5ff-b3d502c655ff league ar-d1-clausura season 2035 decile 3 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club d7499880-5a02-45bd-bcfe-1e4d80df530d league ar-d1-clausura season 2035 decile 3 verdict missed points_short 5 change -8
+REVIEW seed 23 run_season 3 club 192e77cb-62ec-4515-ab6e-7e4578d24dce league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5f5f0701-ea60-44ba-a08a-573be9bee796 league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club f0672c16-f6c1-4757-a3c6-9a1818e71145 league ar-d1-clausura season 2035 decile 7 verdict missed points_short 8 change -12
+REVIEW seed 23 run_season 3 club 3ec78c6a-8168-4b24-b449-74171056f48c league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5877d3f7-b043-4f7a-924f-59aba4b9fa56 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 423a72b5-9225-42da-9fd2-c6162e569965 league ar-d1-clausura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 57a8ccdd-2ed9-4f13-a3e5-1ae8bf84c785 league ar-d1-clausura season 2035 decile 4 verdict missed points_short 1 change -2
+REVIEW seed 23 run_season 3 club 57a9c789-2127-4a6d-a35c-43dda7a5a99b league ar-d1-clausura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 4991a5f9-22a1-436f-bef1-93eb33642c32 league ar-d1-clausura season 2035 decile 9 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club 6fbb45eb-e5ad-42ae-a387-2dd3df110b59 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club ec1fca38-0186-47e1-8ef2-b62ccb3e9e76 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 2074b39b-304b-4837-985b-2b0ae18f2e17 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 07514376-7c2b-4fe5-9393-fc37f2dce5ba league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 424ef133-65eb-46ae-a9a9-ad02129069d7 league eng-d1 season 2035 decile 1 verdict missed points_short 30 change -15
+REVIEW seed 23 run_season 3 club 3ab9b031-aa14-41e7-b81e-c4c57d8deb05 league eng-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 4ade3c52-9a21-46b9-81f4-9627c19be871 league eng-d1 season 2035 decile 2 verdict missed points_short 26 change -15
+REVIEW seed 23 run_season 3 club 6b4368da-561c-474b-8d8c-d81e053bfd61 league eng-d1 season 2035 decile 3 verdict missed points_short 10 change -15
+REVIEW seed 23 run_season 3 club 331a8ad4-4997-4563-bebe-529193e2c2a4 league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 540dab7f-3be5-4c4f-80d6-43c3b6e19585 league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club dd450d4f-f612-4dc0-b444-445fcb116cb9 league eng-d1 season 2035 decile 8 verdict missed points_short 4 change -6
+REVIEW seed 23 run_season 3 club 65390bec-cdcf-4dae-920b-1b7ec916850a league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club ae83b458-342c-473d-9acc-2d4b0a4f86ab league eng-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club e57efe64-88a8-4e75-bdf9-0490adf56d44 league eng-d1 season 2035 decile 5 verdict missed points_short 11 change -15
+REVIEW seed 23 run_season 3 club 76c47fe2-0095-4533-ac83-c9be9fc30660 league eng-d2 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 07fd6130-6b69-4062-8c30-c25073f0d2a6 league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club d6932559-b21e-4324-ab26-5683a5ca9583 league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club bcb07cc0-d97e-4abf-b9a4-536362b17be4 league eng-d2 season 2035 decile 6 verdict missed points_short 10 change -15
+REVIEW seed 23 run_season 3 club dcb62e0b-8b8a-46be-bf09-29ff5094175a league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club d777265c-c9f5-46d8-9b29-d29f72ecf64f league eng-d2 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 71944350-338b-4b53-92ba-75c47d274bd0 league eng-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club c562f0a3-9181-4a12-89c1-0ae18c43a6be league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5b13f66d-e81e-442d-b51a-4eb322f4c7a8 league eng-d2 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club e5fff6f3-5842-4fb4-9457-9b630507a6f2 league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 2fe4e8f5-dee6-48b8-87a8-dc22caebc085 league eng-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 2543a397-b55c-4cb4-ab91-53dfa60cc508 league eng-d2 season 2035 decile 6 verdict near_miss points_short 2 change 0
+REVIEW seed 23 run_season 3 club 3f9d5d2a-a58e-44fd-b08a-0daba046d305 league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club da8a773a-9dac-46e9-a007-e8a80ebe6d2c league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club eae9b477-f088-4473-9434-89d703ee90c7 league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club f27efc05-300a-4f31-b9c1-60cbd326acd2 league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 612479b9-aebd-4a51-b781-16b00fe8ea89 league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 262ac020-f42f-4be7-a7cb-7797676a8321 league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club ebf10b5f-16c6-45b0-a8b0-4fa6a58fb8c6 league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club d81271cd-d306-4063-be9a-95ffb2317f14 league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club f03beb86-9155-4875-868d-a4134c44807a league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5c459da0-3a64-4bd2-9401-773003107dc0 league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club b202f883-d5f0-4ea2-a539-72fdcd1ef74b league eng-d2 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club ddd82bfa-a846-4e6f-9553-20db92483047 league pt-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 61677ba2-f6ac-442b-9d3b-572d9444627c league pt-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club c85191a9-4b56-4c18-a608-fb4cec40c939 league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club c4c1a108-6f71-4353-b92f-77b495d9d05b league pt-d1 season 2035 decile 3 verdict missed points_short 6 change -9
+REVIEW seed 23 run_season 3 club cd8167a1-e2e3-43b5-b66b-5d622ebd1cce league pt-d1 season 2035 decile 4 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club 27a906b1-590a-42dc-9cd8-1b3215201514 league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 23452458-21f2-444a-807a-31443fdf87d3 league pt-d1 season 2035 decile 6 verdict near_miss points_short 8 change 0
+REVIEW seed 23 run_season 3 club b7407696-5f50-4876-bb98-01b5777b7f1a league pt-d1 season 2035 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 23 run_season 3 club 57371776-e31d-4b4c-930a-abedc27e3df1 league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 1501aa88-02d2-4842-a595-4e8372fcef19 league pt-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club f4d7f16b-98bd-4227-b7fc-edb4d4f3fc32 league pt-d1 season 2035 decile 5 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club f715fdcc-b8e2-48dd-8218-724a88974258 league pt-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club cb8e82cb-3649-46bd-81d1-435c6829782e league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 715f8280-8fb1-4726-9777-fa65af9ce5ba league pt-d1 season 2035 decile 7 verdict near_miss points_short 3 change 0
+REVIEW seed 23 run_season 3 club 395f0e6e-b7ae-4e9c-95b2-5a14e27a6169 league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 61bf4d28-d2e8-4557-abee-1874b23fd59d league pt-d1 season 2035 decile 7 verdict missed points_short 11 change -15
+REVIEW seed 23 run_season 3 club 9a092694-17d5-4e7e-85c2-eda37b04a7fd league pt-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club e11e0c91-4abc-4da5-b637-1c4c35b5cb54 league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 5daa07a1-215f-47af-a64d-b4310c4b5fcc league pt-d1 season 2035 decile 9 verdict near_miss points_short 7 change 0
+REVIEW seed 23 run_season 3 club 45be44c3-2ff6-4184-a570-c8d60444a3c4 league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club 02c0fff1-e674-4b05-a1bc-42396abb80fc league eng-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 23 run_season 3 club eda06068-e8ce-44e9-9c22-ffe9b2777a0b league eng-d2 season 2035 decile 1 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club f4954aaa-8992-46b4-9b5d-94167e85fa3e league eng-d2 season 2035 decile 9 verdict missed points_short 11 change -15
+REVIEW seed 23 run_season 3 club 372ed4ed-3e30-4e2c-ba7f-48978743e6d1 league eng-d1 season 2035 decile 6 verdict missed points_short 2 change -3
+REVIEW seed 23 run_season 3 club 08adf168-80c3-40ab-afae-f1b9320dfd57 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 5
+REVIEW seed 23 run_season 3 club 7090c4ff-8d71-4dd0-bc78-9c639bfe634c league eng-d2 season 2035 decile 10 verdict met points_short 0 change 1
+REVIEW seed 23 run_season 3 club e9c9c91c-8a1e-41ae-8197-c06d48ecaf7e league eng-d1 season 2035 decile 4 verdict met points_short 0 change 0
+SACKING seed 23 run_season 3 club e57efe64-88a8-4e75-bdf9-0490adf56d44 on 2036-04-16 decile 5 met - on_pace false on_course false
+SACKING seed 23 run_season 3 club 61bf4d28-d2e8-4557-abee-1874b23fd59d on 2036-04-16 decile 7 met - on_pace false on_course false
+SACKING seed 24 run_season 1 club 7276edd9-6375-4d5e-8549-86eddb4b94da on 2033-07-01 decile - met - on_pace - on_course true
+REVIEW seed 24 run_season 1 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-apertura season 2033 decile 3 verdict missed points_short 8 change -5
+REVIEW seed 24 run_season 1 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-apertura season 2033 decile 1 verdict missed points_short 5 change -3
+REVIEW seed 24 run_season 1 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-apertura season 2033 decile 1 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-apertura season 2033 decile 3 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-apertura season 2033 decile 2 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-apertura season 2033 decile 6 verdict missed points_short 3 change -2
+REVIEW seed 24 run_season 1 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-apertura season 2033 decile 5 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-apertura season 2033 decile 6 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-apertura season 2033 decile 5 verdict missed points_short 6 change -4
+REVIEW seed 24 run_season 1 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-apertura season 2033 decile 7 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-apertura season 2033 decile 4 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-apertura season 2033 decile 10 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-apertura season 2033 decile 7 verdict missed points_short 1 change -1
+REVIEW seed 24 run_season 1 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-apertura season 2033 decile 8 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-apertura season 2033 decile 9 verdict met points_short 0 change 6
+REVIEW seed 24 run_season 1 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-clausura season 2033 decile 3 verdict missed points_short 8 change -12
+REVIEW seed 24 run_season 1 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-clausura season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-clausura season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-clausura season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-clausura season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-clausura season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-clausura season 2033 decile 7 verdict missed points_short 4 change -6
+REVIEW seed 24 run_season 1 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-clausura season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-clausura season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-clausura season 2033 decile 7 verdict near_miss points_short 2 change 0
+REVIEW seed 24 run_season 1 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-clausura season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-clausura season 2033 decile 9 verdict met points_short 0 change 15
+SACKING seed 24 run_season 1 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f on 2034-03-17 decile 3 met false on_pace false on_course false
+REVIEW seed 24 run_season 1 club e7227168-a7e8-4274-986a-b92dab34f86f league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c16c5ec3-ae8d-49b8-8a2b-39058055d6b7 league eng-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 1d8d104f-28c4-4875-9c58-7ff00cdfdcee league eng-d1 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 8786ef6e-83a4-4fed-8418-80ef1ff781b8 league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club ad6bc1c3-8797-4ee5-b777-a62d52d573ca league eng-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club abd06c88-2fee-4814-a9f6-3e0783f22f8f league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 4e873bb4-c4c7-4639-8649-976d1a52136b league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club cfd379e9-6d7d-4cd2-b25a-02df9c203c42 league eng-d1 season 2033 decile 4 verdict near_miss points_short 4 change 0
+REVIEW seed 24 run_season 1 club b713f4ad-e2fe-46c5-bec7-a15ff69fca8e league eng-d1 season 2033 decile 4 verdict missed points_short 20 change -15
+REVIEW seed 24 run_season 1 club 484b9ea0-0de7-47aa-9b8e-9b47a523e3ef league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 55e15cf5-d652-4d14-84fe-7f829b14184c league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club cac7819c-3d46-43a7-92a8-4c52f363e4a7 league eng-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 4518dec6-6849-4107-9cf8-766310694c42 league eng-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 65e1bfb4-d9d0-43d7-8381-c134eba4222a league eng-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 01bc43ef-5189-481c-ab23-b613031eb1c0 league eng-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 8e892f39-a0f1-4475-9cd1-e1786f5698cf league eng-d1 season 2033 decile 10 verdict missed points_short 8 change -12
+REVIEW seed 24 run_season 1 club d4bf0613-95c6-44c8-8dab-f0b5e0170904 league eng-d1 season 2033 decile 10 verdict missed points_short 19 change -15
+REVIEW seed 24 run_season 1 club 65b8349b-39bf-46d7-9ea2-7444973ab225 league eng-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 1fa76636-e423-432f-b9b7-4c168f54411e league eng-d2 season 2033 decile 6 verdict missed points_short 9 change -14
+REVIEW seed 24 run_season 1 club d1e12e03-d952-4ce1-94c5-553e83624ba0 league eng-d1 season 2033 decile 6 verdict missed points_short 18 change -15
+REVIEW seed 24 run_season 1 club cb86c616-d53a-4d9e-9498-192617e3d541 league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 80b47de7-6c69-467c-8e3d-77f4fcf351c8 league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 6281997d-117d-42e9-917d-92e2774aa57c league eng-d2 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 5e8ee065-5393-41f4-afc9-637213366903 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 8eb9c1ee-3be9-4127-a8f6-036f760d068e league eng-d2 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club e3ae573d-eea8-458c-ada7-f918a798e6f4 league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club fda58d48-119f-4feb-b415-f746950b8b98 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 504e7f95-b703-4159-b691-10b998766de1 league eng-d2 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club d70aeafa-4d6e-4437-ae79-6df80b90b4a7 league eng-d2 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club b49e9256-9b20-49ee-95b4-d4b7f420819a league eng-d2 season 2033 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club ea469330-f099-4bf5-b4c0-74281565cac6 league eng-d2 season 2033 decile 4 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 1 club d040da29-e5b8-444a-a678-9bcf9e518c25 league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club aa953fe7-84bc-4bde-8b76-be640977c3c1 league eng-d2 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 2da6105f-ae82-4150-af77-7ef5d678720f league eng-d2 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 43a41231-1d72-4539-8a03-3028b90a1495 league eng-d2 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club b10bb89b-0b38-4e75-bd27-d197b2609f53 league eng-d2 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 5d52f9e0-9eb2-47cf-98aa-d18e8f5c2d32 league eng-d2 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 8969cf31-6ba4-4ba6-90f8-56a2551bc6d1 league eng-d2 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club ec122121-5910-4a40-bc17-efb33a264ae1 league eng-d2 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 467a4674-b218-472e-aff4-2f83840a1494 league pt-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 6b25a7e0-2b32-4e7e-ab48-448d86248fd1 league pt-d1 season 2033 decile 2 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 1 club cd305dde-7f90-410b-ac2d-29b73356e3ef league pt-d1 season 2033 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 3a42dcbd-a7ff-490b-bb64-4855ff5d0d8e league pt-d1 season 2033 decile 2 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 1 club e60fe4da-da16-45b6-b9c2-d8d35a5cc5d4 league pt-d1 season 2033 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 314ab3c0-0663-4366-b54f-c048804d0699 league pt-d1 season 2033 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club e4cea2b8-fae8-4170-8f52-b94f2660d198 league pt-d1 season 2033 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 6ab1a52f-e61d-4358-87b5-1283ee502a31 league pt-d1 season 2033 decile 6 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 1 club 88c8834b-3c44-4ed2-828c-6cab51aec1b6 league pt-d1 season 2033 decile 3 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 1 club eeff8c86-1253-4f1c-8d22-78c414b36cbb league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c57afaed-48a2-4bfd-b884-ae4210875b84 league pt-d1 season 2033 decile 5 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 1 club e841af08-7a22-4da1-9f69-61922eff8104 league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 7661a367-91d1-4e26-bbe1-814b1ed06c68 league pt-d1 season 2033 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 982f74f9-6498-4ef8-829e-11346f744a57 league pt-d1 season 2033 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 4055bc26-a057-4466-b322-43c8c7f65a61 league pt-d1 season 2033 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club c95293a9-f37d-4280-a0be-2bf746c56b2a league pt-d1 season 2033 decile 8 verdict near_miss points_short 1 change 0
+REVIEW seed 24 run_season 1 club 7cfdd414-13c5-4185-a7ae-5d084a751e85 league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club ed98e06e-4cc8-4e6a-b00d-077bcf306e4f league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club af35baed-c1a6-45f6-b03e-4c505a251db4 league pt-d1 season 2033 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club bdaf587b-41f3-4823-a065-9ed9e90d4a61 league pt-d1 season 2033 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 1 club 7276edd9-6375-4d5e-8549-86eddb4b94da league eng-d1 season 2033 decile 1 verdict met points_short 0 change 15
+SACKING seed 24 run_season 1 club b713f4ad-e2fe-46c5-bec7-a15ff69fca8e on 2034-04-17 decile 4 met - on_pace false on_course false
+SACKING seed 24 run_season 1 club d4bf0613-95c6-44c8-8dab-f0b5e0170904 on 2034-04-17 decile 10 met - on_pace false on_course false
+SACKING seed 24 run_season 1 club d1e12e03-d952-4ce1-94c5-553e83624ba0 on 2034-04-17 decile 6 met - on_pace false on_course false
+SACKING seed 24 run_season 2 club 88c8834b-3c44-4ed2-828c-6cab51aec1b6 on 2035-01-09 decile 6 met - on_pace true on_course false
+REVIEW seed 24 run_season 2 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-apertura season 2034 decile 5 verdict missed points_short 6 change -9
+REVIEW seed 24 run_season 2 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-apertura season 2034 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 2 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-apertura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-apertura season 2034 decile 1 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 2 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-apertura season 2034 decile 6 verdict missed points_short 1 change -2
+REVIEW seed 24 run_season 2 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-apertura season 2034 decile 6 verdict missed points_short 6 change -9
+REVIEW seed 24 run_season 2 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-apertura season 2034 decile 7 verdict missed points_short 2 change -3
+REVIEW seed 24 run_season 2 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-apertura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-apertura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-apertura season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-apertura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-apertura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-apertura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-apertura season 2034 decile 3 verdict met points_short 0 change 15
+SACKING seed 24 run_season 2 club c95293a9-f37d-4280-a0be-2bf746c56b2a on 2035-02-13 decile 8 met - on_pace false on_course false
+SACKING seed 24 run_season 2 club cfd379e9-6d7d-4cd2-b25a-02df9c203c42 on 2035-03-13 decile 4 met - on_pace false on_course false
+REVIEW seed 24 run_season 2 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-clausura season 2034 decile 5 verdict near_miss points_short 3 change 0
+REVIEW seed 24 run_season 2 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-clausura season 2034 decile 2 verdict missed points_short 10 change -15
+REVIEW seed 24 run_season 2 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-clausura season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-clausura season 2034 decile 3 verdict missed points_short 1 change -2
+REVIEW seed 24 run_season 2 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-clausura season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-clausura season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-clausura season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-clausura season 2034 decile 7 verdict missed points_short 8 change -12
+REVIEW seed 24 run_season 2 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-clausura season 2034 decile 4 verdict missed points_short 8 change -12
+REVIEW seed 24 run_season 2 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-clausura season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-clausura season 2034 decile 5 verdict missed points_short 9 change -14
+REVIEW seed 24 run_season 2 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-clausura season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-clausura season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-clausura season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-clausura season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club e7227168-a7e8-4274-986a-b92dab34f86f league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c16c5ec3-ae8d-49b8-8a2b-39058055d6b7 league eng-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 1d8d104f-28c4-4875-9c58-7ff00cdfdcee league eng-d1 season 2034 decile 2 verdict missed points_short 9 change -14
+REVIEW seed 24 run_season 2 club 8786ef6e-83a4-4fed-8418-80ef1ff781b8 league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club ad6bc1c3-8797-4ee5-b777-a62d52d573ca league eng-d1 season 2034 decile 3 verdict missed points_short 19 change -15
+REVIEW seed 24 run_season 2 club abd06c88-2fee-4814-a9f6-3e0783f22f8f league eng-d1 season 2034 decile 1 verdict missed points_short 1 change -2
+REVIEW seed 24 run_season 2 club 4e873bb4-c4c7-4639-8649-976d1a52136b league eng-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 484b9ea0-0de7-47aa-9b8e-9b47a523e3ef league eng-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 55e15cf5-d652-4d14-84fe-7f829b14184c league eng-d1 season 2034 decile 6 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 2 club cac7819c-3d46-43a7-92a8-4c52f363e4a7 league eng-d1 season 2034 decile 9 verdict near_miss points_short 5 change 0
+REVIEW seed 24 run_season 2 club 4518dec6-6849-4107-9cf8-766310694c42 league eng-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 65e1bfb4-d9d0-43d7-8381-c134eba4222a league eng-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 01bc43ef-5189-481c-ab23-b613031eb1c0 league eng-d1 season 2034 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 8e892f39-a0f1-4475-9cd1-e1786f5698cf league eng-d2 season 2034 decile 6 verdict near_miss points_short 2 change 0
+REVIEW seed 24 run_season 2 club 65b8349b-39bf-46d7-9ea2-7444973ab225 league eng-d1 season 2034 decile 7 verdict missed points_short 12 change -15
+REVIEW seed 24 run_season 2 club 1fa76636-e423-432f-b9b7-4c168f54411e league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club cb86c616-d53a-4d9e-9498-192617e3d541 league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 80b47de7-6c69-467c-8e3d-77f4fcf351c8 league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 6281997d-117d-42e9-917d-92e2774aa57c league eng-d1 season 2034 decile 2 verdict near_miss points_short 2 change 0
+REVIEW seed 24 run_season 2 club 5e8ee065-5393-41f4-afc9-637213366903 league eng-d2 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 8eb9c1ee-3be9-4127-a8f6-036f760d068e league eng-d1 season 2034 decile 9 verdict near_miss points_short 8 change 0
+REVIEW seed 24 run_season 2 club e3ae573d-eea8-458c-ada7-f918a798e6f4 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club fda58d48-119f-4feb-b415-f746950b8b98 league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 504e7f95-b703-4159-b691-10b998766de1 league eng-d2 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club d70aeafa-4d6e-4437-ae79-6df80b90b4a7 league eng-d2 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club b49e9256-9b20-49ee-95b4-d4b7f420819a league eng-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club ea469330-f099-4bf5-b4c0-74281565cac6 league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club d040da29-e5b8-444a-a678-9bcf9e518c25 league eng-d2 season 2034 decile 8 verdict missed points_short 6 change -9
+REVIEW seed 24 run_season 2 club aa953fe7-84bc-4bde-8b76-be640977c3c1 league eng-d2 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 2da6105f-ae82-4150-af77-7ef5d678720f league eng-d2 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 43a41231-1d72-4539-8a03-3028b90a1495 league eng-d2 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club b10bb89b-0b38-4e75-bd27-d197b2609f53 league eng-d2 season 2034 decile 7 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 2 club 5d52f9e0-9eb2-47cf-98aa-d18e8f5c2d32 league eng-d1 season 2034 decile 10 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 2 club 8969cf31-6ba4-4ba6-90f8-56a2551bc6d1 league eng-d2 season 2034 decile 8 verdict missed points_short 9 change -14
+REVIEW seed 24 run_season 2 club ec122121-5910-4a40-bc17-efb33a264ae1 league eng-d2 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 467a4674-b218-472e-aff4-2f83840a1494 league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 6b25a7e0-2b32-4e7e-ab48-448d86248fd1 league pt-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club cd305dde-7f90-410b-ac2d-29b73356e3ef league pt-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 3a42dcbd-a7ff-490b-bb64-4855ff5d0d8e league pt-d1 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club e60fe4da-da16-45b6-b9c2-d8d35a5cc5d4 league pt-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 314ab3c0-0663-4366-b54f-c048804d0699 league pt-d1 season 2034 decile 5 verdict missed points_short 7 change -11
+REVIEW seed 24 run_season 2 club e4cea2b8-fae8-4170-8f52-b94f2660d198 league pt-d1 season 2034 decile 8 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 2 club 6ab1a52f-e61d-4358-87b5-1283ee502a31 league pt-d1 season 2034 decile 4 verdict near_miss points_short 2 change 0
+REVIEW seed 24 run_season 2 club eeff8c86-1253-4f1c-8d22-78c414b36cbb league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club c57afaed-48a2-4bfd-b884-ae4210875b84 league pt-d1 season 2034 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club e841af08-7a22-4da1-9f69-61922eff8104 league pt-d1 season 2034 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 7661a367-91d1-4e26-bbe1-814b1ed06c68 league pt-d1 season 2034 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 982f74f9-6498-4ef8-829e-11346f744a57 league pt-d1 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 4055bc26-a057-4466-b322-43c8c7f65a61 league pt-d1 season 2034 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 7cfdd414-13c5-4185-a7ae-5d084a751e85 league pt-d1 season 2034 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club ed98e06e-4cc8-4e6a-b00d-077bcf306e4f league pt-d1 season 2034 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club af35baed-c1a6-45f6-b03e-4c505a251db4 league pt-d1 season 2034 decile 9 verdict missed points_short 10 change -15
+REVIEW seed 24 run_season 2 club bdaf587b-41f3-4823-a065-9ed9e90d4a61 league pt-d1 season 2034 decile 10 verdict missed points_short 4 change -6
+REVIEW seed 24 run_season 2 club 7276edd9-6375-4d5e-8549-86eddb4b94da league eng-d1 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club b713f4ad-e2fe-46c5-bec7-a15ff69fca8e league eng-d2 season 2034 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club d1e12e03-d952-4ce1-94c5-553e83624ba0 league eng-d2 season 2034 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club d4bf0613-95c6-44c8-8dab-f0b5e0170904 league eng-d2 season 2034 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 2 club 88c8834b-3c44-4ed2-828c-6cab51aec1b6 league pt-d1 season 2034 decile 6 verdict missed points_short 4 change -1
+REVIEW seed 24 run_season 2 club cfd379e9-6d7d-4cd2-b25a-02df9c203c42 league eng-d1 season 2034 decile 4 verdict missed points_short 3 change -1
+REVIEW seed 24 run_season 2 club c95293a9-f37d-4280-a0be-2bf746c56b2a league pt-d1 season 2034 decile 8 verdict met points_short 0 change 2
+SACKING seed 24 run_season 2 club 55e15cf5-d652-4d14-84fe-7f829b14184c on 2035-04-17 decile 6 met - on_pace false on_course false
+REVIEW seed 24 run_season 3 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-apertura season 2035 decile 1 verdict missed points_short 7 change -11
+REVIEW seed 24 run_season 3 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-apertura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-apertura season 2035 decile 4 verdict missed points_short 6 change -9
+REVIEW seed 24 run_season 3 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-apertura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-apertura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-apertura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-apertura season 2035 decile 7 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 3 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-apertura season 2035 decile 4 verdict missed points_short 2 change -3
+REVIEW seed 24 run_season 3 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-apertura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-apertura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-apertura season 2035 decile 7 verdict missed points_short 13 change -15
+REVIEW seed 24 run_season 3 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-apertura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-apertura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-apertura season 2035 decile 2 verdict met points_short 0 change 15
+SACKING seed 24 run_season 3 club af35baed-c1a6-45f6-b03e-4c505a251db4 on 2036-02-13 decile 10 met - on_pace true on_course false
+REVIEW seed 24 run_season 3 club 2f4b9e4f-48fb-4eec-a1dc-7060ada36472 league ar-d1-clausura season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 74a8db57-5a43-4eda-a5f7-bd2c85b69286 league ar-d1-clausura season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 41f80b73-5412-4fc0-a1ae-4bb58e37705c league ar-d1-clausura season 2035 decile 1 verdict missed points_short 7 change -11
+REVIEW seed 24 run_season 3 club c8dc63d0-2ff4-477f-b742-f7b2224171d1 league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 9dc7eecb-e314-486f-872c-7160689d1fa3 league ar-d1-clausura season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 59911bdc-cdb3-4a84-97f3-f79c700f589b league ar-d1-clausura season 2035 decile 3 verdict missed points_short 9 change -14
+REVIEW seed 24 run_season 3 club c09fd949-4f03-4aa9-9872-f9e70e22c471 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 04eb949c-7948-46d9-ad27-c53d987b9dbd league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 32e24e24-8dc7-4134-af58-8539aee52279 league ar-d1-clausura season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c0901887-c19a-4446-bcaa-c6459cb2cc5f league ar-d1-clausura season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 6a0c7283-843f-451d-926a-91080bb7d0fe league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 1859c3f6-dddc-410f-a78d-b30af6788dae league ar-d1-clausura season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 8ef19e95-287d-4386-9ba2-24350b32eeb7 league ar-d1-clausura season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 5383068c-9aed-4fe5-a10d-d6522f033bc9 league ar-d1-clausura season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 4e319d83-6bf0-477c-b952-395bb7f58344 league ar-d1-clausura season 2035 decile 9 verdict missed points_short 1 change -2
+REVIEW seed 24 run_season 3 club c45b6341-e4ae-4b81-9e2d-4d9f60c8a336 league ar-d1-clausura season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 983b884d-7cf8-4a23-a82c-997adcbac711 league ar-d1-clausura season 2035 decile 8 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 3 club 3989a545-740f-4cdd-9d72-99827e5266cb league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club f2685e20-ccdd-4756-a01e-f5467d0a5d99 league ar-d1-clausura season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 62991370-e2e7-4f1c-b7c6-3b41d5806f2f league ar-d1-clausura season 2035 decile 2 verdict missed points_short 8 change -12
+REVIEW seed 24 run_season 3 club e7227168-a7e8-4274-986a-b92dab34f86f league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c16c5ec3-ae8d-49b8-8a2b-39058055d6b7 league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 1d8d104f-28c4-4875-9c58-7ff00cdfdcee league eng-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 8786ef6e-83a4-4fed-8418-80ef1ff781b8 league eng-d1 season 2035 decile 6 verdict missed points_short 21 change -15
+REVIEW seed 24 run_season 3 club ad6bc1c3-8797-4ee5-b777-a62d52d573ca league eng-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club abd06c88-2fee-4814-a9f6-3e0783f22f8f league eng-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 4e873bb4-c4c7-4639-8649-976d1a52136b league eng-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 484b9ea0-0de7-47aa-9b8e-9b47a523e3ef league eng-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club cac7819c-3d46-43a7-92a8-4c52f363e4a7 league eng-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 4518dec6-6849-4107-9cf8-766310694c42 league eng-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 65e1bfb4-d9d0-43d7-8381-c134eba4222a league eng-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 01bc43ef-5189-481c-ab23-b613031eb1c0 league eng-d1 season 2035 decile 6 verdict near_miss points_short 7 change 0
+REVIEW seed 24 run_season 3 club 8e892f39-a0f1-4475-9cd1-e1786f5698cf league eng-d2 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 65b8349b-39bf-46d7-9ea2-7444973ab225 league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 1fa76636-e423-432f-b9b7-4c168f54411e league eng-d1 season 2035 decile 8 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 3 club cb86c616-d53a-4d9e-9498-192617e3d541 league eng-d2 season 2035 decile 7 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 3 club 80b47de7-6c69-467c-8e3d-77f4fcf351c8 league eng-d2 season 2035 decile 2 verdict missed points_short 10 change -15
+REVIEW seed 24 run_season 3 club 6281997d-117d-42e9-917d-92e2774aa57c league eng-d1 season 2035 decile 5 verdict near_miss points_short 9 change 0
+REVIEW seed 24 run_season 3 club 5e8ee065-5393-41f4-afc9-637213366903 league eng-d2 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 8eb9c1ee-3be9-4127-a8f6-036f760d068e league eng-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club e3ae573d-eea8-458c-ada7-f918a798e6f4 league eng-d2 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club fda58d48-119f-4feb-b415-f746950b8b98 league eng-d2 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 504e7f95-b703-4159-b691-10b998766de1 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club d70aeafa-4d6e-4437-ae79-6df80b90b4a7 league eng-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club b49e9256-9b20-49ee-95b4-d4b7f420819a league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club ea469330-f099-4bf5-b4c0-74281565cac6 league eng-d2 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club d040da29-e5b8-444a-a678-9bcf9e518c25 league eng-d2 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club aa953fe7-84bc-4bde-8b76-be640977c3c1 league eng-d2 season 2035 decile 4 verdict missed points_short 7 change -11
+REVIEW seed 24 run_season 3 club 2da6105f-ae82-4150-af77-7ef5d678720f league eng-d2 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 43a41231-1d72-4539-8a03-3028b90a1495 league eng-d1 season 2035 decile 9 verdict missed points_short 6 change -9
+REVIEW seed 24 run_season 3 club b10bb89b-0b38-4e75-bd27-d197b2609f53 league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 5d52f9e0-9eb2-47cf-98aa-d18e8f5c2d32 league eng-d2 season 2035 decile 8 verdict missed points_short 11 change -15
+REVIEW seed 24 run_season 3 club 8969cf31-6ba4-4ba6-90f8-56a2551bc6d1 league eng-d2 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club ec122121-5910-4a40-bc17-efb33a264ae1 league eng-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 467a4674-b218-472e-aff4-2f83840a1494 league pt-d1 season 2035 decile 1 verdict missed points_short 7 change -11
+REVIEW seed 24 run_season 3 club 6b25a7e0-2b32-4e7e-ab48-448d86248fd1 league pt-d1 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club cd305dde-7f90-410b-ac2d-29b73356e3ef league pt-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 3a42dcbd-a7ff-490b-bb64-4855ff5d0d8e league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club e60fe4da-da16-45b6-b9c2-d8d35a5cc5d4 league pt-d1 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 314ab3c0-0663-4366-b54f-c048804d0699 league pt-d1 season 2035 decile 5 verdict missed points_short 1 change -2
+REVIEW seed 24 run_season 3 club e4cea2b8-fae8-4170-8f52-b94f2660d198 league pt-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 6ab1a52f-e61d-4358-87b5-1283ee502a31 league pt-d1 season 2035 decile 5 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club eeff8c86-1253-4f1c-8d22-78c414b36cbb league pt-d1 season 2035 decile 4 verdict missed points_short 12 change -15
+REVIEW seed 24 run_season 3 club c57afaed-48a2-4bfd-b884-ae4210875b84 league pt-d1 season 2035 decile 6 verdict missed points_short 3 change -5
+REVIEW seed 24 run_season 3 club e841af08-7a22-4da1-9f69-61922eff8104 league pt-d1 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 7661a367-91d1-4e26-bbe1-814b1ed06c68 league pt-d1 season 2035 decile 6 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 982f74f9-6498-4ef8-829e-11346f744a57 league pt-d1 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 4055bc26-a057-4466-b322-43c8c7f65a61 league pt-d1 season 2035 decile 8 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 3 club 7cfdd414-13c5-4185-a7ae-5d084a751e85 league pt-d1 season 2035 decile 9 verdict missed points_short 10 change -15
+REVIEW seed 24 run_season 3 club ed98e06e-4cc8-4e6a-b00d-077bcf306e4f league pt-d1 season 2035 decile 10 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club bdaf587b-41f3-4823-a065-9ed9e90d4a61 league pt-d1 season 2035 decile 9 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 7276edd9-6375-4d5e-8549-86eddb4b94da league eng-d1 season 2035 decile 1 verdict missed points_short 27 change -15
+REVIEW seed 24 run_season 3 club b713f4ad-e2fe-46c5-bec7-a15ff69fca8e league eng-d2 season 2035 decile 2 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club d1e12e03-d952-4ce1-94c5-553e83624ba0 league eng-d2 season 2035 decile 1 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club d4bf0613-95c6-44c8-8dab-f0b5e0170904 league eng-d2 season 2035 decile 3 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club 88c8834b-3c44-4ed2-828c-6cab51aec1b6 league pt-d1 season 2035 decile 8 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club c95293a9-f37d-4280-a0be-2bf746c56b2a league pt-d1 season 2035 decile 7 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club cfd379e9-6d7d-4cd2-b25a-02df9c203c42 league eng-d2 season 2035 decile 1 verdict missed points_short 5 change -8
+REVIEW seed 24 run_season 3 club 55e15cf5-d652-4d14-84fe-7f829b14184c league eng-d2 season 2035 decile 4 verdict met points_short 0 change 15
+REVIEW seed 24 run_season 3 club af35baed-c1a6-45f6-b03e-4c505a251db4 league pt-d1 season 2035 decile 10 verdict met points_short 0 change 2
+SACKING seed 24 run_season 3 club 7cfdd414-13c5-4185-a7ae-5d084a751e85 on 2036-04-16 decile 9 met - on_pace false on_course false
+REVIEW_SUMMARY decile - reviews 0 met 0 near_miss 0 missed 0 mean_change 0.00 sackings 4 sacked_after_meeting 0 sacked_on_pace 0 sacked_on_course 4
+REVIEW_SUMMARY decile 1 reviews 120 met 80 near_miss 0 missed 40 mean_change 6.95 sackings 2 sacked_after_meeting 0 sacked_on_pace 0 sacked_on_course 0
+REVIEW_SUMMARY decile 2 reviews 120 met 92 near_miss 2 missed 26 mean_change 8.68 sackings 3 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 3 reviews 120 met 89 near_miss 1 missed 30 mean_change 8.77 sackings 2 sacked_after_meeting 0 sacked_on_pace 0 sacked_on_course 0
+REVIEW_SUMMARY decile 4 reviews 120 met 86 near_miss 2 missed 32 mean_change 7.90 sackings 3 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 5 reviews 120 met 88 near_miss 5 missed 27 mean_change 8.51 sackings 4 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 6 reviews 120 met 83 near_miss 7 missed 30 mean_change 7.61 sackings 4 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 7 reviews 120 met 89 near_miss 2 missed 29 mean_change 8.53 sackings 3 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 8 reviews 120 met 91 near_miss 5 missed 24 mean_change 8.49 sackings 3 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 9 reviews 120 met 96 near_miss 5 missed 19 mean_change 9.77 sackings 4 sacked_after_meeting 0 sacked_on_pace 1 sacked_on_course 0
+REVIEW_SUMMARY decile 10 reviews 120 met 100 near_miss 2 missed 18 mean_change 10.46 sackings 3 sacked_after_meeting 0 sacked_on_pace 2 sacked_on_course 0
+test measure_season_review ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 92.15s
+
