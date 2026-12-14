@@ -191,6 +191,66 @@ fn academy_players(game: &Game, team_id: &str, group: Position) -> usize {
         .count()
 }
 
+/// DIAGNOSTIC (never merged): why does a club end a season a keeper short?
+#[test]
+#[ignore = "diagnostic"]
+fn diag_goalkeeper_emergency_seed_19() {
+    let mut game = seeded_world(19);
+    play_seasons(&mut game, SEASONS, "diag");
+    let on = game.clock.current_date.date_naive();
+    for top_up in ai_emergencies(&game) {
+        eprintln!("DIAG top-up {top_up:?}");
+        let club = top_up.team_id.clone();
+        if let Some(team) = game.teams.iter().find(|t| t.id == club) {
+            eprintln!(
+                "DIAG club {} cash {} wage_budget {} reputation {}",
+                team.name, team.finance, team.wage_budget, team.reputation
+            );
+        }
+        for player in game.players.iter().filter(|p| {
+            p.position.to_group_position() == Position::Goalkeeper
+                && (p.team_id.as_deref() == Some(club.as_str())
+                    || p.movement_history.iter().any(|m| {
+                        m.to_team_id.as_deref() == Some(club.as_str())
+                            || m.from_team_id.as_deref() == Some(club.as_str())
+                    }))
+        }) {
+            eprintln!(
+                "DIAG gk {} ovr {} team {:?} role {:?} retired {} contract_end {:?} wage {} loan {}",
+                player.id,
+                player.ovr,
+                player.team_id,
+                player.squad_role,
+                player.retired,
+                player.contract_end(),
+                player.wage(),
+                player.active_loan.is_some()
+            );
+            for m in player.movement_history.iter().rev().take(5) {
+                eprintln!(
+                    "DIAG   {} {:?} from {:?} to {:?}",
+                    m.date, m.kind, m.from_team_name, m.to_team_name
+                );
+            }
+        }
+        let mut free: Vec<_> = game
+            .players
+            .iter()
+            .filter(|p| {
+                !p.retired
+                    && p.team_id.is_none()
+                    && p.position.to_group_position() == Position::Goalkeeper
+            })
+            .collect();
+        free.sort_by_key(|p| std::cmp::Reverse(p.ovr));
+        eprintln!("DIAG free-agent keepers now: {}", free.len());
+        for p in free.iter().take(5) {
+            eprintln!("DIAG   free gk {} ovr {} wage {}", p.id, p.ovr, p.wage());
+        }
+    }
+    eprintln!("DIAG date {on}");
+}
+
 // --- World supply ------------------------------------------------------------
 
 /// Given a generated world, every club has two senior keepers and an academy
