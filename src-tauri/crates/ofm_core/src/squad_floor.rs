@@ -91,25 +91,29 @@ pub(crate) fn senior_counts(game: &Game, team_id: &str) -> [usize; 4] {
     seniors
 }
 
-/// The coming 30 June, as `YYYY-MM-DD`: the day contracts end, and the last day of the season a
-/// decision is taken in. This year's until it has passed, then next year's.
-fn coming_season_end(today: NaiveDate) -> String {
-    let june_30 = NaiveDate::from_ymd_opt(today.year(), 6, 30);
-    let year = match june_30 {
+/// The coming 30 June: the day contracts end, and the last day of the season a decision is taken
+/// in. This year's until it has passed (30 June itself is still this year's), then next year's.
+fn coming_season_end(today: NaiveDate) -> NaiveDate {
+    let this_year = NaiveDate::from_ymd_opt(today.year(), 6, 30);
+    let year = match this_year {
         Some(end) if today <= end => today.year(),
         _ => today.year() + 1,
     };
-    format!("{year}-06-30")
+    // A year no calendar has leaves every contract past it: nobody is counted as leaving.
+    NaiveDate::from_ymd_opt(year, 6, 30).unwrap_or(NaiveDate::MIN)
 }
 
 /// Whether `player` is still at his club once `season_end` has passed: a loan ends with its
-/// date, a contract with its end. A contract with no end on record is an unknown, never an
-/// expiry (the ledger's rule), so he stays.
-fn stays_past(player: &Player, season_end: &str) -> bool {
-    match &player.active_loan {
-        Some(loan) => loan.end_date.as_str() > season_end,
-        None => player.contract_end().is_none_or(|end| end > season_end),
-    }
+/// date, a contract with its end, both read as dates (saves keep them unpadded as well as padded,
+/// which compare differently as text). A contract with no end on record, or one that cannot be
+/// read, is an unknown, never an expiry (the ledger's rule), so he stays.
+fn stays_past(player: &Player, season_end: NaiveDate) -> bool {
+    let end = match &player.active_loan {
+        Some(loan) => Some(loan.end_date.as_str()),
+        None => player.contract_end(),
+    };
+    end.and_then(crate::contracts::parse_contract_date)
+        .is_none_or(|end| end > season_end)
 }
 
 /// [`senior_counts`] of the seniors who will still be there after the coming 30 June: the club's
@@ -120,11 +124,31 @@ pub(crate) fn senior_counts_staying(game: &Game, team_id: &str) -> [usize; 4] {
     let season_end = coming_season_end(game.clock.current_date.date_naive());
     let mut seniors = [0; 4];
     for player in &game.players {
-        if holds_up_the_floor(player, team_id) && stays_past(player, &season_end) {
+        if (holds_up_the_floor(player, team_id) && stays_past(player, season_end))
+            || returns_before(player, team_id, season_end)
+        {
             seniors[group_index(&player.position)] += 1;
         }
     }
     seniors
+}
+
+/// Whether `player` is `team_id`'s own senior, out on loan to another club, whose loan ends on or
+/// before `season_end` and whose own contract runs past it: he is back with the club by then, though
+/// he is registered to his borrower today.
+fn returns_before(player: &Player, team_id: &str, season_end: NaiveDate) -> bool {
+    let Some(loan) = &player.active_loan else {
+        return false;
+    };
+    loan.parent_team_id == team_id
+        && player.team_id.as_deref() != Some(team_id)
+        && player.squad_role == SquadRole::Senior
+        && crate::contracts::parse_contract_date(&loan.end_date)
+            .is_some_and(|ends| ends <= season_end)
+        && player
+            .contract_end()
+            .and_then(crate::contracts::parse_contract_date)
+            .is_none_or(|end| end > season_end)
 }
 
 /// [`senior_counts`] for the two clubs of a fixture, in one pass over the world's players.
@@ -246,7 +270,7 @@ pub(crate) fn club_needs_him_for_the_floor(game: &Game, team_id: &str, player: &
     // the one whose renewal is asked about: he counts as one of the club's seniors, as every
     // renewal's question is whether the club could do without him.
     let season_end = coming_season_end(game.clock.current_date.date_naive());
-    if holds_up_the_floor(player, team_id) && !stays_past(player, &season_end) {
+    if holds_up_the_floor(player, team_id) && !stays_past(player, season_end) {
         seniors[group_index(&player.position)] += 1;
     }
     club_needs_him_given(seniors, team_id, player)
@@ -1134,6 +1158,92 @@ mod tests {
         game.clock.current_date = Utc.with_ymd_and_hms(2027, 3, 1, 12, 0, 0).unwrap();
         set_contract_end(&mut game, "Goalkeeper0", Some("2027-06-30"));
         set_contract_end(&mut game, "Goalkeeper1", Some("2028-06-30"));
+
+        assert_eq!(senior_counts_staying(&game, "club")[0], 1);
+    }
+
+    /// Given dates a save keeps unpadded ("2027-6-30"), which sort after the padded one as text
+    /// When the seniors who will still be there are counted
+    /// Then the unpadded date of this 30 June is leaving and the unpadded date of the next 1 July
+    ///      stays, as their padded forms would
+    #[test]
+    fn a_contract_end_a_save_keeps_unpadded_is_read_as_a_date_not_as_text() {
+        let mut game = club_with([4, 5, 5, 3]);
+        set_contract_end(&mut game, "Goalkeeper0", Some("2027-6-30"));
+        set_contract_end(&mut game, "Goalkeeper1", Some("2027-7-1"));
+        set_contract_end(&mut game, "Goalkeeper2", Some("2029-6-30"));
+        set_contract_end(&mut game, "Goalkeeper3", Some("not a date"));
+
+        assert_eq!(senior_counts_staying(&game, "club")[0], 3);
+    }
+
+    fn out_on_loan(game: &mut Game, id: &str, loan_ends: &str) {
+        let keeper = game.players.iter_mut().find(|p| p.id == id).unwrap();
+        keeper.team_id = Some("borrower".to_string());
+        keeper.active_loan = Some(domain::player::ActiveLoan {
+            parent_team_id: "club".to_string(),
+            loan_team_id: "borrower".to_string(),
+            start_date: "2026-07-01".to_string(),
+            end_date: loan_ends.to_string(),
+            wage_contribution_pct: 100,
+            buy_option_fee: None,
+            loan_start_minutes: 0,
+            loan_start_appearances: 0,
+            development_reported_minutes: 0,
+            development_reported_appearances: 0,
+        });
+    }
+
+    /// Given a keeper of the club out on loan until the end of this season, his own contract running
+    ///       on for years
+    /// When the seniors who will still be there are counted
+    /// Then he is one of them: he is back with the club when the loan ends
+    #[test]
+    fn a_keeper_out_on_loan_who_comes_back_this_season_is_one_who_will_be_there() {
+        let mut game = club_with([2, 5, 5, 3]);
+        out_on_loan(&mut game, "Goalkeeper0", ENDS_THIS_SEASON);
+        set_contract_end(&mut game, "Goalkeeper0", Some(ENDS_LATER));
+
+        assert_eq!(senior_counts_staying(&game, "club")[0], 2);
+    }
+
+    /// Given the same keeper out on loan for another year, or with his own contract ending this season
+    /// When the seniors who will still be there are counted
+    /// Then he is not one of them: he is still out, or he is gone
+    #[test]
+    fn a_keeper_out_on_loan_for_longer_or_leaving_with_his_contract_is_not_one_who_will_be_there() {
+        let mut still_out = club_with([2, 5, 5, 3]);
+        out_on_loan(&mut still_out, "Goalkeeper0", "2028-06-30");
+        set_contract_end(&mut still_out, "Goalkeeper0", Some(ENDS_LATER));
+        let mut gone = club_with([2, 5, 5, 3]);
+        out_on_loan(&mut gone, "Goalkeeper0", ENDS_THIS_SEASON);
+        set_contract_end(&mut gone, "Goalkeeper0", Some(ENDS_THIS_SEASON));
+
+        assert_eq!(senior_counts_staying(&still_out, "club")[0], 1);
+        assert_eq!(senior_counts_staying(&gone, "club")[0], 1);
+    }
+
+    /// On 30 June, contracts of the day: this season is still this year's, so one ending that day
+    /// leaves and one ending the next day stays.
+    #[test]
+    fn on_30_june_the_season_that_ends_that_day_is_the_one_asked_about() {
+        let mut game = club_with([2, 5, 5, 3]);
+        game.clock.current_date = Utc.with_ymd_and_hms(2027, 6, 30, 12, 0, 0).unwrap();
+        set_contract_end(&mut game, "Goalkeeper0", Some("2027-06-30"));
+        set_contract_end(&mut game, "Goalkeeper1", Some("2027-07-01"));
+
+        assert_eq!(senior_counts_staying(&game, "club")[0], 1);
+    }
+
+    /// On 1 July, the next day: the coming 30 June is a year away, so a contract ending on the
+    /// 30 June that has just passed or on the coming one leaves, and one ending the day after stays.
+    #[test]
+    fn on_1_july_the_season_asked_about_is_the_next_one() {
+        let mut game = club_with([3, 5, 5, 3]);
+        game.clock.current_date = Utc.with_ymd_and_hms(2027, 7, 1, 12, 0, 0).unwrap();
+        set_contract_end(&mut game, "Goalkeeper0", Some("2027-06-30"));
+        set_contract_end(&mut game, "Goalkeeper1", Some("2028-06-30"));
+        set_contract_end(&mut game, "Goalkeeper2", Some("2028-07-01"));
 
         assert_eq!(senior_counts_staying(&game, "club")[0], 1);
     }
