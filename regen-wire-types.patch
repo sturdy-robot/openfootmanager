@@ -1,0 +1,28 @@
+From 5b30d6bbc0ca60a4280233cfad3fca711270b743 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 14 Dec 2026 12:28:08 +0000
+Subject: [PATCH] chore(types): regenerate the wire types
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01RNZmjWe41D2P8YNzkTqLVf
+---
+ src/store/generated/ClubSquadRatings.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/store/generated/ClubSquadRatings.ts b/src/store/generated/ClubSquadRatings.ts
+index adf30db5c..e69678a1c 100644
+--- a/src/store/generated/ClubSquadRatings.ts
++++ b/src/store/generated/ClubSquadRatings.ts
+@@ -25,7 +25,8 @@ weekly_wage_budget: number,
+ /**
+  * Cash on hand in integer euros; may be negative.
+  */
+-balance: number, colors: TeamCardColors, founded_year: number, competitions: Array<ClubCompetition>, key_players: Array<KeyPlayer>, reputation_key: string, /**
++balance: number, colors: TeamCardColors, founded_year: number, competitions: Array<ClubCompetition>, key_players: Array<KeyPlayer>, reputation_key: string, 
++/**
+  * `None` for a club the board has set no mandate for.
+  */
+ opening_expectation: OpeningExpectation | null, };
+-- 
+2.43.0
+

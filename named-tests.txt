@@ -1,0 +1,85 @@
+=== cargo test -p ofm_core --lib board_expectations::mandate
+test board_expectations::mandate::tests::a_lone_club_tops_its_table_and_an_edition_without_matches_has_no_targets ... ok
+test board_expectations::mandate::tests::a_clear_favourite_is_the_only_club_asked_for_the_title ... ok
+test board_expectations::mandate::tests::a_lone_rated_club_is_asked_for_points_not_a_place ... ok
+test board_expectations::mandate::tests::a_manager_appointed_after_the_last_match_gets_no_contract ... ok
+test board_expectations::mandate::tests::ambition_alone_never_makes_a_title_demand ... ok
+test board_expectations::mandate::tests::a_manager_in_charge_from_the_first_match_answers_for_the_whole_edition ... ok
+test board_expectations::mandate::tests::a_manager_taking_over_mid_edition_gets_points_for_the_matches_left ... ok
+test board_expectations::mandate::tests::an_edition_under_way_at_the_worlds_opening_gets_its_mandates ... ok
+test board_expectations::mandate::tests::every_rated_club_of_an_edition_not_yet_started_gets_its_mandate ... ok
+test board_expectations::mandate::tests::an_edition_under_way_without_mandates_gets_none ... ok
+test board_expectations::mandate::tests::the_mandate_is_met_by_the_finish_or_by_the_points ... ok
+test board_expectations::mandate::tests::four_level_leaders_are_none_of_them_asked_for_the_title ... ok
+test board_expectations::mandate::tests::the_ninth_of_twenty_is_asked_for_the_top_half ... ok
+test board_expectations::mandate::tests::mandates_are_issued_once ... ok
+test board_expectations::mandate::tests::the_points_floor_sits_under_the_request_within_what_the_season_allows ... ok
+test board_expectations::mandate::tests::the_phase_still_being_played_binds_a_split_season ... ok
+test board_expectations::mandate::tests::the_expected_finishes_share_out_the_places_of_the_table ... FAILED
+=== cargo test -p ofm_core --lib board_expectations::ambition
+test board_expectations::ambition::tests::a_club_with_no_archived_finishes_has_no_recent_finishes ... ok
+test board_expectations::ambition::tests::a_split_season_counts_the_phase_with_a_table ... ok
+test board_expectations::ambition::tests::honours_count_the_last_five_seasons_titles_the_latest_most ... ok
+test board_expectations::ambition::tests::a_club_with_no_inputs_has_no_ambition ... ok
+test board_expectations::ambition::tests::level_values_share_their_places_and_a_missing_value_stands_in_the_middle ... ok
+test board_expectations::ambition::tests::recent_finishes_are_the_finishes_above_where_the_squad_ranks ... ok
+test board_expectations::ambition::tests::resources_are_the_transfer_budget_against_a_year_of_wages ... ok
+test board_expectations::ambition::tests::the_cap_holds_the_total_and_keeps_the_parts_in_proportion ... ok
+test board_expectations::ambition::tests::the_coaching_staff_is_the_assistants_and_coaches_mean_rating ... ok
+test board_expectations::ambition::tests::the_top_of_every_input_asks_for_each_weight_and_stature_never_asks_for_less ... ok
+=== cargo test -p ofm_core --lib board_objectives
+test board_objectives::tests::a_league_nobody_leaves_is_mid_table_all_the_way_down ... ok
+test board_objectives::tests::a_club_the_board_set_no_mandate_for_gets_no_objectives ... ok
+test board_objectives::tests::a_manager_taking_over_is_set_the_contracts_points_on_top_of_the_clubs ... ok
+test board_objectives::tests::a_manager_who_collects_the_contracts_points_meets_it ... ok
+test board_objectives::tests::a_manager_appointed_after_the_last_match_is_set_no_objectives ... ok
+test board_objectives::tests::a_season_short_of_the_place_and_the_points_misses_the_mandate ... ok
+test board_objectives::tests::a_season_that_collects_the_points_meets_the_mandate_below_its_place ... ok
+test board_objectives::tests::a_target_reads_as_a_fight_against_the_drop_only_within_two_places_of_it ... ok
+test board_objectives::tests::board_objectives_are_keyed_on_the_users_league_season_not_the_mirror ... ok
+test board_objectives::tests::evaluate_objectives_distinguishes_some_met_from_majority_met ... ok
+test board_objectives::tests::generate_objectives_creates_targets_and_board_message ... ok
+test board_objectives::tests::generate_objectives_does_not_duplicate_existing_board_message ... ok
+test board_objectives::tests::generate_objectives_does_not_resend_the_briefing_the_player_deleted ... ok
+test board_objectives::tests::objective_progress_reads_the_users_league_not_a_cup_in_the_mirror ... ok
+test board_objectives::tests::the_clubs_points_from_before_the_takeover_do_not_meet_the_contract ... ok
+test board_objectives::tests::the_place_and_the_points_count_as_one_demand ... ok
+test board_objectives::tests::switching_clubs_regenerates_the_new_clubs_objectives ... ok
+test board_objectives::tests::the_wins_milestone_is_not_a_demand ... ok
+test board_objectives::tests::update_objective_progress_keeps_all_objectives_in_progress_until_league_completion ... ok
+test board_objectives::tests::update_objective_progress_marks_every_objective_met_once_league_is_complete ... ok
+test board_objectives::tests::update_objective_progress_only_marks_league_position_met_after_all_fixtures_finish ... ok
+test board_objectives::tests::update_objective_progress_tracks_financial_stability_from_finance_snapshot_only_after_completion ... ok
+test board_objectives::tests::wages_exactly_on_budget_meet_the_financial_stability_objective ... ok
+test board_objectives::tests::wages_one_over_budget_miss_the_financial_stability_objective ... ok
+=== cargo test -p ofm_core --lib slices::team_selection
+test slices::team_selection::tests::a_club_is_shown_with_its_club_ovr_not_its_roster_mean ... ok
+test slices::team_selection::tests::a_club_with_no_mandate_has_no_opening_expectation ... ok
+test slices::team_selection::tests::a_continental_expectation_requires_a_berth_at_the_target_position ... ok
+test slices::team_selection::tests::a_cup_winner_berth_does_not_promise_a_continental_place_for_league_position ... ok
+test slices::team_selection::tests::a_manager_between_jobs_is_not_shown_every_rating ... ok
+test slices::team_selection::tests::a_low_preview_in_a_league_nobody_leaves_reads_mid_table ... ok
+test slices::team_selection::tests::a_halfway_preview_reads_mid_table ... ok
+test slices::team_selection::tests::a_playoff_winner_berth_does_not_promise_a_continental_place_for_league_position ... ok
+test slices::team_selection::tests::before_a_career_every_club_is_rated ... ok
+test slices::team_selection::tests::a_title_target_keeps_its_label_when_it_also_earns_a_continental_place ... ok
+test slices::team_selection::tests::a_title_preview_matches_the_board_after_hiring ... ok
+test slices::team_selection::tests::a_top_half_preview_matches_the_board_after_hiring ... ok
+test slices::team_selection::tests::club_facts_come_from_the_selected_club ... ok
+test slices::team_selection::tests::competitions_are_only_the_clubs_actual_entries ... ok
+test slices::team_selection::tests::key_players_are_the_best_five_of_the_clubs_own_squad ... ok
+test slices::team_selection::tests::legacy_competitions_use_standings_when_participants_are_absent ... ok
+test slices::team_selection::tests::once_a_career_has_a_club_nothing_is_rated_here ... ok
+test slices::team_selection::tests::short_and_empty_squads_only_return_existing_key_players ... ok
+test slices::team_selection::tests::reputation_words_follow_the_existing_boundaries ... ok
+test slices::team_selection::tests::opening_expectation_survives_the_real_career_bootstrap ... FAILED
+=== cargo test -p ofm_core --lib career::tests::a_brazilian_club_shows_its_board_mandate_before_and_after_the_career_opens
+test career::tests::a_brazilian_club_shows_its_board_mandate_before_and_after_the_career_opens ... FAILED
+=== cargo test -p db board_objectives_follow_a_mid_season_move_through_save_and_load
+test save_manager::tests::board_objectives_follow_a_mid_season_move_through_save_and_load ... ok
+=== cargo test -p db the_board_state_survives_a_save_and_a_fresh_load
+test save_manager::tests::the_board_state_survives_a_save_and_a_fresh_load ... ok
+=== cargo test -p domain board
+test board::tests::an_empty_board_json_reads_as_the_default_state ... ok
+test board::tests::a_forecast_saved_without_a_settlement_reads_as_unrecorded ... ok
+test board::tests::a_board_state_survives_a_json_round_trip ... ok

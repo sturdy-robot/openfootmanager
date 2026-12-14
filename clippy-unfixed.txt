@@ -1,0 +1,22 @@
+error[E0252]: the name `expected_points` is defined multiple times
+   --> crates/ofm_core/src/board_expectations/forecast.rs:385:9
+    |
+384 |     use crate::board_expectations::outcomes::expected_points;
+    |         ---------------------------------------------------- previous import of the value `expected_points` here
+385 |     use crate::board_expectations::outcomes::expected_points;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `expected_points` reimported here
+    |
+    = note: `expected_points` must be defined only once in the value namespace of this module
+--
+error: unused import: `crate::board_expectations::outcomes::expected_points`
+   --> crates/ofm_core/src/board_expectations/forecast.rs:385:9
+    |
+385 |     use crate::board_expectations::outcomes::expected_points;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `-D unused-imports` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+--
+error: could not compile `ofm_core` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
