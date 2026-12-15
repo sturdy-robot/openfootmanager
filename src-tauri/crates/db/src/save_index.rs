@@ -714,4 +714,60 @@ mod tests {
         // Index file should now exist
         assert!(index_path.exists());
     }
+
+    fn index_named(name: &str) -> SaveIndex {
+        let mut index = SaveIndex::new();
+        index.add(SaveEntry {
+            id: name.to_string(),
+            name: name.to_string(),
+            manager_name: String::new(),
+            team_name: String::new(),
+            db_filename: format!("{name}.db"),
+            checksum: String::new(),
+            created_at: String::new(),
+            last_played_at: String::new(),
+            copied_from_played_at: String::new(),
+        });
+        index
+    }
+
+    /// Given a reader holding the index open (another window, or the other build listing this
+    /// folder), when the index is written, then that reader still reads the whole index it
+    /// opened: the write puts a new file in place, so no reader ever sees a half-written one
+    /// (#1617, item 7).
+    #[cfg(unix)]
+    #[test]
+    fn an_index_write_replaces_the_file_rather_than_rewriting_it() {
+        use std::io::Read;
+        let dir = tempfile::tempdir().unwrap();
+        let index_path = dir.path().join("save_index.json");
+        write_index(&index_path, &index_named("before")).unwrap();
+        let written_before = fs::read_to_string(&index_path).unwrap();
+        let mut reader = fs::File::open(&index_path).unwrap();
+
+        write_index(&index_path, &index_named("after")).unwrap();
+
+        let mut read = String::new();
+        reader.read_to_string(&mut read).unwrap();
+        assert_eq!(read, written_before);
+        let reread = load_index(&index_path).unwrap().unwrap();
+        assert_eq!(reread.saves[0].id, "after");
+    }
+
+    /// Given a saves folder with an index, when the index is written, then the folder holds only
+    /// the index: the file it was written through is gone.
+    #[test]
+    fn an_index_write_leaves_no_other_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let index_path = dir.path().join("save_index.json");
+        write_index(&index_path, &index_named("before")).unwrap();
+
+        write_index(&index_path, &index_named("after")).unwrap();
+
+        let names: Vec<_> = fs::read_dir(dir.path())
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+            .collect();
+        assert_eq!(names, vec!["save_index.json".to_string()]);
+    }
 }
