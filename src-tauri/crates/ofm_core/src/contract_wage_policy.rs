@@ -7,6 +7,36 @@ use crate::game::Game;
 use domain::team::Team;
 
 const WAGE_SOFT_CAP_PCT: i64 = 110;
+
+/// PROFILING ONLY (exp/profile-waiver, never merged): where a verdict's time goes.
+mod prof {
+    use std::sync::OnceLock;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::time::{Duration, Instant};
+
+    static CALLS: [AtomicU64; 3] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
+    static NANOS: [AtomicU64; 3] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
+    static START: OnceLock<Instant> = OnceLock::new();
+
+    pub fn add(slot: usize, took: Duration) {
+        let start = START.get_or_init(Instant::now);
+        NANOS[slot].fetch_add(took.as_nanos() as u64, Ordering::Relaxed);
+        let calls = CALLS[slot].fetch_add(1, Ordering::Relaxed) + 1;
+        if slot == 0 && calls % 100_000 == 0 {
+            let wall = start.elapsed().as_secs_f64();
+            let secs = |i: usize| NANOS[i].load(Ordering::Relaxed) as f64 / 1e9;
+            eprintln!(
+                "PROFILE wall {wall:.0}s | bills (calc_wages) calls {} secs {:.1} | floor scan calls {} secs {:.1} | verdicts {}",
+                CALLS[0].load(Ordering::Relaxed),
+                secs(0),
+                CALLS[1].load(Ordering::Relaxed),
+                secs(1),
+                CALLS[0].load(Ordering::Relaxed),
+            );
+        }
+    }
+}
+
 const ERR_PLAYER_HAS_NO_TEAM: &str = "be.error.contracts.playerHasNoTeam";
 
 fn backend_error_with_param(key: &str, param_name: &str, param_value: i64) -> String {
@@ -137,9 +167,14 @@ pub fn wage_policy_verdict(
     player: &domain::player::Player,
     offered_wage: u32,
 ) -> WagePolicyVerdict {
+    let started = std::time::Instant::now();
     let (current_bill, projected_bill) = projected_wage_bills(game, &team.id, player, offered_wage);
+    prof::add(0, started.elapsed());
     verdict_for_bills(team, current_bill, projected_bill, || {
-        crate::squad_floor::club_needs_him_for_the_floor(game, &team.id, player)
+        let started = std::time::Instant::now();
+        let answer = crate::squad_floor::club_needs_him_for_the_floor(game, &team.id, player);
+        prof::add(1, started.elapsed());
+        answer
     })
 }
 
