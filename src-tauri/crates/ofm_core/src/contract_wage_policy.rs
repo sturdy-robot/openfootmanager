@@ -22,7 +22,7 @@ mod prof {
         let start = START.get_or_init(Instant::now);
         NANOS[slot].fetch_add(took.as_nanos() as u64, Ordering::Relaxed);
         let calls = CALLS[slot].fetch_add(1, Ordering::Relaxed) + 1;
-        if slot == 0 && calls % 100_000 == 0 {
+        if slot == 0 && calls % 10_000 == 0 {
             let wall = start.elapsed().as_secs_f64();
             let secs = |i: usize| NANOS[i].load(Ordering::Relaxed) as f64 / 1e9;
             eprintln!(
