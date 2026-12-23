@@ -191,9 +191,7 @@ describe("HomeBoardCard", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Why the board expects this" }));
 
-    expect(
-      screen.getByText("Held within what the matches can give: -1.2 pts"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Held within what the matches can give: -1.2 pts")).toBeInTheDocument();
   });
 
   /**

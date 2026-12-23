@@ -9,7 +9,10 @@
  */
 export type BoardDemands = { met: number, total: number, 
 /**
- * Whether the wage budget is kept, shown beside the count and outside it; `None` on objectives
- * set before the mandates, which count it as one of their demands.
+ * Whether the wage bill is within the wage budget today, shown beside the count and outside
+ * it. It is read live all season, the wages alone: the row the board judges is only met once
+ * the league is complete, and a club in debt is told so by the board's finance warnings, not
+ * by this line. `None` on objectives set before the mandates, which count the wage budget as
+ * one of their demands, and when the club's finances cannot be read.
  */
 wage_budget_kept: boolean | null, };

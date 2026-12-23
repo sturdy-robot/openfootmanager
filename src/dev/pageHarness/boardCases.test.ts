@@ -103,6 +103,24 @@ describe("boardCases", () => {
   /**
    * Given every in-season state
    * When the harness answers Home
+   * Then the reasons the card lists add up to the points the board asks, as the backend's do
+   */
+  it("gives every in-season state reasons that add up to the points asked", () => {
+    for (const board of HARNESS_BOARDS.filter((state) => state !== "fixture")) {
+      const { expectation } = boardCase(board);
+      const basis = expectation?.basis;
+      if (!expectation || !basis) throw new Error(`the ${board} state has no reasons`);
+      const ambition = basis.ambition.reduce((sum, part) => sum + part.points, 0);
+      const parts =
+        basis.squad_points + basis.last_season_points + ambition + basis.season_limit_points;
+
+      expect(parts, board).toBeCloseTo(expectation.requested_points, 9);
+    }
+  });
+
+  /**
+   * Given every in-season state
+   * When the harness answers Home
    * Then each is in play with matches judged: the card gives a verdict in each
    */
   it("plays every in-season state", () => {

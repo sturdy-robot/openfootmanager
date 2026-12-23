@@ -25,7 +25,7 @@ const BASIS: BoardExpectationView["basis"] = {
   last_season_points: 1.5,
   ambition: [
     { factor: "honours", points: 2 },
-    { factor: "resources", points: -0.5 },
+    { factor: "resources", points: -1.5 },
     { factor: "staff", points: 1 },
   ],
   season_limit_points: 0,
