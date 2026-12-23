@@ -361,12 +361,7 @@ pub fn update_objective_progress(game: &mut Game) {
                 ObjectiveType::GoalsScored => totals.goals >= obj.target,
                 ObjectiveType::FinancialStability => {
                     finance_snapshot.as_ref().is_some_and(|snapshot| {
-                        !snapshot.currently_in_debt
-                            && finances::wage_bill_against_percent(
-                                snapshot.annual_wage_bill,
-                                snapshot.weekly_wage_budget,
-                                obj.target,
-                            ) != std::cmp::Ordering::Greater
+                        !snapshot.currently_in_debt && wages_within_budget(snapshot, obj.target)
                     })
                 }
             };
@@ -396,19 +391,27 @@ pub fn evaluate_objectives(game: &Game) -> i8 {
 pub struct BoardDemands {
     pub met: u32,
     pub total: u32,
-    /// Whether the wage budget is kept, shown beside the count and outside it; `None` on objectives
-    /// set before the mandates, which count it as one of their demands.
+    /// Whether the wage bill is within the wage budget today, shown beside the count and outside
+    /// it. It is read live all season, the wages alone: the row the board judges is only met once
+    /// the league is complete, and a club in debt is told so by the board's finance warnings, not
+    /// by this line. `None` on objectives set before the mandates, which count the wage budget as
+    /// one of their demands, and when the club's finances cannot be read.
     pub wage_budget_kept: Option<bool>,
 }
 
-/// The board's demands of the season among `objectives`, and how many are met.
-pub fn board_demands(objectives: &[BoardObjective]) -> BoardDemands {
+/// The board's demands of the season among `objectives`, and how many are met, with the wage
+/// budget read from `finances`, the club's finances today.
+pub fn board_demands(
+    objectives: &[BoardObjective],
+    finances: Option<&finances::TeamFinanceSnapshot>,
+) -> BoardDemands {
     let demands = demands_met(objectives);
     let wage_budget_kept = if set_from_a_mandate(objectives) {
         objectives
             .iter()
             .find(|objective| objective.objective_type == ObjectiveType::FinancialStability)
-            .map(|objective| objective.met)
+            .zip(finances)
+            .map(|(objective, snapshot)| wages_within_budget(snapshot, objective.target))
     } else {
         None
     };
@@ -417,6 +420,16 @@ pub fn board_demands(objectives: &[BoardObjective]) -> BoardDemands {
         total: demands.len() as u32,
         wage_budget_kept,
     }
+}
+
+/// Whether a club's wage bill is within `percent` of its wage budget: Home's wage-budget line all
+/// season and, with the club out of debt, the FinancialStability row the board judges at the end.
+fn wages_within_budget(snapshot: &finances::TeamFinanceSnapshot, percent: u32) -> bool {
+    finances::wage_bill_against_percent(
+        snapshot.annual_wage_bill,
+        snapshot.weekly_wage_budget,
+        percent,
+    ) != std::cmp::Ordering::Greater
 }
 
 /// Whether `objectives` were set from a mandate, which always sets a points row; objectives set
@@ -1851,6 +1864,115 @@ mod tests {
         assert!(objective_by_id(&game, "obj_finance").met);
     }
 
+    /// The user's finances today, with a wage bill `headroom` under its wage budget (over it when
+    /// negative) and a balance in debt or not.
+    fn users_finances(headroom: i64, in_debt: bool) -> crate::finances::TeamFinanceSnapshot {
+        let mut game = make_game(60, 1, 2);
+        game.players.push(make_player("player-1", "team1", 220_000));
+        let bill = crate::finances::calc_wages(&game, "team1");
+        let team = game
+            .teams
+            .iter_mut()
+            .find(|team| team.id == "team1")
+            .unwrap();
+        team.wage_budget = bill + headroom;
+        team.finance = if in_debt { -1 } else { 1_000_000 };
+        crate::finances::team_finance_snapshot(&game, "team1").unwrap()
+    }
+
+    /// The rows a mandate sets, none of them met yet, as they read before the league is complete.
+    fn a_mandate_under_way() -> Vec<BoardObjective> {
+        vec![
+            make_objective("obj_position", ObjectiveType::LeaguePosition, 5, false),
+            make_objective("obj_points", ObjectiveType::LeaguePoints, 52, false),
+            make_objective("obj_wins", ObjectiveType::Wins, 15, false),
+            make_objective("obj_finance", ObjectiveType::FinancialStability, 100, false),
+        ]
+    }
+
+    /// Given a mandate season under way, its wage-budget row not met because the league is not
+    ///       complete, and the club's wage bill within its budget
+    /// When its demands are counted
+    /// Then the wage budget reads kept: the line is today's wages, not the season's end
+    #[test]
+    fn the_wage_budget_line_reads_the_wages_today_not_the_seasons_end() {
+        assert_eq!(
+            board_demands(&a_mandate_under_way(), Some(&users_finances(0, false))),
+            BoardDemands {
+                met: 0,
+                total: 1,
+                wage_budget_kept: Some(true),
+            }
+        );
+    }
+
+    /// Given a mandate season under way and the club's wage bill one over its budget
+    /// When its demands are counted
+    /// Then the wage budget reads overspent mid-season
+    #[test]
+    fn a_wage_bill_over_budget_reads_overspent_mid_season() {
+        assert_eq!(
+            board_demands(&a_mandate_under_way(), Some(&users_finances(-1, false))),
+            BoardDemands {
+                met: 0,
+                total: 1,
+                wage_budget_kept: Some(false),
+            }
+        );
+    }
+
+    /// Given a mandate season under way and a club in debt whose wage bill is within its budget
+    /// When its demands are counted
+    /// Then the wage budget reads kept: the line is the wages alone, and the debt is the board's
+    ///      finance warnings' to tell (maintainer ruling, 23 Dec)
+    #[test]
+    fn a_club_in_debt_within_its_wage_budget_reads_kept() {
+        assert_eq!(
+            board_demands(&a_mandate_under_way(), Some(&users_finances(0, true))).wage_budget_kept,
+            Some(true)
+        );
+    }
+
+    /// Given a club in debt whose wage bill is within its budget, at the season's end
+    /// When the board's objectives are scored
+    /// Then the FinancialStability row is still not met: the row the board judges keeps its debt
+    ///      condition
+    #[test]
+    fn a_club_in_debt_still_misses_the_financial_stability_row() {
+        let mut game = make_game(60, 1, 2);
+        game.board_objectives = vec![make_objective(
+            "obj_finance",
+            ObjectiveType::FinancialStability,
+            100,
+            false,
+        )];
+        game.players.push(make_player("player-1", "team1", 220_000));
+        finish_the_league(&mut game);
+        let bill = crate::finances::calc_wages(&game, "team1");
+        let team = game
+            .teams
+            .iter_mut()
+            .find(|team| team.id == "team1")
+            .unwrap();
+        team.wage_budget = bill;
+        team.finance = -1;
+
+        update_objective_progress(&mut game);
+
+        assert!(!objective_by_id(&game, "obj_finance").met);
+    }
+
+    /// Given no finances to read for the club
+    /// When a mandate season's demands are counted
+    /// Then no wage-budget line is claimed either way
+    #[test]
+    fn without_finances_the_wage_budget_is_not_claimed() {
+        assert_eq!(
+            board_demands(&a_mandate_under_way(), None).wage_budget_kept,
+            None
+        );
+    }
+
     /// Given a season set from a mandate whose place and points were both met, its wins milestone
     ///       missed and its wage budget kept
     /// When its demands are counted
@@ -1866,7 +1988,7 @@ mod tests {
         ];
 
         assert_eq!(
-            board_demands(&objectives),
+            board_demands(&objectives, Some(&users_finances(0, false))),
             BoardDemands {
                 met: 1,
                 total: 1,
@@ -1890,7 +2012,7 @@ mod tests {
         ];
 
         assert_eq!(
-            board_demands(&objectives),
+            board_demands(&objectives, Some(&users_finances(-1, false))),
             BoardDemands {
                 met: 1,
                 total: 1,
@@ -1914,7 +2036,7 @@ mod tests {
         ];
 
         assert_eq!(
-            board_demands(&objectives),
+            board_demands(&objectives, Some(&users_finances(-1, false))),
             BoardDemands {
                 met: 2,
                 total: 4,

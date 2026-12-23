@@ -11,7 +11,7 @@ use ts_rs::TS;
 
 use crate::board_objectives::{BoardDemands, board_demands};
 use crate::firing::{SATISFIED_FROM, STAGE_WARNING, WARN_THRESHOLD, WarningCause};
-use crate::game::{BoardObjective, Game};
+use crate::game::Game;
 
 /// The board's view of the manager, best first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
@@ -93,9 +93,10 @@ pub fn board_warning(warning_stage: u8) -> BoardWarning {
     }
 }
 
+/// The standing of `manager`, with the board's demands counted and the cause of its warning.
 pub fn manager_standing(
     manager: &Manager,
-    objectives: &[BoardObjective],
+    demands: BoardDemands,
     warning_cause: WarningCause,
 ) -> ManagerStanding {
     ManagerStanding {
@@ -103,16 +104,17 @@ pub fn manager_standing(
         fans: fans_mood(manager.fan_approval),
         warning: board_warning(manager.warning_stage),
         warning_cause,
-        demands: board_demands(objectives),
+        demands,
     }
 }
 
 /// The user's standing, with the cause read from the user's open stint as the letters read it.
 pub fn users_standing(game: &Game) -> ManagerStanding {
     let team_id = game.manager.team_id.as_deref().unwrap_or_default();
+    let finances = crate::finances::team_finance_snapshot(game, team_id);
     manager_standing(
         &game.manager,
-        &game.board_objectives,
+        board_demands(&game.board_objectives, finances.as_ref()),
         crate::firing::users_warning_cause(game, team_id),
     )
 }
@@ -121,6 +123,56 @@ pub fn users_standing(game: &Game) -> ManagerStanding {
 mod tests {
     use super::*;
     use crate::firing::STAGE_FINAL;
+    use crate::game::{BoardObjective, ObjectiveType};
+
+    /// The user's club in a mandate season under way, none of its rows met yet, with a wage
+    /// budget `headroom` above its wage bill (below it when negative).
+    fn a_mandate_season_with_wage_headroom(headroom: i64) -> Game {
+        let mut game = crate::test_support::game_with_user_at_user(
+            vec![crate::test_support::club_in_442("user")],
+            Vec::new(),
+        );
+        let row = |id: &str, objective_type: ObjectiveType, target: u32| BoardObjective {
+            id: id.into(),
+            description: String::new(),
+            target,
+            objective_type,
+            met: false,
+        };
+        game.board_objectives = vec![
+            row("obj_position", ObjectiveType::LeaguePosition, 5),
+            row("obj_points", ObjectiveType::LeaguePoints, 52),
+            row("obj_finance", ObjectiveType::FinancialStability, 100),
+        ];
+        let bill = crate::finances::calc_wages(&game, "user");
+        game.teams
+            .iter_mut()
+            .find(|team| team.id == "user")
+            .expect("the user's club")
+            .wage_budget = bill + headroom;
+        game
+    }
+
+    /// Given the user's mandate season under way, its wage-budget row not met before the league
+    ///       is complete, and the club's wages within budget
+    /// When the user's standing is read
+    /// Then the wage budget reads kept, from the club's finances today
+    #[test]
+    fn the_users_standing_reads_the_wage_budget_from_todays_finances() {
+        let standing = users_standing(&a_mandate_season_with_wage_headroom(0));
+
+        assert_eq!(standing.demands.wage_budget_kept, Some(true));
+    }
+
+    /// Given the user's mandate season under way and a wage budget one under the club's wage bill
+    /// When the user's standing is read
+    /// Then the wage budget reads overspent
+    #[test]
+    fn the_users_standing_reads_a_wage_bill_over_budget_as_overspent() {
+        let standing = users_standing(&a_mandate_season_with_wage_headroom(-1));
+
+        assert_eq!(standing.demands.wage_budget_kept, Some(false));
+    }
 
     /// Given the board's satisfaction just above and at its warning threshold (25)
     /// When its mood is read
@@ -186,7 +238,12 @@ mod tests {
         manager.warning_stage = STAGE_FINAL;
 
         assert_eq!(
-            serde_json::to_value(manager_standing(&manager, &[], WarningCause::Both)).unwrap(),
+            serde_json::to_value(manager_standing(
+                &manager,
+                BoardDemands::default(),
+                WarningCause::Both
+            ))
+            .unwrap(),
             serde_json::json!({
                 "board": "under_threat",
                 "fans": "adore",

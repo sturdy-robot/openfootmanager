@@ -83,10 +83,11 @@ export function boardCase(board: HarnessBoard): BoardCase {
         standing: {
           ...managerStanding,
           warning: "none",
-          demands: { met: 1, total: 1, wage_budget_kept: true },
+          // Mid-season nothing is met yet: the board judges the target when the league is done.
+          demands: { met: 0, total: 1, wage_budget_kept: true },
         },
         objectives: [
-          row("LeaguePosition", "Finish in the top 5", 5, true),
+          row("LeaguePosition", "Finish in the top 5", 5, false),
           row("LeaguePoints", "Reach at least 52 league points", 52, false),
           row("Wins", "Milestone: 15 league wins", 15, false),
           WAGE_BUDGET_ROW(true),

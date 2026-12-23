@@ -1225,19 +1225,31 @@ mod tests {
         use ofm_core::board_objectives::BoardDemands;
         use ofm_core::game::{BoardObjective, ObjectiveType};
         let state = StateManager::new();
-        let manager = Manager::new(
+        let mut manager = Manager::new(
             "m".into(),
             "M".into(),
             "Gr".into(),
             "1980-01-01".into(),
             "GB".into(),
         );
+        manager.hire("club".into());
+        // A club with no wages to pay, inside any budget: the wage budget reads kept.
+        let mut club = domain::team::Team::new(
+            "club".into(),
+            "Club".into(),
+            "CLU".into(),
+            "GB".into(),
+            "Town".into(),
+            "Ground".into(),
+            10_000,
+        );
+        club.wage_budget = 1_000;
         let mut game = ofm_core::game::Game::new(
             ofm_core::clock::GameClock::new(
                 chrono::Utc.with_ymd_and_hms(2026, 9, 15, 12, 0, 0).unwrap(),
             ),
             manager,
-            vec![],
+            vec![club],
             vec![],
             vec![],
             vec![],
