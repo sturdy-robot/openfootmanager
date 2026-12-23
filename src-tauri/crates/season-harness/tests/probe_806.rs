@@ -74,6 +74,23 @@ impl SeasonObserver for Probe {
             at(1.0),
         );
         self.days.clear();
+        eprintln!(
+            "PROBE {} season {season}: counts players {}, without a club {}, career entries {}, transfer entries in competitions {}, staff {}, managers {}, retired players {}, messages {}, news {}, forecasts {}",
+            self.label,
+            game.players.len(),
+            game.players.iter().filter(|p| p.team_id.is_none()).count(),
+            game.players.iter().map(|p| p.career.len()).sum::<usize>(),
+            game.competitions
+                .iter()
+                .map(|c| c.transfer_log.len())
+                .sum::<usize>(),
+            game.staff.len(),
+            game.managers.len(),
+            game.retired_players.len(),
+            game.messages.len(),
+            game.news.len(),
+            game.board.forecasts.len(),
+        );
 
         let started = Instant::now();
         let copy = game.clone();
