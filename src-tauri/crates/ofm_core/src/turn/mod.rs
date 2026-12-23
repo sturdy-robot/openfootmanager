@@ -793,16 +793,24 @@ fn simulate_single_match_with_capture<F>(
     // and no tactical change was possible in any match but the player's own.
     // Extra time, and the engine's own shootout, follow the one knockout
     // predicate inside `play_unwatched_fixture`.
-    match live_match_manager::play_unwatched_fixture_with(game, idx, lookups.as_deref_mut()) {
-        Ok(played) => post_match::apply_match_report_in(
-            game,
-            idx,
-            (&played.home_team_id, &played.away_team_id),
-            &played.report,
-            played.expected_points.clone(),
-            lookups.as_deref(),
-            on_capture,
-        ),
+    let probe_started = std::time::Instant::now();
+    let probe_played =
+        live_match_manager::play_unwatched_fixture_with(game, idx, lookups.as_deref_mut());
+    probe::add(&probe::PLAY_NANOS, probe_started);
+    match probe_played {
+        Ok(played) => {
+            let probe_started = std::time::Instant::now();
+            post_match::apply_match_report_in(
+                game,
+                idx,
+                (&played.home_team_id, &played.away_team_id),
+                &played.report,
+                played.expected_points.clone(),
+                lookups.as_deref(),
+                on_capture,
+            );
+            probe::add(&probe::APPLY_NANOS, probe_started);
+        }
         // A side nobody could field, after the kick-off gate found no academy
         // player and no free agent: the world has run out of players, which
         // ordinary squad management exists to prevent. The day still finishes —
@@ -843,5 +851,18 @@ fn simulate_single_match_with_capture<F>(
                 &mut fallback_rng,
             );
         }
+    }
+}
+
+/// Throwaway measurement counters.
+pub mod probe {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    pub static PLAY_NANOS: AtomicU64 = AtomicU64::new(0);
+    pub static APPLY_NANOS: AtomicU64 = AtomicU64::new(0);
+    pub fn add(counter: &AtomicU64, since: std::time::Instant) {
+        counter.fetch_add(since.elapsed().as_nanos() as u64, Ordering::Relaxed);
+    }
+    pub fn take(counter: &AtomicU64) -> f64 {
+        counter.swap(0, Ordering::Relaxed) as f64 / 1e9
     }
 }

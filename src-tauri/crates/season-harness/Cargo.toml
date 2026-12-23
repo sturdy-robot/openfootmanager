@@ -10,5 +10,8 @@ domain = { version = "0.3.0", path = "../domain" }
 chrono = { version = "0.4.44", default-features = false }
 serde_json = "1"
 
+[dev-dependencies]
+db = { version = "0.3.0", path = "../db" }
+
 [lints]
 workspace = true
