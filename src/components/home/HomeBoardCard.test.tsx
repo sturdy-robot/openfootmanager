@@ -176,19 +176,22 @@ describe("HomeBoardCard", () => {
   /**
    * Given the why disclosure closed
    * When the player opens it
-   * Then the button says it is expanded and the panel it controls lists the squad's rank and
-   *      worth, last season's form and each ambition factor with its signed points
+   * Then the panel it controls, hidden until then, shows; the button says it is expanded; and the
+   *      panel lists the squad's rank and worth, last season's form and each ambition factor with
+   *      its signed points
    */
   it("opens the board's reasons by a button that says it is expanded", () => {
     draw(expectation());
     const button = screen.getByRole("button", { name: "Why the board expects this" });
+    const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    expect(panel).not.toBeNull();
     expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(panel).not.toBeVisible();
 
     fireEvent.click(button);
 
     expect(button).toHaveAttribute("aria-expanded", "true");
-    const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
-    expect(panel).not.toBeNull();
+    expect(panel).toBeVisible();
     const reasons = within(panel as HTMLElement);
     expect(
       reasons.getByText("Squad rated 6 of 20 by Club OVR: worth 54.5 pts"),

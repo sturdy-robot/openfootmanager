@@ -107,7 +107,7 @@ function BoardReasons({ basis, words }: { basis: ExpectationBasis; words: Number
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((wasOpen) => !wasOpen)}
-        className="flex items-center gap-1 self-start rounded text-caption font-medium text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
+        className="flex min-h-6 items-center gap-1 self-start rounded py-1 text-caption font-medium text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
       >
         <ChevronDown
           aria-hidden="true"
@@ -115,7 +115,13 @@ function BoardReasons({ basis, words }: { basis: ExpectationBasis; words: Number
         />
         {t("home.board.why")}
       </button>
-      <ul id={panelId} hidden={!open} className="flex flex-col gap-1 text-caption text-fg">
+      {/* role="list": WebKit stops announcing a list once its bullets are styled away. */}
+      <ul
+        id={panelId}
+        role="list"
+        hidden={!open}
+        className="flex flex-col gap-1 text-caption text-fg"
+      >
         <li>
           {t("home.board.whyRank", {
             rank: basis.ovr_rank,
