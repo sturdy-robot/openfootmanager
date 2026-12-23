@@ -287,7 +287,7 @@
       "offCourse": "进度落后",
       "pace": "评判过的 {{judged}} 场比赛得 {{earned}} 分。达到 {{line}} 分即为达标；董事会预期 {{expected}} 分。",
       "why": "董事会为何有此期望",
-      "whyRank": "按俱乐部 OVR，阵容在 {{clubs}} 队中排第 {{rank}}：价值 {{points}} 分",
+      "whyRank": "按俱乐部综合，阵容在 {{clubs}} 队中排第 {{rank}}：价值 {{points}} 分",
       "whyLastSeason": "上赛季状态：{{points}} 分",
       "whyFactor": "{{factor}}：{{points}} 分",
       "factor": {

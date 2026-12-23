@@ -287,7 +287,7 @@
       "offCourse": "Nicht auf Kurs",
       "pace": "{{earned}} Pkt. aus {{judged}} bewerteten Spielen. Auf Kurs ab {{line}} Pkt.; der Vorstand erwartete {{expected}}.",
       "why": "Warum der Vorstand das erwartet",
-      "whyRank": "Kader laut Club-OVR auf Rang {{rank}} von {{clubs}}: {{points}} Pkt. wert",
+      "whyRank": "Kader laut Vereins-OVR auf Rang {{rank}} von {{clubs}}: {{points}} Pkt. wert",
       "whyLastSeason": "Form der letzten Saison: {{points}} Pkt.",
       "whyFactor": "{{factor}}: {{points}} Pkt.",
       "factor": {

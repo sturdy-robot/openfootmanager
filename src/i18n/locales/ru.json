@@ -285,9 +285,9 @@
       "nothingJudged": "Ни один матч ещё не оценён.",
       "onCourse": "В графике",
       "offCourse": "Отставание от графика",
-      "pace": "Очков: {{earned}} в оценённых матчах ({{judged}}). В графике от {{line}}; совет ожидал {{expected}}.",
+      "pace": "Очков: {{earned}} в оценённых матчах ({{judged}}). В графике от {{line}} очк.; совет ожидал {{expected}}.",
       "why": "Почему совет ждёт этого",
-      "whyRank": "Состав {{rank}}-й из {{clubs}} по OVR клуба: это очков — {{points}}",
+      "whyRank": "Состав {{rank}}-й из {{clubs}} по OVR клуба: {{points}} очк.",
       "whyLastSeason": "Форма прошлого сезона: {{points}} очк.",
       "whyFactor": "{{factor}}: {{points}} очк.",
       "factor": {

@@ -277,7 +277,7 @@
     "daysUnavailable": "Zbývá dní: {{count}}",
     "board": {
       "targetPlace": "Cíl: {{place}} místo nebo lepší, nebo bodů: {{points}}",
-      "targetPoints": "Cíl: bodů {{points}}",
+      "targetPoints": "Cíl: {{points}} b.",
       "targetSinceTakeover": "Cíl: bodů {{points}} ze zápasů, které zbývaly při vašem příchodu (počet: {{games}})",
       "progress": "Nyní {{place}} z {{clubs}} · bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
       "progressNoPlace": "Bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
@@ -285,9 +285,9 @@
       "nothingJudged": "Zatím nebyl hodnocen žádný zápas.",
       "onCourse": "V plánu",
       "offCourse": "Mimo plán",
-      "pace": "Bodů: {{earned}} z hodnocených zápasů (počet: {{judged}}). V plánu od {{line}}; vedení čekalo {{expected}}.",
+      "pace": "Bodů: {{earned}} z hodnocených zápasů (počet: {{judged}}). V plánu od {{line}} b.; vedení čekalo {{expected}}.",
       "why": "Proč to vedení očekává",
-      "whyRank": "Kádr podle OVR klubu na {{rank}}. místě z {{clubs}}: odpovídá bodům {{points}}",
+      "whyRank": "Kádr podle hodnocení klubu na {{rank}}. místě z {{clubs}}: {{points}} b.",
       "whyLastSeason": "Forma minulé sezóny: {{points}} b.",
       "whyFactor": "{{factor}}: {{points}} b.",
       "factor": {
