@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+
+import { boardCase, boardHandlers } from "./boardCases";
+import { boardExpectation, managerStanding } from "./fixture.generated";
+import { HARNESS_BOARDS } from "./harnessPage";
+
+describe("boardCases", () => {
+  /**
+   * Given the generated career's own board state
+   * When the harness answers Home
+   * Then it gives the generated expectation and standing, untouched
+   */
+  it("answers the generated career's board as it is", () => {
+    const handlers = boardHandlers("fixture");
+
+    expect(handlers.get_board_expectation({})).toBe(boardExpectation);
+    expect(handlers.get_manager_standing({})).toBe(managerStanding);
+  });
+
+  /**
+   * Given the off-course state
+   * When the harness answers Home and the dashboard
+   * Then the guard reads off course and the board has warned, blaming both causes, so the card
+   *      and the alert both show
+   */
+  it("warns an off-course manager over both causes", () => {
+    const { expectation, standing } = boardCase("offCourse");
+
+    expect(expectation?.pace.on_course).toBe(false);
+    expect(standing.warning).toBe("warned");
+    expect(standing.warning_cause).toBe("both");
+  });
+
+  /**
+   * Given the takeover state
+   * When the harness answers Home
+   * Then it is a contract for the matches left, in points only
+   */
+  it("gives a takeover contract in points only", () => {
+    const { expectation } = boardCase("takeover");
+
+    expect(expectation?.scope).toBe("matches_left");
+    expect(expectation?.position_target).toBeNull();
+  });
+
+  /**
+   * Given every in-season state
+   * When the harness answers Home
+   * Then each is in play with matches judged: the card gives a verdict in each
+   */
+  it("plays every in-season state", () => {
+    for (const board of HARNESS_BOARDS.filter((state) => state !== "fixture")) {
+      const { expectation } = boardCase(board);
+      expect(expectation?.in_play).toBe(true);
+      expect(expectation?.pace.judged).toBeGreaterThan(0);
+    }
+  });
+});
