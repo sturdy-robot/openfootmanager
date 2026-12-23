@@ -35,7 +35,8 @@ export async function mountPageHarness(
   await changeAppLanguage(language);
   const ipc = createHarnessIpc({
     ...fixtureHandlers(options, language, page === "profile" ? profile : null),
-    ...boardHandlers(board),
+    // The board's states are Home's; any other page keeps the generated career's answers.
+    ...boardHandlers(page === "home" ? board : "fixture"),
   });
   mockWindows("main");
   mockIPC(ipc.handle, { shouldMockEvents: true });

@@ -190,9 +190,7 @@ function ObjectiveRows({ objectives }: { objectives: BoardObjective[] }) {
           ) : (
             <Circle aria-hidden="true" className="h-4 w-4 shrink-0 text-fg-subtle" />
           )}
-          <span
-            className={`text-body ${objective.met ? "text-positive line-through" : "text-fg"}`}
-          >
+          <span className={`text-body ${objective.met ? "text-positive line-through" : "text-fg"}`}>
             {objective.description}
           </span>
           <Badge variant={objective.met ? "success" : "neutral"} size="sm" className="ml-auto">

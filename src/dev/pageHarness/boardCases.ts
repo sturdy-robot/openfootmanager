@@ -1,6 +1,7 @@
+import type { BoardObjective } from "../../store/gameStore";
 import type { BoardExpectationView } from "../../store/generated/BoardExpectationView";
 import type { ManagerStanding } from "../../store/generated/ManagerStanding";
-import { boardExpectation, managerStanding } from "./fixture.generated";
+import { boardExpectation, gameState, managerStanding } from "./fixture.generated";
 import type { CommandHandlers } from "./harnessIpc";
 import type { HarnessBoard } from "./harnessPage";
 
@@ -50,7 +51,22 @@ const MIDSEASON: BoardExpectationView = {
 interface BoardCase {
   expectation: BoardExpectationView | null;
   standing: ManagerStanding;
+  /** The season's objective rows as the mandate sets them; the generated career's when absent. */
+  objectives?: BoardObjective[];
 }
+
+/** One objective row, worded as the backend words it. */
+function row(
+  objective_type: BoardObjective["objective_type"],
+  description: string,
+  target: number,
+  met: boolean,
+): BoardObjective {
+  return { id: `obj_${objective_type}`, description, target, objective_type, met };
+}
+
+const WAGE_BUDGET_ROW = (kept: boolean) =>
+  row("FinancialStability", "Keep wage spending at or below 100% of budget", 100, kept);
 
 /**
  * The board's answers in each state: the numbers the backend would send at that point of a
@@ -69,6 +85,12 @@ export function boardCase(board: HarnessBoard): BoardCase {
           warning: "none",
           demands: { met: 1, total: 1, wage_budget_kept: true },
         },
+        objectives: [
+          row("LeaguePosition", "Finish in the top 5", 5, true),
+          row("LeaguePoints", "Reach at least 52 league points", 52, false),
+          row("Wins", "Milestone: 15 league wins", 15, false),
+          WAGE_BUDGET_ROW(true),
+        ],
       };
     case "offCourse":
       return {
@@ -85,6 +107,12 @@ export function boardCase(board: HarnessBoard): BoardCase {
           warning_cause: "both",
           demands: { met: 0, total: 1, wage_budget_kept: false },
         },
+        objectives: [
+          row("LeaguePosition", "Finish in the top 5", 5, false),
+          row("LeaguePoints", "Reach at least 52 league points", 52, false),
+          row("Wins", "Milestone: 15 league wins", 15, false),
+          WAGE_BUDGET_ROW(false),
+        ],
       };
     case "takeover":
       return {
@@ -95,19 +123,36 @@ export function boardCase(board: HarnessBoard): BoardCase {
           points_floor: 21,
           requested_points: 24,
           games: 18,
+          expected_wins: 6,
           progress: { place: 17, clubs: 20, points: 8, played: 6, remaining: 12 },
           pace: { judged: 6, earned: 8, expected: 7.9, line: 6.4, on_course: true },
         },
-        standing: { ...managerStanding, warning: "none" },
+        standing: {
+          ...managerStanding,
+          warning: "none",
+          demands: { met: 0, total: 1, wage_budget_kept: true },
+        },
+        objectives: [
+          row("LeaguePoints", "Reach at least 21 league points", 21, false),
+          row("Wins", "Milestone: 6 league wins", 6, false),
+          WAGE_BUDGET_ROW(true),
+        ],
       };
   }
 }
 
-/** The commands the board's state answers: Home's card and the dashboard's alert. */
+/**
+ * The commands the board's state answers: Home's card, the dashboard's alert and, in season, the
+ * objective rows the mandate set, so the card's rows match its target.
+ */
 export function boardHandlers(board: HarnessBoard): CommandHandlers {
   const answer = boardCase(board);
+  const objectives = answer.objectives;
   return {
     get_board_expectation: () => answer.expectation,
     get_manager_standing: () => answer.standing,
+    ...(objectives && {
+      get_active_game: () => ({ ...gameState, board_objectives: objectives }),
+    }),
   };
 }

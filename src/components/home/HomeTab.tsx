@@ -26,16 +26,7 @@ import HomeSquadOverviewCard from "./HomeSquadOverviewCard";
 import HomeSeasonStatusCard from "./HomeSeasonStatusCard";
 import HomeUnavailablePlayersCard from "./HomeUnavailablePlayersCard";
 import { isMessageVisible } from "../../utils/newsVisibility";
-import {
-  Dumbbell,
-  Mail,
-  Flame,
-  Scale,
-  Feather,
-  Users,
-  Crosshair,
-  UserCog,
-} from "lucide-react";
+import { Dumbbell, Mail, Flame, Scale, Feather, Users, Crosshair, UserCog } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import HomeOnboardingChecklistCard from "./HomeOnboardingChecklistCard";
 import JobOpportunitiesCard from "./JobOpportunitiesCard";

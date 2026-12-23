@@ -3,6 +3,7 @@ import type { BoardDemands } from "./BoardDemands";
 import type { BoardMood } from "./BoardMood";
 import type { BoardWarning } from "./BoardWarning";
 import type { FansMood } from "./FansMood";
+import type { WarningCause } from "./WarningCause";
 
 /**
  * The board's and the fans' view of a manager, as the Manager tab shows them.
@@ -12,6 +13,11 @@ export type ManagerStanding = { board: BoardMood, fans: FansMood,
  * The board's warning on record: none, a warning, or a final warning.
  */
 warning: BoardWarning, 
+/**
+ * What the board blames for its fall since it was last satisfied, as its warning letters name
+ * it (#1512). Results when nothing has fallen.
+ */
+warning_cause: WarningCause, 
 /**
  * The board's demands of the season so far, as the board counts them (#1514).
  */

@@ -47,6 +47,23 @@ describe("boardCases", () => {
   });
 
   /**
+   * Given each in-season state
+   * When the harness answers the game
+   * Then its objective rows are the mandate's, not the generated career's: the takeover's points
+   *      only, and the edition's place and points; the generated career's state keeps its own
+   */
+  it("answers in-season objective rows that match the board's target", () => {
+    const rowsOf = (board: Parameters<typeof boardHandlers>[0]) =>
+      (
+        boardHandlers(board).get_active_game?.({}) as { board_objectives: { objective_type: string }[] }
+      ).board_objectives.map((objective) => objective.objective_type);
+
+    expect(rowsOf("offCourse")).toEqual(["LeaguePosition", "LeaguePoints", "Wins", "FinancialStability"]);
+    expect(rowsOf("takeover")).toEqual(["LeaguePoints", "Wins", "FinancialStability"]);
+    expect(boardHandlers("fixture").get_active_game).toBeUndefined();
+  });
+
+  /**
    * Given the takeover state
    * When the harness answers Home
    * Then it is a contract for the matches left, in points only
