@@ -53,12 +53,19 @@ describe("boardCases", () => {
    *      only, and the edition's place and points; the generated career's state keeps its own
    */
   it("answers in-season objective rows that match the board's target", () => {
-    const rowsOf = (board: Parameters<typeof boardHandlers>[0]) =>
-      (
-        boardHandlers(board).get_active_game?.({}) as { board_objectives: { objective_type: string }[] }
-      ).board_objectives.map((objective) => objective.objective_type);
+    const rowsOf = (board: Parameters<typeof boardHandlers>[0]) => {
+      const answerGame = boardHandlers(board).get_active_game;
+      if (!answerGame) throw new Error(`the ${board} state answers no game`);
+      const game = answerGame({}) as { board_objectives: { objective_type: string }[] };
+      return game.board_objectives.map((objective) => objective.objective_type);
+    };
 
-    expect(rowsOf("offCourse")).toEqual(["LeaguePosition", "LeaguePoints", "Wins", "FinancialStability"]);
+    expect(rowsOf("offCourse")).toEqual([
+      "LeaguePosition",
+      "LeaguePoints",
+      "Wins",
+      "FinancialStability",
+    ]);
     expect(rowsOf("takeover")).toEqual(["LeaguePoints", "Wins", "FinancialStability"]);
     expect(boardHandlers("fixture").get_active_game).toBeUndefined();
   });
