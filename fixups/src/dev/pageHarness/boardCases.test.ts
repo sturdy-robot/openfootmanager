@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+
+import { boardCase, boardHandlers } from "./boardCases";
+import { boardExpectation, managerStanding } from "./fixture.generated";
+import { HARNESS_BOARDS } from "./harnessPage";
+
+describe("boardCases", () => {
+  /**
+   * Given the generated career's own board state
+   * When the harness answers Home
+   * Then it gives the generated expectation and standing, untouched
+   */
+  it("answers the generated career's board as it is", () => {
+    const handlers = boardHandlers("fixture");
+
+    expect(handlers.get_board_expectation({})).toBe(boardExpectation);
+    expect(handlers.get_manager_standing({})).toBe(managerStanding);
+  });
+
+  /**
+   * Given the off-course state
+   * When the harness answers Home and the dashboard
+   * Then the guard reads off course and the board has warned, blaming both causes, so the card
+   *      and the alert both show
+   */
+  it("warns an off-course manager over both causes", () => {
+    const { expectation, standing } = boardCase("offCourse");
+
+    expect(expectation?.pace.on_course).toBe(false);
+    expect(standing.warning).toBe("warned");
+    expect(standing.warning_cause).toBe("both");
+  });
+
+  /**
+   * Given the off-course and on-course states
+   * When the harness answers Home
+   * Then each counts the season target alone, with the wage budget apart: overspent while the
+   *      board blames finances too, kept when on course
+   */
+  it("shows the wage budget apart in the in-season states", () => {
+    expect(boardCase("offCourse").standing.demands).toEqual({
+      met: 0,
+      total: 1,
+      wage_budget_kept: false,
+    });
+    expect(boardCase("onCourse").standing.demands.wage_budget_kept).toBe(true);
+  });
+
+  /**
+   * Given each in-season state
+   * When the harness answers the game
+   * Then its objective rows are the mandate's, not the generated career's: the takeover's points
+   *      only, and the edition's place and points; the generated career's state keeps its own
+   */
+  it("answers in-season objective rows that match the board's target", () => {
+    const rowsOf = (board: Parameters<typeof boardHandlers>[0]) =>
+      (
+        boardHandlers(board).get_active_game?.({}) as {
+          board_objectives: { objective_type: string }[];
+        }
+      ).board_objectives.map((objective) => objective.objective_type);
+
+    expect(rowsOf("offCourse")).toEqual([
+      "LeaguePosition",
+      "LeaguePoints",
+      "Wins",
+      "FinancialStability",
+    ]);
+    expect(rowsOf("takeover")).toEqual(["LeaguePoints", "Wins", "FinancialStability"]);
+    expect(boardHandlers("fixture").get_active_game).toBeUndefined();
+  });
+
+  /**
+   * Given the takeover state
+   * When the harness answers Home
+   * Then it is a contract for the matches left, in points only
+   */
+  it("gives a takeover contract in points only", () => {
+    const { expectation } = boardCase("takeover");
+
+    expect(expectation?.scope).toBe("matches_left");
+    expect(expectation?.position_target).toBeNull();
+  });
+
+  /**
+   * Given every in-season state
+   * When the harness answers Home
+   * Then each is in play with matches judged: the card gives a verdict in each
+   */
+  it("plays every in-season state", () => {
+    for (const board of HARNESS_BOARDS.filter((state) => state !== "fixture")) {
+      const { expectation } = boardCase(board);
+      expect(expectation?.in_play).toBe(true);
+      expect(expectation?.pace.judged).toBeGreaterThan(0);
+    }
+  });
+});
