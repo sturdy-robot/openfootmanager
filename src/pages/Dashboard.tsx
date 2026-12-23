@@ -48,6 +48,8 @@ import {
   getTodayMatchFixture,
   getUnreadMessagesCount,
 } from "../components/dashboard/dashboardHelpers";
+import { boardWarningAlert } from "../components/dashboard/boardWarningAlert";
+import { useManagerStanding } from "../components/manager/useManagerStanding";
 import { useAdvanceTime } from "../hooks/useAdvanceTime";
 import { Cpu, Eye, Gamepad2 } from "lucide-react";
 import { formatDate, formatDateFull, getFixtureCompetitionName } from "../lib/helpers";
@@ -151,6 +153,7 @@ export default function Dashboard({
   // The roster's sort and filters have this one owner, and a different career starts them afresh.
   const squadList = useSquadListState(gameState?.career_token ?? 0);
   const squadFitness = useSquadFitness(gameState);
+  const managerStanding = useManagerStanding(gameState);
   const [financeVerdict, setFinanceVerdict] = useState<{
     teamId: string;
     snapshot: TeamFinanceSnapshotData;
@@ -531,15 +534,20 @@ export default function Dashboard({
   const myCompetitionName = clubCompetitionLabel(gameState, clubStanding.standing, t);
   const currentFinanceVerdict =
     financeVerdict?.teamId === gameState.manager.team_id ? financeVerdict.snapshot : null;
-  const dashboardAlerts = getDashboardAlerts(
-    gameState,
-    hasMatchToday,
-    t,
-    currentFinanceVerdict,
-    squadFitness,
-    clubLineup,
-    clubLineupAnswer.failed,
-  );
+  // The board's warning leads: it is the one that can cost the manager the job.
+  const boardAlert = boardWarningAlert(managerStanding, t);
+  const dashboardAlerts = [
+    ...(boardAlert ? [boardAlert] : []),
+    ...getDashboardAlerts(
+      gameState,
+      hasMatchToday,
+      t,
+      currentFinanceVerdict,
+      squadFitness,
+      clubLineup,
+      clubLineupAnswer.failed,
+    ),
+  ];
   const hasProfileHistory = hasDashboardProfileHistory(profileNavigation);
   const activeTabLabel = TAB_TRANSLATION_KEYS[profileNavigation.activeTab]
     ? t(TAB_TRANSLATION_KEYS[profileNavigation.activeTab])

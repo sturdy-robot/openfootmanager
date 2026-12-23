@@ -35,11 +35,19 @@ const standingMocks = vi.hoisted(() => ({
     board: "satisfied",
     fans: "behind",
     warning: "none",
+    warning_cause: "results",
     demands: { met: 0, total: 0 },
   }),
 }));
 vi.mock("../../services/managersService", () => ({
   getManagerStanding: standingMocks.getManagerStanding,
+}));
+
+const boardMocks = vi.hoisted(() => ({
+  getBoardExpectation: vi.fn().mockResolvedValue(null),
+}));
+vi.mock("../../services/boardService", () => ({
+  getBoardExpectation: boardMocks.getBoardExpectation,
 }));
 
 vi.mock("../NextMatchDisplay", () => ({
@@ -405,6 +413,7 @@ describe("HomeTab", (): void => {
       board: "satisfied",
       fans: "behind",
       warning: "none",
+    warning_cause: "results",
       demands: { met: 1, total: 2 },
     });
     const row = (id: string, objective_type: string, met: boolean) => ({
@@ -430,6 +439,32 @@ describe("HomeTab", (): void => {
 
     expect(await screen.findByText("1/2 objectives met")).toBeInTheDocument();
     expect(screen.queryByText("3/4 objectives met")).not.toBeInTheDocument();
+  });
+
+  // Given the board's expectation from the backend: 5th or 52 points, the club 8th, off course
+  // When Home is drawn
+  // Then the board's card shows that target and the guard's verdict, with no older objectives
+  it("shows the board's target and verdict from the backend", async () => {
+    boardMocks.getBoardExpectation.mockResolvedValueOnce({
+      competition_id: "l1",
+      competition_name: "Premier Division",
+      season: 2026,
+      in_play: true,
+      scope: "full_edition",
+      position_target: 5,
+      points_floor: 52,
+      requested_points: 57.5,
+      games: 38,
+      expected_wins: 15,
+      progress: { place: 8, clubs: 20, points: 26, played: 20, remaining: 18 },
+      pace: { judged: 20, earned: 26, expected: 30.4, line: 27.8, on_course: false },
+      basis: null,
+      pressure: { results: -9, finance: -2, review: 0, drift: 1, cause: "results" },
+    });
+    render(<HomeTab gameState={createGameState()} visitedOnboardingTabs={new Set()} />);
+
+    expect(await screen.findByText("home.board.targetPlace")).toBeInTheDocument();
+    expect(screen.getByText("home.board.offCourse")).toBeInTheDocument();
   });
 
   // Given the backend's fitness summary for the squad (45 on average, four exhausted of whom one

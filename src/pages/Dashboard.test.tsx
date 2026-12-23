@@ -541,6 +541,44 @@ describe("Dashboard", () => {
     expect(invokeMock).toHaveBeenCalledWith("get_club_league_standing", { teamId: "team-1" });
   });
 
+  /**
+   * Given the backend's standing: the board has warned the manager, blaming finances
+   * When the dashboard is drawn
+   * Then the board's alert is among the alerts
+   */
+  it("leads the alerts with the board's warning from the backend's standing", async () => {
+    const original = invokeMock.getMockImplementation();
+    invokeMock.mockImplementation(async (command: string, ...args: unknown[]) => {
+      if (command === "get_manager_standing") {
+        return {
+          board: "under_threat",
+          fans: "mixed",
+          warning: "warned",
+          warning_cause: "finances",
+          demands: { met: 0, total: 1 },
+        };
+      }
+      return original?.(command, ...args);
+    });
+
+    render(<Dashboard />);
+
+    expect(await screen.findByText("board_warning")).toBeInTheDocument();
+    expect(invokeMock).toHaveBeenCalledWith("get_manager_standing");
+  });
+
+  /**
+   * Given the backend's standing not answered (no warning to name)
+   * When the dashboard is drawn
+   * Then there is no board alert
+   */
+  it("raises no board alert when the board holds no warning", async () => {
+    render(<Dashboard />);
+
+    expect(await screen.findByText("Alerts Mock")).toBeInTheDocument();
+    expect(screen.queryByText("board_warning")).not.toBeInTheDocument();
+  });
+
   it("uses the backend cash verdict instead of a false local crisis", async () => {
     const team = gameState.teams[0];
     const player = gameState.players[0];

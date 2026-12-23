@@ -6,12 +6,16 @@ import type { ManagerStanding } from "../../store/generated/ManagerStanding";
 
 /**
  * The board's and the fans' view of the user's manager, as the backend words it. Asked again
- * whenever the game changes; null until it answers.
+ * whenever the game changes; null until it answers, and null with no game loaded.
  */
-export function useManagerStanding(gameState: GameStateData): ManagerStanding | null {
+export function useManagerStanding(gameState: GameStateData | null): ManagerStanding | null {
   const [standing, setStanding] = useState<ManagerStanding | null>(null);
 
   useEffect(() => {
+    if (!gameState) {
+      setStanding(null);
+      return;
+    }
     let cancelled = false;
     void (async () => {
       try {

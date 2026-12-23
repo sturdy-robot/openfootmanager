@@ -56,6 +56,7 @@ vi.mock("../../services/managersService", () => ({
       board: "very_pleased",
       fans: "behind",
       warning: "none",
+      warning_cause: "results",
       demands: { met: 0, total: 0 },
     }),
   ),
@@ -183,6 +184,7 @@ describe("ManagerTab", () => {
       board: "concerned",
       fans: "mixed",
       warning: "none",
+      warning_cause: "results",
       demands: { met: 0, total: 0 },
     });
     const gameState = createGameState(true);
@@ -205,6 +207,7 @@ describe("ManagerTab", () => {
       board: "under_threat",
       fans: "restless",
       warning: "final_warning",
+      warning_cause: "results",
       demands: { met: 0, total: 0 },
     });
     const gameState = createGameState(true);
@@ -226,6 +229,7 @@ describe("ManagerTab", () => {
       board: "under_threat",
       fans: "mixed",
       warning: "warned",
+      warning_cause: "results",
       demands: { met: 0, total: 0 },
     });
     const gameState = createGameState(true);
@@ -247,6 +251,7 @@ describe("ManagerTab", () => {
       board: "satisfied",
       fans: "behind",
       warning: "none",
+      warning_cause: "results",
       demands: { met: 0, total: 0 },
     });
     const gameState = createGameState(true);

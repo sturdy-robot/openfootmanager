@@ -1,0 +1,232 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { beforeAll, describe, expect, it } from "vitest";
+
+import { i18nReady } from "../../i18n";
+import type { BoardObjective } from "../../store/gameStore";
+import type { BoardExpectationView } from "../../store/generated/BoardExpectationView";
+import type { ManagerStanding } from "../../store/generated/ManagerStanding";
+import HomeBoardCard from "./HomeBoardCard";
+
+beforeAll(async () => {
+  await i18nReady;
+});
+
+/** A whole-edition mandate of 5th or 52 points from 38 matches, 20 judged and off course. */
+function expectation(overrides: Partial<BoardExpectationView> = {}): BoardExpectationView {
+  return {
+    competition_id: "l1",
+    competition_name: "Premier Division",
+    season: 2026,
+    in_play: true,
+    scope: "full_edition",
+    position_target: 5,
+    points_floor: 52,
+    requested_points: 57.5,
+    games: 38,
+    expected_wins: 15,
+    progress: { place: 8, clubs: 20, points: 26, played: 20, remaining: 18 },
+    pace: { judged: 20, earned: 26, expected: 30.4, line: 27.8, on_course: false },
+    basis: {
+      ovr_rank: 6,
+      clubs: 20,
+      squad_points: 54.5,
+      last_season_points: 1.5,
+      ambition: [
+        { factor: "honours", points: 2 },
+        { factor: "resources", points: -0.5 },
+      ],
+    },
+    pressure: { results: -9, finance: -2, review: 0, drift: 1, cause: "results" },
+    ...overrides,
+  };
+}
+
+function standing(overrides: Partial<ManagerStanding> = {}): ManagerStanding {
+  return {
+    board: "concerned",
+    fans: "mixed",
+    warning: "none",
+    warning_cause: "results",
+    demands: { met: 0, total: 1 },
+    ...overrides,
+  };
+}
+
+function draw(
+  view: BoardExpectationView | null,
+  options: { standing?: ManagerStanding; objectives?: BoardObjective[] } = {},
+) {
+  return render(
+    <HomeBoardCard
+      expectation={view}
+      standing={options.standing ?? standing()}
+      objectives={options.objectives ?? []}
+      satisfaction={40}
+    />,
+  );
+}
+
+describe("HomeBoardCard", () => {
+  /**
+   * Given a whole-edition mandate of 5th or 52 points, the club 8th of 20 with 26 points from 20
+   * When the card is drawn
+   * Then it reads the target and the progress in words, from the backend's place and points
+   */
+  it("reads the target and the progress as the board counts them", () => {
+    draw(expectation());
+
+    expect(screen.getByText("Target: 5th or better, or 52 points")).toBeInTheDocument();
+    expect(
+      screen.getByText("Now 8th of 20 · 26 pts from 20 played · 18 to play"),
+    ).toBeInTheDocument();
+  });
+
+  /**
+   * Given 26 points from 20 judged matches under a line of 27.8 the guard reads off course
+   * When the card is drawn
+   * Then it says off course in words beside an icon, and gives the guard's own line and
+   *      expectation
+   */
+  it("says off course in words with the guard's own numbers", () => {
+    draw(expectation());
+
+    const status = screen.getByText("Off course");
+    expect(status.closest("p")?.querySelector("svg")).not.toBeNull();
+    expect(
+      screen.getByText(
+        "26 pts from 20 judged matches. On course from 27.8 pts; the board expected 30.4.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  /**
+   * Given the guard reads the same matches on course
+   * When the card is drawn
+   * Then it says on course, and not off course
+   */
+  it("says on course when the guard does", () => {
+    draw(
+      expectation({
+        pace: { judged: 20, earned: 29, expected: 30.4, line: 27.8, on_course: true },
+      }),
+    );
+
+    expect(screen.getByText("On course")).toBeInTheDocument();
+    expect(screen.queryByText("Off course")).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given the edition before its first match, nothing judged
+   * When the card is drawn
+   * Then it shows the target and says nothing is judged yet, with no course verdict: on course
+   *      would be vacuous
+   */
+  it("gives no verdict before the season starts", () => {
+    draw(
+      expectation({
+        in_play: false,
+        progress: { place: 3, clubs: 20, points: 0, played: 0, remaining: 38 },
+        pace: { judged: 0, earned: 0, expected: 0, line: 0, on_course: true },
+      }),
+    );
+
+    expect(screen.getByText("Target: 5th or better, or 52 points")).toBeInTheDocument();
+    expect(
+      screen.getByText("The season has not started yet: nothing is judged before the first match."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("On course")).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given a contract for the 18 matches left at a takeover: points only, no place
+   * When the card is drawn
+   * Then the target names the points and the matches since the takeover
+   */
+  it("names a takeover contract in points only", () => {
+    draw(
+      expectation({ scope: "matches_left", position_target: null, points_floor: 21, games: 18 }),
+    );
+
+    expect(
+      screen.getByText("Target: 21 points from the 18 matches left when you took over"),
+    ).toBeInTheDocument();
+  });
+
+  /**
+   * Given the why disclosure closed
+   * When the player opens it
+   * Then the button says it is expanded and the panel it controls lists the squad's rank and
+   *      worth, last season's form and each ambition factor with its signed points
+   */
+  it("opens the board's reasons by a button that says it is expanded", () => {
+    draw(expectation());
+    const button = screen.getByRole("button", { name: "Why the board expects this" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(button);
+
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
+    expect(panel).not.toBeNull();
+    const reasons = within(panel as HTMLElement);
+    expect(
+      reasons.getByText("Squad rated 6 of 20 by Club OVR: worth 54.5 pts"),
+    ).toBeInTheDocument();
+    expect(reasons.getByText("Last season's form: +1.5 pts")).toBeInTheDocument();
+    expect(reasons.getByText("Honours: +2 pts")).toBeInTheDocument();
+    expect(reasons.getByText("Resources: -0.5 pts")).toBeInTheDocument();
+  });
+
+  /**
+   * Given a mandate the board set without a forecast
+   * When the card is drawn
+   * Then there is no reasons button to open onto nothing
+   */
+  it("has no reasons button without a forecast", () => {
+    draw(expectation({ basis: null }));
+
+    expect(
+      screen.queryByRole("button", { name: "Why the board expects this" }),
+    ).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given the board's warning on record, blamed on results and finances
+   * When the card is drawn
+   * Then it says what the board blames, as the letter did; with no warning it says nothing
+   */
+  it("says what the board blames while a warning stands", () => {
+    const { unmount } = draw(expectation(), {
+      standing: standing({ warning: "warned", warning_cause: "both" }),
+    });
+    expect(
+      screen.getByText("The board blames your results and the club's finances."),
+    ).toBeInTheDocument();
+    unmount();
+
+    draw(expectation());
+    expect(screen.queryByText(/The board blames/)).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given an older save: objectives and no mandate
+   * When the card is drawn
+   * Then it still lists the objectives, as before; with neither there is no card
+   */
+  it("keeps an older save's objectives and draws nothing without either", () => {
+    const objective: BoardObjective = {
+      id: "obj1",
+      description: "Finish in the top half",
+      target: 10,
+      objective_type: "LeaguePosition",
+      met: false,
+    };
+    const { unmount } = draw(null, { objectives: [objective] });
+    expect(screen.getByText("Finish in the top half")).toBeInTheDocument();
+    expect(screen.queryByText(/^Target:/)).not.toBeInTheDocument();
+    unmount();
+
+    const { container } = draw(null);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
