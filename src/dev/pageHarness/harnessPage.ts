@@ -56,10 +56,11 @@ export function readHarnessProfile(search: string): HarnessProfile {
 
 /**
  * The board's states Home's board card is drawn in (#1512): the generated career's mandate for the
- * season ahead, a manager off course and warned over results and finances, one on course, and a
- * contract for the matches left after a takeover. Each reads differently, so each is a screenshot.
+ * season ahead, a manager off course and warned over results and finances, one on course, a
+ * contract for the matches left after a takeover, and a club in debt within its wage budget before
+ * any warning. Each reads differently, so each is a screenshot.
  */
-export const HARNESS_BOARDS = ["fixture", "offCourse", "onCourse", "takeover"] as const;
+export const HARNESS_BOARDS = ["fixture", "offCourse", "onCourse", "takeover", "inDebt"] as const;
 export type HarnessBoard = (typeof HARNESS_BOARDS)[number];
 
 /** `?page=home&board=offCourse` and the like; the generated career's own when it names none. */

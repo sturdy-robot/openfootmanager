@@ -1,7 +1,13 @@
 import type { BoardObjective } from "../../store/gameStore";
 import type { BoardExpectationView } from "../../store/generated/BoardExpectationView";
 import type { ManagerStanding } from "../../store/generated/ManagerStanding";
-import { boardExpectation, gameState, managerStanding } from "./fixture.generated";
+import {
+  boardExpectation,
+  financePreviews,
+  financeSnapshot,
+  gameState,
+  managerStanding,
+} from "./fixture.generated";
 import type { CommandHandlers } from "./harnessIpc";
 import type { HarnessBoard } from "./harnessPage";
 
@@ -68,7 +74,12 @@ interface BoardCase {
   standing: ManagerStanding;
   /** The season's objective rows as the mandate sets them; the generated career's when absent. */
   objectives?: BoardObjective[];
+  /** The club's balance below zero, its wage bill still within its budget. */
+  inDebt?: boolean;
 }
+
+/** The balance of a club in debt: what the dashboard's finance alert names. */
+const DEBT_BALANCE = -1_250_000;
 
 /** One objective row, worded as the backend words it. */
 function row(
@@ -155,7 +166,21 @@ export function boardCase(board: HarnessBoard): BoardCase {
           WAGE_BUDGET_ROW(true),
         ],
       };
+    case "inDebt":
+      // On course and not warned, in debt but within the wage budget: the board's card reads the
+      // wages alone, and the debt is the dashboard's finance alert's to tell.
+      return { ...boardCase("onCourse"), inDebt: true };
   }
+}
+
+/** The game with the user's club's balance at `balance`. */
+function withUserBalance(game: typeof gameState, balance: number): typeof gameState {
+  return {
+    ...game,
+    teams: game.teams.map((team) =>
+      team.id === game.manager.team_id ? { ...team, finance: balance } : team,
+    ),
+  };
 }
 
 /**
@@ -165,11 +190,24 @@ export function boardCase(board: HarnessBoard): BoardCase {
 export function boardHandlers(board: HarnessBoard): CommandHandlers {
   const answer = boardCase(board);
   const objectives = answer.objectives;
+  const game = objectives && { ...gameState, board_objectives: objectives };
   return {
     get_board_expectation: () => answer.expectation,
     get_manager_standing: () => answer.standing,
-    ...(objectives && {
-      get_active_game: () => ({ ...gameState, board_objectives: objectives }),
+    ...(game && {
+      get_active_game: () => (answer.inDebt ? withUserBalance(game, DEBT_BALANCE) : game),
+    }),
+    ...(answer.inDebt && {
+      get_finance_snapshot: () => ({
+        snapshot: {
+          ...financeSnapshot,
+          currently_in_debt: true,
+          currently_over_budget: false,
+          runway_status: "critical",
+          overall_status: "critical",
+        },
+        previews: financePreviews,
+      }),
     }),
   };
 }

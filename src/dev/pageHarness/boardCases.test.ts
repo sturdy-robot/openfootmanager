@@ -71,6 +71,24 @@ describe("boardCases", () => {
   });
 
   /**
+   * Given the in-debt state
+   * When the harness answers the game and its finances
+   * Then the club is in debt with its wage bill within budget, and the board reads the wage
+   *      budget kept and sends no warning
+   */
+  it("answers a club in debt within its wage budget, not warned", () => {
+    const handlers = boardHandlers("inDebt");
+    const finances = handlers.get_finance_snapshot?.({}) as {
+      snapshot: { currently_in_debt: boolean; currently_over_budget: boolean };
+    };
+
+    expect(finances.snapshot.currently_in_debt).toBe(true);
+    expect(finances.snapshot.currently_over_budget).toBe(false);
+    expect(boardCase("inDebt").standing.demands.wage_budget_kept).toBe(true);
+    expect(boardCase("inDebt").standing.warning).toBe("none");
+  });
+
+  /**
    * Given the takeover state
    * When the harness answers Home
    * Then it is a contract for the matches left, in points only
