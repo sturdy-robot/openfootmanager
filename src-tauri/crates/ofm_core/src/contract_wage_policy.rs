@@ -27,21 +27,12 @@ fn projected_wage_bills(
     offered_wage: u32,
 ) -> (i64, i64) {
     let current_bill = calc_wages(game, team_id);
+    let current_contribution = player_weekly_wage_for_team(player, team_id);
+    let offered_contribution = weekly_commitment_at_wage(player, team_id, i64::from(offered_wage));
     (
         current_bill,
-        projected_from(current_bill, team_id, player, offered_wage),
+        current_bill - current_contribution + offered_contribution,
     )
-}
-
-/// What a club's `current_bill` comes to once it pays `player` `offered_wage`.
-fn projected_from(
-    current_bill: i64,
-    team_id: &str,
-    player: &domain::player::Player,
-    offered_wage: u32,
-) -> i64 {
-    current_bill - player_weekly_wage_for_team(player, team_id)
-        + weekly_commitment_at_wage(player, team_id, i64::from(offered_wage))
 }
 
 pub fn project_contract_offer_financial_impact(
@@ -219,41 +210,6 @@ impl BuyerWageFacts {
         let projected_bill = self.current_bill - current_contribution + i64::from(offered_wage);
         verdict_for_bills(team, self.current_bill, projected_bill, || {
             crate::squad_floor::club_needs_him_given(self.seniors, &team.id, player)
-        })
-    }
-}
-
-/// What judging a club's free-agent signings needs to know about the club, for a search that asks
-/// about one candidate after another: its wage bill, and its seniors past the coming season's end.
-/// Neither changes until someone signs, so each is worked out once and not once per candidate; the
-/// seniors only when the policy refuses someone. Build it anew after a signing.
-pub(crate) struct SigningWageFacts {
-    current_bill: i64,
-    staying: std::cell::OnceCell<crate::squad_floor::StayingSeniors>,
-}
-
-impl SigningWageFacts {
-    pub(crate) fn of(game: &Game, team: &Team) -> Self {
-        Self {
-            current_bill: calc_wages(game, &team.id),
-            staying: std::cell::OnceCell::new(),
-        }
-    }
-
-    /// [`wage_policy_verdict`] for `player`, one of `game`'s own; `game` and `team` are those the
-    /// facts were taken of.
-    pub(crate) fn verdict(
-        &self,
-        game: &Game,
-        team: &Team,
-        player: &domain::player::Player,
-        offered_wage: u32,
-    ) -> WagePolicyVerdict {
-        let projected_bill = projected_from(self.current_bill, &team.id, player, offered_wage);
-        verdict_for_bills(team, self.current_bill, projected_bill, || {
-            self.staying
-                .get_or_init(|| crate::squad_floor::StayingSeniors::of(game, &team.id))
-                .club_needs(&team.id, player)
         })
     }
 }

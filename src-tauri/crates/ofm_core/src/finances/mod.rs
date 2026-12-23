@@ -261,16 +261,8 @@ fn action(id: &str, label: &str, label_key: &str, action_type: ActionType) -> Me
     }
 }
 
-#[cfg(test)]
-std::thread_local! {
-    /// How often the world's players and staff were scanned by [`calc_wages`].
-    pub(crate) static WAGE_BILLS_COUNTED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
-}
-
 /// Committed weekly wages for `team_id`, including the parent/loanee split.
 pub fn calc_wages(game: &Game, team_id: &str) -> i64 {
-    #[cfg(test)]
-    WAGE_BILLS_COUNTED.with(|count| count.set(count.get() + 1));
     let player_wages: i64 = game
         .players
         .iter()
