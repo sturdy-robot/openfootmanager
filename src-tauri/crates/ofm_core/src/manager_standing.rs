@@ -10,8 +10,8 @@ use serde::Serialize;
 use ts_rs::TS;
 
 use crate::board_objectives::{BoardDemands, board_demands};
-use crate::firing::{SATISFIED_FROM, STAGE_WARNING, WARN_THRESHOLD};
-use crate::game::BoardObjective;
+use crate::firing::{SATISFIED_FROM, STAGE_WARNING, WARN_THRESHOLD, WarningCause};
+use crate::game::{BoardObjective, Game};
 
 /// The board's view of the manager, best first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
@@ -53,6 +53,9 @@ pub struct ManagerStanding {
     pub fans: FansMood,
     /// The board's warning on record: none, a warning, or a final warning.
     pub warning: BoardWarning,
+    /// What the board blames for its fall since it was last satisfied, as its warning letters name
+    /// it (#1512). Results when nothing has fallen.
+    pub warning_cause: WarningCause,
     /// The board's demands of the season so far, as the board counts them (#1514).
     pub demands: BoardDemands,
 }
@@ -90,13 +93,28 @@ pub fn board_warning(warning_stage: u8) -> BoardWarning {
     }
 }
 
-pub fn manager_standing(manager: &Manager, objectives: &[BoardObjective]) -> ManagerStanding {
+pub fn manager_standing(
+    manager: &Manager,
+    objectives: &[BoardObjective],
+    warning_cause: WarningCause,
+) -> ManagerStanding {
     ManagerStanding {
         board: board_mood(manager.satisfaction),
         fans: fans_mood(manager.fan_approval),
         warning: board_warning(manager.warning_stage),
+        warning_cause,
         demands: board_demands(objectives),
     }
+}
+
+/// The user's standing, with the cause read from the user's open stint as the letters read it.
+pub fn users_standing(game: &Game) -> ManagerStanding {
+    let team_id = game.manager.team_id.as_deref().unwrap_or_default();
+    manager_standing(
+        &game.manager,
+        &game.board_objectives,
+        crate::firing::users_warning_cause(game, team_id),
+    )
 }
 
 #[cfg(test)]
@@ -168,14 +186,48 @@ mod tests {
         manager.warning_stage = STAGE_FINAL;
 
         assert_eq!(
-            serde_json::to_value(manager_standing(&manager, &[])).unwrap(),
+            serde_json::to_value(manager_standing(&manager, &[], WarningCause::Both)).unwrap(),
             serde_json::json!({
                 "board": "under_threat",
                 "fans": "adore",
                 "warning": "final_warning",
+                "warning_cause": "both",
                 "demands": { "met": 0, "total": 0 }
             })
         );
+    }
+
+    /// Given the user warned, the user's open stint with a fall of 4 from results and 20 from
+    ///       finances since the board was last satisfied, and no mandate in sight
+    /// When the user's standing is read
+    /// Then it blames the finances, as the letter did: the dashboard names the cause even when
+    ///      there is no target to show
+    #[test]
+    fn the_users_standing_blames_what_the_letters_blame() {
+        let mut game = crate::test_support::game_with_user_at_user(
+            vec![crate::test_support::club_in_442("user")],
+            Vec::new(),
+        );
+        game.manager.warning_stage = crate::firing::STAGE_WARNING;
+        let user_id = game.manager.id.clone();
+        let stint_id = crate::board_state::open_stint(&mut game, &user_id, "user", "2026-07-01");
+        let stint = game
+            .board
+            .stints
+            .iter_mut()
+            .find(|stint| stint.id == stint_id)
+            .expect("the stint just opened");
+        stint.pressure = domain::board::BoardPressure {
+            results: -4,
+            finance: -20,
+            review: 0,
+            drift: 0,
+        };
+
+        let standing = users_standing(&game);
+
+        assert_eq!(standing.warning, BoardWarning::Warned);
+        assert_eq!(standing.warning_cause, WarningCause::Finances);
     }
 
     /// Given the board's warning stage as `firing` records it: none, a warning, a final warning

@@ -6,7 +6,7 @@ use tauri::State;
 use domain::message::InboxMessage;
 use ofm_core::board_view::{board_expectation, BoardExpectationView};
 use ofm_core::familiarity_projection::{familiarity_projection, FamiliarityProjection};
-use ofm_core::manager_standing::{manager_standing, ManagerStanding};
+use ofm_core::manager_standing::{users_standing, ManagerStanding};
 use ofm_core::player_career::{player_career, PlayerCareer};
 use ofm_core::player_knowledge::{
     players_knowledge, potential_opinion, visible_wage, youth_prospect_opinions, PlayerKnowledge,
@@ -276,7 +276,7 @@ pub async fn get_manager_standing(
 
 fn get_manager_standing_internal(state: &StateManager) -> Result<ManagerStanding, String> {
     state
-        .get_game(|game| manager_standing(&game.manager, &game.board_objectives))
+        .get_game(users_standing)
         .ok_or_else(|| NO_ACTIVE_GAME.to_string())
 }
 
