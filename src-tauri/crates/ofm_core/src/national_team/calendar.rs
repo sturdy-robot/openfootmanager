@@ -174,11 +174,30 @@ pub(super) fn draw_friendlies(
     drawn
 }
 
-fn tournament_bookings(game: &Game, first_day: NaiveDate) -> Bookings<'_> {
-    let horizon = first_day
-        .checked_sub_days(chrono::Days::new(MIN_GAP_DAYS as u64))
-        .unwrap_or(first_day);
-    let mut bookings = immutable_bookings(game, first_day);
+/// The oldest date whose match can still affect one placed on `day` or later.
+fn rest_horizon(day: NaiveDate) -> NaiveDate {
+    day.checked_sub_days(chrono::Days::new(MIN_GAP_DAYS as u64))
+        .unwrap_or(day)
+}
+
+/// The earliest day any of the matches being placed can land on. They are often months away, and
+/// nothing older than their rest window can move them, so the season played so far need not be
+/// booked: this runs three times a day.
+fn earliest_placed<'f>(
+    fixtures: impl Iterator<Item = &'f Fixture>,
+    first_day: NaiveDate,
+) -> NaiveDate {
+    fixtures
+        .filter_map(|fixture| NaiveDate::parse_from_str(&fixture.date, "%Y-%m-%d").ok())
+        .min()
+        .map_or(first_day, |earliest| earliest.max(first_day))
+}
+
+/// Bookings for matches placed on `earliest` or later; `first_day` is the first day still to be
+/// played.
+fn tournament_bookings(game: &Game, first_day: NaiveDate, earliest: NaiveDate) -> Bookings<'_> {
+    let horizon = rest_horizon(earliest);
+    let mut bookings = immutable_bookings(game, first_day, earliest);
     for competition in game
         .competitions
         .iter()
@@ -208,10 +227,10 @@ fn tournament_bookings(game: &Game, first_day: NaiveDate) -> Bookings<'_> {
     bookings
 }
 
-fn immutable_bookings(game: &Game, first_day: NaiveDate) -> Bookings<'_> {
-    let horizon = first_day
-        .checked_sub_days(chrono::Days::new(MIN_GAP_DAYS as u64))
-        .unwrap_or(first_day);
+/// The matches that can no longer move, for placing others on `earliest` or later; `first_day` is
+/// the first day still to be played.
+fn immutable_bookings(game: &Game, first_day: NaiveDate, earliest: NaiveDate) -> Bookings<'_> {
+    let horizon = rest_horizon(earliest);
     let mut bookings = Bookings::new(&game.national_teams);
     for fixture in game
         .competitions
@@ -227,18 +246,22 @@ fn immutable_bookings(game: &Game, first_day: NaiveDate) -> Bookings<'_> {
             bookings.book(&fixture.home_team_id, &fixture.away_team_id, date);
         }
     }
-    book_immutable_club_appearances(game, first_day, &mut bookings);
+    book_immutable_club_appearances(game, first_day, horizon, &mut bookings);
     bookings
 }
 
 /// Club fixtures are immutable once started. Without full XI snapshots here, reserve the
 /// called-up clubmates conservatively, including clubs from recent recorded moves. Unplayed
 /// club fixtures still yield to international duty.
-fn book_immutable_club_appearances(game: &Game, first_day: NaiveDate, bookings: &mut Bookings<'_>) {
-    let horizon = first_day
-        .checked_sub_days(chrono::Days::new(MIN_GAP_DAYS as u64))
-        .unwrap_or(first_day);
-    let since = horizon.to_string();
+fn book_immutable_club_appearances(
+    game: &Game,
+    first_day: NaiveDate,
+    horizon: NaiveDate,
+    bookings: &mut Bookings<'_>,
+) {
+    // Moves are read from the first day's window, not from `horizon`: a match inside `horizon` can
+    // have been played for a club the player left just before it.
+    let since = rest_horizon(first_day).to_string();
     let through = first_day
         .max(game.clock.current_date.date_naive())
         .to_string();
@@ -335,7 +358,8 @@ fn friendly_moves(game: &Game, first_day: NaiveDate) -> Vec<(usize, usize, Naive
     if scheduled.is_empty() {
         return Vec::new();
     }
-    let mut bookings = tournament_bookings(game, first_day);
+    let earliest = earliest_placed(scheduled.iter().map(|(_, _, fixture)| *fixture), first_day);
+    let mut bookings = tournament_bookings(game, first_day, earliest);
     scheduled.sort_by_key(|(_, _, fixture)| (&fixture.date, &fixture.id));
     let mut moves = Vec::new();
     for (team_index, fixture_index, fixture) in scheduled {
@@ -440,7 +464,7 @@ mod tests {
         game.national_teams[0].fixtures.extend([
             fixture("horizon", "2031-06-08", FixtureStatus::Completed),
             fixture("recent", "2031-06-10", FixtureStatus::Completed),
-            fixture("future", "2031-06-20", FixtureStatus::Scheduled),
+            fixture("future", "2031-06-11", FixtureStatus::Scheduled),
         ]);
         let mut cup = League::new("continental".into(), "Continental".into(), 2019, &[]);
         cup.kind = CompetitionType::InternationalNation;
@@ -460,7 +484,7 @@ mod tests {
             "recent history still reserves rest"
         );
         assert!(
-            dates.contains(&day(20)),
+            dates.contains(&day(13)),
             "the upcoming friendly is actually settled"
         );
         assert!(
@@ -473,5 +497,71 @@ mod tests {
         );
         assert_eq!(game.national_teams[0].fixtures.len(), 4);
         assert_eq!(game.competitions[0].fixtures.len(), 1);
+    }
+
+    /// Given a match played yesterday and a friendly still nine days away,
+    /// When it is settled,
+    /// Then it keeps its date and yesterday's match is not booked: it is out of the friendly's
+    ///      rest window, and so is the whole season behind it.
+    #[test]
+    fn matches_older_than_the_next_friendlys_rest_window_are_not_booked() {
+        let mut game = game();
+        game.national_teams[0].fixtures.extend([
+            fixture("yesterday", "2031-06-10", FixtureStatus::Completed),
+            fixture("future", "2031-06-20", FixtureStatus::Scheduled),
+        ]);
+        BOOKED_DATES.with(|dates| dates.borrow_mut().clear());
+
+        let moved = settle_friendlies(&mut game, day(11));
+
+        assert_eq!(moved, 0);
+        assert_eq!(
+            BOOKED_DATES.with(|dates| dates.borrow().clone()),
+            BTreeSet::from([day(20)])
+        );
+    }
+
+    /// Given a called-up player who left a club on 8 June, a match that club played on the 10th,
+    ///       and a friendly of his on the 12th,
+    /// When it is settled from the 11th,
+    /// Then it moves to the 13th: the match of the club he left still counts for him, although he
+    ///      left before the friendly's own rest window opened.
+    #[test]
+    fn a_match_of_a_club_the_player_just_left_still_moves_his_friendly() {
+        let mut game = game();
+        let mut mover =
+            crate::world::test_fixtures::player_at("player-nt-a", "new-club", "2033-06-30");
+        mover
+            .record_movement(domain::player::PlayerMovementEntry {
+                date: "2031-06-08".into(),
+                kind: domain::player::PlayerMovementKind::PermanentTransfer,
+                from_team_id: Some("old-club".into()),
+                from_team_name: None,
+                to_team_id: Some("new-club".into()),
+                to_team_name: None,
+                fee: None,
+                loan_end_date: None,
+                contract: None,
+                release_reason: None,
+            })
+            .unwrap();
+        game.players.push(mover);
+        let mut league = League::new("league".into(), "League".into(), 2031, &[]);
+        league.fixtures.push(Fixture {
+            home_team_id: "old-club".into(),
+            away_team_id: "rival".into(),
+            competition: FixtureCompetition::League,
+            ..fixture("played", "2031-06-10", FixtureStatus::Completed)
+        });
+        game.competitions.push(league);
+        game.national_teams[0].fixtures.push(fixture(
+            "friendly",
+            "2031-06-12",
+            FixtureStatus::Scheduled,
+        ));
+
+        settle_friendlies(&mut game, day(11));
+
+        assert_eq!(game.national_teams[0].fixtures[1].date, "2031-06-13");
     }
 }

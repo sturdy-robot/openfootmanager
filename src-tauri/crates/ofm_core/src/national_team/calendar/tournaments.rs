@@ -1,6 +1,6 @@
 //! National tournaments use the same nation/player resources as retained friendlies.
 
-use super::immutable_bookings;
+use super::{earliest_placed, immutable_bookings};
 use crate::{calendar_reconcile, game::Game, knockout_dates};
 use chrono::NaiveDate;
 use domain::league::{CompetitionType, FixtureStatus, RescheduleReason};
@@ -97,7 +97,8 @@ fn tournament_plan(game: &Game, first_day: NaiveDate) -> calendar_reconcile::Pla
             &f.id,
         )
     });
-    let mut bookings = immutable_bookings(game, first_day);
+    let earliest = earliest_placed(fixtures.iter().map(|(_, fixture)| *fixture), first_day);
+    let mut bookings = immutable_bookings(game, first_day, earliest);
     let mut settled = settled_history(game);
     let mut per_day = BTreeMap::new();
     for ((competition_id, _), date) in &settled {

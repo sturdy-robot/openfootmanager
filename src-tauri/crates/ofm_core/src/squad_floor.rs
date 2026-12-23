@@ -128,19 +128,56 @@ pub(crate) fn senior_counts_staying(
     team_id: &str,
     left_out: Option<&str>,
 ) -> [usize; 4] {
+    #[cfg(test)]
+    STAYING_COUNTS.with(|count| count.set(count.get() + 1));
     let season_end = coming_season_end(game.clock.current_date.date_naive());
     let mut seniors = [0; 4];
     for player in &game.players {
         if Some(player.id.as_str()) == left_out {
             continue;
         }
-        if (holds_up_the_floor(player, team_id) && stays_past(player, season_end))
-            || returns_before(player, team_id, season_end)
-        {
+        if is_there_past(player, team_id, season_end) {
             seniors[group_index(&player.position)] += 1;
         }
     }
     seniors
+}
+
+#[cfg(test)]
+std::thread_local! {
+    /// How often the world's players were scanned by [`senior_counts_staying`].
+    static STAYING_COUNTS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Whether `player` is one of `team_id`'s seniors once `season_end` has passed.
+fn is_there_past(player: &Player, team_id: &str, season_end: NaiveDate) -> bool {
+    (holds_up_the_floor(player, team_id) && stays_past(player, season_end))
+        || returns_before(player, team_id, season_end)
+}
+
+/// A club's [`senior_counts_staying`], counted once, for a caller that asks
+/// [`club_needs_him_for_the_floor`] about one player after another while nobody moves.
+pub(crate) struct StayingSeniors {
+    seniors: [usize; 4],
+    season_end: NaiveDate,
+}
+
+impl StayingSeniors {
+    pub(crate) fn of(game: &Game, team_id: &str) -> Self {
+        Self {
+            seniors: senior_counts_staying(game, team_id, None),
+            season_end: coming_season_end(game.clock.current_date.date_naive()),
+        }
+    }
+
+    /// [`club_needs_him_for_the_floor`] for `player`, one of the players counted.
+    pub(crate) fn club_needs(&self, team_id: &str, player: &Player) -> bool {
+        let mut without_him = self.seniors;
+        if is_there_past(player, team_id, self.season_end) {
+            without_him[group_index(&player.position)] -= 1;
+        }
+        needed_beside(without_him, team_id, player)
+    }
 }
 
 /// Whether `player` is `team_id`'s own senior, out on loan to another club, whose loan ends on or
@@ -275,14 +312,28 @@ pub(crate) fn departure_would_leave_short(game: &Game, player_id: &str) -> Optio
 /// This is also the one case in which the board's wage policy yields — see
 /// [`crate::contract_wage_policy::wage_policy_verdict`].
 pub(crate) fn club_needs_him_for_the_floor(game: &Game, team_id: &str, player: &Player) -> bool {
-    if player.team_id.as_deref() == Some(team_id) && player.squad_role != SquadRole::Senior {
-        // An academy player of the club holds up no floor.
+    if is_in_the_academy(player, team_id) {
         return false;
     }
-    // Everyone but him who will be there, and him once: whether he is on the club's books today,
-    // about to leave it, back from a loan or not yet there, the question is whether the club could
-    // do without one more senior in his group.
-    let mut seniors = senior_counts_staying(game, team_id, Some(&player.id));
+    needed_beside(
+        senior_counts_staying(game, team_id, Some(&player.id)),
+        team_id,
+        player,
+    )
+}
+
+/// An academy player of the club holds up no floor.
+fn is_in_the_academy(player: &Player, team_id: &str) -> bool {
+    player.team_id.as_deref() == Some(team_id) && player.squad_role != SquadRole::Senior
+}
+
+/// Whether the club needs `player` beside `seniors`, everyone but him who will be there. He is
+/// counted once: whether he is on the club's books today, about to leave it, back from a loan or
+/// not yet there, the question is whether the club could do without one more senior in his group.
+fn needed_beside(mut seniors: [usize; 4], team_id: &str, player: &Player) -> bool {
+    if is_in_the_academy(player, team_id) {
+        return false;
+    }
     seniors[group_index(&player.position)] += 1;
     !can_spare_one(seniors, &player.position)
 }
@@ -788,16 +839,14 @@ pub(crate) fn bring_in_one(game: &mut Game, team: &Team, group: &Position) -> Op
     }
 
     let current_date = game.clock.current_date.date_naive();
+    // The loop ends at the first signing and a refusal changes nothing, so one reading of the
+    // club's books serves the whole search: a club over its wage budget is refused hundreds of
+    // free agents in one.
+    let facts = crate::contract_wage_policy::SigningWageFacts::of(game, team);
     for index in free_agents_best_first(game, group) {
-        let wage = crate::contracts::expected_wage(&game.players[index], team, current_date);
-        let permitted = crate::contract_wage_policy::wage_policy_verdict(
-            game,
-            team,
-            &game.players[index],
-            wage,
-        )
-        .permits();
-        if !permitted {
+        let player = &game.players[index];
+        let wage = crate::contracts::expected_wage(player, team, current_date);
+        if !facts.verdict(game, team, player, wage).permits() {
             continue;
         }
         let years = crate::contracts::expected_contract_years(&game.players[index], current_date);
@@ -949,6 +998,81 @@ mod tests {
     }
 
     const SOUND: [usize; 4] = [2, 5, 5, 3];
+
+    /// Given a sound club over its wage budget and three free-agent forwards the board refuses,
+    /// When it looks for a forward,
+    /// Then nobody is signed, and the world was scanned for its wage bill and for its seniors once
+    ///      each, not once per forward: a season in the world has hundreds of refusals a search.
+    #[test]
+    fn a_search_the_board_refuses_throughout_reads_the_clubs_books_once() {
+        let mut game = club_with([4, 9, 9, 6]);
+        game.teams[0].wage_budget = 1;
+        for id in ["fa-1", "fa-2", "fa-3"] {
+            game.players.push(free_agent(id, Position::Forward, 70));
+        }
+        let team = game.teams[0].clone();
+        crate::finances::WAGE_BILLS_COUNTED.with(|count| count.set(0));
+        STAYING_COUNTS.with(|count| count.set(0));
+
+        let brought = bring_in_one(&mut game, &team, &Position::Forward);
+
+        assert_eq!(brought, None);
+        assert_eq!(
+            (
+                crate::finances::WAGE_BILLS_COUNTED.with(|count| count.get()),
+                STAYING_COUNTS.with(|count| count.get()),
+            ),
+            (1, 1)
+        );
+    }
+
+    /// Given a club at the floor over its wage budget, a senior of its own, one leaving at the
+    ///       season's end, one coming back from a loan, an academy player and a free agent,
+    /// When the board is asked about each from one count of the club's books,
+    /// Then each answer is the one the club's books give when read for that player alone.
+    #[test]
+    fn one_count_of_the_books_gives_every_player_the_verdict_he_gets_alone() {
+        let mut game = club_with(SOUND);
+        game.teams[0].wage_budget = 1;
+        for player in &mut game.players {
+            player.stage_contract_end(Some("2030-06-30".to_string()));
+        }
+        let leaving = game.players.len() - 1;
+        game.players[leaving].stage_contract_end(Some("2027-06-30".to_string()));
+        let mut on_loan = player("on-loan", Some("elsewhere"), Position::Forward);
+        on_loan.stage_contract_end(Some("2030-06-30".to_string()));
+        on_loan.active_loan = Some(domain::player::ActiveLoan {
+            parent_team_id: "club".to_string(),
+            loan_team_id: "elsewhere".to_string(),
+            start_date: "2026-07-01".to_string(),
+            end_date: "2027-05-31".to_string(),
+            wage_contribution_pct: 50,
+            buy_option_fee: None,
+            loan_start_minutes: 0,
+            loan_start_appearances: 0,
+            development_reported_minutes: 0,
+            development_reported_appearances: 0,
+        });
+        let mut academy = player("academy", Some("club"), Position::Forward);
+        academy.squad_role = SquadRole::Youth;
+        game.players.extend([
+            on_loan,
+            academy,
+            free_agent("fa-fwd", Position::Forward, 60),
+            free_agent("fa-gk", Position::Goalkeeper, 60),
+        ]);
+        let team = game.teams[0].clone();
+        let facts = crate::contract_wage_policy::SigningWageFacts::of(&game, &team);
+
+        for player in &game.players {
+            assert_eq!(
+                facts.verdict(&game, &team, player, 5_000),
+                crate::contract_wage_policy::wage_policy_verdict(&game, &team, player, 5_000),
+                "{}",
+                player.id
+            );
+        }
+    }
 
     fn free_agent(id: &str, position: Position, ovr: u8) -> Player {
         let mut agent = player(id, None, position);
