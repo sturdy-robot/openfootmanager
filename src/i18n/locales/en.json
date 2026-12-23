@@ -303,7 +303,8 @@
         "both": "The board blames your results and the club's finances."
       },
       "wageBudgetKept": "Wage budget kept",
-      "wageBudgetOverspent": "Wage budget overspent"
+      "wageBudgetOverspent": "Wage budget overspent",
+      "whySeasonLimit": "Held within what the matches can give: {{points}} pts"
     }
   },
   "season": {

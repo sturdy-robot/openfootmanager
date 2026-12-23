@@ -132,6 +132,12 @@ function BoardReasons({ basis, words }: { basis: ExpectationBasis; words: Number
             })}
           </li>
         ))}
+        {/* Points are shown to one decimal: a hold that rounds to nothing is no reason. */}
+        {Math.round(basis.season_limit_points * 10) !== 0 && (
+          <li>
+            {t("home.board.whySeasonLimit", { points: words.signed(basis.season_limit_points) })}
+          </li>
+        )}
       </ul>
     </div>
   );

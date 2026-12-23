@@ -303,7 +303,8 @@
         "both": "Der Vorstand macht deine Ergebnisse und die Finanzen des Vereins verantwortlich."
       },
       "wageBudgetKept": "Gehaltsbudget eingehalten",
-      "wageBudgetOverspent": "Gehaltsbudget überschritten"
+      "wageBudgetOverspent": "Gehaltsbudget überschritten",
+      "whySeasonLimit": "Begrenzt auf das, was die Spiele hergeben: {{points}} Pkt."
     }
   },
   "season": {

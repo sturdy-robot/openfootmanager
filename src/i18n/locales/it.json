@@ -303,7 +303,8 @@
         "both": "La dirigenza dà la colpa ai tuoi risultati e alle finanze del club."
       },
       "wageBudgetKept": "Budget stipendi rispettato",
-      "wageBudgetOverspent": "Budget stipendi superato"
+      "wageBudgetOverspent": "Budget stipendi superato",
+      "whySeasonLimit": "Contenuto entro ciò che le partite consentono: {{points}} pt"
     }
   },
   "season": {

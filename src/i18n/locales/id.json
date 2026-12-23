@@ -303,7 +303,8 @@
         "both": "Manajemen menyalahkan hasil pertandinganmu dan keuangan klub."
       },
       "wageBudgetKept": "Anggaran gaji terjaga",
-      "wageBudgetOverspent": "Anggaran gaji terlampaui"
+      "wageBudgetOverspent": "Anggaran gaji terlampaui",
+      "whySeasonLimit": "Dibatasi pada yang bisa diberikan laga: {{points}} poin"
     }
   },
   "season": {

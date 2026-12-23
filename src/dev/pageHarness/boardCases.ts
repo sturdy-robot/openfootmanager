@@ -22,6 +22,21 @@ const BASIS: BoardExpectationView["basis"] = {
     { factor: "resources", points: -0.5 },
     { factor: "staff", points: 1 },
   ],
+  season_limit_points: 0,
+};
+
+/** The takeover contract's own basis, over its 18 matches: its parts add up to the 24 asked. */
+const TAKEOVER_BASIS: BoardExpectationView["basis"] = {
+  ovr_rank: 6,
+  clubs: 20,
+  squad_points: 22.4,
+  last_season_points: 0.7,
+  ambition: [
+    { factor: "honours", points: 0.8 },
+    { factor: "resources", points: -0.2 },
+    { factor: "staff", points: 0.3 },
+  ],
+  season_limit_points: 0,
 };
 
 const NO_PRESSURE: BoardExpectationView["pressure"] = {
@@ -125,6 +140,7 @@ export function boardCase(board: HarnessBoard): BoardCase {
           requested_points: 24,
           games: 18,
           expected_wins: 6,
+          basis: TAKEOVER_BASIS,
           progress: { place: 17, clubs: 20, points: 8, played: 6, remaining: 12 },
           pace: { judged: 6, earned: 8, expected: 7.9, line: 6.4, on_course: true },
         },

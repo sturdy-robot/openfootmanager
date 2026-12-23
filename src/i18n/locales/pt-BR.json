@@ -303,7 +303,8 @@
         "both": "A diretoria culpa seus resultados e as finanças do clube."
       },
       "wageBudgetKept": "Orçamento salarial respeitado",
-      "wageBudgetOverspent": "Orçamento salarial estourado"
+      "wageBudgetOverspent": "Orçamento salarial estourado",
+      "whySeasonLimit": "Ajustado ao que os jogos permitem: {{points}} pts"
     }
   },
   "season": {

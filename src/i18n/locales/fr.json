@@ -303,7 +303,8 @@
         "both": "Le conseil met en cause vos résultats et les finances du club."
       },
       "wageBudgetKept": "Budget salaires respecté",
-      "wageBudgetOverspent": "Budget salaires dépassé"
+      "wageBudgetOverspent": "Budget salaires dépassé",
+      "whySeasonLimit": "Ramené à ce que les matchs permettent : {{points}} pts"
     }
   },
   "season": {

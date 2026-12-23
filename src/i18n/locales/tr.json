@@ -303,7 +303,8 @@
         "both": "Yönetim sonuçlarınızı ve kulübün mali durumunu sorumlu tutuyor."
       },
       "wageBudgetKept": "Maaş bütçesine uyuldu",
-      "wageBudgetOverspent": "Maaş bütçesi aşıldı"
+      "wageBudgetOverspent": "Maaş bütçesi aşıldı",
+      "whySeasonLimit": "Maçların verebileceğiyle sınırlandı: {{points}} puan"
     }
   },
   "season": {

@@ -303,7 +303,8 @@
         "both": "Vedení viní vaše výsledky a finance klubu."
       },
       "wageBudgetKept": "Mzdový rozpočet dodržen",
-      "wageBudgetOverspent": "Mzdový rozpočet překročen"
+      "wageBudgetOverspent": "Mzdový rozpočet překročen",
+      "whySeasonLimit": "Omezeno na to, co zápasy umožní: {{points}} b."
     }
   },
   "season": {

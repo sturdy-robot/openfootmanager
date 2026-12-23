@@ -35,6 +35,7 @@ function expectation(overrides: Partial<BoardExpectationView> = {}): BoardExpect
         { factor: "honours", points: 2 },
         { factor: "resources", points: -0.5 },
       ],
+      season_limit_points: 0,
     },
     pressure: { results: -9, finance: -2, review: 0, drift: 1, cause: "results" },
     ...overrides,
@@ -175,6 +176,24 @@ describe("HomeBoardCard", () => {
     expect(reasons.getByText("Last season's form: +1.5 pts")).toBeInTheDocument();
     expect(reasons.getByText("Honours: +2 pts")).toBeInTheDocument();
     expect(reasons.getByText("Resources: -0.5 pts")).toBeInTheDocument();
+    expect(reasons.queryByText(/Held within/)).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given a contract for the matches left whose parts came to more than those matches can give,
+   *       held 1.2 points lower
+   * When the player opens the reasons
+   * Then the hold is its own reason, so the reasons add up to the points asked
+   */
+  it("names the points the matches held the request to", () => {
+    const view = expectation();
+    draw({ ...view, basis: view.basis && { ...view.basis, season_limit_points: -1.2 } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Why the board expects this" }));
+
+    expect(
+      screen.getByText("Held within what the matches can give: -1.2 pts"),
+    ).toBeInTheDocument();
   });
 
   /**
