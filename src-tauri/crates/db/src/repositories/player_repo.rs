@@ -1,4 +1,7 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::TimedStmt;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use std::borrow::Borrow;
 use std::collections::HashMap;
@@ -50,7 +53,7 @@ pub fn upsert_player(conn: &Connection, p: &Player) -> Result<(), String> {
     let training_focus_str: Option<String> =
         p.training_focus.as_ref().map(|f| f.stored().to_string());
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT INTO players
          (id, match_name, full_name, date_of_birth, nationality, football_nation, birth_country, position,
           attributes, condition, morale, injury, team_id, retired, traits,
@@ -190,6 +193,7 @@ fn vacate_changed_shirts<P: Borrow<Player>>(
         log::error!("[player_repo] clearing changed shirt numbers failed: {error}");
         GAME_PERSISTENCE_WRITE_ERROR.to_string()
     };
+    let _t = std::time::Instant::now();
     let mut stored_shirts = conn
         .prepare("SELECT id, team_id, jersey_number FROM players WHERE jersey_number IS NOT NULL")
         .map_err(write_failed)?;
@@ -202,6 +206,7 @@ fn vacate_changed_shirts<P: Borrow<Player>>(
     let mut vacate = conn
         .prepare("UPDATE players SET jersey_number = NULL WHERE id = ?1")
         .map_err(write_failed)?;
+    crate::probe::sql_since(_t);
     for player in players {
         let player = player.borrow();
         let Some((stored_team, stored_jersey)) = stored.get(&player.id) else {
@@ -210,7 +215,9 @@ fn vacate_changed_shirts<P: Borrow<Player>>(
         let unchanged = *stored_team == player.team_id
             && Some(*stored_jersey) == player.jersey_number.map(i64::from);
         if !unchanged {
-            vacate.execute(params![player.id]).map_err(write_failed)?;
+            vacate
+                .timed_execute(params![player.id])
+                .map_err(write_failed)?;
         }
     }
     Ok(())

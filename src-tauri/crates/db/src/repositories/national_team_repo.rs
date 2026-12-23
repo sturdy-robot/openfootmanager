@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::national_team::NationalTeam;
 use rusqlite::{Connection, params};
 
@@ -9,7 +11,7 @@ pub fn replace_national_teams(
     conn: &Connection,
     national_teams: &[NationalTeam],
 ) -> Result<(), String> {
-    conn.execute("DELETE FROM national_teams", [])
+    conn.timed_execute("DELETE FROM national_teams", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
     for team in national_teams {
@@ -18,7 +20,7 @@ pub fn replace_national_teams(
         let fixtures_json = serde_json::to_string(&team.fixtures)
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO national_teams (id, name, football_nation, region_id, squad_player_ids_json, manager_name, reputation, fixtures_json, name_key)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
             params![

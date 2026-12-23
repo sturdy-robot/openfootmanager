@@ -1,3 +1,4 @@
+use crate::probe::TimedConn;
 use domain::stats::{PlayerMatchStatsRecord, StatsState, TeamMatchStatsRecord};
 use rusqlite::{Connection, OptionalExtension, params};
 
@@ -7,9 +8,9 @@ const GAME_PERSISTENCE_LOAD_ERROR: &str = "be.error.gamePersistence.loadFailed";
 const GAME_PERSISTENCE_WRITE_ERROR: &str = "be.error.gamePersistence.writeFailed";
 
 pub fn replace_stats_state(conn: &Connection, stats: &StatsState) -> Result<(), String> {
-    conn.execute("DELETE FROM player_match_stats", [])
+    conn.timed_execute("DELETE FROM player_match_stats", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-    conn.execute("DELETE FROM team_match_stats", [])
+    conn.timed_execute("DELETE FROM team_match_stats", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
     insert_player_records(conn, &stats.player_matches)?;
@@ -21,7 +22,7 @@ fn insert_player_records(
     records: &[PlayerMatchStatsRecord],
 ) -> Result<(), String> {
     for record in records {
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO player_match_stats (
                 fixture_id, season, matchday, date, competition, player_id, team_id,
                 opponent_team_id, home_team_id, away_team_id, home_goals, away_goals,
@@ -65,7 +66,7 @@ fn insert_player_records(
 
 fn insert_team_records(conn: &Connection, records: &[TeamMatchStatsRecord]) -> Result<(), String> {
     for record in records {
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO team_match_stats (
                 fixture_id, season, matchday, date, competition, team_id, opponent_team_id,
                 home_team_id, away_team_id, goals_for, goals_against, possession_pct,
@@ -147,11 +148,13 @@ fn held_prefix<T>(
     records: &[T],
     key: impl Fn(&T) -> (&str, &str),
 ) -> Result<Option<usize>, String> {
+    let _t = std::time::Instant::now();
     let newest: Option<i64> = conn
         .query_row(&format!("SELECT MAX(rowid) FROM {table}"), [], |row| {
             row.get(0)
         })
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
+    crate::probe::sql_since(_t);
     let Some(held) = newest else {
         return Ok(Some(0));
     };
@@ -159,6 +162,7 @@ fn held_prefix<T>(
     let Some(last_held) = held.checked_sub(1).and_then(|index| records.get(index)) else {
         return Ok(None);
     };
+    let _t = std::time::Instant::now();
     let stored: Option<(String, String)> = conn
         .query_row(
             &format!("SELECT fixture_id, {subject_column} FROM {table} WHERE rowid = ?1"),
@@ -167,6 +171,7 @@ fn held_prefix<T>(
         )
         .optional()
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
+    crate::probe::sql_since(_t);
     let (fixture, subject) = key(last_held);
     Ok(
         (stored.as_ref().map(|(f, s)| (f.as_str(), s.as_str())) == Some((fixture, subject)))

@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::news::{NewsArticle, NewsCategory};
 use rusqlite::{Connection, params};
@@ -18,16 +20,18 @@ pub fn upsert_news(conn: &Connection, article: &NewsArticle) -> Result<(), Strin
         .map(|s| serde_json::to_string(s).unwrap_or_default());
     let category_str = article.category.stored().to_string();
 
-    let i18n = serde_json::json!({
-        "headline_key": article.headline_key,
-        "body_key": article.body_key,
-        "source_key": article.source_key,
-        "i18n_params": article.i18n_params,
+    let i18n = crate::probe::json(|| {
+        serde_json::json!({
+            "headline_key": article.headline_key,
+            "body_key": article.body_key,
+            "source_key": article.source_key,
+            "i18n_params": article.i18n_params,
+        })
     });
     let i18n_json =
         serde_json::to_string(&i18n).map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO news
          (id, headline, body, source, date, category, team_ids, player_ids, match_score, read, i18n)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
@@ -70,14 +74,15 @@ pub fn upsert_news_list(conn: &Connection, articles: &[NewsArticle]) -> Result<(
 /// `articles`, each id once. Runs on the caller's connection, which `save_game` wraps in a
 /// transaction, so an interrupted save cannot leave the feed half-written.
 pub fn sync_news_list(conn: &Connection, articles: &[NewsArticle]) -> Result<(), String> {
-    let stored: std::collections::HashMap<String, NewsArticle> = load_all_news(conn)?
-        .into_iter()
-        .map(|article| (article.id.clone(), article))
-        .collect();
+    let stored: std::collections::HashMap<String, NewsArticle> =
+        crate::probe::sql(|| load_all_news(conn))?
+            .into_iter()
+            .map(|article| (article.id.clone(), article))
+            .collect();
     let wanted: std::collections::HashSet<&str> =
         articles.iter().map(|article| article.id.as_str()).collect();
     for retired in stored.keys().filter(|id| !wanted.contains(id.as_str())) {
-        conn.execute("DELETE FROM news WHERE id = ?1", params![retired])
+        conn.timed_execute("DELETE FROM news WHERE id = ?1", params![retired])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     }
     for article in articles {

@@ -1,3 +1,4 @@
+use crate::probe::TimedConn;
 use rusqlite::{Connection, params};
 use serde::{Deserialize, Serialize};
 
@@ -36,7 +37,7 @@ pub struct YouthScoutingAssignmentRow {
 
 /// Insert or replace a scouting assignment row.
 pub fn upsert_scouting(conn: &Connection, sa: &ScoutingAssignmentRow) -> Result<(), String> {
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO scouting_assignments (id, scout_id, player_id, days_remaining)
          VALUES (?1, ?2, ?3, ?4)",
         params![sa.id, sa.scout_id, sa.player_id, sa.days_remaining],
@@ -50,7 +51,7 @@ pub fn upsert_scouting_list(
     conn: &Connection,
     assignments: &[ScoutingAssignmentRow],
 ) -> Result<(), String> {
-    conn.execute("DELETE FROM scouting_assignments", [])
+    conn.timed_execute("DELETE FROM scouting_assignments", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     for sa in assignments {
         upsert_scouting(conn, sa)?;
@@ -87,10 +88,10 @@ pub fn upsert_scouted_players_list(
     conn: &Connection,
     scouted: &[ScoutedPlayerRow],
 ) -> Result<(), String> {
-    conn.execute("DELETE FROM scouted_players", [])
+    conn.timed_execute("DELETE FROM scouted_players", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     for row in scouted {
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO scouted_players (player_id, scouted_on, attributes_json,
                  potential_low, potential_high, scout_name)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
@@ -135,7 +136,7 @@ pub fn upsert_youth_scouting(
     conn: &Connection,
     assignment: &YouthScoutingAssignmentRow,
 ) -> Result<(), String> {
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO youth_scouting_assignments (id, scout_id, region, objective, target_position, days_remaining)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
         params![
@@ -155,7 +156,7 @@ pub fn upsert_youth_scouting_list(
     conn: &Connection,
     assignments: &[YouthScoutingAssignmentRow],
 ) -> Result<(), String> {
-    conn.execute("DELETE FROM youth_scouting_assignments", [])
+    conn.timed_execute("DELETE FROM youth_scouting_assignments", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     for assignment in assignments {
         upsert_youth_scouting(conn, assignment)?;

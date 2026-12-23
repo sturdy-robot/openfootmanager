@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::staff::{CoachingSpecialization, Staff, StaffAttributes, StaffRole};
 use rusqlite::{Connection, params};
@@ -13,7 +15,7 @@ pub fn upsert_staff(conn: &Connection, s: &Staff) -> Result<(), String> {
     let role_str = s.role.stored().to_string();
     let spec_str = s.specialization.as_ref().map(|sp| sp.stored().to_string());
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO staff
          (id, first_name, last_name, date_of_birth, nationality, football_nation, birth_country, role,
           attributes, team_id, specialization, wage, contract_end, known_as)
@@ -59,7 +61,7 @@ pub fn upsert_staff_list(conn: &Connection, staff: &[Staff]) -> Result<(), Strin
 /// Clearing first is the shape `replace_national_teams` and the competition and
 /// league repositories already use for a table the game owns outright.
 pub fn replace_staff_list(conn: &Connection, staff: &[Staff]) -> Result<(), String> {
-    conn.execute("DELETE FROM staff", [])
+    conn.timed_execute("DELETE FROM staff", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     upsert_staff_list(conn, staff)
 }

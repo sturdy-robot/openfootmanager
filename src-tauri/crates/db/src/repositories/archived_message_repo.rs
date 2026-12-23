@@ -1,3 +1,5 @@
+use crate::probe::TimedStmt;
+use crate::probe::serde_json;
 use domain::message::InboxMessage;
 use rusqlite::{Connection, params};
 
@@ -16,7 +18,7 @@ pub fn archive_messages(conn: &Connection, archived: &[InboxMessage]) -> Result<
         let record_json =
             serde_json::to_string(message).map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
         insert
-            .execute(params![message.id, message.date, record_json])
+            .timed_execute(params![message.id, message.date, record_json])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     }
     Ok(())

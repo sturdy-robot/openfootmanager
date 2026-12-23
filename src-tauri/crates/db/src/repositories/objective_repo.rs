@@ -1,3 +1,4 @@
+use crate::probe::TimedConn;
 use rusqlite::{Connection, params};
 use serde::{Deserialize, Serialize};
 
@@ -17,7 +18,7 @@ pub struct BoardObjectiveRow {
 
 /// Insert or replace a board objective row.
 pub fn upsert_objective(conn: &Connection, obj: &BoardObjectiveRow) -> Result<(), String> {
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO board_objectives (id, description, target, objective_type, met)
          VALUES (?1, ?2, ?3, ?4, ?5)",
         params![
@@ -38,7 +39,7 @@ pub fn upsert_objectives(
     objectives: &[BoardObjectiveRow],
 ) -> Result<(), String> {
     // Clear existing then re-insert for clean state
-    conn.execute("DELETE FROM board_objectives", [])
+    conn.timed_execute("DELETE FROM board_objectives", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     for obj in objectives {
         upsert_objective(conn, obj)?;

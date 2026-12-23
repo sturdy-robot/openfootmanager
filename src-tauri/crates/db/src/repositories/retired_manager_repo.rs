@@ -1,3 +1,5 @@
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::manager::Manager;
 use rusqlite::{Connection, params};
 
@@ -15,12 +17,12 @@ pub fn archive_retired_managers(conn: &Connection, retired: &[Manager]) -> Resul
         })
         .collect::<Result<Vec<_>, _>>()?;
     for (manager, record_json) in retired.iter().zip(records) {
-        conn.execute(
+        conn.timed_execute(
             "INSERT OR IGNORE INTO retired_managers (manager_id, record_json) VALUES (?1, ?2)",
             params![manager.id, record_json],
         )
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM managers WHERE id = ?1", params![manager.id])
+        conn.timed_execute("DELETE FROM managers WHERE id = ?1", params![manager.id])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     }
     Ok(())

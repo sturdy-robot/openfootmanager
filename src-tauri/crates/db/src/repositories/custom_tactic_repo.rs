@@ -1,3 +1,5 @@
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::custom_tactic::CustomTactic;
 use ofm_core::custom_tactics::one_tactic_per_id;
 use rusqlite::{Connection, params};
@@ -20,10 +22,10 @@ pub fn replace_custom_tactics(conn: &Connection, tactics: &[CustomTactic]) -> Re
             serde_json::to_string(tactic).map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())
         })
         .collect::<Result<Vec<_>, _>>()?;
-    conn.execute("DELETE FROM custom_tactics", [])
+    conn.timed_execute("DELETE FROM custom_tactics", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     for (position, (tactic, record_json)) in tactics.iter().zip(records).enumerate() {
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO custom_tactics (tactic_id, position, record_json) VALUES (?1, ?2, ?3)",
             params![tactic.id, position as i64, record_json],
         )

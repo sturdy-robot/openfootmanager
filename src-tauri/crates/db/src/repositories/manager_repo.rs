@@ -1,3 +1,5 @@
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::manager::{Manager, ManagerCareerEntry, ManagerCareerStats};
 use rusqlite::{Connection, params};
 
@@ -11,7 +13,7 @@ pub fn upsert_manager(conn: &Connection, m: &Manager) -> Result<(), String> {
     let career_history_json = serde_json::to_string(&m.career_history)
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO managers
          (id, first_name, last_name, date_of_birth, nationality, football_nation, birth_country, reputation, satisfaction, fan_approval, team_id, warning_stage, career_stats, career_history, interim, known_as)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",

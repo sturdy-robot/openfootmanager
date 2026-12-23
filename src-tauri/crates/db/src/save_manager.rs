@@ -620,12 +620,14 @@ impl SaveManager {
         let total_timer = Instant::now();
 
         let clone_timer = Instant::now();
-        let mut persisted_game = game.clone();
-        canonicalize_game_starting_xi_ids(&mut persisted_game);
+        let mut persisted_game = crate::probe::part("copy_game", || game.clone());
+        crate::probe::part("canonicalise", || {
+            canonicalize_game_starting_xi_ids(&mut persisted_game)
+        });
         let clone_ms = clone_timer.elapsed().as_millis();
 
         let db_open_timer = Instant::now();
-        let db = GameDatabase::open(&db_path)?;
+        let db = crate::probe::part("open_db", || GameDatabase::open(&db_path))?;
         let db_open_ms = db_open_timer.elapsed().as_millis();
 
         let write_timer = Instant::now();
@@ -637,16 +639,18 @@ impl SaveManager {
             save_name,
         )?;
         let write_ms = write_timer.elapsed().as_millis();
-        drop(db);
+        crate::probe::part("close_db", || drop(db));
 
         let checksum_timer = Instant::now();
         let checksum = compute_checksum(&db_path)?;
         let checksum_ms = checksum_timer.elapsed().as_millis();
 
         let now = Utc::now().to_rfc3339();
-        let (manager_name, team_name) = save_entry_metadata_from_game(game);
+        let (manager_name, team_name) =
+            crate::probe::part("entry_metadata", || save_entry_metadata_from_game(game));
 
         let index_timer = Instant::now();
+        let index_part = crate::probe::Part::new("index_write");
         let entry = SaveEntry {
             id: save_id.clone(),
             name: save_name.to_string(),
@@ -662,6 +666,7 @@ impl SaveManager {
             let _ = fs::remove_file(&db_path);
             return Err(error);
         }
+        drop(index_part);
         let index_ms = index_timer.elapsed().as_millis();
 
         info!(
@@ -675,6 +680,7 @@ impl SaveManager {
             total_timer.elapsed().as_millis()
         );
 
+        crate::probe::part("drop_game_copy", || drop(persisted_game));
         Ok(save_id)
     }
 
@@ -766,14 +772,16 @@ impl SaveManager {
         let total_timer = Instant::now();
 
         let clone_timer = Instant::now();
-        let mut persisted_game = game.clone();
-        canonicalize_game_starting_xi_ids(&mut persisted_game);
+        let mut persisted_game = crate::probe::part("copy_game", || game.clone());
+        crate::probe::part("canonicalise", || {
+            canonicalize_game_starting_xi_ids(&mut persisted_game)
+        });
         let clone_ms = clone_timer.elapsed().as_millis();
 
         snapshot_db_before_write(&db_path)?;
 
         let db_open_timer = Instant::now();
-        let db = GameDatabase::open(&db_path)?;
+        let db = crate::probe::part("open_db", || GameDatabase::open(&db_path))?;
         let db_open_ms = db_open_timer.elapsed().as_millis();
 
         let write_timer = Instant::now();
@@ -785,16 +793,18 @@ impl SaveManager {
             &entry.name,
         )?;
         let write_ms = write_timer.elapsed().as_millis();
-        drop(db);
+        crate::probe::part("close_db", || drop(db));
 
         let checksum_timer = Instant::now();
         let checksum = compute_checksum(&db_path)?;
         let checksum_ms = checksum_timer.elapsed().as_millis();
 
         let now = Utc::now().to_rfc3339();
-        let (manager_name, team_name) = save_entry_metadata_from_game(game);
+        let (manager_name, team_name) =
+            crate::probe::part("entry_metadata", || save_entry_metadata_from_game(game));
 
         let index_timer = Instant::now();
+        let index_part = crate::probe::Part::new("index_write");
         self.save_index.update_save(SaveEntry {
             id: save_id.to_string(),
             name: entry.name,
@@ -806,6 +816,7 @@ impl SaveManager {
             last_played_at: now,
             copied_from_played_at: String::new(),
         })?;
+        drop(index_part);
         let index_ms = index_timer.elapsed().as_millis();
 
         info!(
@@ -819,6 +830,7 @@ impl SaveManager {
             total_timer.elapsed().as_millis()
         );
 
+        crate::probe::part("drop_game_copy", || drop(persisted_game));
         Ok(())
     }
 

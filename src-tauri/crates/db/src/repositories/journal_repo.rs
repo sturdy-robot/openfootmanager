@@ -1,3 +1,5 @@
+use crate::probe::TimedStmt;
+use crate::probe::serde_json;
 use std::collections::HashSet;
 
 use domain::finance::{CashKind, CashPost};
@@ -47,7 +49,7 @@ where
     for post in posts {
         let kind = encode_enum(&post.kind)?;
         inserted += stmt
-            .execute(params![post.id, post.club_id, post.amount, kind, post.date,])
+            .timed_execute(params![post.id, post.club_id, post.amount, kind, post.date,])
             .map_err(|_| WRITE_ERROR.to_string())?;
     }
     Ok(inserted)
@@ -82,7 +84,7 @@ pub fn persist_cash_journal(conn: &Connection, game: &Game) -> Result<usize, Str
 }
 
 pub fn load_cash_journal(conn: &Connection) -> Result<Vec<CashPost>, String> {
-    if !table_exists(conn, "cash_journal")? {
+    if !crate::probe::sql(|| table_exists(conn, "cash_journal"))? {
         return Ok(Vec::new());
     }
 
@@ -112,13 +114,14 @@ pub fn load_cash_journal(conn: &Connection) -> Result<Vec<CashPost>, String> {
 }
 
 fn cash_journal_has_rows(conn: &Connection) -> Result<bool, String> {
-    if !table_exists(conn, "cash_journal")? {
+    if !crate::probe::sql(|| table_exists(conn, "cash_journal"))? {
         return Ok(false);
     }
-    let exists: Option<i64> = conn
-        .query_row("SELECT 1 FROM cash_journal LIMIT 1", [], |row| row.get(0))
-        .optional()
-        .map_err(|_| LOAD_ERROR.to_string())?;
+    let exists: Option<i64> = crate::probe::sql(|| {
+        conn.query_row("SELECT 1 FROM cash_journal LIMIT 1", [], |row| row.get(0))
+            .optional()
+    })
+    .map_err(|_| LOAD_ERROR.to_string())?;
     Ok(exists.is_some())
 }
 

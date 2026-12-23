@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::league::{
     CompetitionRules, CompetitionScope, CompetitionState, CompetitionType, GroupState,
@@ -47,7 +49,7 @@ pub fn replace_competitions(
     conn: &Connection,
     competitions: &[CompetitionState],
 ) -> Result<(), String> {
-    conn.execute("DELETE FROM competitions", [])
+    conn.timed_execute("DELETE FROM competitions", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
     for competition in competitions {
@@ -79,7 +81,7 @@ pub fn replace_competitions(
             .transpose()
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
-        conn.execute(
+        conn.timed_execute(
             "INSERT INTO competitions (id, name, kind, scope, season, region_id, country_id, required_region_ids_json, participant_ids_json, rules_json, fixtures_json, standings_json, groups_json, knockout_rounds_json, transfer_log_json, transfer_rumours_json, priority, berths_json, season_start_month, season_start_day, calendar_json, name_key, logo)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23)",
             params![

@@ -6,6 +6,7 @@ pub mod legacy_migration;
 pub mod manager_profile;
 pub mod migrations;
 pub mod played_on_there;
+pub mod probe;
 pub mod repositories;
 pub mod save_copy;
 pub mod save_index;

@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::league::{
     CompletedTransfer, Fixture, FixtureStatus, League, StandingEntry, TransferRumour,
@@ -12,22 +14,22 @@ const GAME_PERSISTENCE_WRITE_ERROR: &str = "be.error.gamePersistence.writeFailed
 
 /// Insert or replace the league row and its fixtures + standings.
 pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
-    conn.execute_batch("SAVEPOINT league_upsert")
+    conn.timed_execute_batch("SAVEPOINT league_upsert")
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
     let result = (|| {
-        conn.execute("DELETE FROM fixtures", [])
+        conn.timed_execute("DELETE FROM fixtures", [])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM standings", [])
+        conn.timed_execute("DELETE FROM standings", [])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM transfer_log", [])
+        conn.timed_execute("DELETE FROM transfer_log", [])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM transfer_rumours", [])
+        conn.timed_execute("DELETE FROM transfer_rumours", [])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM league", [])
+        conn.timed_execute("DELETE FROM league", [])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
-        conn.execute(
+        conn.timed_execute(
             "INSERT OR REPLACE INTO league (id, name, season) VALUES (?1, ?2, ?3)",
             params![league.id, league.name, league.season],
         )
@@ -40,7 +42,7 @@ pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
                 .result
                 .as_ref()
                 .map(|r| serde_json::to_string(r).unwrap_or_default());
-            conn.execute(
+            conn.timed_execute(
                 "INSERT INTO fixtures (id, league_id, matchday, date, home_team_id, away_team_id, competition, status, result)
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
                 params![
@@ -59,7 +61,7 @@ pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
         }
 
         for s in &league.standings {
-            conn.execute(
+            conn.timed_execute(
                 "INSERT INTO standings (league_id, team_id, played, won, drawn, lost, goals_for, goals_against, points)
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
                 params![
@@ -78,7 +80,7 @@ pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
         }
 
         for transfer in &league.transfer_log {
-            conn.execute(
+            conn.timed_execute(
                 "INSERT INTO transfer_log (league_id, date, from_team_id, to_team_id, player_id, fee)
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
                 params![
@@ -94,7 +96,7 @@ pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
         }
 
         for rumour in &league.transfer_rumours {
-            conn.execute(
+            conn.timed_execute(
                 "INSERT INTO transfer_rumours (league_id, rumour_id, date, player_id, player_name, team_id, team_name)
                  VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
                 params![
@@ -115,12 +117,12 @@ pub fn upsert_league(conn: &Connection, league: &League) -> Result<(), String> {
 
     match result {
         Ok(()) => conn
-            .execute_batch("RELEASE SAVEPOINT league_upsert")
+            .timed_execute_batch("RELEASE SAVEPOINT league_upsert")
             .map_err(|error| {
                 format!("{GAME_PERSISTENCE_WRITE_ERROR}; cleanup=release_savepoint: {error}")
             }),
         Err(error) => {
-            conn.execute_batch(
+            conn.timed_execute_batch(
                 "ROLLBACK TO SAVEPOINT league_upsert; RELEASE SAVEPOINT league_upsert",
             )
             .map_err(|cleanup_error| {

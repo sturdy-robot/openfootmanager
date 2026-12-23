@@ -98,11 +98,14 @@ impl Default for SaveIndex {
 
 /// Compute SHA-256 checksum of a file. Returns hex string.
 pub fn compute_checksum(path: &Path) -> Result<String, String> {
-    let data = fs::read(path).map_err(|_| save_index_checksum_error())?;
-    let mut hasher = Sha256::new();
-    hasher.update(&data);
-    let result = hasher.finalize();
-    Ok(result.iter().map(|byte| format!("{:02x}", byte)).collect())
+    let data = crate::probe::part("checksum_read", || fs::read(path))
+        .map_err(|_| save_index_checksum_error())?;
+    crate::probe::part("checksum_hash", move || {
+        let mut hasher = Sha256::new();
+        hasher.update(&data);
+        let result = hasher.finalize();
+        Ok(result.iter().map(|byte| format!("{:02x}", byte)).collect())
+    })
 }
 
 /// Load save index from a JSON file. Returns None if the file doesn't exist.

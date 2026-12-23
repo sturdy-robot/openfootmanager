@@ -14,6 +14,7 @@ use ofm_core::game::{
 };
 
 use crate::game_database::GameDatabase;
+use crate::probe::{Part, serde_json};
 use crate::repositories::{
     archived_message_repo, competition_repo, custom_tactic_repo, edition_archive_repo,
     journal_repo, league_repo, manager_repo, message_repo, meta_repo, national_team_repo,
@@ -53,15 +54,21 @@ impl GamePersistenceWriter {
         save_id: &str,
         save_name: &str,
     ) -> Result<(), String> {
+        let part = Part::new("begin+weak_foot_flag");
         let transaction = db
             .conn()
             .unchecked_transaction()
             .map_err(|_| game_persistence_write_error())?;
+        drop(part);
         write_game_to_connection(&transaction, game, save_id, save_name)?;
+        let part = Part::rows("stats_rows", &transaction);
         stats_repo::persist_stats_state(&transaction, stats)?;
+        drop(part);
+        let part = Part::new("commit");
         transaction
             .commit()
             .map_err(|_| game_persistence_write_error())?;
+        drop(part);
         Ok(())
     }
 
@@ -84,8 +91,11 @@ fn write_game_to_connection(
     save_id: &str,
     save_name: &str,
 ) -> Result<(), String> {
+    let part = Part::new("begin+weak_foot_flag");
     crate::game_database::clear_weak_foot_backfill(conn)
         .map_err(|_| game_persistence_write_error())?;
+    drop(part);
+    let part = Part::rows("meta", conn);
     let now = Utc::now().to_rfc3339();
     let vacant_team_days_json = serde_json::to_string(&game.vacant_team_days)
         .map_err(|_| game_persistence_write_error())?;
@@ -99,6 +109,8 @@ fn write_game_to_connection(
         .map_err(|_| game_persistence_write_error())?;
     let package_lockfile_json = serde_json::to_string(&game.package_lockfile)
         .map_err(|_| game_persistence_write_error())?;
+    drop(part);
+    let part = Part::new("managers");
     let manager_id = if game.manager_id.is_empty() {
         game.manager.id.clone()
     } else {
@@ -111,6 +123,8 @@ fn write_game_to_connection(
         managers.push(game.manager.clone());
     }
 
+    drop(part);
+    let part = Part::rows("meta", conn);
     meta_repo::upsert_meta(
         conn,
         &meta_repo::GameMeta {
@@ -155,18 +169,28 @@ fn write_game_to_connection(
         },
     )?;
 
+    drop(part);
+    let part = Part::rows("managers", conn);
     for manager in &managers {
         manager_repo::upsert_manager(conn, manager)?;
     }
+    drop(part);
+    let part = Part::rows("teams", conn);
     team_repo::upsert_teams(conn, &game.teams)?;
+    drop(part);
+    let part = Part::rows("cash_journal", conn);
     journal_repo::persist_cash_journal(conn, game)?;
     // Retirees first: archiving one deletes his row from `players`, and until then that row
     // still holds his club's shirt. A newcomer given the number he left would collide with it
     // on the club's unique shirt index, and the whole save would fail (#1004).
+    drop(part);
+    let part = Part::rows("retired_players", conn);
     retired_player_repo::archive_retired_players(conn, &game.retired_players)?;
     // The reorder above is the #1004 fix. This keeps the earlier rule that the archive wins over
     // a roster that still lists one of them (the in-memory archive moves retirees off the roster,
     // so only an overlapping roster reaches this): he is not written back.
+    drop(part);
+    let part = Part::rows("players", conn);
     let archived: HashSet<&str> = game
         .retired_players
         .iter()
@@ -178,20 +202,42 @@ fn write_game_to_connection(
         .filter(|player| !archived.contains(player.id.as_str()))
         .collect();
     player_repo::upsert_players(conn, &active)?;
+    drop(part);
+    let part = Part::rows("staff", conn);
     staff_repo::replace_staff_list(conn, &game.staff)?;
+    drop(part);
+    let part = Part::rows("messages", conn);
     message_repo::replace_messages(conn, &game.messages)?;
+    drop(part);
+    let part = Part::rows("archived_messages", conn);
     archived_message_repo::archive_messages(conn, &game.archived_messages)?;
+    drop(part);
+    let part = Part::rows("news", conn);
     news_repo::sync_news_list(conn, &game.news)?;
 
+    drop(part);
+    let part = Part::rows("league", conn);
     if let Some(ref league) = game.league {
         league_repo::upsert_league(conn, league)?;
     }
+    drop(part);
+    let part = Part::rows("competitions", conn);
     competition_repo::replace_competitions(conn, &game.competitions)?;
+    drop(part);
+    let part = Part::rows("edition_archive", conn);
     edition_archive_repo::persist_new_editions(conn, &game.edition_archive)?;
+    drop(part);
+    let part = Part::rows("custom_tactics", conn);
     custom_tactic_repo::replace_custom_tactics(conn, &game.custom_tactics)?;
+    drop(part);
+    let part = Part::rows("retired_managers", conn);
     retired_manager_repo::archive_retired_managers(conn, &game.retired_managers)?;
+    drop(part);
+    let part = Part::rows("national_teams", conn);
     national_team_repo::replace_national_teams(conn, &game.national_teams)?;
 
+    drop(part);
+    let part = Part::rows("objectives+scouting", conn);
     let objective_rows: Vec<objective_repo::BoardObjectiveRow> = game
         .board_objectives
         .iter()
@@ -251,6 +297,7 @@ fn write_game_to_connection(
         .collect();
     scouting_repo::upsert_youth_scouting_list(conn, &youth_scouting_rows)?;
 
+    drop(part);
     Ok(())
 }
 

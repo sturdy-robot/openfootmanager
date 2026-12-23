@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::message::{InboxMessage, MessageCategory, MessagePriority};
 use rusqlite::{Connection, params};
@@ -14,12 +16,14 @@ pub fn upsert_message(conn: &Connection, msg: &InboxMessage) -> Result<(), Strin
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
 
     // Pack all i18n fields into a single JSON object
-    let i18n = serde_json::json!({
-        "subject_key": msg.subject_key,
-        "body_key": msg.body_key,
-        "sender_key": msg.sender_key,
-        "sender_role_key": msg.sender_role_key,
-        "i18n_params": msg.i18n_params,
+    let i18n = crate::probe::json(|| {
+        serde_json::json!({
+            "subject_key": msg.subject_key,
+            "body_key": msg.body_key,
+            "sender_key": msg.sender_key,
+            "sender_role_key": msg.sender_role_key,
+            "i18n_params": msg.i18n_params,
+        })
     });
     let i18n_json =
         serde_json::to_string(&i18n).map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
@@ -27,7 +31,7 @@ pub fn upsert_message(conn: &Connection, msg: &InboxMessage) -> Result<(), Strin
     let category_str = msg.category.stored().to_string();
     let priority_str = msg.priority.stored().to_string();
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO messages
          (id, subject, body, sender, sender_role, date, read, category, priority, actions, context, i18n)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
@@ -67,7 +71,7 @@ pub fn upsert_messages(conn: &Connection, messages: &[InboxMessage]) -> Result<(
 /// Both statements run on the caller's connection, which `save_game` wraps in a transaction, so an
 /// interrupted save cannot leave the inbox empty.
 pub fn replace_messages(conn: &Connection, messages: &[InboxMessage]) -> Result<(), String> {
-    conn.execute("DELETE FROM messages", [])
+    conn.timed_execute("DELETE FROM messages", [])
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     upsert_messages(conn, messages)
 }

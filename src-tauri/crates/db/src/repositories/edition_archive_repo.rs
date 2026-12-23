@@ -1,3 +1,5 @@
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::edition_archive::CompletedEdition;
 use rusqlite::{Connection, params};
 use std::collections::HashSet;
@@ -21,7 +23,7 @@ pub(crate) fn persist_new_editions(
         })
         .collect::<Result<Vec<_>, _>>()?;
     for (edition, record_json) in new_editions.iter().zip(records) {
-        conn.execute(
+        conn.timed_execute(
             "INSERT OR IGNORE INTO competition_edition_archive (competition_id, season, record_json)
              VALUES (?1, ?2, ?3)",
             params![edition.competition_id, edition.season, record_json],
@@ -36,6 +38,7 @@ fn editions_not_held<'a>(
     conn: &Connection,
     editions: &'a [CompletedEdition],
 ) -> Result<Vec<&'a CompletedEdition>, String> {
+    let _t = std::time::Instant::now();
     let write_error = |_| GAME_PERSISTENCE_WRITE_ERROR.to_string();
     let mut stmt = conn
         .prepare("SELECT competition_id, season FROM competition_edition_archive")
@@ -45,6 +48,7 @@ fn editions_not_held<'a>(
         .map_err(write_error)?
         .collect::<Result<_, _>>()
         .map_err(write_error)?;
+    crate::probe::sql_since(_t);
     Ok(editions
         .iter()
         .filter(|edition| !held.contains(&(edition.competition_id.clone(), edition.season)))

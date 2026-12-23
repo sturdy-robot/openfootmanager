@@ -1,4 +1,6 @@
 use crate::json_column::{self, Cell};
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use crate::stored_enum::{StoredEnum, stored_enum};
 use domain::team::{
     Facilities, FinancialTransaction, PlayStyle, PlayerRole, Sponsorship, TacticsPhaseSettings,
@@ -41,7 +43,7 @@ pub fn upsert_team(conn: &Connection, t: &Team) -> Result<(), String> {
     let training_intensity_str = t.training_intensity.stored().to_string();
     let training_schedule_str = t.training_schedule.stored().to_string();
 
-    conn.execute(
+    conn.timed_execute(
         "INSERT OR REPLACE INTO teams
          (id, name, short_name, country, football_nation, city, stadium_name, stadium_capacity,
           finance, manager_id, reputation, wage_budget, transfer_budget,

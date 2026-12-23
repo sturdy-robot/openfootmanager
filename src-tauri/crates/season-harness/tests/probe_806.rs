@@ -1,9 +1,12 @@
 //! Throwaway measurement for the #806/#807/#809 plan. Never merged.
 
+use std::collections::hash_map::DefaultHasher;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::hash::{Hash, Hasher};
 use std::time::{Duration, Instant};
 
-use db::game_database::GameDatabase;
-use db::game_persistence::GamePersistenceWriter;
+use db::probe::{self as save_probe};
+use db::save_manager::SaveManager;
 use domain::stats::StatsState;
 use ofm_core::end_of_season::EndOfSeasonSummary;
 use ofm_core::game::Game;
@@ -32,11 +35,149 @@ fn size_of<T: serde::Serialize>(value: &T) -> f64 {
 
 struct Probe {
     label: &'static str,
-    save: std::path::PathBuf,
+    dir: std::path::PathBuf,
+    manager: SaveManager,
+    save_id: Option<String>,
+    flushed: HashSet<String>,
     stats: StatsState,
     days: Vec<(Duration, String)>,
     last: Instant,
     season_started: Instant,
+}
+
+type Snapshot = BTreeMap<String, HashMap<u64, u64>>;
+
+fn snapshot(path: &std::path::Path) -> Snapshot {
+    let mut out = Snapshot::new();
+    if !path.exists() {
+        return out;
+    }
+    let db = rusqlite::Connection::open(path).unwrap();
+    let tables: Vec<String> = db
+        .prepare("SELECT name FROM sqlite_master WHERE type='table'")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    for table in tables {
+        let mut stmt = db.prepare(&format!("SELECT * FROM \"{table}\"")).unwrap();
+        let columns = stmt.column_count();
+        let mut rows = stmt.query([]).unwrap();
+        let held = out.entry(table).or_default();
+        while let Some(row) = rows.next().unwrap() {
+            let mut hash = DefaultHasher::new();
+            for i in 0..columns {
+                format!("{:?}", row.get_ref(i).unwrap()).hash(&mut hash);
+            }
+            *held.entry(hash.finish()).or_insert(0) += 1;
+        }
+    }
+    out
+}
+
+impl Probe {
+    fn app_saves(&mut self, game: &Game, season: u32) {
+        // The app hands the save a clone of the live game and, once it succeeds, drops the
+        // journal ids it flushed (src-tauri/src/application/saving.rs). Mirror both.
+        let started = Instant::now();
+        let mut live = game.clone();
+        let stats = self.stats.clone();
+        eprintln!(
+            "CALLER season={season} clone_game_and_stats_before_save_manager_ms={:.3} (outside every total below)",
+            started.elapsed().as_secs_f64() * 1e3
+        );
+        live.cash_journal_dirty_ids
+            .retain(|id| !self.flushed.contains(id));
+        for n in 0..6 {
+            let kind = if n == 0 {
+                "carry".to_string()
+            } else {
+                format!("unchanged{n}")
+            };
+            let path = self
+                .save_id
+                .as_ref()
+                .and_then(|id| self.manager.save_db_path(id));
+            let before = path.as_deref().map(snapshot).unwrap_or_default();
+            let dirty = live.cash_journal_dirty_ids.len();
+            assert!(
+                std::process::Command::new("sync")
+                    .status()
+                    .unwrap()
+                    .success()
+            );
+            let _ = save_probe::take();
+            let started = Instant::now();
+            match self.save_id.clone() {
+                None => {
+                    self.save_id = Some(
+                        self.manager
+                            .create_save_with_stats(&live, &stats, "Probe")
+                            .unwrap(),
+                    )
+                }
+                Some(id) => self
+                    .manager
+                    .save_game_with_stats(&live, &stats, &id)
+                    .unwrap(),
+            }
+            let total = started.elapsed().as_secs_f64() * 1e3;
+            let parts = save_probe::take();
+            self.flushed.extend(live.cash_journal_dirty_ids.drain(..));
+            let ms = |n: u128| n as f64 / 1e6;
+            let sum: f64 = parts.iter().map(|(_, s)| ms(s.nanos)).sum();
+            let listed: Vec<String> = parts
+                .iter()
+                .map(|(name, s)| format!("{name}={:.3}", ms(s.nanos)))
+                .collect();
+            let path = self
+                .manager
+                .save_db_path(self.save_id.as_ref().unwrap())
+                .unwrap();
+            let bytes = std::fs::metadata(&path).unwrap().len();
+            eprintln!(
+                "SAVE season={season} kind={kind} total_ms={total:.3} {} unaccounted={:.3} unaccounted_pct={:.2} file_bytes={bytes} dirty_journal_ids={dirty}",
+                listed.join(" "),
+                total - sum,
+                (total - sum) / total * 100.0,
+            );
+            for (name, s) in &parts {
+                if s.json > 0 || s.sql > 0 || s.changes > 0 {
+                    eprintln!(
+                        "SPLIT season={season} kind={kind} part={name} total_ms={:.3} serde_json_ms={:.3} sql_ms={:.3} else_ms={:.3} rows_changed={}",
+                        ms(s.nanos),
+                        ms(s.json),
+                        ms(s.sql),
+                        ms(s.nanos) - ms(s.json) - ms(s.sql),
+                        s.changes,
+                    );
+                }
+            }
+            let after = snapshot(&path);
+            for (table, rows) in &after {
+                let count = |m: &HashMap<u64, u64>| m.values().sum::<u64>();
+                let was = before.get(table);
+                let same: u64 = was.map_or(0, |was| {
+                    rows.iter()
+                        .map(|(h, c)| *c.min(was.get(h).unwrap_or(&0)))
+                        .sum()
+                });
+                if count(rows) > 0 {
+                    eprintln!(
+                        "TABLE season={season} kind={kind} table={table} rows_before={} rows_after={} rows_identical_to_before={same}",
+                        was.map_or(0, count),
+                        count(rows),
+                    );
+                }
+            }
+        }
+        let path = self
+            .manager
+            .save_db_path(self.save_id.as_ref().unwrap())
+            .unwrap();
+        std::fs::copy(path, self.dir.join(format!("season{season}.db"))).unwrap();
+    }
 }
 
 impl SeasonObserver for Probe {
@@ -114,21 +255,14 @@ impl SeasonObserver for Probe {
             memory("VmRSS"),
             memory("VmHWM"),
         );
-        let db = GameDatabase::open(&self.save).unwrap();
-        let mut saves = Vec::new();
-        for _ in 0..3 {
-            let started = Instant::now();
-            GamePersistenceWriter::write_game_and_stats(&db, game, &self.stats, "probe", "Probe")
-                .unwrap();
-            saves.push(started.elapsed());
-        }
         eprintln!(
-            "PROBE {} season {season}: save writes {saves:.1?} (first carries the season, the rest change nothing); file {:.1} MB; player-match rows {}, team-match rows {}",
-            self.label,
-            mb(std::fs::metadata(&self.save).unwrap().len() as usize),
+            "ROWCOUNT season={season} player_match_rows={} team_match_rows={}",
             self.stats.player_matches.len(),
             self.stats.team_matches.len(),
         );
+        if season == 1 || season == 3 {
+            self.app_saves(game, season);
+        }
         self.season_started = Instant::now();
         self.last = Instant::now();
     }
@@ -136,18 +270,21 @@ impl SeasonObserver for Probe {
 
 fn run(label: &'static str, scope: Scope, seasons: u32) {
     let mut game = WorldSpec::shipped(1).with_scope(scope).build().unwrap();
-    let save = std::env::temp_dir().join(format!("probe-806-{label}-{}.db", std::process::id()));
-    let _ = std::fs::remove_file(&save);
+    let dir = std::path::PathBuf::from(std::env::var("PROBE_DIR").unwrap());
+    let _ = std::fs::remove_dir_all(&dir);
+    let manager = SaveManager::init(&dir.join("saves")).unwrap();
     let mut probe = Probe {
         label,
-        save: save.clone(),
+        dir,
+        manager,
+        save_id: None,
+        flushed: HashSet::new(),
         stats: StatsState::default(),
         days: Vec::new(),
         last: Instant::now(),
         season_started: Instant::now(),
     };
     run_seasons(&mut game, RunOptions::seasons(seasons), &mut probe).unwrap();
-    let _ = std::fs::remove_file(&save);
 }
 
 #[test]
@@ -159,7 +296,7 @@ fn followed() {
 #[test]
 #[ignore = "measurement"]
 fn every_match() {
-    run("every-match", Scope::Everything, 12);
+    run("every-match", Scope::Everything, 3);
 }
 
 /// What creating a career costs today, with and without the twelve generated seasons.

@@ -1,3 +1,5 @@
+use crate::probe::TimedConn;
+use crate::probe::serde_json;
 use domain::retired_player::RetiredPlayer;
 use rusqlite::{Connection, params};
 
@@ -15,12 +17,12 @@ pub fn archive_retired_players(conn: &Connection, retired: &[RetiredPlayer]) -> 
         })
         .collect::<Result<Vec<_>, _>>()?;
     for (player, record_json) in retired.iter().zip(records) {
-        conn.execute(
+        conn.timed_execute(
             "INSERT OR IGNORE INTO retired_players (player_id, record_json) VALUES (?1, ?2)",
             params![player.id, record_json],
         )
         .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
-        conn.execute("DELETE FROM players WHERE id = ?1", params![player.id])
+        conn.timed_execute("DELETE FROM players WHERE id = ?1", params![player.id])
             .map_err(|_| GAME_PERSISTENCE_WRITE_ERROR.to_string())?;
     }
     Ok(())
