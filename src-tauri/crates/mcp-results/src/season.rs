@@ -292,7 +292,10 @@ impl fmt::Display for BoardExpectation {
             m.judged,
             m.course_line,
             m.expected_points,
-            if m.on_course {
+            // No match judged yet is no verdict: "on course" from nothing would be vacuous.
+            if m.judged == 0 {
+                "not judged"
+            } else if m.on_course {
                 "on course"
             } else {
                 "off course"

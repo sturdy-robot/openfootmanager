@@ -139,6 +139,26 @@ describe("HomeBoardCard", () => {
   });
 
   /**
+   * Given an edition in play but no match of the user's judged yet (a takeover before its first
+   *       match), which the guard reads as on course
+   * When the card is drawn
+   * Then it says nothing is judged yet and gives no course verdict
+   */
+  it("gives no verdict before its first judged match", () => {
+    draw(
+      expectation({
+        in_play: true,
+        progress: { place: 12, clubs: 20, points: 0, played: 0, remaining: 18 },
+        pace: { judged: 0, earned: 0, expected: 0, line: 0, on_course: true },
+      }),
+    );
+
+    expect(screen.getByText("No match judged yet.")).toBeInTheDocument();
+    expect(screen.queryByText("On course")).not.toBeInTheDocument();
+    expect(screen.queryByText("Off course")).not.toBeInTheDocument();
+  });
+
+  /**
    * Given a contract for the 18 matches left at a takeover: points only, no place
    * When the card is drawn
    * Then the target names the points and the matches since the takeover
