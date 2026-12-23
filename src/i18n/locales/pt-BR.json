@@ -301,7 +301,9 @@
         "results": "A diretoria culpa seus resultados.",
         "finances": "A diretoria culpa as finanças do clube.",
         "both": "A diretoria culpa seus resultados e as finanças do clube."
-      }
+      },
+      "wageBudgetKept": "Orçamento salarial respeitado",
+      "wageBudgetOverspent": "Orçamento salarial estourado"
     }
   },
   "season": {

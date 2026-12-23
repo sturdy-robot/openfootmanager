@@ -301,7 +301,9 @@
         "results": "A direção culpa os teus resultados.",
         "finances": "A direção culpa as finanças do clube.",
         "both": "A direção culpa os teus resultados e as finanças do clube."
-      }
+      },
+      "wageBudgetKept": "Orçamento salarial cumprido",
+      "wageBudgetOverspent": "Orçamento salarial ultrapassado"
     }
   },
   "season": {

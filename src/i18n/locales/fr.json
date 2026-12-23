@@ -301,7 +301,9 @@
         "results": "Le conseil met en cause vos résultats.",
         "finances": "Le conseil met en cause les finances du club.",
         "both": "Le conseil met en cause vos résultats et les finances du club."
-      }
+      },
+      "wageBudgetKept": "Budget salaires respecté",
+      "wageBudgetOverspent": "Budget salaires dépassé"
     }
   },
   "season": {

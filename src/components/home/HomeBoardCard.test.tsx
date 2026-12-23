@@ -47,7 +47,7 @@ function standing(overrides: Partial<ManagerStanding> = {}): ManagerStanding {
     fans: "mixed",
     warning: "none",
     warning_cause: "results",
-    demands: { met: 0, total: 1 },
+    demands: { met: 0, total: 1, wage_budget_kept: null },
     ...overrides,
   };
 }
@@ -206,6 +206,73 @@ describe("HomeBoardCard", () => {
 
     draw(expectation());
     expect(screen.queryByText(/The board blames/)).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given a season set from a mandate whose target is met (place and points rows met) and whose
+   *       wage budget is overspent, the backend counting the target alone, one of one, with the
+   *       wage budget apart and not kept
+   * When the card is drawn
+   * Then the count reads 1/1 and the wage budget is its own line, said in words, outside the
+   *      count and not among the target's rows (maintainer ruling, 23 Dec)
+   */
+  it("shows the wage budget apart from the season target's count", () => {
+    const row = (id: string, objective_type: BoardObjective["objective_type"], met: boolean) => ({
+      id,
+      description: id,
+      target: 1,
+      objective_type,
+      met,
+    });
+    draw(expectation(), {
+      standing: standing({ demands: { met: 1, total: 1, wage_budget_kept: false } }),
+      objectives: [
+        row("obj_position", "LeaguePosition", true),
+        row("obj_points", "LeaguePoints", true),
+        row("obj_finance", "FinancialStability", false),
+      ],
+    });
+
+    expect(screen.getByText(/^1\/1 objectives met/)).toBeInTheDocument();
+    expect(screen.getByText("Wage budget overspent")).toBeInTheDocument();
+    expect(screen.queryByText("obj_finance")).not.toBeInTheDocument();
+    expect(screen.getByText("obj_points")).toBeInTheDocument();
+  });
+
+  /**
+   * Given a mandate season whose wage budget is kept
+   * When the card is drawn
+   * Then its line says so
+   */
+  it("says when the wage budget is kept", () => {
+    draw(expectation(), {
+      standing: standing({ demands: { met: 0, total: 1, wage_budget_kept: true } }),
+    });
+
+    expect(screen.getByText("Wage budget kept")).toBeInTheDocument();
+  });
+
+  /**
+   * Given an older save whose objectives count the wage budget as one of their demands
+   * When the card is drawn
+   * Then the wage budget stays a row like the others, and there is no line apart
+   */
+  it("keeps an older save's wage budget among its rows", () => {
+    draw(null, {
+      standing: standing({ demands: { met: 0, total: 1, wage_budget_kept: null } }),
+      objectives: [
+        {
+          id: "obj_finance",
+          description: "Keep the wages in budget",
+          target: 100,
+          objective_type: "FinancialStability",
+          met: false,
+        },
+      ],
+    });
+
+    expect(screen.getByText("Keep the wages in budget")).toBeInTheDocument();
+    expect(screen.queryByText(/^Wage budget/)).not.toBeInTheDocument();
   });
 
   /**

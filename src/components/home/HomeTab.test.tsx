@@ -36,7 +36,7 @@ const standingMocks = vi.hoisted(() => ({
     fans: "behind",
     warning: "none",
     warning_cause: "results",
-    demands: { met: 0, total: 0 },
+    demands: { met: 0, total: 0, wage_budget_kept: null },
   }),
 }));
 vi.mock("../../services/managersService", () => ({
@@ -404,17 +404,19 @@ describe("HomeTab", (): void => {
   });
 
   // Given a season set from a mandate whose four rows read three met (place, points, wins
-  //       milestone) and one not (the wage budget), and the backend counting one demand of two
+  //       milestone) and one not (the wage budget), and the backend counting the season target
+  //       alone, met, with the wage budget apart and not kept
   // When Home shows the board's objectives
-  // Then the count is the backend's, 1/2: the place and the points are one demand and the wins a
-  //      milestone, so the screen never says 3/4 where the board sees 1/2 (#1514).
+  // Then the count is the backend's, 1/1: the place and the points are one demand, the wins a
+  //      milestone and the wage budget its own line, so the screen never says 3/4 (#1514;
+  //      maintainer ruling, 23 Dec)
   it("counts the board's demands as the backend does, not the rows", async () => {
     standingMocks.getManagerStanding.mockResolvedValueOnce({
       board: "satisfied",
       fans: "behind",
       warning: "none",
-    warning_cause: "results",
-      demands: { met: 1, total: 2 },
+      warning_cause: "results",
+      demands: { met: 1, total: 1, wage_budget_kept: false },
     });
     const row = (id: string, objective_type: string, met: boolean) => ({
       id,
@@ -437,8 +439,9 @@ describe("HomeTab", (): void => {
       />,
     );
 
-    expect(await screen.findByText("1/2 objectives met")).toBeInTheDocument();
+    expect(await screen.findByText("1/1 objectives met")).toBeInTheDocument();
     expect(screen.queryByText("3/4 objectives met")).not.toBeInTheDocument();
+    expect(screen.getByText("home.board.wageBudgetOverspent")).toBeInTheDocument();
   });
 
   // Given the board's expectation from the backend: 5th or 52 points, the club 8th, off course

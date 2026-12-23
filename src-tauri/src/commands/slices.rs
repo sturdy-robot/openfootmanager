@@ -1216,8 +1216,8 @@ mod tests {
     /// Given a game whose objectives were set from a mandate: its place missed, its points met,
     ///       its wins milestone missed and its wage budget kept
     /// When the manager-standing adapter reads it
-    /// Then the season's demands read two of two: the place and the points are one demand, met
-    ///      by the points, and the milestone is not one, as the board counts them
+    /// Then the season's demand reads one of one, the season target met by the points, as the
+    ///      board counts it: the milestone is not one, and the wage budget reads kept, apart
     #[test]
     fn the_manager_standing_adapter_counts_the_demands_as_the_board_does() {
         use chrono::TimeZone;
@@ -1259,7 +1259,11 @@ mod tests {
 
         assert_eq!(
             get_manager_standing_internal(&state).map(|standing| standing.demands),
-            Ok(BoardDemands { met: 2, total: 2 })
+            Ok(BoardDemands {
+                met: 1,
+                total: 1,
+                wage_budget_kept: Some(true),
+            })
         );
     }
 

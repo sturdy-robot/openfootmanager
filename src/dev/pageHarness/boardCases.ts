@@ -62,7 +62,14 @@ export function boardCase(board: HarnessBoard): BoardCase {
     case "fixture":
       return { expectation: boardExpectation, standing: managerStanding };
     case "onCourse":
-      return { expectation: MIDSEASON, standing: { ...managerStanding, warning: "none" } };
+      return {
+        expectation: MIDSEASON,
+        standing: {
+          ...managerStanding,
+          warning: "none",
+          demands: { met: 1, total: 1, wage_budget_kept: true },
+        },
+      };
     case "offCourse":
       return {
         expectation: {
@@ -76,6 +83,7 @@ export function boardCase(board: HarnessBoard): BoardCase {
           board: "under_threat",
           warning: "warned",
           warning_cause: "both",
+          demands: { met: 0, total: 1, wage_budget_kept: false },
         },
       };
     case "takeover":

@@ -387,21 +387,35 @@ pub fn evaluate_objectives(game: &Game) -> i8 {
     satisfaction_delta(met_count, demands.len())
 }
 
-/// How many of the board's demands of the season are met so far, as the board counts them: a
-/// mandate's place and points once, its wins milestone not at all. The Home screen's count reads
-/// it, so it never says two of three where the board sees one of two.
+/// How many of the board's demands of the season are met so far, as the board counts them. In a
+/// season set from a mandate that is the season target alone, met by the place or the points, as
+/// the season review judges it: the wins milestone is not a demand, and the wage budget is shown
+/// apart (maintainer ruling, 23 Dec). The Home screen's count reads it, so it never says one of
+/// two where the review sees one of one.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, TS)]
 pub struct BoardDemands {
     pub met: u32,
     pub total: u32,
+    /// Whether the wage budget is kept, shown beside the count and outside it; `None` on objectives
+    /// set before the mandates, which count it as one of their demands.
+    pub wage_budget_kept: Option<bool>,
 }
 
 /// The board's demands of the season among `objectives`, and how many are met.
 pub fn board_demands(objectives: &[BoardObjective]) -> BoardDemands {
     let demands = demands_met(objectives);
+    let wage_budget_kept = if set_from_a_mandate(objectives) {
+        objectives
+            .iter()
+            .find(|objective| objective.objective_type == ObjectiveType::FinancialStability)
+            .map(|objective| objective.met)
+    } else {
+        None
+    };
     BoardDemands {
         met: demands.iter().filter(|met| **met).count() as u32,
         total: demands.len() as u32,
+        wage_budget_kept,
     }
 }
 
@@ -413,33 +427,20 @@ fn set_from_a_mandate(objectives: &[BoardObjective]) -> bool {
         .any(|objective| objective.objective_type == ObjectiveType::LeaguePoints)
 }
 
-/// What the board judges a season on: one entry per demand, and whether it was met. A mandate's
-/// place and points are one demand, met by either, and its wins are a milestone it names but does
-/// not demand. Objectives set before the mandates (no points row) are each a demand, as set.
+/// What the board judges a season on: one entry per demand, and whether it was met. A mandate is
+/// one demand, met by its place or its points, as the season review judges it: its wins are a
+/// milestone it names but does not demand, and its wage budget is shown apart. Objectives set
+/// before the mandates (no points row) are each a demand, as set, as their rollover judges them.
 fn demands_met(objectives: &[BoardObjective]) -> Vec<bool> {
-    let is_mandate_row = |objective: &&BoardObjective| {
-        matches!(
-            objective.objective_type,
-            ObjectiveType::LeaguePosition | ObjectiveType::LeaguePoints
-        )
-    };
     if !set_from_a_mandate(objectives) {
         return objectives.iter().map(|objective| objective.met).collect();
     }
-    let mandate_met = objectives
-        .iter()
-        .filter(is_mandate_row)
-        .any(|objective| objective.met);
-    std::iter::once(mandate_met)
-        .chain(
-            objectives
-                .iter()
-                .filter(|objective| {
-                    !is_mandate_row(objective) && objective.objective_type != ObjectiveType::Wins
-                })
-                .map(|objective| objective.met),
-        )
-        .collect()
+    vec![objectives.iter().any(|objective| {
+        matches!(
+            objective.objective_type,
+            ObjectiveType::LeaguePosition | ObjectiveType::LeaguePoints
+        ) && objective.met
+    })]
 }
 
 #[cfg(test)]
@@ -1853,7 +1854,8 @@ mod tests {
     /// Given a season set from a mandate whose place and points were both met, its wins milestone
     ///       missed and its wage budget kept
     /// When its demands are counted
-    /// Then both are met, the mandate and the budget: the milestone is not a demand
+    /// Then the one demand is met, the mandate: the milestone is not a demand, and the wage budget
+    ///      is shown apart, kept
     #[test]
     fn the_wins_milestone_is_not_a_demand() {
         let objectives = vec![
@@ -1865,16 +1867,21 @@ mod tests {
 
         assert_eq!(
             board_demands(&objectives),
-            BoardDemands { met: 2, total: 2 }
+            BoardDemands {
+                met: 1,
+                total: 1,
+                wage_budget_kept: Some(true),
+            }
         );
     }
 
     /// Given a season set from a mandate that was met, with its wins milestone met too, and its
     ///       wage budget overspent
     /// When its demands are counted
-    /// Then one of two is met (the mandate, once, and not the budget), not three rows of four
+    /// Then the season target is met, one of one, as the season review judges it, and the wage
+    ///      budget is shown apart, not kept (maintainer ruling, 23 Dec)
     #[test]
-    fn the_place_and_the_points_count_as_one_demand() {
+    fn a_met_mandate_counts_as_met_whatever_the_wage_budget() {
         let objectives = vec![
             make_objective("obj_position", ObjectiveType::LeaguePosition, 3, true),
             make_objective("obj_points", ObjectiveType::LeaguePoints, 40, true),
@@ -1884,7 +1891,35 @@ mod tests {
 
         assert_eq!(
             board_demands(&objectives),
-            BoardDemands { met: 1, total: 2 }
+            BoardDemands {
+                met: 1,
+                total: 1,
+                wage_budget_kept: Some(false),
+            }
+        );
+    }
+
+    /// Given a season on objectives set before the mandates (no points row), two of its four rows
+    ///       met and its wage budget overspent
+    /// When its demands are counted
+    /// Then every row is a demand, the wage budget among them, as its rollover still judges them:
+    ///      two of four, and no wage-budget line apart
+    #[test]
+    fn a_season_on_older_objectives_counts_every_row() {
+        let objectives = vec![
+            make_objective("obj_position", ObjectiveType::LeaguePosition, 3, true),
+            make_objective("obj_wins", ObjectiveType::Wins, 12, true),
+            make_objective("obj_goals", ObjectiveType::GoalsScored, 50, false),
+            make_objective("obj_finance", ObjectiveType::FinancialStability, 100, false),
+        ];
+
+        assert_eq!(
+            board_demands(&objectives),
+            BoardDemands {
+                met: 2,
+                total: 4,
+                wage_budget_kept: None,
+            }
         );
     }
 

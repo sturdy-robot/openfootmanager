@@ -301,7 +301,9 @@
         "results": "Vedení viní vaše výsledky.",
         "finances": "Vedení viní finance klubu.",
         "both": "Vedení viní vaše výsledky a finance klubu."
-      }
+      },
+      "wageBudgetKept": "Mzdový rozpočet dodržen",
+      "wageBudgetOverspent": "Mzdový rozpočet překročen"
     }
   },
   "season": {

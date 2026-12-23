@@ -301,7 +301,9 @@
         "results": "Manajemen menyalahkan hasil pertandinganmu.",
         "finances": "Manajemen menyalahkan keuangan klub.",
         "both": "Manajemen menyalahkan hasil pertandinganmu dan keuangan klub."
-      }
+      },
+      "wageBudgetKept": "Anggaran gaji terjaga",
+      "wageBudgetOverspent": "Anggaran gaji terlampaui"
     }
   },
   "season": {

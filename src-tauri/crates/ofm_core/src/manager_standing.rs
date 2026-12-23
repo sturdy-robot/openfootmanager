@@ -192,7 +192,7 @@ mod tests {
                 "fans": "adore",
                 "warning": "final_warning",
                 "warning_cause": "both",
-                "demands": { "met": 0, "total": 0 }
+                "demands": { "met": 0, "total": 0, "wage_budget_kept": null }
             })
         );
     }

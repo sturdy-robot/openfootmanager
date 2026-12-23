@@ -301,7 +301,9 @@
         "results": "Yönetim sonuçlarınızı sorumlu tutuyor.",
         "finances": "Yönetim kulübün mali durumunu sorumlu tutuyor.",
         "both": "Yönetim sonuçlarınızı ve kulübün mali durumunu sorumlu tutuyor."
-      }
+      },
+      "wageBudgetKept": "Maaş bütçesine uyuldu",
+      "wageBudgetOverspent": "Maaş bütçesi aşıldı"
     }
   },
   "season": {

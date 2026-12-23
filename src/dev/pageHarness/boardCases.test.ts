@@ -32,6 +32,21 @@ describe("boardCases", () => {
   });
 
   /**
+   * Given the off-course and on-course states
+   * When the harness answers Home
+   * Then each counts the season target alone, with the wage budget apart: overspent while the
+   *      board blames finances too, kept when on course
+   */
+  it("shows the wage budget apart in the in-season states", () => {
+    expect(boardCase("offCourse").standing.demands).toEqual({
+      met: 0,
+      total: 1,
+      wage_budget_kept: false,
+    });
+    expect(boardCase("onCourse").standing.demands.wage_budget_kept).toBe(true);
+  });
+
+  /**
    * Given the takeover state
    * When the harness answers Home
    * Then it is a contract for the matches left, in points only

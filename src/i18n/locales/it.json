@@ -301,7 +301,9 @@
         "results": "La dirigenza dà la colpa ai tuoi risultati.",
         "finances": "La dirigenza dà la colpa alle finanze del club.",
         "both": "La dirigenza dà la colpa ai tuoi risultati e alle finanze del club."
-      }
+      },
+      "wageBudgetKept": "Budget stipendi rispettato",
+      "wageBudgetOverspent": "Budget stipendi superato"
     }
   },
   "season": {

@@ -165,6 +165,20 @@ function ExpectationSummary({
   );
 }
 
+/** The wage budget beside the count and outside it, said in words with an icon, not by colour. */
+function WageBudgetLine({ kept }: { kept: boolean }) {
+  const { t } = useTranslation();
+  const Icon = kept ? CheckCircle2 : AlertTriangle;
+  return (
+    <p
+      className={`flex items-center gap-1.5 text-caption font-medium ${kept ? "text-positive" : "text-danger"}`}
+    >
+      <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+      {kept ? t("home.board.wageBudgetKept") : t("home.board.wageBudgetOverspent")}
+    </p>
+  );
+}
+
 function ObjectiveRows({ objectives }: { objectives: BoardObjective[] }) {
   const { t } = useTranslation();
   return (
@@ -205,16 +219,23 @@ export default function HomeBoardCard({
   if (!expectation && objectives.length === 0) {
     return null;
   }
+  // The backend counts a mandate season's target alone and reports the wage budget apart; on
+  // older objectives it is one of the demands, and stays a row like the others.
+  const wageBudgetKept = standing?.demands.wage_budget_kept ?? null;
+  const targetRows =
+    wageBudgetKept === null
+      ? objectives
+      : objectives.filter((objective) => objective.objective_type !== "FinancialStability");
   return (
     <Card>
       <CardHeader>{t("home.boardObjectives")}</CardHeader>
       <CardBody>
         <div className="flex flex-col gap-3">
           {expectation && <ExpectationSummary view={expectation} standing={standing} />}
-          {objectives.length > 0 && <ObjectiveRows objectives={objectives} />}
+          {targetRows.length > 0 && <ObjectiveRows objectives={targetRows} />}
         </div>
         {standing && (
-          <div className="mt-3 border-t border-line pt-2">
+          <div className="mt-3 flex flex-col gap-1.5 border-t border-line pt-2">
             <p className="text-caption text-fg-subtle">
               {t("home.objectivesMet", {
                 done: standing.demands.met,
@@ -222,6 +243,7 @@ export default function HomeBoardCard({
                 pct: satisfaction,
               })}
             </p>
+            {wageBudgetKept !== null && <WageBudgetLine kept={wageBudgetKept} />}
           </div>
         )}
       </CardBody>

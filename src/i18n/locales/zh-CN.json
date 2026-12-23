@@ -301,7 +301,9 @@
         "results": "董事会归咎于你的战绩。",
         "finances": "董事会归咎于俱乐部的财务。",
         "both": "董事会归咎于你的战绩和俱乐部的财务。"
-      }
+      },
+      "wageBudgetKept": "薪资预算未超支",
+      "wageBudgetOverspent": "薪资预算已超支"
     }
   },
   "season": {

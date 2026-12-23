@@ -555,7 +555,7 @@ describe("Dashboard", () => {
           fans: "mixed",
           warning: "warned",
           warning_cause: "finances",
-          demands: { met: 0, total: 1 },
+          demands: { met: 0, total: 1, wage_budget_kept: null },
         };
       }
       return original?.(command, ...args);

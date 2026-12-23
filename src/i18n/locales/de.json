@@ -301,7 +301,9 @@
         "results": "Der Vorstand macht deine Ergebnisse verantwortlich.",
         "finances": "Der Vorstand macht die Finanzen des Vereins verantwortlich.",
         "both": "Der Vorstand macht deine Ergebnisse und die Finanzen des Vereins verantwortlich."
-      }
+      },
+      "wageBudgetKept": "Gehaltsbudget eingehalten",
+      "wageBudgetOverspent": "Gehaltsbudget überschritten"
     }
   },
   "season": {

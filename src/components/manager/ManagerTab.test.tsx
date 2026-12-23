@@ -57,7 +57,7 @@ vi.mock("../../services/managersService", () => ({
       fans: "behind",
       warning: "none",
       warning_cause: "results",
-      demands: { met: 0, total: 0 },
+      demands: { met: 0, total: 0, wage_budget_kept: null },
     }),
   ),
 }));
@@ -185,7 +185,7 @@ describe("ManagerTab", () => {
       fans: "mixed",
       warning: "none",
       warning_cause: "results",
-      demands: { met: 0, total: 0 },
+      demands: { met: 0, total: 0, wage_budget_kept: null },
     });
     const gameState = createGameState(true);
     gameState.manager = { ...gameState.manager, satisfaction: 27, fan_approval: 45 };
@@ -208,7 +208,7 @@ describe("ManagerTab", () => {
       fans: "restless",
       warning: "final_warning",
       warning_cause: "results",
-      demands: { met: 0, total: 0 },
+      demands: { met: 0, total: 0, wage_budget_kept: null },
     });
     const gameState = createGameState(true);
     gameState.manager = { ...gameState.manager, satisfaction: 15, fan_approval: 30 };
@@ -230,7 +230,7 @@ describe("ManagerTab", () => {
       fans: "mixed",
       warning: "warned",
       warning_cause: "results",
-      demands: { met: 0, total: 0 },
+      demands: { met: 0, total: 0, wage_budget_kept: null },
     });
     const gameState = createGameState(true);
     gameState.manager = { ...gameState.manager, satisfaction: 24, fan_approval: 45 };
@@ -252,7 +252,7 @@ describe("ManagerTab", () => {
       fans: "behind",
       warning: "none",
       warning_cause: "results",
-      demands: { met: 0, total: 0 },
+      demands: { met: 0, total: 0, wage_budget_kept: null },
     });
     const gameState = createGameState(true);
 

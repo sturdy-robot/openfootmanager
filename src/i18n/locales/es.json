@@ -301,7 +301,9 @@
         "results": "La directiva culpa a tus resultados.",
         "finances": "La directiva culpa a las finanzas del club.",
         "both": "La directiva culpa a tus resultados y a las finanzas del club."
-      }
+      },
+      "wageBudgetKept": "Presupuesto salarial respetado",
+      "wageBudgetOverspent": "Presupuesto salarial superado"
     }
   },
   "season": {
