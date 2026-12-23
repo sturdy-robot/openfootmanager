@@ -160,7 +160,13 @@
       "financeCrisis": "Kritické finance — bilance {{balance}}, zbývá týdnů: {{weeks}}",
       "financeRunway": "Finanční rezerva klesla na týdnů: {{count}}",
       "wagePressure": "Platový rozpočet je na {{percent}} %",
-      "lineupUnavailable": "Sestavu se nepodařilo zkontrolovat — zkuste to za chvíli znovu"
+      "lineupUnavailable": "Sestavu se nepodařilo zkontrolovat — zkuste to za chvíli znovu",
+      "boardWarningResults": "Vedení vás varovalo kvůli vašim výsledkům — podívejte se, co očekává",
+      "boardFinalWarningResults": "Poslední varování vedení kvůli vašim výsledkům — podívejte se, co očekává",
+      "boardWarningFinances": "Vedení vás varovalo kvůli financím klubu — podívejte se, co očekává",
+      "boardFinalWarningFinances": "Poslední varování vedení kvůli financím klubu — podívejte se, co očekává",
+      "boardWarningBoth": "Vedení vás varovalo kvůli vašim výsledkům a financím klubu — podívejte se, co očekává",
+      "boardFinalWarningBoth": "Poslední varování vedení kvůli vašim výsledkům a financím klubu — podívejte se, co očekává"
     },
     "unemployedBanner": "Momentálně jste bez angažmá. Nabídky práce vám mohou přijít do doručené pošty.",
     "digestAdvancing": "Postup v čase...",
@@ -268,7 +274,35 @@
     "inProgress": "Probíhá",
     "objectivesMet": "Splněné cíle: {{done}}/{{total}} — Spokojenost vedení: {{pct}} %",
     "unavailablePlayers": "Nedostupní hráči",
-    "daysUnavailable": "Zbývá dní: {{count}}"
+    "daysUnavailable": "Zbývá dní: {{count}}",
+    "board": {
+      "targetPlace": "Cíl: {{place}} místo nebo lepší, nebo bodů: {{points}}",
+      "targetPoints": "Cíl: bodů {{points}}",
+      "targetSinceTakeover": "Cíl: bodů {{points}} ze zápasů, které zbývaly při vašem příchodu (počet: {{games}})",
+      "progress": "Nyní {{place}} z {{clubs}} · bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
+      "progressNoPlace": "Bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
+      "notStarted": "Sezóna ještě nezačala: před prvním zápasem se nic nehodnotí.",
+      "nothingJudged": "Zatím nebyl hodnocen žádný zápas.",
+      "onCourse": "V plánu",
+      "offCourse": "Mimo plán",
+      "pace": "Bodů: {{earned}} z hodnocených zápasů (počet: {{judged}}). V plánu od {{line}}; vedení čekalo {{expected}}.",
+      "why": "Proč to vedení očekává",
+      "whyRank": "Kádr podle OVR klubu na {{rank}}. místě z {{clubs}}: odpovídá bodům {{points}}",
+      "whyLastSeason": "Forma minulé sezóny: {{points}} b.",
+      "whyFactor": "{{factor}}: {{points}} b.",
+      "factor": {
+        "recent_finishes": "Nedávná umístění",
+        "honours": "Trofeje",
+        "resources": "Prostředky",
+        "staff": "Realizační tým",
+        "reputation": "Prestiž klubu"
+      },
+      "blames": {
+        "results": "Vedení viní vaše výsledky.",
+        "finances": "Vedení viní finance klubu.",
+        "both": "Vedení viní vaše výsledky a finance klubu."
+      }
+    }
   },
   "season": {
     "preseasonStatus": "Přípravné období",

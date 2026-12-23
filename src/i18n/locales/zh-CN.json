@@ -160,7 +160,13 @@
       "financeCrisis": "财务告急——余额 {{balance}}，现金续航 {{weeks}} 周",
       "financeRunway": "现金续航仅剩 {{count}} 周",
       "wagePressure": "工资支出已达预算的 {{percent}}%",
-      "lineupUnavailable": "无法检查阵容 — 请稍后重试"
+      "lineupUnavailable": "无法检查阵容 — 请稍后重试",
+      "boardWarningResults": "董事会因你的战绩向你发出警告——查看其期望",
+      "boardFinalWarningResults": "董事会因你的战绩向你发出最后警告——查看其期望",
+      "boardWarningFinances": "董事会因俱乐部的财务向你发出警告——查看其期望",
+      "boardFinalWarningFinances": "董事会因俱乐部的财务向你发出最后警告——查看其期望",
+      "boardWarningBoth": "董事会因你的战绩和俱乐部的财务向你发出警告——查看其期望",
+      "boardFinalWarningBoth": "董事会因你的战绩和俱乐部的财务向你发出最后警告——查看其期望"
     },
     "unemployedBanner": "您目前没有俱乐部。工作邀请可能会送达您的收件箱。",
     "digestAdvancing": "推进中...",
@@ -268,7 +274,35 @@
     "inProgress": "进行中",
     "objectivesMet": "目标完成 {{done}}/{{total}} —— 董事会满意度：{{pct}}%",
     "unavailablePlayers": "不可用球员",
-    "daysUnavailable": "剩余 {{count}} 天"
+    "daysUnavailable": "剩余 {{count}} 天",
+    "board": {
+      "targetPlace": "目标：{{place}}名或更好，或拿到 {{points}} 分",
+      "targetPoints": "目标：{{points}} 分",
+      "targetSinceTakeover": "目标：在你接手时剩余的 {{games}} 场比赛中拿到 {{points}} 分",
+      "progress": "目前 {{clubs}} 队中排{{place}} · {{played}} 场得 {{points}} 分 · 还剩 {{remaining}} 场",
+      "progressNoPlace": "{{played}} 场得 {{points}} 分 · 还剩 {{remaining}} 场",
+      "notStarted": "赛季尚未开始：首场比赛前不作任何评判。",
+      "nothingJudged": "尚无评判过的比赛。",
+      "onCourse": "进度达标",
+      "offCourse": "进度落后",
+      "pace": "评判过的 {{judged}} 场比赛得 {{earned}} 分。达到 {{line}} 分即为达标；董事会预期 {{expected}} 分。",
+      "why": "董事会为何有此期望",
+      "whyRank": "按俱乐部 OVR，阵容在 {{clubs}} 队中排第 {{rank}}：价值 {{points}} 分",
+      "whyLastSeason": "上赛季状态：{{points}} 分",
+      "whyFactor": "{{factor}}：{{points}} 分",
+      "factor": {
+        "recent_finishes": "近期排名",
+        "honours": "荣誉",
+        "resources": "资源",
+        "staff": "教练组",
+        "reputation": "俱乐部声望"
+      },
+      "blames": {
+        "results": "董事会归咎于你的战绩。",
+        "finances": "董事会归咎于俱乐部的财务。",
+        "both": "董事会归咎于你的战绩和俱乐部的财务。"
+      }
+    }
   },
   "season": {
     "preseasonStatus": "季前状态",

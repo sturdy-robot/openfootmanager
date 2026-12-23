@@ -160,7 +160,13 @@
       "financeCrisis": "Finanzen kritisch — Kontostand {{balance}}, Reichweite {{weeks}} Woche(n)",
       "financeRunway": "Liquidität reicht nur noch für {{count}} Woche(n)",
       "wagePressure": "Lohnkosten bei {{percent}}% des Budgets",
-      "lineupUnavailable": "Aufstellung konnte nicht geprüft werden — versuche es gleich noch einmal"
+      "lineupUnavailable": "Aufstellung konnte nicht geprüft werden — versuche es gleich noch einmal",
+      "boardWarningResults": "Der Vorstand hat dich wegen deiner Ergebnisse verwarnt — sieh dir seine Erwartungen an",
+      "boardFinalWarningResults": "Letzte Warnung des Vorstands wegen deiner Ergebnisse — sieh dir seine Erwartungen an",
+      "boardWarningFinances": "Der Vorstand hat dich wegen der Vereinsfinanzen verwarnt — sieh dir seine Erwartungen an",
+      "boardFinalWarningFinances": "Letzte Warnung des Vorstands wegen der Vereinsfinanzen — sieh dir seine Erwartungen an",
+      "boardWarningBoth": "Der Vorstand hat dich wegen deiner Ergebnisse und der Vereinsfinanzen verwarnt — sieh dir seine Erwartungen an",
+      "boardFinalWarningBoth": "Letzte Warnung des Vorstands wegen deiner Ergebnisse und der Vereinsfinanzen — sieh dir seine Erwartungen an"
     },
     "unemployedBanner": "Sie sind derzeit ohne Verein. Jobangebote könnten in Ihrem Posteingang eintreffen.",
     "digestAdvancing": "Vorrücken...",
@@ -268,7 +274,35 @@
     "noLeagueDigest": "Noch kein Liga-Überblick verfügbar.",
     "objectivesMet": "{{done}}/{{total}} Ziele erreicht — Zufriedenheit des Vorstands: {{pct}}%",
     "unavailablePlayers": "Nicht verfügbare Spieler",
-    "daysUnavailable": "Noch {{count}} Tag(e)"
+    "daysUnavailable": "Noch {{count}} Tag(e)",
+    "board": {
+      "targetPlace": "Ziel: {{place}} Platz oder besser, oder {{points}} Punkte",
+      "targetPoints": "Ziel: {{points}} Punkte",
+      "targetSinceTakeover": "Ziel: {{points}} Punkte aus den {{games}} Spielen, die bei deiner Übernahme noch übrig waren",
+      "progress": "Aktuell {{place}} Platz von {{clubs}} · {{points}} Pkt. aus {{played}} Spielen · noch {{remaining}} zu spielen",
+      "progressNoPlace": "{{points}} Pkt. aus {{played}} Spielen · noch {{remaining}} zu spielen",
+      "notStarted": "Die Saison hat noch nicht begonnen: Vor dem ersten Spiel wird nichts bewertet.",
+      "nothingJudged": "Noch kein Spiel bewertet.",
+      "onCourse": "Auf Kurs",
+      "offCourse": "Nicht auf Kurs",
+      "pace": "{{earned}} Pkt. aus {{judged}} bewerteten Spielen. Auf Kurs ab {{line}} Pkt.; der Vorstand erwartete {{expected}}.",
+      "why": "Warum der Vorstand das erwartet",
+      "whyRank": "Kader laut Club-OVR auf Rang {{rank}} von {{clubs}}: {{points}} Pkt. wert",
+      "whyLastSeason": "Form der letzten Saison: {{points}} Pkt.",
+      "whyFactor": "{{factor}}: {{points}} Pkt.",
+      "factor": {
+        "recent_finishes": "Letzte Platzierungen",
+        "honours": "Titel",
+        "resources": "Mittel",
+        "staff": "Trainerstab",
+        "reputation": "Ansehen des Vereins"
+      },
+      "blames": {
+        "results": "Der Vorstand macht deine Ergebnisse verantwortlich.",
+        "finances": "Der Vorstand macht die Finanzen des Vereins verantwortlich.",
+        "both": "Der Vorstand macht deine Ergebnisse und die Finanzen des Vereins verantwortlich."
+      }
+    }
   },
   "season": {
     "preseasonStatus": "Status der Vorbereitung",

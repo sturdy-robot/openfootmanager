@@ -160,7 +160,13 @@
       "financeCrisis": "Finansal durum kritik — bakiye {{balance}}, kalan süre {{weeks}} hafta",
       "financeRunway": "Nakit yeterliliği {{count}} haftaya düştü",
       "wagePressure": "Maaş yükü bütçenin %{{percent}}'i seviyesinde",
-      "lineupUnavailable": "Kadro kontrol edilemedi, birazdan tekrar deneyin"
+      "lineupUnavailable": "Kadro kontrol edilemedi, birazdan tekrar deneyin",
+      "boardWarningResults": "Yönetim sonuçlarınız nedeniyle sizi uyardı — beklentilerine bakın",
+      "boardFinalWarningResults": "Yönetimden sonuçlarınız nedeniyle son uyarı — beklentilerine bakın",
+      "boardWarningFinances": "Yönetim kulübün mali durumu nedeniyle sizi uyardı — beklentilerine bakın",
+      "boardFinalWarningFinances": "Yönetimden kulübün mali durumu nedeniyle son uyarı — beklentilerine bakın",
+      "boardWarningBoth": "Yönetim sonuçlarınız ve kulübün mali durumu nedeniyle sizi uyardı — beklentilerine bakın",
+      "boardFinalWarningBoth": "Yönetimden sonuçlarınız ve kulübün mali durumu nedeniyle son uyarı — beklentilerine bakın"
     },
     "unemployedBanner": "Şu anda kulüpsüzsünüz. Gelen kutunuza iş teklifleri gelebilir.",
     "digestAdvancing": "İlerliyor...",
@@ -268,7 +274,35 @@
     "inProgress": "Devam ediyor",
     "objectivesMet": "{{done}}/{{total}} hedef tamamlandı, yönetim memnuniyeti: %{{pct}}",
     "unavailablePlayers": "Eksik Oyuncular",
-    "daysUnavailable": "{{count}} gün kaldı"
+    "daysUnavailable": "{{count}} gün kaldı",
+    "board": {
+      "targetPlace": "Hedef: {{place}} sıra veya daha iyisi ya da {{points}} puan",
+      "targetPoints": "Hedef: {{points}} puan",
+      "targetSinceTakeover": "Hedef: göreve geldiğinizde kalan {{games}} maçtan {{points}} puan",
+      "progress": "Şu an {{clubs}} takım içinde {{place}} · {{played}} maçta {{points}} puan · {{remaining}} maç kaldı",
+      "progressNoPlace": "{{played}} maçta {{points}} puan · {{remaining}} maç kaldı",
+      "notStarted": "Sezon henüz başlamadı: ilk maçtan önce hiçbir şey değerlendirilmez.",
+      "nothingJudged": "Henüz değerlendirilen maç yok.",
+      "onCourse": "Hedef doğrultusunda",
+      "offCourse": "Hedefin gerisinde",
+      "pace": "Değerlendirilen {{judged}} maçta {{earned}} puan. {{line}} puandan itibaren hedef doğrultusunda; yönetim {{expected}} bekliyordu.",
+      "why": "Yönetim bunu neden bekliyor",
+      "whyRank": "Kadro, kulüp OVR'sine göre {{clubs}} takım içinde {{rank}}. sırada: {{points}} puan değerinde",
+      "whyLastSeason": "Geçen sezonun formu: {{points}} puan",
+      "whyFactor": "{{factor}}: {{points}} puan",
+      "factor": {
+        "recent_finishes": "Son sıralamalar",
+        "honours": "Kupalar",
+        "resources": "Kaynaklar",
+        "staff": "Teknik ekip",
+        "reputation": "Kulübün itibarı"
+      },
+      "blames": {
+        "results": "Yönetim sonuçlarınızı sorumlu tutuyor.",
+        "finances": "Yönetim kulübün mali durumunu sorumlu tutuyor.",
+        "both": "Yönetim sonuçlarınızı ve kulübün mali durumunu sorumlu tutuyor."
+      }
+    }
   },
   "season": {
     "preseasonStatus": "Sezon Öncesi Durum",

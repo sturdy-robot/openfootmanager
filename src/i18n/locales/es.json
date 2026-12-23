@@ -160,7 +160,13 @@
       "financeCrisis": "Finanzas críticas — saldo {{balance}}, margen {{weeks}} semana(s)",
       "financeRunway": "Margen de caja reducido a {{count}} semana(s)",
       "wagePressure": "Masa salarial al {{percent}}% del presupuesto",
-      "lineupUnavailable": "No se pudo comprobar la alineación — inténtalo de nuevo en un momento"
+      "lineupUnavailable": "No se pudo comprobar la alineación — inténtalo de nuevo en un momento",
+      "boardWarningResults": "La directiva te ha advertido por tus resultados: mira qué espera",
+      "boardFinalWarningResults": "Última advertencia de la directiva por tus resultados: mira qué espera",
+      "boardWarningFinances": "La directiva te ha advertido por las finanzas del club: mira qué espera",
+      "boardFinalWarningFinances": "Última advertencia de la directiva por las finanzas del club: mira qué espera",
+      "boardWarningBoth": "La directiva te ha advertido por tus resultados y las finanzas del club: mira qué espera",
+      "boardFinalWarningBoth": "Última advertencia de la directiva por tus resultados y las finanzas del club: mira qué espera"
     },
     "unemployedBanner": "Actualmente no tiene club. Las ofertas de trabajo pueden llegar a su bandeja de entrada.",
     "digestAdvancing": "Avanzando...",
@@ -268,7 +274,35 @@
     "standings": "Clasificación",
     "noLeague": "Sin datos de liga todavía.",
     "unavailablePlayers": "Jugadores no disponibles",
-    "daysUnavailable": "{{count}} día(s) restantes"
+    "daysUnavailable": "{{count}} día(s) restantes",
+    "board": {
+      "targetPlace": "Objetivo: {{place}} plaza o mejor, o {{points}} puntos",
+      "targetPoints": "Objetivo: {{points}} puntos",
+      "targetSinceTakeover": "Objetivo: {{points}} puntos de los {{games}} partidos que quedaban cuando llegaste",
+      "progress": "Ahora {{place}} de {{clubs}} · {{points}} pts en {{played}} jugados · quedan {{remaining}}",
+      "progressNoPlace": "{{points}} pts en {{played}} jugados · quedan {{remaining}}",
+      "notStarted": "La temporada aún no ha empezado: no se juzga nada antes del primer partido.",
+      "nothingJudged": "Aún no se ha juzgado ningún partido.",
+      "onCourse": "En el buen camino",
+      "offCourse": "Por debajo del ritmo",
+      "pace": "{{earned}} pts en {{judged}} partidos juzgados. En el buen camino desde {{line}} pts; la directiva esperaba {{expected}}.",
+      "why": "Por qué la directiva espera esto",
+      "whyRank": "Plantilla {{rank}} de {{clubs}} según el OVR del club: vale {{points}} pts",
+      "whyLastSeason": "Forma de la temporada pasada: {{points}} pts",
+      "whyFactor": "{{factor}}: {{points}} pts",
+      "factor": {
+        "recent_finishes": "Clasificaciones recientes",
+        "honours": "Palmarés",
+        "resources": "Recursos",
+        "staff": "Cuerpo técnico",
+        "reputation": "Prestigio del club"
+      },
+      "blames": {
+        "results": "La directiva culpa a tus resultados.",
+        "finances": "La directiva culpa a las finanzas del club.",
+        "both": "La directiva culpa a tus resultados y a las finanzas del club."
+      }
+    }
   },
   "season": {
     "preseasonStatus": "Estado de la pretemporada",
