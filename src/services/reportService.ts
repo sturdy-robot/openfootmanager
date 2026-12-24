@@ -195,7 +195,10 @@ export function dismissCrashNotice(): Promise<void> {
   return invoke<void>("dismiss_crash_notice");
 }
 
-/** The dialog is gone: the backend removes the held build, which may contain the player's save. */
-export function discardPreparedReport(): Promise<void> {
-  return invoke<void>("discard_prepared_report");
+/**
+ * The dialog is gone: the backend removes the held build, which may contain the player's save, and
+ * the preview the dialog showed, `snapshotId`, when it had one.
+ */
+export function discardPreparedReport(snapshotId: string | null): Promise<void> {
+  return invoke<void>("discard_prepared_report", { snapshotId });
 }
