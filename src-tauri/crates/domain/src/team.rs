@@ -467,6 +467,17 @@ impl Default for Facilities {
 }
 
 impl Team {
+    /// The nation the club plays its football under: `football_nation`, or `country` when none is
+    /// set. They differ for a Welsh club in the English pyramid, say. Whoever is generated for the
+    /// club, and every region or field it is placed in, follows this one.
+    pub fn footballing_nation(&self) -> &str {
+        if self.football_nation.is_empty() {
+            &self.country
+        } else {
+            &self.football_nation
+        }
+    }
+
     /// Plays `formation` from now on. A change of shape clears `slot_positions`: every formation has
     /// eleven slots, so the length check could not tell a list kept from the old shape from one made
     /// for the new, and slot 7 of the old 4-4-2 would be read as slot 7 of the 4-3-3. Naming the
@@ -553,7 +564,7 @@ fn clear_match_role_if_matches(role: &mut Option<String>, player_id: &str) {
 }
 
 #[cfg(test)]
-mod slot_positions_tests {
+mod tests {
     use super::*;
 
     fn team() -> Team {
@@ -566,6 +577,20 @@ mod slot_positions_tests {
             "Ground".to_string(),
             25_000,
         )
+    }
+
+    /// Given a club whose football nation is not the country it is in, and one with none set
+    /// When it is asked whose football it plays
+    /// Then the football nation answers, and the country only where there is none
+    #[test]
+    fn a_club_plays_under_its_football_nation_or_else_its_country() {
+        let mut club = team();
+        club.country = "ENG".to_string();
+        club.football_nation = "WAL".to_string();
+        assert_eq!(club.footballing_nation(), "WAL");
+
+        club.football_nation.clear();
+        assert_eq!(club.footballing_nation(), "ENG");
     }
 
     /// Given a team saved before slot positions existed (its JSON has no such field)

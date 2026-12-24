@@ -125,7 +125,7 @@ fn create_seeded_manager(
         // The club's footballing nation where it has one, matching every other
         // path that derives a person's nationality from their club; `country`
         // alone would quietly disagree with them.
-        crate::generator::team_local_nationality(team).to_string()
+        team.footballing_nation().to_string()
     } else {
         source_staff.nationality.clone()
     };

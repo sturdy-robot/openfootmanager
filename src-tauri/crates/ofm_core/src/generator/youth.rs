@@ -92,10 +92,10 @@ fn youth_recruit(
     let nationality = nationality_override
         .map(generation::canonicalize_generated_nationality)
         .unwrap_or_else(|| {
-            // `team_local_nationality`, not `team.country`: a club carries both a
+            // `footballing_nation`, not `team.country`: a club carries both a
             // location and a football identity, and where they differ the
             // football identity is the one a youth intake should draw on.
-            pick_nationality_from_def(team_local_nationality(team), country_codes, rng)
+            pick_nationality_from_def(team.footballing_nation(), country_codes, rng)
         });
     let youth_slots = youth_slots_for_target(target_position.map(Position::to_group_position));
     let slot_index = youth_slots[rng.random_range(0..youth_slots.len())];

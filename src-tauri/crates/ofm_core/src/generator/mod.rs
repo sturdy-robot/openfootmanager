@@ -362,22 +362,6 @@ fn floor_opening_cash(team: &mut Team, weekly_wage_bill: i64) {
     );
 }
 
-/// The country a club's *people* should be drawn from.
-///
-/// `country` is where the club is; `football_nation` is the identity it plays
-/// under, and the two differ (a Welsh club in the English pyramid). Anyone
-/// generated for the club follows the football identity when it is set.
-///
-/// Named without `staff` because players use it too — the youth intake drew
-/// straight from `team.country` and quietly disagreed with every other path.
-pub(crate) fn team_local_nationality(team: &Team) -> &str {
-    if team.football_nation.is_empty() {
-        team.country.as_str()
-    } else {
-        team.football_nation.as_str()
-    }
-}
-
 fn create_staff_generator_context() -> (definitions::NamesDefinition, Vec<String>) {
     let names_def = default_names_definition();
     (names_def, generation::nationality_distribution().clone())
@@ -401,7 +385,7 @@ fn generate_missing_team_staff(
             }
 
             let nationality =
-                pick_nationality_from_def(team_local_nationality(team), &country_codes, rng);
+                pick_nationality_from_def(team.footballing_nation(), &country_codes, rng);
             generated_staff.push(generate_random_staff_from_def(
                 &team.id,
                 role.clone(),
@@ -450,8 +434,7 @@ pub(crate) fn generated_manager_for(
     use rand::SeedableRng;
     let mut rng = rand::rngs::StdRng::seed_from_u64(stable_hash(manager_id.as_bytes(), 0));
 
-    let nationality =
-        pick_nationality_from_def(team_local_nationality(team), country_codes, &mut rng);
+    let nationality = pick_nationality_from_def(team.footballing_nation(), country_codes, &mut rng);
     generate_random_unemployed_manager(&nationality, names_def, opening_year, &mut rng)
 }
 
@@ -1533,7 +1516,7 @@ pub fn build_world_data_from_package_with_rng(
         }
     }
 
-    let regions = regions_from_package(package, teams.iter().map(team_local_nationality));
+    let regions = regions_from_package(package, teams.iter().map(Team::footballing_nation));
 
     // A generated fallback lists its entrants by id. An id-less club's placeholder is not an
     // authored id, and the anonymous set keeps it unnameable, so leaving it in would make the

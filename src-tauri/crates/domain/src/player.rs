@@ -1012,6 +1012,15 @@ pub fn compute_traits(attrs: &PlayerAttributes, _position: &Position) -> Vec<Pla
 }
 
 impl Player {
+    /// The nation he plays for: `football_nation`, or `nationality` when none is set.
+    pub fn footballing_nation(&self) -> &str {
+        if self.football_nation.is_empty() {
+            &self.nationality
+        } else {
+            &self.football_nation
+        }
+    }
+
     /// This season's totals in the division `division_id` alone, as that division's tables and
     /// awards count them: its own matches, not a cup run or another competition. `None` when he has
     /// played none of its matches.
@@ -1250,6 +1259,27 @@ mod tests {
             reflexes: 24,
             aerial: 44,
         }
+    }
+
+    /// Given a player whose football nation is not his nationality, and one with none set
+    /// When he is asked whom he plays for
+    /// Then the football nation answers, and the nationality only where there is none
+    #[test]
+    fn a_player_plays_for_his_football_nation_or_else_his_nationality() {
+        let mut player = Player::new(
+            "p-001".to_string(),
+            "J. Smith".to_string(),
+            "John Smith".to_string(),
+            "2000-01-15".to_string(),
+            "GB".to_string(),
+            Position::Midfielder,
+            sample_attributes(),
+        );
+        player.football_nation = "SCO".to_string();
+        assert_eq!(player.footballing_nation(), "SCO");
+
+        player.football_nation.clear();
+        assert_eq!(player.footballing_nation(), "GB");
     }
 
     #[test]

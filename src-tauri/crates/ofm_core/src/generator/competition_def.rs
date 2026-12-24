@@ -14,7 +14,6 @@ use serde::{Deserialize, Serialize};
 use domain::league::{
     CompetitionFormat, CompetitionScope, CompetitionType, FixtureCompetition, League, StandingEntry,
 };
-use domain::team::Team;
 
 // Qualification berths live in `domain` so the runtime `League` can carry them;
 // re-export here so authored definitions and `ofm_core::generator` consumers
@@ -243,7 +242,7 @@ impl CompetitionField {
                 .iter()
                 .map(|team| FieldClub {
                     id: team.id.clone(),
-                    nation: team_country(team).to_string(),
+                    nation: team.footballing_nation().to_string(),
                     reputation: team.reputation,
                     anonymous: world.anonymous_club_ids.contains(&team.id),
                 })
@@ -266,7 +265,7 @@ impl<'a> WorldValidationContext<'a> {
             world
                 .teams
                 .iter()
-                .map(|team| (Some(team.id.as_str()), team_country(team))),
+                .map(|team| (Some(team.id.as_str()), team.footballing_nation())),
             &world.regions,
         )
     }
@@ -1032,14 +1031,6 @@ fn fixture_competition_for(kind: &CompetitionType) -> FixtureCompetition {
     }
 }
 
-fn team_country(team: &Team) -> &str {
-    if team.football_nation.is_empty() {
-        team.country.as_str()
-    } else {
-        team.football_nation.as_str()
-    }
-}
-
 /// Country code -> region id, taken from the world's region catalog.
 fn country_to_region(field: &CompetitionField) -> HashMap<String, String> {
     let mut map = HashMap::new();
@@ -1374,6 +1365,7 @@ mod tests {
     }
 
     use super::*;
+    use domain::team::Team;
 
     fn ctx() -> WorldValidationContext<'static> {
         WorldValidationContext {

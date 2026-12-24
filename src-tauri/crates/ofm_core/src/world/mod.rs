@@ -58,10 +58,7 @@ pub(crate) fn infer_region_id(country_code: &str) -> String {
 }
 
 fn infer_team_region_id(team: &domain::team::Team) -> String {
-    if !team.football_nation.is_empty() {
-        return infer_region_id(&team.football_nation);
-    }
-    infer_region_id(&team.country)
+    infer_region_id(team.footballing_nation())
 }
 
 /// The regions `competition` needs in the active scope to be simulated in full: its own, for a
@@ -85,12 +82,10 @@ fn build_national_teams(game: &Game) -> Vec<NationalTeam> {
 
     let mut players_by_nation: BTreeMap<String, Vec<&domain::player::Player>> = BTreeMap::new();
     for player in &game.players {
-        let nation = if player.football_nation.is_empty() {
-            player.nationality.clone()
-        } else {
-            player.football_nation.clone()
-        };
-        players_by_nation.entry(nation).or_default().push(player);
+        players_by_nation
+            .entry(player.footballing_nation().to_string())
+            .or_default()
+            .push(player);
     }
 
     players_by_nation

@@ -124,12 +124,10 @@ pub(crate) fn finals_period(cup: &League) -> Option<(chrono::NaiveDate, chrono::
 fn national_pools(game: &Game) -> BTreeMap<String, Vec<u8>> {
     let mut pools: BTreeMap<String, Vec<u8>> = BTreeMap::new();
     for player in &game.players {
-        let nation = if player.football_nation.is_empty() {
-            player.nationality.clone()
-        } else {
-            player.football_nation.clone()
-        };
-        pools.entry(nation).or_default().push(player.ovr);
+        pools
+            .entry(player.footballing_nation().to_string())
+            .or_default()
+            .push(player.ovr);
     }
     for ovrs in pools.values_mut() {
         ovrs.sort_unstable_by(|a, b| b.cmp(a));
@@ -513,14 +511,7 @@ fn prepare_national_squads(game: &mut Game, field: &[String]) {
         let mut squad: Vec<(String, u8)> = game
             .players
             .iter()
-            .filter(|player| {
-                let nation = if player.football_nation.is_empty() {
-                    &player.nationality
-                } else {
-                    &player.football_nation
-                };
-                nation == code
-            })
+            .filter(|player| player.footballing_nation() == code)
             .map(|player| (player.id.clone(), player.ovr))
             .collect();
         squad.sort_by_key(|entry| std::cmp::Reverse(entry.1));

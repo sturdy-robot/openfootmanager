@@ -9,12 +9,12 @@ use domain::team::Team;
 use rand::RngExt;
 use std::collections::HashSet;
 
+use super::create_staff_generator_context;
 use super::definitions::NamesDefinition;
 use super::generation::{
     canonicalize_generated_nationality, generate_random_staff_unattached_from_def,
     pick_nationality_from_def, seeded_id,
 };
-use super::{create_staff_generator_context, team_local_nationality};
 
 /// The fewest candidates a role's pool holds, whatever the world's size: the old standard batch's
 /// twelve people over four roles, so a small world keeps the choice it had.
@@ -121,7 +121,7 @@ fn fill_roles(
     };
     let fallback_seed = teams
         .first()
-        .map(team_local_nationality)
+        .map(Team::footballing_nation)
         .unwrap_or("England");
     // An id dealt to anyone in the game, employed or not, is taken: the day's random stream can
     // deal the same ids again to people now on a club's books.
@@ -134,7 +134,7 @@ fn fill_roles(
             } else {
                 let seed_country = teams
                     .get(rng.random_range(0..teams.len().max(1)))
-                    .map(team_local_nationality)
+                    .map(Team::footballing_nation)
                     .unwrap_or(fallback_seed);
                 pick_nationality_from_def(seed_country, country_codes, &mut *rng)
             };

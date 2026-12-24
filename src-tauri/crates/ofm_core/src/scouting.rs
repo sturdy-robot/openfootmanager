@@ -743,11 +743,6 @@ fn generate_youth_recruitment_candidates(
         YouthScoutingObjective::HighPotential => 6,
         YouthScoutingObjective::ReadySoon => 6,
     };
-    let domestic_nationality = if team.football_nation.is_empty() {
-        Some(team.country.as_str())
-    } else {
-        Some(team.football_nation.as_str())
-    };
 
     let mut prospects: Vec<Player> = (0..pool_size)
         .map(|_| {
@@ -756,7 +751,7 @@ fn generate_youth_recruitment_candidates(
                 reputations,
                 target_position,
                 match region {
-                    YouthScoutingRegion::Domestic => domestic_nationality,
+                    YouthScoutingRegion::Domestic => Some(team.footballing_nation()),
                     YouthScoutingRegion::International => None,
                 },
                 current_year,

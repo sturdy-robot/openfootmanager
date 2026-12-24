@@ -44,11 +44,7 @@ fn infer_world_regions(teams: &[domain::team::Team]) -> Vec<WorldRegionDefinitio
 
     let mut countries_by_region: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for team in teams {
-        let country_code = if !team.football_nation.is_empty() {
-            team.football_nation.clone()
-        } else {
-            team.country.clone()
-        };
+        let country_code = team.footballing_nation().to_string();
         let region_id = infer_region_id(&country_code).to_string();
         countries_by_region
             .entry(region_id)

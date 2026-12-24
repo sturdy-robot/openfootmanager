@@ -30,12 +30,7 @@ const PRESEASON_ANCHOR_BUFFER_DAYS: i64 = 30;
 /// leaves them on the default start.
 pub fn team_season_anchor(game: &Game, team_id: &str) -> Option<DateTime<Utc>> {
     let team = game.teams.iter().find(|team| team.id == team_id)?;
-    let country = if team.football_nation.is_empty() {
-        &team.country
-    } else {
-        &team.football_nation
-    };
-    if country == "BR" {
+    if team.footballing_nation() == "BR" {
         let season_year = game.clock.start_date.year();
         return Utc
             .with_ymd_and_hms(season_year - 1, 12, 15, 0, 0, 0)
