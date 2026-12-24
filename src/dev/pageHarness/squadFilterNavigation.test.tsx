@@ -106,7 +106,11 @@ async function returnWithFitFilter() {
   return { ...squad, rows, filteredRows, unfilteredRows, resolve, reject };
 }
 
-describe("Squad filter navigation", () => {
+// Each case mounts the whole page and waits up to 10 s for the position chips, so its own limit has
+// to be longer than that: the default 5 s ran out on a slow CI runner.
+const SQUAD_PAGE_CASE_TIMEOUT_MS = 20_000;
+
+describe("Squad filter navigation", { timeout: SQUAD_PAGE_CASE_TIMEOUT_MS }, () => {
   /**
    * Given the Squad roster is narrowed by name, position and status
    * When the manager visits the remaining player's profile and goes back
