@@ -1105,6 +1105,7 @@ mod tests {
     fn rated(id: &str, team_id: Option<&str>, ovr: u8, weekly: u32) -> Player {
         let mut player = tired(paid(player(id, team_id), weekly), 64);
         player.ovr = ovr;
+        player.market_value = 2_380_517;
         player
     }
 
@@ -1126,6 +1127,10 @@ mod tests {
                 knowledge: PlayerKnowledge::Own,
                 ovr: Some(74),
                 wage: VisibleWage::Exact { weekly: 15_843 },
+                value: VisibleValue {
+                    from: 2_380_517,
+                    to: None,
+                },
                 condition: Some(64),
             }
         );
@@ -1144,6 +1149,10 @@ mod tests {
                 knowledge: PlayerKnowledge::Known,
                 ovr: Some(74),
                 wage: VisibleWage::Hidden,
+                value: VisibleValue {
+                    from: 2_380_517,
+                    to: None,
+                },
                 condition: None,
             }
         );
@@ -1178,6 +1187,10 @@ mod tests {
                 knowledge: PlayerKnowledge::Unknown,
                 ovr: None,
                 wage: VisibleWage::Hidden,
+                value: VisibleValue {
+                    from: 2_000_000,
+                    to: Some(3_000_000),
+                },
                 condition: None,
             }
         );

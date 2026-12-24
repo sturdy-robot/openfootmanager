@@ -189,6 +189,7 @@ pub struct ReaderPlayer {
     pub potential: u8,
     pub market_value: u64,
     /// The top of the range when the club does not know him; none when `market_value` is exact.
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub market_value_to: Option<u64>,
     pub stats: PlayerSeasonStats,
     /// This season's league matches, keyed by the competition where they were played.
@@ -851,6 +852,11 @@ mod tests {
             redacted["players"][index]["ovr"] = player.ovr.into();
             redacted["players"][index]["attributes"] =
                 serde_json::to_value(&player.attributes).unwrap();
+            redacted["players"][index]["market_value"] = player.market_value.into();
+            redacted["players"][index]
+                .as_object_mut()
+                .unwrap()
+                .remove("market_value_to");
         }
         redacted["messages"][0]["context"]["youth_prospects"][0]["potential"] = 91.into();
         let true_tags = serde_json::json!(["Wonderkid"]);
