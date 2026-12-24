@@ -568,7 +568,7 @@ mod tests {
         let dir = tempfile::tempdir().expect("temp dir");
         let path = crash_file_in(dir.path());
         set_crash_file(path.clone());
-        installing_hooks(install_panic_hook);
+        let _hooks = installing_hooks(install_panic_hook);
 
         let result = std::panic::catch_unwind(|| panic!("deliberate test panic"));
         assert!(result.is_err(), "the panic should still propagate");
@@ -586,15 +586,20 @@ mod tests {
         assert_eq!(record.app_version, env!("CARGO_PKG_VERSION"));
     }
 
-    /// Held while a test installs a hook. `take_hook` then `set_hook` is two steps, so two tests
-    /// installing at once can each chain to the default hook and the later one drops the other's.
+    /// Held by a test from installing its hook until its last assertion. `take_hook` then
+    /// `set_hook` is two steps, and between them the default hook is the one installed: two tests
+    /// installing at once can each chain to the default and the later drop the other's, and a
+    /// test whose panic lands while another is between the two steps bypasses both hooks.
     static HOOK_INSTALL: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
-    fn installing_hooks(install: impl FnOnce()) {
-        let _held = HOOK_INSTALL
+    /// Install a hook, holding [`HOOK_INSTALL`] until the guard returned is dropped. The hooks
+    /// never take this lock, so a panic while it is held does not wait on it.
+    fn installing_hooks(install: impl FnOnce()) -> std::sync::MutexGuard<'static, ()> {
+        let held = HOOK_INSTALL
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         install();
+        held
     }
 
     /// The lines the hook under test sent to the log.
@@ -612,7 +617,7 @@ mod tests {
     /// used to end at the last thing that went right.
     #[test]
     fn an_installed_hook_writes_the_panic_to_the_log() {
-        installing_hooks(|| install_panic_hook_logging_to(capture));
+        let _hooks = installing_hooks(|| install_panic_hook_logging_to(capture));
 
         let result = std::panic::catch_unwind(|| panic!("deliberate panic for the log line"));
         assert!(result.is_err(), "the panic should still propagate");

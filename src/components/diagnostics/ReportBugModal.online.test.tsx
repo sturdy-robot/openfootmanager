@@ -32,6 +32,7 @@ import { useSettingsStore } from "../../store/settingsStore";
 import { ReportBugModal } from "./ReportBugModal";
 
 const DIAGNOSTICS = {
+  snapshot_id: "snap-1",
   app_version: "0.3.0",
   channel: "nightly",
   commit: "abc1234",

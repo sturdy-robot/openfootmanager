@@ -80,9 +80,8 @@ pub(crate) fn choose_logs(
 
 /// The logs a bundle written now would carry, newest first — without writing anything.
 ///
-/// The preview and the export both go through this, so the screen cannot name one set of files
-/// and the zip contain another. Sizes are a snapshot: the live log keeps growing while the player
-/// reads the screen, which is why the preview shows what is there rather than a promise.
+/// [`pack_logs`] reads these once, for the preview, and the bundle writes what it read: the live
+/// log keeps growing while the player reads the screen, and what leaves is what the screen showed.
 pub fn planned_logs(log_dir: &Path) -> Vec<LogCandidate> {
     choose_logs(log_candidates(log_dir), MAX_LOG_FILES, MAX_LOG_BYTES)
 }
@@ -110,6 +109,34 @@ fn log_candidates(log_dir: &Path) -> Vec<LogCandidate> {
         .collect()
 }
 
+/// A log as the bundle carries it: its file name, and its text already through the redactor.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PackedLog {
+    pub name: String,
+    pub text: String,
+}
+
+/// The logs a bundle written now would carry (`planned_logs`), read and redacted once, newest
+/// first. The preview counts these and the bundle writes these, so a log that grows, rotates or
+/// goes between the two changes neither (#569). A log that cannot be read is left out, not
+/// fatal: one unreadable file must not cost the player the rest of the report.
+pub fn pack_logs(logs: &pack_logs(&Path, &redactor()), redactor: &Redactor) -> Vec<PackedLog> {
+    planned_logs(log_dir)
+        .into_iter()
+        .filter_map(|candidate| {
+            let bytes = std::fs::read(log_dir.join(&candidate.name)).ok()?;
+            // Lossy rather than strict. A hard kill can cut a multi-byte character at the end of
+            // the file, and the session that crashed is the likeliest to have one — so strict
+            // decoding dropped precisely the log worth reading, silently.
+            let text = String::from_utf8_lossy(&bytes);
+            Some(PackedLog {
+                name: candidate.name,
+                text: packed_text(redactor, text.as_ref()),
+            })
+        })
+        .collect()
+}
+
 /// A text entry as the bundle writes it, through the redactor. The preview counts these same bytes
 /// (`commands::report::preview_of`), so the size it shows is the size that leaves.
 pub fn packed_text(redactor: &Redactor, text: &str) -> String {
@@ -117,7 +144,8 @@ pub fn packed_text(redactor: &Redactor, text: &str) -> String {
 }
 
 pub struct BundleInputs<'a> {
-    pub log_dir: &'a Path,
+    /// Written as they are: [`pack_logs`] has redacted them.
+    pub logs: &'a [PackedLog],
     pub diagnostics_json: &'a str,
     /// What the player actually wrote.
     ///
@@ -186,23 +214,12 @@ fn write_bundle_inner(
         included_crash = true;
     }
 
-    let chosen = planned_logs(inputs.log_dir);
     let mut log_files = Vec::new();
-    for candidate in &chosen {
-        let source = inputs.log_dir.join(&candidate.name);
-        // A log that cannot be read at all is skipped, not fatal: one unreadable file must not
-        // cost the player the rest of the report.
-        let Ok(bytes) = std::fs::read(&source) else {
-            continue;
-        };
-        // Lossy rather than strict. A hard kill can cut a multi-byte character at the end of the
-        // file, and the session that crashed is the likeliest to have one — so strict decoding
-        // dropped precisely the log worth reading, silently.
-        let text = String::from_utf8_lossy(&bytes);
-        zip.start_file(format!("logs/{}", candidate.name), options)
+    for log in inputs.logs {
+        zip.start_file(format!("logs/{}", log.name), options)
             .map_err(to_io)?;
-        zip.write_all(redactor.apply(text.as_ref()).as_bytes())?;
-        log_files.push(candidate.name.clone());
+        zip.write_all(log.text.as_bytes())?;
+        log_files.push(log.name.clone());
     }
 
     let mut included_save = false;
@@ -387,7 +404,7 @@ mod tests {
 
         write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: &long,
                 crash_json: None,
@@ -414,7 +431,7 @@ mod tests {
 
         write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "it died opening /home/srobot/saves/a.db",
                 crash_json: None,
@@ -440,7 +457,7 @@ mod tests {
 
         write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{\"version\":\"0.3.0\"}",
                 report_text: "",
                 crash_json: None,
@@ -488,7 +505,7 @@ mod tests {
 
         let summary = write_bundle(
             &BundleInputs {
-                log_dir: &logs,
+                logs: &pack_logs(&logs, &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -527,7 +544,7 @@ mod tests {
         let planned: Vec<String> = planned_logs(&logs).into_iter().map(|c| c.name).collect();
         let summary = write_bundle(
             &BundleInputs {
-                log_dir: &logs,
+                logs: &pack_logs(&logs, &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -558,7 +575,7 @@ mod tests {
 
         let result = write_bundle(
             &BundleInputs {
-                log_dir: &logs,
+                logs: &pack_logs(&logs, &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -583,7 +600,7 @@ mod tests {
 
         let without = write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -597,7 +614,7 @@ mod tests {
 
         let with = write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -620,7 +637,7 @@ mod tests {
 
         let summary = write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: Some("{\"message\":\"boom at /home/srobot/x\"}"),
@@ -652,7 +669,7 @@ mod tests {
 
         let result = write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("logs"),
+                logs: &pack_logs(&dir.path().join("logs"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -678,7 +695,7 @@ mod tests {
 
         let summary = write_bundle(
             &BundleInputs {
-                log_dir: &dir.path().join("nothing-here"),
+                logs: &pack_logs(&dir.path().join("nothing-here"), &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
@@ -703,7 +720,7 @@ mod tests {
 
         let summary = write_bundle(
             &BundleInputs {
-                log_dir: &logs,
+                logs: &pack_logs(&logs, &redactor()),
                 diagnostics_json: "{}",
                 report_text: "",
                 crash_json: None,
