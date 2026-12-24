@@ -22,6 +22,7 @@ vi.mock("@tauri-apps/api/core", () => ({
 const mockedInvoke = vi.mocked(invoke);
 
 const DIAGNOSTICS: DiagnosticsReport = {
+  snapshot_id: "snap-1",
   app_version: "0.3.0",
   os: "linux",
   arch: "x86_64",
@@ -78,10 +79,11 @@ describe("reportService", () => {
     mockedInvoke.mockResolvedValueOnce(SUMMARY);
 
     await expect(
-      exportReportBundle("/home/x/ofm-report.zip", "It froze on the team screen", true),
+      exportReportBundle("snap-1", "/home/x/ofm-report.zip", "It froze on the team screen", true),
     ).resolves.toBe(SUMMARY);
 
     expect(mockedInvoke).toHaveBeenCalledWith("export_report_bundle", {
+      snapshotId: "snap-1",
       outputPath: "/home/x/ofm-report.zip",
       reportText: "It froze on the team screen",
       includeSave: true,
@@ -91,9 +93,10 @@ describe("reportService", () => {
   it("does not turn an unticked save into a ticked one", async () => {
     mockedInvoke.mockResolvedValueOnce({ ...SUMMARY, included_save: false });
 
-    await exportReportBundle("/home/x/ofm-report.zip", "", false);
+    await exportReportBundle("snap-1", "/home/x/ofm-report.zip", "", false);
 
     expect(mockedInvoke).toHaveBeenCalledWith("export_report_bundle", {
+      snapshotId: "snap-1",
       outputPath: "/home/x/ofm-report.zip",
       reportText: "",
       includeSave: false,
@@ -105,7 +108,7 @@ describe("reportService", () => {
     // swallowing it here would look like a report that was written and was not.
     mockedInvoke.mockRejectedValueOnce("be.error.report.bundleFailed");
 
-    await expect(exportReportBundle("/home/x/ofm-report.zip", "", false)).rejects.toBe(
+    await expect(exportReportBundle("snap-1", "/home/x/ofm-report.zip", "", false)).rejects.toBe(
       "be.error.report.bundleFailed",
     );
   });
@@ -129,13 +132,14 @@ describe("reportService", () => {
       locale: "en",
     };
 
-    await expect(uploadReportBundle("It froze", fields, true, true)).resolves.toEqual({
+    await expect(uploadReportBundle("snap-1", "It froze", fields, true, true)).resolves.toEqual({
       code: "7K2M9Q4R",
       recorded: true,
     });
 
     expect(mockedInvoke).toHaveBeenCalledWith("upload_report_bundle", {
       request: {
+        snapshotId: "snap-1",
         reportText: "It froze",
         fields,
         includeSave: true,
@@ -161,6 +165,7 @@ describe("reportService", () => {
 
     await expect(
       uploadReportBundle(
+        "snap-1",
         "",
         {
           what_happened: "",

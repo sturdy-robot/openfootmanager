@@ -20,18 +20,23 @@ vi.mock("@tauri-apps/plugin-opener", () => ({
 }));
 vi.mock("../../services/reportService", () => ({
   collectDiagnostics: () => collectDiagnostics(),
-  exportReportBundle: (path: string, reportText: string, includeSave: boolean) =>
-    exportReportBundle(path, reportText, includeSave),
+  exportReportBundle: (
+    snapshotId: string,
+    path: string,
+    reportText: string,
+    includeSave: boolean,
+  ) => exportReportBundle(snapshotId, path, reportText, includeSave),
   suggestedReportFileName: () => suggestedReportFileName(),
   discardPreparedReport: () => discardPreparedReport(),
   redactReportFields: (values: string[]) => redactReportFields(values),
   reportUploadAvailable: () => reportUploadAvailable(),
   uploadReportBundle: (
+    snapshotId: string,
     reportText: string,
     fields: unknown,
     includeSave: boolean,
     consent: boolean,
-  ) => uploadReportBundle(reportText, fields, includeSave, consent),
+  ) => uploadReportBundle(snapshotId, reportText, fields, includeSave, consent),
 }));
 vi.mock("../../lib/logger", () => ({
   logError: (message: string) => logError(message),
@@ -49,6 +54,7 @@ import { ReportBugModal } from "./ReportBugModal";
 import { formatBytes } from "./ReportBugModal.helpers";
 
 const DIAGNOSTICS = {
+  snapshot_id: "snap-1",
   app_version: "0.3.0",
   channel: "nightly",
   commit: "abc1234",
@@ -155,6 +161,7 @@ describe("ReportBugModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "reportBug.saveAndOpen" }));
     await waitFor(() => expect(exportReportBundle).toHaveBeenCalled());
     expect(exportReportBundle).toHaveBeenCalledWith(
+      "snap-1",
       "/home/x/ofm-report.zip",
       expect.stringContaining("It froze"),
       false,
@@ -208,6 +215,7 @@ describe("ReportBugModal", () => {
 
     await waitFor(() =>
       expect(exportReportBundle).toHaveBeenCalledWith(
+        "snap-1",
         "/home/x/ofm-report.zip",
         expect.stringContaining("It froze"),
         true,
@@ -350,6 +358,7 @@ describe("ReportBugModal", () => {
     await waitFor(() => expect(openUrl).toHaveBeenCalled());
 
     expect(exportReportBundle).toHaveBeenCalledWith(
+      "snap-1",
       "/home/x/ofm-report.zip",
       expect.stringContaining("argentina-1962@1.2.0"),
       false,
@@ -658,6 +667,7 @@ describe("ReportBugModal with a server to send to", () => {
 
     expect(await screen.findByRole("heading", { name: "reportBug.sentTitle" })).toBeInTheDocument();
     expect(uploadReportBundle).toHaveBeenCalledWith(
+      "snap-1",
       expect.stringContaining("It froze"),
       expect.objectContaining({ what_happened: "It froze", frequency: "everyTime" }),
       false,
@@ -758,6 +768,7 @@ describe("ReportBugModal with a server to send to", () => {
     // The failed upload must not cost the player what they typed: the fallback carries it to the
     // file and the form both.
     expect(exportReportBundle).toHaveBeenCalledWith(
+      "snap-1",
       "/home/x/ofm-report.zip",
       expect.stringContaining("It froze"),
       false,
@@ -898,6 +909,7 @@ describe("ReportBugModal with a server to send to", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("reportBug.tooLargeUntickSave");
     expect(uploadReportBundle).toHaveBeenCalledTimes(1);
     expect(uploadReportBundle).toHaveBeenCalledWith(
+      "snap-1",
       expect.any(String),
       expect.anything(),
       true,

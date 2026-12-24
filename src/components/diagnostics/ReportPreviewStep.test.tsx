@@ -11,6 +11,7 @@ vi.mock("react-i18next", () => ({
 }));
 
 const DIAGNOSTICS: DiagnosticsReport = {
+  snapshot_id: "snap-1",
   app_version: "0.3.0",
   os: "linux",
   arch: "x86_64",
@@ -189,17 +190,56 @@ describe("ReportPreviewStep", () => {
   });
 
   /**
-   * Given a save with two records that did not read when it was loaded
+   * Given a save with two records that did not read when it was loaded, one in a row whose id the
+   * redactor has already shortened
    * When the preview lists the setup
-   * Then it counts them, since the diagnostics name where each one is
+   * Then it lists each by the table, row and column the diagnostics send, under one label: the
+   *      report carries every location, so the consent screen shows every one (#1664 review)
    */
-  it("counts the save records that did not read", () => {
-    const cell = { table: "players", row_id: "p1", column: "career" };
+  it("lists each save record that did not read, by where it is", () => {
     renderStep({
-      diagnostics: { ...DIAGNOSTICS, unreadable_records: [cell, { ...cell, row_id: "p2" }] },
+      diagnostics: {
+        ...DIAGNOSTICS,
+        unreadable_records: [
+          { table: "players", row_id: "p1", column: "career" },
+          { table: "teams", row_id: "~/club-7", column: "finance_history" },
+        ],
+      },
     });
 
-    expect(factValue("reportBug.detailUnreadableRecords")).toBe("2");
+    const list = screen.getByRole("list", { name: "reportBug.detailUnreadableRecords" });
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["players · p1 · career", "teams · ~/club-7 · finance_history"]);
+  });
+
+  /**
+   * Given the preview of a report whose text could not be sized, or whose diagnostics could not
+   *      be read
+   * When it is shown
+   * Then it says so, and its retry asks again
+   */
+  it("says when part of the preview could not be read, and retries it", () => {
+    const onRetryPreview = vi.fn();
+    renderStep({ previewFailed: true, onRetryPreview });
+
+    expect(screen.getByRole("alert")).toHaveTextContent("reportBug.previewFailed");
+    within(screen.getByRole("alert")).getByRole("button", { name: "common.retry" }).click();
+    expect(onRetryPreview).toHaveBeenCalledTimes(1);
+  });
+
+  /**
+   * Given a preview that read in full
+   * When it is shown
+   * Then there is no failure and no retry
+   */
+  it("offers no retry when the preview read in full", () => {
+    renderStep();
+
+    expect(screen.queryByText("reportBug.previewFailed")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "common.retry" })).not.toBeInTheDocument();
   });
 
   /**
