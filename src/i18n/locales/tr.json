@@ -305,7 +305,9 @@
       "wageBudgetKept": "Maaş bütçesine uyuldu",
       "wageBudgetOverspent": "Maaş bütçesi aşıldı",
       "whySeasonLimit": "Maçların verebileceğiyle sınırlandı: {{points}} puan",
-      "whyMargin": "Yönetimin tanıdığı pay: {{points}} puan"
+      "whyMargin": "Yönetimin tanıdığı pay: {{points}} puan",
+      "satisfaction": "Yönetim memnuniyeti: %{{pct}}",
+      "winsMilestone": "İstenen, değerlendirilmez: {{target}} lig galibiyeti"
     }
   },
   "season": {

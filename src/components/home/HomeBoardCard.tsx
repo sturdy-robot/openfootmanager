@@ -21,11 +21,11 @@ interface HomeBoardCardProps {
 
 type Translate = ReturnType<typeof useTranslation>["t"];
 
-/** The objective types a mandate sets as milestones: shown, never counted (14 Dec ruling). */
-const MILESTONE_TYPES: ReadonlySet<BoardObjective["objective_type"]> = new Set([
-  "Wins",
-  "GoalsScored",
-]);
+/**
+ * The objective type a mandate sets as a milestone: shown, never judged (14 Dec ruling). A
+ * mandate sets no goals row until a goals link is fitted (design §7).
+ */
+const MILESTONE_TYPE: BoardObjective["objective_type"] = "Wins";
 
 interface NumberWords {
   points: (value: number) => string;
@@ -132,7 +132,7 @@ function BoardReasons({
         />
         {t("home.board.why")}
       </button>
-      {/* role="list": WebKit stops announcing a list once its bullets are styled away. */}
+      {/* biome-ignore lint/a11y/noRedundantRoles: WebKit drops a list's semantics under list-style: none, so the role is restated. */}
       <ul
         id={panelId}
         role="list"
@@ -217,14 +217,20 @@ function WageBudgetLine({ kept }: { kept: boolean }) {
   );
 }
 
-/** A mandate's wins: a milestone the board would like to see, never judged, so no badge. */
+/**
+ * A mandate's wins: a milestone the board would like to see and never judges, so a muted note
+ * that says so, with no badge or icon that would make it read as a demand.
+ */
 function Milestones({ milestones }: { milestones: BoardObjective[] }) {
+  const { t } = useTranslation();
   return (
-    <ul role="list" className="flex flex-col gap-1 text-caption text-fg-muted">
+    <div className="flex flex-col gap-1">
       {milestones.map((milestone) => (
-        <li key={milestone.id}>{milestone.description}</li>
+        <p key={milestone.id} className="text-caption text-fg-muted">
+          {t("home.board.winsMilestone", { target: milestone.target })}
+        </p>
       ))}
-    </ul>
+    </div>
   );
 }
 
@@ -271,7 +277,8 @@ export default function HomeBoardCard({
   const wageBudgetKept = standing?.demands.wage_budget_kept ?? null;
   const mandateSeason = wageBudgetKept !== null;
   // A mandate's place and points rows are its one target, which the summary already states;
-  // drawn again they would read as two more demands. Its wins are a milestone, not judged.
+  // drawn again they would read as two more demands, and a one-of-one count says less than the
+  // verdict, so the board's satisfaction stands alone. Its wins are a milestone, not judged.
   const summarised = mandateSeason && expectation !== null;
   const targetRows = summarised
     ? []
@@ -279,7 +286,7 @@ export default function HomeBoardCard({
         (objective) => !mandateSeason || objective.objective_type !== "FinancialStability",
       );
   const milestones = summarised
-    ? objectives.filter((objective) => MILESTONE_TYPES.has(objective.objective_type))
+    ? objectives.filter((objective) => objective.objective_type === MILESTONE_TYPE)
     : [];
   return (
     <Card>
@@ -293,11 +300,13 @@ export default function HomeBoardCard({
         {standing && (
           <div className="mt-3 flex flex-col gap-1.5 border-t border-line pt-2">
             <p className="text-caption text-fg-subtle">
-              {t("home.objectivesMet", {
-                done: standing.demands.met,
-                total: standing.demands.total,
-                pct: satisfaction,
-              })}
+              {summarised
+                ? t("home.board.satisfaction", { pct: satisfaction })
+                : t("home.objectivesMet", {
+                    done: standing.demands.met,
+                    total: standing.demands.total,
+                    pct: satisfaction,
+                  })}
             </p>
             {wageBudgetKept !== null && <WageBudgetLine kept={wageBudgetKept} />}
           </div>

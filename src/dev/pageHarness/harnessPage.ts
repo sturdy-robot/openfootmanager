@@ -60,7 +60,15 @@ export function readHarnessProfile(search: string): HarnessProfile {
  * contract for the matches left after a takeover, and a club in debt within its wage budget before
  * any warning. Each reads differently, so each is a screenshot.
  */
-export const HARNESS_BOARDS = ["fixture", "offCourse", "onCourse", "takeover", "inDebt"] as const;
+export const HARNESS_BOARDS = [
+  "fixture",
+  "offCourse",
+  "onCourse",
+  "takeover",
+  "inDebt",
+  "unjudged",
+  "olderSave",
+] as const;
 export type HarnessBoard = (typeof HARNESS_BOARDS)[number];
 
 /** `?page=home&board=offCourse` and the like; the generated career's own when it names none. */

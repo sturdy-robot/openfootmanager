@@ -305,7 +305,9 @@
       "wageBudgetKept": "Mzdový rozpočet dodržen",
       "wageBudgetOverspent": "Mzdový rozpočet překročen",
       "whySeasonLimit": "Omezeno na to, co zápasy umožní: {{points}} b.",
-      "whyMargin": "Rezerva, kterou vedení připouští: {{points}} b."
+      "whyMargin": "Rezerva, kterou vedení připouští: {{points}} b.",
+      "satisfaction": "Spokojenost vedení: {{pct}} %",
+      "winsMilestone": "Žádoucí, nehodnotí se: {{target}} ligových výher"
     }
   },
   "season": {

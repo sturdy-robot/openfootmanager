@@ -305,7 +305,9 @@
       "wageBudgetKept": "Anggaran gaji terjaga",
       "wageBudgetOverspent": "Anggaran gaji terlampaui",
       "whySeasonLimit": "Dibatasi pada yang bisa diberikan laga: {{points}} poin",
-      "whyMargin": "Kelonggaran dari manajemen: {{points}} poin"
+      "whyMargin": "Kelonggaran dari manajemen: {{points}} poin",
+      "satisfaction": "Kepuasan Manajemen: {{pct}}%",
+      "winsMilestone": "Diharapkan, tidak dinilai: {{target}} kemenangan liga"
     }
   },
   "season": {

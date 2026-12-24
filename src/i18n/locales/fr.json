@@ -305,7 +305,9 @@
       "wageBudgetKept": "Budget salaires respecté",
       "wageBudgetOverspent": "Budget salaires dépassé",
       "whySeasonLimit": "Ramené à ce que les matchs permettent : {{points}} pts",
-      "whyMargin": "Marge accordée par le conseil : {{points}} pts"
+      "whyMargin": "Marge accordée par le conseil : {{points}} pts",
+      "satisfaction": "Satisfaction du conseil : {{pct}}%",
+      "winsMilestone": "Souhaité, non évalué : {{target}} victoires en championnat"
     }
   },
   "season": {

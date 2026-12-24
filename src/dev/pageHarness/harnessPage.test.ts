@@ -112,7 +112,15 @@ describe("readHarnessProfile", () => {
 describe("readHarnessBoard", () => {
   /** Given each state of the board's card, then that one is read. */
   it("reads each state the board's card can be in", () => {
-    expect(HARNESS_BOARDS).toEqual(["fixture", "offCourse", "onCourse", "takeover", "inDebt"]);
+    expect(HARNESS_BOARDS).toEqual([
+      "fixture",
+      "offCourse",
+      "onCourse",
+      "takeover",
+      "inDebt",
+      "unjudged",
+      "olderSave",
+    ]);
     for (const board of HARNESS_BOARDS) {
       expect(readHarnessBoard(`?page=home&board=${board}`)).toBe(board);
     }

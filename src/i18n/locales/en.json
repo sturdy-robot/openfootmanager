@@ -305,7 +305,9 @@
       "wageBudgetKept": "Wage budget kept",
       "wageBudgetOverspent": "Wage budget overspent",
       "whySeasonLimit": "Held within what the matches can give: {{points}} pts",
-      "whyMargin": "Margin the board allows: {{points}} pts"
+      "whyMargin": "Margin the board allows: {{points}} pts",
+      "satisfaction": "Board satisfaction: {{pct}}%",
+      "winsMilestone": "Hoped for, not judged: {{target}} league wins"
     }
   },
   "season": {

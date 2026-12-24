@@ -83,14 +83,16 @@ const DEBT_BALANCE = -1_250_000;
 
 /**
  * One objective row as a mandate sets it: its description is the translation key the backend
- * sends, and a mandate's wins are its milestone.
+ * sends, and a mandate's wins are its milestone. An older save's rows are worded by their type.
  */
 function row(
   objective_type: BoardObjective["objective_type"],
   target: number,
   met: boolean,
+  setBy: "mandate" | "olderSave" = "mandate",
 ): BoardObjective {
-  const wording = objective_type === "Wins" ? "WinsMilestone" : objective_type;
+  const wording =
+    objective_type === "Wins" && setBy === "mandate" ? "WinsMilestone" : objective_type;
   const description = `boardObjectives.objective.${wording}`;
   return { id: `obj_${objective_type}`, description, target, objective_type, met };
 }
@@ -167,6 +169,33 @@ export function boardCase(board: HarnessBoard): BoardCase {
           row("LeaguePoints", 21, false),
           row("Wins", 6, false),
           WAGE_BUDGET_ROW(true),
+        ],
+      };
+    case "unjudged":
+      // The edition under way, the club's first match still to come: no verdict yet.
+      return {
+        ...boardCase("onCourse"),
+        expectation: {
+          ...MIDSEASON,
+          progress: { place: 7, clubs: 20, points: 0, played: 0, remaining: 38 },
+          pace: { judged: 0, earned: 0, expected: 0, line: 0, on_course: true },
+        },
+      };
+    case "olderSave":
+      // Objectives set before the mandates: no board view, four demands counted together, the
+      // wage budget among them.
+      return {
+        expectation: null,
+        standing: {
+          ...managerStanding,
+          warning: "none",
+          demands: { met: 1, total: 4, wage_budget_kept: null },
+        },
+        objectives: [
+          row("LeaguePosition", 8, false, "olderSave"),
+          row("Wins", 14, true, "olderSave"),
+          row("GoalsScored", 50, false, "olderSave"),
+          row("FinancialStability", 100, false, "olderSave"),
         ],
       };
     case "inDebt":

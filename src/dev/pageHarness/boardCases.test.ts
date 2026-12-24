@@ -4,6 +4,11 @@ import { boardCase, boardHandlers } from "./boardCases";
 import { boardExpectation, managerStanding } from "./fixture.generated";
 import { HARNESS_BOARDS } from "./harnessPage";
 
+/** The states set from a mandate, in season: all but the generated career's and the older save. */
+const MANDATE_SEASON = HARNESS_BOARDS.filter(
+  (state) => state !== "fixture" && state !== "olderSave",
+);
+
 describe("boardCases", () => {
   /**
    * Given the generated career's own board state
@@ -125,7 +130,7 @@ describe("boardCases", () => {
    * Then the reasons the card lists add up to the points the board asks, as the backend's do
    */
   it("gives every in-season state reasons that add up to the points asked", () => {
-    for (const board of HARNESS_BOARDS.filter((state) => state !== "fixture")) {
+    for (const board of MANDATE_SEASON) {
       const { expectation } = boardCase(board);
       const basis = expectation?.basis;
       if (!expectation || !basis) throw new Error(`the ${board} state has no reasons`);
@@ -138,15 +143,47 @@ describe("boardCases", () => {
   });
 
   /**
-   * Given every in-season state
+   * Given every in-season state but the one before the first judged match
    * When the harness answers Home
    * Then each is in play with matches judged: the card gives a verdict in each
    */
   it("plays every in-season state", () => {
-    for (const board of HARNESS_BOARDS.filter((state) => state !== "fixture")) {
+    for (const board of MANDATE_SEASON.filter((state) => state !== "unjudged")) {
       const { expectation } = boardCase(board);
-      expect(expectation?.in_play).toBe(true);
-      expect(expectation?.pace.judged).toBeGreaterThan(0);
+      expect(expectation?.in_play, board).toBe(true);
+      expect(expectation?.pace.judged, board).toBeGreaterThan(0);
     }
+  });
+
+  /**
+   * Given the state before the first judged match
+   * When the harness answers Home
+   * Then the edition is in play with nothing judged, so the card gives no verdict yet
+   */
+  it("answers an edition under way with nothing judged", () => {
+    const { expectation } = boardCase("unjudged");
+
+    expect(expectation?.in_play).toBe(true);
+    expect(expectation?.pace.judged).toBe(0);
+    expect(expectation?.progress.played).toBe(0);
+  });
+
+  /**
+   * Given an older save's state
+   * When the harness answers Home and the game
+   * Then there is no board view, the four objectives are counted together with the wage budget
+   *      among them, and the wins row keeps its older wording, a demand and not a milestone
+   */
+  it("answers an older save's objectives without a mandate", () => {
+    const { expectation, standing } = boardCase("olderSave");
+    const answerGame = boardHandlers("olderSave").get_active_game;
+    if (!answerGame) throw new Error("the olderSave state answers no game");
+    const game = answerGame({}) as { board_objectives: { description: string }[] };
+
+    expect(expectation).toBeNull();
+    expect(standing.demands).toEqual({ met: 1, total: 4, wage_budget_kept: null });
+    expect(game.board_objectives.map((objective) => objective.description)).toContain(
+      "boardObjectives.objective.Wins",
+    );
   });
 });

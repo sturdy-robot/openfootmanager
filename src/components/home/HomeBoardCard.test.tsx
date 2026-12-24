@@ -266,8 +266,8 @@ describe("HomeBoardCard", () => {
    *       wage budget is overspent, the backend counting the target alone, one of one, with the
    *       wage budget apart and not kept
    * When the card is drawn
-   * Then the count reads 1/1 and the wage budget is its own line, said in words, outside the
-   *      count and not among the target's rows (maintainer ruling, 23 Dec)
+   * Then the wage budget is its own line, said in words, beside the board's satisfaction and not
+   *      among the target's rows (maintainer ruling, 23 Dec)
    */
   it("shows the wage budget apart from the season target's count", () => {
     const row = (id: string, objective_type: BoardObjective["objective_type"], met: boolean) => ({
@@ -286,7 +286,7 @@ describe("HomeBoardCard", () => {
       ],
     });
 
-    expect(screen.getByText(/^1\/1 objectives met/)).toBeInTheDocument();
+    expect(screen.getByText("Board satisfaction: 40%")).toBeInTheDocument();
     expect(screen.getByText("Wage budget overspent")).toBeInTheDocument();
     expect(screen.queryByText("obj_finance")).not.toBeInTheDocument();
   });
@@ -296,14 +296,15 @@ describe("HomeBoardCard", () => {
    *       row, a wins milestone and the wage budget, the backend counting the target as one demand
    * When the card is drawn
    * Then the target line is the one demand: the place and points rows are not drawn again as two
-   *      more, and the wins milestone is a note with no "In progress" badge (14 Dec ruling: place
-   *      and points are one demand, wins are not judged)
+   *      more, there is no one-of-one count beside the verdict, only the board's satisfaction, and
+   *      the wins are a note that says they are not judged, with no "In progress" badge (14 Dec
+   *      ruling: place and points are one demand, wins are not judged)
    */
   it("draws a mandate's target once, with its wins as a milestone and not a demand", () => {
     const row = (id: string, objective_type: BoardObjective["objective_type"], description: string) => ({
       id,
       description,
-      target: 1,
+      target: 15,
       objective_type,
       met: false,
     });
@@ -320,9 +321,11 @@ describe("HomeBoardCard", () => {
     expect(screen.getByText("Target: 5th or better, or 52 points")).toBeInTheDocument();
     expect(screen.queryByText("Finish in the top 5")).not.toBeInTheDocument();
     expect(screen.queryByText("Reach at least 52 league points")).not.toBeInTheDocument();
-    expect(screen.getByText("Milestone: 15 league wins")).toBeInTheDocument();
+    expect(screen.getByText("Hoped for, not judged: 15 league wins")).toBeInTheDocument();
+    expect(screen.queryByText("Milestone: 15 league wins")).not.toBeInTheDocument();
     expect(screen.queryByText("In progress")).not.toBeInTheDocument();
-    expect(screen.getByText(/^0\/1 objectives met/)).toBeInTheDocument();
+    expect(screen.queryByText(/objectives met/)).not.toBeInTheDocument();
+    expect(screen.getByText("Board satisfaction: 40%")).toBeInTheDocument();
   });
 
   /**
@@ -341,7 +344,8 @@ describe("HomeBoardCard", () => {
   /**
    * Given an older save whose objectives count the wage budget as one of their demands
    * When the card is drawn
-   * Then the wage budget stays a row like the others, and there is no line apart
+   * Then the wage budget stays a row like the others, there is no line apart, and the count of
+   *      its demands stays beside the board's satisfaction
    */
   it("keeps an older save's wage budget among its rows", () => {
     draw(null, {
@@ -359,6 +363,7 @@ describe("HomeBoardCard", () => {
 
     expect(screen.getByText("Keep the wages in budget")).toBeInTheDocument();
     expect(screen.queryByText(/^Wage budget/)).not.toBeInTheDocument();
+    expect(screen.getByText("0/1 objectives met — Board satisfaction: 40%")).toBeInTheDocument();
   });
 
   /**
