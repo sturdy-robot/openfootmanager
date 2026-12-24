@@ -431,6 +431,24 @@ describe("PlayersTab as a table", () => {
   });
 
   /**
+   * Given a row, whose full name and club are drawn in a panel over the rows below
+   * When the panel's rules are read
+   * Then it lets the mouse through and is asked for by keyboard focus alone: rows touch, and a
+   *      panel left open by a click would cover the next one and take its clicks.
+   */
+  it("shows the full-name panel for keyboard focus only, and lets clicks through", () => {
+    renderTab({ players: [written] });
+
+    const panel = rowOf("Ana").querySelector("[data-full]") as HTMLElement;
+    expect(panel).toHaveClass(
+      "after:pointer-events-none",
+      "group-focus-visible:after:block",
+      "group-has-focus-visible:after:block",
+    );
+    expect(panel).not.toHaveClass("group-focus-within:after:block");
+  });
+
+  /**
    * Given a package where no player has a photo
    * When the list is drawn
    * Then no room is given to pictures, and names have it.

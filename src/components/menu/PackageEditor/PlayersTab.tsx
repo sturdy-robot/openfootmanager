@@ -22,9 +22,12 @@ import { authoredAge, filterPlayerRows } from "./PlayersTab.helpers";
 import type { PlayerDef, Position, TeamDef } from "./types";
 import { usePositionTable } from "../../../hooks/usePositionGroups";
 
-/** The table's columns: the list column's width decides which are shown. */
+/**
+ * The table's columns: the list column's width decides which are shown. The value column holds the
+ * longest way a language writes a figure ("14,3 Mio. €").
+ */
 const COLUMNS =
-  "grid gap-x-1.5 grid-cols-[minmax(0,1fr)_2.25rem_2rem_4.5rem] @min-[26rem]:grid-cols-[minmax(0,1fr)_2.25rem_1.75rem_1.75rem_1.75rem_3.25rem_4.5rem]";
+  "grid gap-x-1 grid-cols-[minmax(0,1fr)_2rem_1.75rem_4.5rem] @min-[26rem]:grid-cols-[minmax(0,1fr)_2rem_1.75rem_1.75rem_1.75rem_4.25rem_4.5rem]";
 /** A plain table row: two tight lines of text, and no space between rows. */
 const ROW_HEIGHT_REM = 2.25;
 /** A column only the wide list has room for. */
@@ -210,7 +213,9 @@ function PlayerHeader() {
       <span className={`truncate ${WIDE_ONLY}`}>
         <ShortHeading short="common.ovr" full="playerProfile.overall" />
       </span>
-      <span className={`truncate ${WIDE_ONLY}`}>{t("common.value")}</span>
+      <span className={`truncate ${WIDE_ONLY}`} title={t("common.value")}>
+        {t("common.value")}
+      </span>
       <span />
     </div>
   );

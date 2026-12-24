@@ -379,4 +379,18 @@ describe("PlayerListFilters", () => {
     expect(choose).toHaveBeenCalledWith(false);
     expect(onChange).toHaveBeenCalledWith({ positions: [] });
   });
+
+  /**
+   * Given folded ranges
+   * When they are opened
+   * Then the boxes come next after their button, before the position chips, so Tab reaches them.
+   */
+  it("puts the opened boxes straight after the Filters button", () => {
+    renderFilters({}, { foldRanges: true, trailing: <button type="button">export</button> });
+    fireEvent.click(screen.getByRole("button", { name: "players.filters" }));
+
+    const box = screen.getByRole("spinbutton", { name: "players.filterAgeMin" });
+    const all = screen.getByRole("button", { name: "transfers.allPositions" });
+    expect(box.compareDocumentPosition(all) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });

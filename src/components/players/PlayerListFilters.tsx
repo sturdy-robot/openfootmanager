@@ -325,7 +325,7 @@ export default function PlayerListFilters({
     <div className="flex flex-wrap gap-3 mb-4 items-center">
       {/* A folding screen puts Filters beside the search box, or under it where the box would be
           too narrow to read. */}
-      <div className={`relative flex-1 ${foldRanges ? "min-w-[14rem]" : "min-w-[200px] max-w-sm"}`}>
+      <div className={`relative flex-1 ${foldRanges ? "min-w-56" : "min-w-[200px] max-w-sm"}`}>
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
         <input
           type="text"
@@ -346,6 +346,13 @@ export default function PlayerListFilters({
             onPress={() => setRangesOpen((now) => !now)}
           />
           {trailing}
+          {/* Straight after the button, where Tab goes next. */}
+          {rangesOpen && (
+            <div id={rangesId} className="flex w-full flex-wrap gap-1.5">
+              {ranges}
+              {foldedExtra}
+            </div>
+          )}
         </>
       )}
 
@@ -422,12 +429,6 @@ export default function PlayerListFilters({
           <div className="flex flex-wrap gap-1.5">{ranges}</div>
           {trailing}
         </>
-      )}
-      {foldRanges && rangesOpen && (
-        <div id={rangesId} className="flex w-full flex-wrap gap-1.5">
-          {ranges}
-          {foldedExtra}
-        </div>
       )}
     </div>
   );

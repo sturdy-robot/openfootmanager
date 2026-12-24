@@ -200,10 +200,11 @@ interface EntityRowProps {
 /**
  * Shows a truncated line in full while its row, or a control in it, has keyboard focus: a panel
  * drawn from `data-full`. It is a pseudo-element so the text is in the page once, and a screen
- * reader reads the line itself.
+ * reader reads the line itself. It lies over the rows below, so it never takes their clicks, and
+ * a row focused by a click does not open it.
  */
 export const FOCUS_PANEL =
-  "after:hidden group-focus-within:after:block after:content-[attr(data-full)] after:absolute after:left-3 after:right-3 after:top-full after:z-20 after:mt-1 after:rounded-lg after:border after:border-gray-200 dark:after:border-navy-600 after:bg-white dark:after:bg-navy-700 after:px-3 after:py-2 after:text-caption after:text-gray-700 dark:after:text-gray-200 after:shadow-lg";
+  "after:hidden group-focus-visible:after:block group-has-focus-visible:after:block after:pointer-events-none after:content-[attr(data-full)] after:absolute after:left-3 after:right-3 after:top-full after:z-20 after:mt-1 after:rounded-lg after:border after:border-gray-200 dark:after:border-navy-600 after:bg-white dark:after:bg-navy-700 after:px-3 after:py-2 after:text-caption after:text-gray-700 dark:after:text-gray-200 after:shadow-lg";
 
 interface EntityRowActionsProps
   extends Pick<
