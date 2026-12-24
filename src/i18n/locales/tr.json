@@ -689,7 +689,9 @@
     "lastPage": "Son sayfa",
     "sortBy": "Sırala",
     "sortAscending": "Artan",
-    "lineupLoading": "Kadro hâlâ yükleniyor, bu yüzden diziliş değişiklikleri henüz kullanılamıyor."
+    "lineupLoading": "Kadro hâlâ yükleniyor, bu yüzden diziliş değişiklikleri henüz kullanılamıyor.",
+    "nationalityShort": "Uyr.",
+    "ageShort": "Yaş"
   },
   "teamSelection": {
     "title": "Kulübünü Seç",
@@ -1621,7 +1623,8 @@
     "nPlayersFound": "{{count}} oyuncu bulundu",
     "noMatch": "Filtrelerinize uyan oyuncu yok.",
     "showingFirst": "{{total}} oyuncunun ilk {{shown}} tanesi gösteriliyor. Daha fazlasını görmek için aramanızı daraltın.",
-    "showingRange": "{{from}}–{{to}} / {{total}}"
+    "showingRange": "{{from}}–{{to}} / {{total}}",
+    "filters": "Filtreler"
   },
   "teams": {
     "searchPlaceholder": "Kulüp ara…",
@@ -4656,7 +4659,8 @@
     },
     "repReadoutSingle": "{{scaleMax}} üzerinden {{min}}–{{max}} · {{band}}",
     "repReadoutSpan": "{{scaleMax}} üzerinden {{min}}–{{max}} · {{minBand}} ile {{maxBand}} arası",
-    "budgetReadout": "Aylık {{min}}–{{max}} · transfer bütçesi {{transferMin}}–{{transferMax}}"
+    "budgetReadout": "Aylık {{min}}–{{max}} · transfer bütçesi {{transferMin}}–{{transferMax}}",
+    "broadPositionOnly": "Kesin mevkisi yok"
   },
   "packageBuild": {
     "title": "Dünyanızı Oluşturun",

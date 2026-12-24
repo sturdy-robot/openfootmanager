@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -164,6 +164,53 @@ function RangeInput({ label, value, onChange }: RangeInputProps) {
   );
 }
 
+type RangeKey = "age_min" | "age_max" | "ovr_min" | "ovr_max";
+
+const RANGES: { key: RangeKey; labelKey: string }[] = [
+  { key: "age_min", labelKey: "players.filterAgeMin" },
+  { key: "age_max", labelKey: "players.filterAgeMax" },
+  { key: "ovr_min", labelKey: "players.filterOvrMin" },
+  { key: "ovr_max", labelKey: "players.filterOvrMax" },
+];
+
+/** How many of the bounds a Filters button hides are set, value bounds included. */
+function boundsSet(query: PlayersPageQuery): number {
+  const bounds = [...RANGES.map(({ key }) => query[key]), query.value_min, query.value_max];
+  return bounds.filter((bound) => bound !== null).length;
+}
+
+/** A yes-or-no choice beside the position groups, for a screen that offers one. */
+interface PositionChoice {
+  label: string;
+  pressed: boolean;
+  onChange: (pressed: boolean) => void;
+}
+
+interface FiltersButtonProps {
+  count: number;
+  open: boolean;
+  panelId: string;
+  onPress: () => void;
+}
+
+/** Opens the folded range boxes, and says how many are set while they are out of sight. */
+function FiltersButton({ count, open, panelId, onPress }: FiltersButtonProps) {
+  const { t } = useTranslation();
+
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      aria-expanded={open}
+      aria-controls={open ? panelId : undefined}
+      className={`${chip} ${count > 0 ? chipOn : chipOff}`}
+    >
+      {t("players.filters")}
+      {count > 0 ? ` (${count})` : ""}
+    </button>
+  );
+}
+
 interface PlayerListFiltersProps {
   query: PlayersPageQuery;
   onChange: (patch: Partial<PlayersPageQuery>) => void;
@@ -177,6 +224,12 @@ interface PlayerListFiltersProps {
   searchPlaceholder?: string;
   /** Anything else this screen filters by (a team picker, say), shown at the end of the row. */
   trailing?: ReactNode;
+  /** A position choice of the screen's own, shown after the groups and dropped by "All". */
+  positionChoice?: PositionChoice;
+  /** Puts the age, rating and value boxes behind a Filters button, for a screen short of height. */
+  foldRanges?: boolean;
+  /** The screen's own bounds (its value boxes), folded away with the rest. */
+  foldedExtra?: ReactNode;
 }
 
 /**
@@ -192,12 +245,26 @@ export default function PlayerListFilters({
   showInBudget = false,
   searchPlaceholder,
   trailing,
+  positionChoice,
+  foldRanges = false,
+  foldedExtra,
 }: PlayerListFiltersProps) {
   const { t } = useTranslation();
   const table = usePositionTable();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [rangesOpen, setRangesOpen] = useState(false);
+  const rangesId = useId();
   const positionsRef = useRef<HTMLDivElement | null>(null);
   const chosen = chosenPositions(query.positions, table);
+  const anyPosition = chosen.size === 0 && !positionChoice?.pressed;
+  const ranges = RANGES.map(({ key, labelKey }) => (
+    <RangeInput
+      key={key}
+      label={t(labelKey)}
+      value={query[key]}
+      onChange={(value) => onChange({ [key]: value })}
+    />
+  ));
 
   useEffect(() => {
     if (!openGroup) return;
@@ -256,7 +323,9 @@ export default function PlayerListFilters({
 
   return (
     <div className="flex flex-wrap gap-3 mb-4 items-center">
-      <div className="relative flex-1 min-w-[200px] max-w-sm">
+      {/* A folding screen puts Filters beside the search box, or under it where the box would be
+          too narrow to read. */}
+      <div className={`relative flex-1 ${foldRanges ? "min-w-[14rem]" : "min-w-[200px] max-w-sm"}`}>
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
         <input
           type="text"
@@ -268,16 +337,32 @@ export default function PlayerListFilters({
         />
       </div>
 
-      <div ref={positionsRef} className="relative flex flex-wrap gap-1.5">
+      {foldRanges && (
+        <>
+          <FiltersButton
+            count={boundsSet(query)}
+            open={rangesOpen}
+            panelId={rangesId}
+            onPress={() => setRangesOpen((now) => !now)}
+          />
+          {trailing}
+        </>
+      )}
+
+      <div
+        ref={positionsRef}
+        className={`relative flex flex-wrap gap-1.5 ${foldRanges ? "w-full" : ""}`}
+      >
         <button
           type="button"
           onClick={() => {
             onChange({ positions: [] });
+            positionChoice?.onChange(false);
             setOpenGroup(null);
           }}
-          aria-pressed={chosen.size === 0}
+          aria-pressed={anyPosition}
           aria-label={t("transfers.allPositions")}
-          className={`${chip} ${chosen.size === 0 ? chipOn : chipOff}`}
+          className={`${chip} ${anyPosition ? chipOn : chipOff}`}
         >
           {t("common.all")}
         </button>
@@ -291,6 +376,16 @@ export default function PlayerListFilters({
             onToggle={togglePosition}
           />
         ))}
+        {positionChoice && (
+          <button
+            type="button"
+            onClick={() => positionChoice.onChange(!positionChoice.pressed)}
+            aria-pressed={positionChoice.pressed}
+            className={`${chip} ${positionChoice.pressed ? chipOn : chipOff}`}
+          >
+            {positionChoice.label}
+          </button>
+        )}
       </div>
 
       {/* Nothing to offer, nothing drawn: an empty box would still take its gap in the row. */}
@@ -322,29 +417,18 @@ export default function PlayerListFilters({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-1.5">
-        <RangeInput
-          label={t("players.filterAgeMin")}
-          value={query.age_min}
-          onChange={(value) => onChange({ age_min: value })}
-        />
-        <RangeInput
-          label={t("players.filterAgeMax")}
-          value={query.age_max}
-          onChange={(value) => onChange({ age_max: value })}
-        />
-        <RangeInput
-          label={t("players.filterOvrMin")}
-          value={query.ovr_min}
-          onChange={(value) => onChange({ ovr_min: value })}
-        />
-        <RangeInput
-          label={t("players.filterOvrMax")}
-          value={query.ovr_max}
-          onChange={(value) => onChange({ ovr_max: value })}
-        />
-      </div>
-      {trailing}
+      {!foldRanges && (
+        <>
+          <div className="flex flex-wrap gap-1.5">{ranges}</div>
+          {trailing}
+        </>
+      )}
+      {foldRanges && rangesOpen && (
+        <div id={rangesId} className="flex w-full flex-wrap gap-1.5">
+          {ranges}
+          {foldedExtra}
+        </div>
+      )}
     </div>
   );
 }

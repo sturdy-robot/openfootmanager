@@ -24,7 +24,9 @@ import { usePositionTable } from "../../../hooks/usePositionGroups";
 
 /** The table's columns: the list column's width decides which are shown. */
 const COLUMNS =
-  "grid gap-x-1.5 grid-cols-[minmax(0,1fr)_2.25rem_2rem_4.5rem] @min-[26rem]:grid-cols-[minmax(0,1fr)_2.25rem_2rem_1.5rem_2rem_4rem_4.5rem]";
+  "grid gap-x-1.5 grid-cols-[minmax(0,1fr)_2.25rem_2rem_4.5rem] @min-[26rem]:grid-cols-[minmax(0,1fr)_2.25rem_1.75rem_1.75rem_1.75rem_3.25rem_4.5rem]";
+/** A plain table row: two tight lines of text, and no space between rows. */
+const ROW_HEIGHT_REM = 2.25;
 /** A column only the wide list has room for. */
 const WIDE_ONLY = "hidden @min-[26rem]:block";
 
@@ -46,13 +48,13 @@ function PlayerAvatarCell({ player, projectDir }: PlayerAvatarCellProps) {
         <img
           src={photoUrl}
           alt=""
-          className="w-9 h-9 rounded-full border border-line object-cover"
+          className="w-7 h-7 rounded-full border border-line object-cover"
         />
       ) : (
         <GeneratedAvatar
           name={name}
           initials={name.slice(0, 2).toUpperCase()}
-          className="w-9 h-9"
+          className="w-7 h-7 text-caption"
         />
       )}
     </div>
@@ -64,6 +66,8 @@ interface PlayerRowProps {
   club: string | null;
   today: string;
   projectDir?: string;
+  /** The package has photos, so every row keeps a place for one and the names line up. */
+  showPhoto: boolean;
   isSelected: boolean;
   onSelect?: () => void;
   onEdit: () => void;
@@ -80,6 +84,7 @@ function PlayerRow({
   club,
   today,
   projectDir,
+  showPhoto,
   isSelected,
   onSelect,
   onEdit,
@@ -108,29 +113,27 @@ function PlayerRow({
 
   return (
     <div
-      className={`group relative items-center rounded-xl border px-2 transition-colors ${COLUMNS} ${
-        isSelected
-          ? "border-selected border-l-4 bg-selected-tint"
-          : "border-line bg-panel hover:border-line-strong"
+      // The left edge is there on every row, so the selected one does not shift its text.
+      className={`group relative items-center border-b border-b-line border-l-4 px-1.5 transition-colors ${COLUMNS} ${
+        isSelected ? "border-l-selected bg-selected-tint" : "border-l-transparent hover:bg-sunken"
       } ${onSelect ? "cursor-pointer" : ""}`}
       onClick={confirming ? undefined : onSelect}
     >
       <div className="flex min-w-0 items-center gap-2">
-        <div className={WIDE_ONLY}>
-          <PlayerAvatarCell player={player} projectDir={projectDir} />
-        </div>
+        {showPhoto && (
+          <div className={WIDE_ONLY}>
+            <PlayerAvatarCell player={player} projectDir={projectDir} />
+          </div>
+        )}
         <div
           className={`min-w-0 ${FOCUS_PANEL}`}
           data-full={[name, club].filter(Boolean).join(" · ")}
         >
-          <p
-            className="truncate font-heading text-body font-bold uppercase tracking-wide text-fg"
-            title={name}
-          >
+          <p className="truncate text-caption font-bold leading-4 text-fg" title={name}>
             {name}
           </p>
           {club && (
-            <p className="truncate text-caption text-fg-muted" title={club}>
+            <p className="truncate text-caption leading-4 text-fg-muted" title={club}>
               {club}
             </p>
           )}
@@ -175,20 +178,38 @@ function PlayerRow({
   );
 }
 
+/** A column's short name, with the full word on hover: each row says the full word itself. */
+function ShortHeading({ short, full }: { short: string; full: string }) {
+  const { t } = useTranslation();
+  return (
+    <abbr title={t(full)} className="no-underline">
+      {t(short)}
+    </abbr>
+  );
+}
+
 /** The column names over the rows; each row names its own figures to a screen reader. */
 function PlayerHeader() {
   const { t } = useTranslation();
   return (
     <div
       aria-hidden="true"
-      className={`px-2 font-heading text-caption font-bold uppercase tracking-label text-fg-subtle ${COLUMNS}`}
+      className={`border-l-4 border-l-transparent px-1.5 font-heading text-caption font-bold uppercase tracking-label text-fg-subtle ${COLUMNS}`}
     >
       <span className="truncate">{t("common.player")}</span>
-      <span className="truncate">{t("scouting.pos")}</span>
-      {/* The next column has no heading, so a long word for "Age" may run into it. */}
-      <span className="whitespace-nowrap">{t("common.age")}</span>
-      <span className={WIDE_ONLY} />
-      <span className={`truncate ${WIDE_ONLY}`}>{t("common.ovr")}</span>
+      <span className="truncate">
+        <ShortHeading short="scouting.pos" full="common.position" />
+      </span>
+      {/* A two-digit column: the heading is a short word, which the next one cannot run into. */}
+      <span className="whitespace-nowrap">
+        <ShortHeading short="common.ageShort" full="common.age" />
+      </span>
+      <span className={`whitespace-nowrap ${WIDE_ONLY}`}>
+        <ShortHeading short="common.nationalityShort" full="common.nationality" />
+      </span>
+      <span className={`truncate ${WIDE_ONLY}`}>
+        <ShortHeading short="common.ovr" full="playerProfile.overall" />
+      </span>
       <span className={`truncate ${WIDE_ONLY}`}>{t("common.value")}</span>
       <span />
     </div>
@@ -256,6 +277,7 @@ export function PlayersTab({
   const positions = usePositionTable();
   // The shared filters speak the players query; only its search, position and ranges apply here.
   const [query, setQuery] = useState<PlayersPageQuery>(PLAYERS_OPENING_QUERY);
+  const [broadOnly, setBroadOnly] = useState(false);
   const today = localDateIso();
 
   const teamNames = useMemo(() => buildTeamNameMap(teams), [teams]);
@@ -265,12 +287,14 @@ export function PlayersTab({
         players,
         youthOnly,
         query: { ...query, value_min: toBase(query.value_min), value_max: toBase(query.value_max) },
+        broadOnly,
         teamNames,
         positions,
         today,
       }),
-    [players, youthOnly, query, teamNames, positions, today],
+    [players, youthOnly, query, broadOnly, teamNames, positions, today],
   );
+  const showPhoto = scoped.some(({ player }) => Boolean(player.photo));
   const change = (patch: Partial<PlayersPageQuery>) => setQuery((now) => ({ ...now, ...patch }));
   const exportButton = onExportCsv && <ExportCsvButton onClick={onExportCsv} />;
 
@@ -290,23 +314,27 @@ export function PlayersTab({
               onChange={change}
               statusOptions={[]}
               searchPlaceholder={t("worldEditor.searchPlayers")}
-              trailing={
+              positionChoice={{
+                label: t("worldEditor.broadPositionOnly"),
+                pressed: broadOnly,
+                onChange: setBroadOnly,
+              }}
+              foldRanges
+              foldedExtra={
                 <>
-                  <div className="flex flex-wrap gap-1.5">
-                    <ValueBound
-                      label={t("players.filterValueMin")}
-                      value={query.value_min}
-                      onChange={(value_min) => change({ value_min })}
-                    />
-                    <ValueBound
-                      label={t("players.filterValueMax")}
-                      value={query.value_max}
-                      onChange={(value_max) => change({ value_max })}
-                    />
-                  </div>
-                  {exportButton}
+                  <ValueBound
+                    label={t("players.filterValueMin")}
+                    value={query.value_min}
+                    onChange={(value_min) => change({ value_min })}
+                  />
+                  <ValueBound
+                    label={t("players.filterValueMax")}
+                    value={query.value_max}
+                    onChange={(value_max) => change({ value_max })}
+                  />
                 </>
               }
+              trailing={exportButton}
             />
           )
         }
@@ -324,14 +352,17 @@ export function PlayersTab({
           label={youthOnly ? t("worldEditor.sectionYouth") : t("worldEditor.sectionPlayers")}
           selectedIndex={selectedIndex}
           // Searching or filtering changes which rows the list holds: it goes back to its first.
-          resetKey={JSON.stringify(query)}
+          resetKey={JSON.stringify([query, broadOnly])}
           onSelect={onSelect}
+          rowHeightRem={ROW_HEIGHT_REM}
+          gapRem={0}
           renderRow={({ player, i }) => (
             <PlayerRow
               player={player}
               club={player.club ? (teamNames.get(player.club) ?? player.club) : null}
               today={today}
               projectDir={projectDir}
+              showPhoto={showPhoto}
               isSelected={selectedIndex === i}
               onSelect={onSelect ? () => onSelect(i) : undefined}
               onEdit={() => onEdit(i)}

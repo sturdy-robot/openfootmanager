@@ -34,6 +34,11 @@ function matchesPositions(
   );
 }
 
+/** A line's own name ("Defender"), where the line has finer positions the package could have used. */
+function isBroadPosition(position: string, positions: PositionTable): boolean {
+  return positions.groupOf(position) === position && positions.membersOf(position).length > 1;
+}
+
 /** How a figure stands against a range; "open" is a figure the package leaves to the game. */
 type Fit = "in" | "out" | "open";
 
@@ -55,6 +60,8 @@ export interface FilterPlayerRowsParams {
   youthOnly?: boolean;
   /** `value_min` and `value_max` are in the base currency, as the package stores a value. */
   query: EditorPlayerQuery;
+  /** Only the players left on a broad position, to find the ones still to be given an exact one. */
+  broadOnly?: boolean;
   teamNames: Map<string, string>;
   positions: PositionTable;
   /** Ages are counted on this day. */
@@ -97,6 +104,7 @@ export function filterPlayerRows({
   players,
   youthOnly,
   query,
+  broadOnly,
   teamNames,
   positions,
   today,
@@ -112,6 +120,7 @@ export function filterPlayerRows({
 
     // Position first: one comparison rules a player out where the search needs six.
     if (!matchesPositions(player.position, query.positions, positions)) continue;
+    if (broadOnly && !isBroadPosition(player.position, positions)) continue;
     if (needle && !matchesSearch(player, needle, teamNames)) continue;
     const fits = [
       fit(authoredAge(player, today), query.age_min, query.age_max),

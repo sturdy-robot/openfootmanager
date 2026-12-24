@@ -113,6 +113,9 @@ interface EntityRowListProps<R extends { i: number }> {
   resetKey?: unknown;
   /** Enter or Space on a focused row: select that record. */
   onSelect?: (index: number) => void;
+  /** One row's height and the space under it, for a list whose rows are not cards. */
+  rowHeightRem?: number;
+  gapRem?: number;
 }
 
 /**
@@ -128,6 +131,8 @@ export function EntityRowList<R extends { i: number }>({
   selectedIndex,
   resetKey,
   onSelect,
+  rowHeightRem = ENTITY_ROW_HEIGHT_REM,
+  gapRem = ENTITY_ROW_GAP_REM,
 }: EntityRowListProps<R>) {
   const revealIndex = useMemo(() => {
     if (selectedIndex === null || selectedIndex === undefined) return null;
@@ -140,8 +145,8 @@ export function EntityRowList<R extends { i: number }>({
   return (
     <VirtualList
       items={rows}
-      rowHeight={ENTITY_ROW_HEIGHT_REM * rootPx}
-      gap={ENTITY_ROW_GAP_REM * rootPx}
+      rowHeight={rowHeightRem * rootPx}
+      gap={gapRem * rootPx}
       itemKey={itemKey}
       renderItem={renderRow}
       aria-label={label}

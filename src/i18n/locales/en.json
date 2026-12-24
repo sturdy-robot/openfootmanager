@@ -689,7 +689,9 @@
     "lastPage": "Last page",
     "sortBy": "Sort by",
     "sortAscending": "Ascending",
-    "lineupLoading": "The squad is still loading, so lineup changes are not available yet."
+    "lineupLoading": "The squad is still loading, so lineup changes are not available yet.",
+    "nationalityShort": "Nat.",
+    "ageShort": "Age"
   },
   "teamSelection": {
     "title": "Choose Your Club",
@@ -1621,7 +1623,8 @@
     "nPlayersFound": "{{count}} player(s) found",
     "noMatch": "No players match your filters.",
     "showingFirst": "Showing first {{shown}} of {{total}} players. Refine your search to see more.",
-    "showingRange": "{{from}}–{{to}} of {{total}}"
+    "showingRange": "{{from}}–{{to}} of {{total}}",
+    "filters": "Filters"
   },
   "teams": {
     "searchPlaceholder": "Search clubs…",
@@ -4656,7 +4659,8 @@
     },
     "repReadoutSingle": "{{min}}–{{max}} of {{scaleMax}} · {{band}}",
     "repReadoutSpan": "{{min}}–{{max}} of {{scaleMax}} · {{minBand}} to {{maxBand}}",
-    "budgetReadout": "{{min}}–{{max}} per month · transfer budget {{transferMin}}–{{transferMax}}"
+    "budgetReadout": "{{min}}–{{max}} per month · transfer budget {{transferMin}}–{{transferMax}}",
+    "broadPositionOnly": "No exact position"
   },
   "packageBuild": {
     "title": "Build Your World",

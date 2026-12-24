@@ -689,7 +689,9 @@
     "lastPage": "Последняя страница",
     "sortBy": "Сортировать по",
     "sortAscending": "По возрастанию",
-    "lineupLoading": "Состав команды ещё загружается, поэтому изменения состава пока недоступны."
+    "lineupLoading": "Состав команды ещё загружается, поэтому изменения состава пока недоступны.",
+    "nationalityShort": "Нац.",
+    "ageShort": "Возр."
   },
   "teamSelection": {
     "title": "Выберите клуб",
@@ -1621,7 +1623,8 @@
     "nPlayersFound": "{{count}} игроков найдено",
     "noMatch": "Нет игроков, подходящих под фильтры.",
     "showingFirst": "Показаны первые {{shown}} из {{total}} игроков. Уточните свой поиск, чтобы увидеть больше.",
-    "showingRange": "{{from}}–{{to}} из {{total}}"
+    "showingRange": "{{from}}–{{to}} из {{total}}",
+    "filters": "Фильтры"
   },
   "teams": {
     "searchPlaceholder": "Поиск клубов…",
@@ -4656,7 +4659,8 @@
     },
     "repReadoutSingle": "{{min}}–{{max}} из {{scaleMax}} · {{band}}",
     "repReadoutSpan": "{{min}}–{{max}} из {{scaleMax}} · от {{minBand}} до {{maxBand}}",
-    "budgetReadout": "{{min}}–{{max}} в месяц · трансферный бюджет {{transferMin}}–{{transferMax}}"
+    "budgetReadout": "{{min}}–{{max}} в месяц · трансферный бюджет {{transferMin}}–{{transferMax}}",
+    "broadPositionOnly": "Без точной позиции"
   },
   "packageBuild": {
     "title": "Создайте свой мир",

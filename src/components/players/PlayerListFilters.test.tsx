@@ -282,4 +282,101 @@ describe("PlayerListFilters", () => {
       positionTableState.arrived = true;
     }
   });
+
+  /**
+   * Given a screen that does not fold its ranges, as the game's lists do not
+   * When the filters are drawn
+   * Then the boxes are there outright and there is no Filters button.
+   */
+  it("shows the ranges outright unless the screen folds them", () => {
+    renderFilters();
+
+    expect(screen.getByRole("spinbutton", { name: "players.filterAgeMin" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^players\.filters/ })).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given folded ranges, with a box of the screen's own among them
+   * When Filters is pressed, then pressed again
+   * Then the boxes come and go together and the button says which.
+   */
+  it("keeps folded ranges behind the Filters button", () => {
+    renderFilters({}, { foldRanges: true, foldedExtra: <input aria-label="extra bound" /> });
+    const button = screen.getByRole("button", { name: "players.filters" });
+    const boxes = () => [
+      screen.queryByRole("spinbutton", { name: "players.filterAgeMin" }),
+      screen.queryByRole("textbox", { name: "extra bound" }),
+    ];
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(boxes()).toEqual([null, null]);
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(boxes()).not.toContain(null);
+
+    fireEvent.click(button);
+    expect(boxes()).toEqual([null, null]);
+  });
+
+  /**
+   * Given two folded bounds set, one of them a value bound
+   * When the boxes are hidden
+   * Then the button counts them and is drawn as on, so a short list is not taken for missing players.
+   */
+  it("says on the closed Filters button how many bounds are set", () => {
+    renderFilters({ age_min: 18, value_max: 5 }, { foldRanges: true });
+
+    expect(screen.getByRole("button", { name: "players.filters (2)" })).toHaveClass(
+      "bg-selected-fill",
+    );
+  });
+
+  /**
+   * Given folded ranges with nothing set
+   * When the filters are drawn
+   * Then the Filters button shows no count and is not drawn as on.
+   */
+  it("leaves the Filters button plain while no bound is set", () => {
+    renderFilters({ search: "a" }, { foldRanges: true });
+
+    expect(screen.getByRole("button", { name: "players.filters" })).not.toHaveClass(
+      "bg-selected-fill",
+    );
+  });
+
+  /**
+   * Given a screen with a position choice of its own
+   * When it is pressed
+   * Then the screen hears that it was chosen.
+   */
+  it("offers a screen's own position choice beside the groups", () => {
+    const choose = vi.fn();
+    renderFilters({}, { positionChoice: { label: "no exact", pressed: false, onChange: choose } });
+    const button = screen.getByRole("button", { name: "no exact" });
+    expect(button).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(button);
+
+    expect(choose).toHaveBeenCalledWith(true);
+  });
+
+  /**
+   * Given the screen's own position choice chosen
+   * When All is pressed
+   * Then All was not shown as chosen, and the choice is dropped with the groups.
+   */
+  it("drops the screen's own position choice with All", () => {
+    const choose = vi.fn();
+    const onChange = renderFilters(
+      {},
+      { positionChoice: { label: "no exact", pressed: true, onChange: choose } },
+    );
+    const all = screen.getByRole("button", { name: "transfers.allPositions" });
+    expect(all).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(all);
+
+    expect(choose).toHaveBeenCalledWith(false);
+    expect(onChange).toHaveBeenCalledWith({ positions: [] });
+  });
 });

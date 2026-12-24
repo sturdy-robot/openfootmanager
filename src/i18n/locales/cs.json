@@ -689,7 +689,9 @@
     "lastPage": "Poslední stránka",
     "sortBy": "Seřadit podle",
     "sortAscending": "Vzestupně",
-    "lineupLoading": "Kádr se ještě načítá, proto zatím nelze měnit sestavu."
+    "lineupLoading": "Kádr se ještě načítá, proto zatím nelze měnit sestavu.",
+    "nationalityShort": "Nár.",
+    "ageShort": "Věk"
   },
   "teamSelection": {
     "title": "Vyberte si klub",
@@ -1621,7 +1623,8 @@
     "nPlayersFound": "Nalezení hráči: {{count}}",
     "noMatch": "Vašim filtrům neodpovídají žádní hráči.",
     "showingFirst": "Zobrazeno prvních {{shown}} z {{total}} hráčů. Pro upřesnění upravte vyhledávání.",
-    "showingRange": "{{from}}–{{to}} z {{total}}"
+    "showingRange": "{{from}}–{{to}} z {{total}}",
+    "filters": "Filtry"
   },
   "teams": {
     "searchPlaceholder": "Hledat kluby…",
@@ -4656,7 +4659,8 @@
     },
     "repReadoutSingle": "{{min}}–{{max}} z {{scaleMax}} · {{band}}",
     "repReadoutSpan": "{{min}}–{{max}} z {{scaleMax}} · od {{minBand}} po {{maxBand}}",
-    "budgetReadout": "{{min}}–{{max}} měsíčně · přestupní rozpočet {{transferMin}}–{{transferMax}}"
+    "budgetReadout": "{{min}}–{{max}} měsíčně · přestupní rozpočet {{transferMin}}–{{transferMax}}",
+    "broadPositionOnly": "Bez přesné pozice"
   },
   "packageBuild": {
     "title": "Sestavte svůj svět",

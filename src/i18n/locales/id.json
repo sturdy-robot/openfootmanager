@@ -689,7 +689,9 @@
     "lastPage": "Halaman terakhir",
     "sortBy": "Urutkan berdasarkan",
     "sortAscending": "Naik",
-    "lineupLoading": "Skuad masih dimuat, jadi perubahan susunan pemain belum tersedia."
+    "lineupLoading": "Skuad masih dimuat, jadi perubahan susunan pemain belum tersedia.",
+    "nationalityShort": "Neg.",
+    "ageShort": "Umur"
   },
   "teamSelection": {
     "title": "Pilih Klub",
@@ -1621,7 +1623,8 @@
     "nPlayersFound": "{{count}} pemain ditemukan",
     "noMatch": "Tidak ada pemain yang cocok dengan filter.",
     "showingFirst": "Menampilkan {{shown}} pemain pertama dari {{total}}. Sempurnakan pencarian untuk melihat lebih banyak.",
-    "showingRange": "{{from}}–{{to}} dari {{total}}"
+    "showingRange": "{{from}}–{{to}} dari {{total}}",
+    "filters": "Filter"
   },
   "teams": {
     "searchPlaceholder": "Cari klub…",
@@ -4656,7 +4659,8 @@
     },
     "repReadoutSingle": "{{min}}–{{max}} dari {{scaleMax}} · {{band}}",
     "repReadoutSpan": "{{min}}–{{max}} dari {{scaleMax}} · {{minBand}} sampai {{maxBand}}",
-    "budgetReadout": "{{min}}–{{max}} per bulan · anggaran transfer {{transferMin}}–{{transferMax}}"
+    "budgetReadout": "{{min}}–{{max}} per bulan · anggaran transfer {{transferMin}}–{{transferMax}}",
+    "broadPositionOnly": "Tanpa posisi pasti"
   },
   "packageBuild": {
     "title": "Bangun Dunia Kamu",

@@ -76,8 +76,8 @@ function renderTab(props: Partial<React.ComponentProps<typeof PlayersTab>> = {})
 }
 
 // The list is a window: a row far down is rendered only once the scroller has been moved to it
-// (jsdom has no layout, so every row is taken to be 72 px: a 64 px row and its gap).
-const ROW_STEP = 72;
+// (jsdom has no layout, so every row is taken to be 36 px: rows touch, with no gap).
+const ROW_STEP = 36;
 
 async function scrollToPlayer(row: number) {
   const scroller = screen.getByTestId("scroller");
@@ -381,9 +381,82 @@ describe("PlayersTab as a table", () => {
   const type = (label: string, value: string) =>
     fireEvent.change(screen.getByRole("spinbutton", { name: label }), { target: { value } });
 
+  const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  const openFilters = () =>
+    fireEvent.click(screen.getByRole("button", { name: /^players\.filters/ }));
+
   afterEach(() =>
     useSettingsStore.setState({ currency: { code: "EUR", symbol: "€", exchange_rate: 1 } }),
   );
+
+  /**
+   * Given a package with a player on a broad position, a full back and a goalkeeper
+   * When the "no exact position" choice is pressed
+   * Then only the broad one is listed, and All brings everyone back.
+   */
+  it("finds the players left with only a broad position", () => {
+    const squad = (["Defender", "LeftBack", "Goalkeeper"] as Position[]).map((position) => ({
+      ...written,
+      id: position,
+      name: `${position} man`,
+      position,
+    }));
+    renderTab({ players: squad });
+
+    press("worldEditor.broadPositionOnly");
+    expect(editButtons()).toHaveLength(1);
+    expect(screen.getByText("Defender man")).toBeInTheDocument();
+
+    press("transfers.allPositions");
+    expect(editButtons()).toHaveLength(3);
+  });
+
+  /**
+   * Given a list of one player
+   * When the shortened column headings are read
+   * Then each has the full word as its name, the nationality column's among them.
+   */
+  it("names each shortened column heading in full", () => {
+    renderTab({ players: [written] });
+
+    const named = [
+      ["scouting.pos", "common.position"],
+      ["common.ageShort", "common.age"],
+      ["common.nationalityShort", "common.nationality"],
+      ["common.ovr", "playerProfile.overall"],
+    ];
+    for (const [short, full] of named) {
+      expect(screen.getByText(short)).toHaveAttribute("title", full);
+    }
+  });
+
+  /**
+   * Given a package where no player has a photo
+   * When the list is drawn
+   * Then no room is given to pictures, and names have it.
+   */
+  it("draws no photo column when the package has no photos", () => {
+    useAssetDataUrl.mockClear();
+    renderTab({ players: [written], projectDir: "/pkg" });
+
+    expect(useAssetDataUrl).not.toHaveBeenCalled();
+  });
+
+  /**
+   * Given a package where one player has a photo and another none
+   * When the list is drawn
+   * Then every row has the column, so the names line up.
+   */
+  it("gives every row the photo column once any player has a photo", () => {
+    useAssetDataUrl.mockClear();
+    renderTab({
+      players: [written, { ...written, id: "b", name: "Bo", photo: "photos/b.png" }],
+      projectDir: "/pkg",
+    });
+
+    expect(useAssetDataUrl).toHaveBeenCalledWith(undefined, "/pkg");
+    expect(useAssetDataUrl).toHaveBeenCalledWith("photos/b.png", "/pkg");
+  });
 
   /**
    * Given a player with an age, a nationality, an overall and a value
@@ -434,6 +507,7 @@ describe("PlayersTab as a table", () => {
     renderTab({ players: [written, { ...emptyPlayer(), id: "b", name: "Bo" }] });
     expect(screen.queryByText(/players\.hiddenByGame/)).not.toBeInTheDocument();
 
+    openFilters();
     type("players.filterOvrMin", "50");
 
     expect(editButtons()).toHaveLength(1);
@@ -452,6 +526,7 @@ describe("PlayersTab as a table", () => {
     useSettingsStore.setState({ currency: { code: "GBP", symbol: "£", exchange_rate: 2 } });
     renderTab({ players: [written] });
 
+    openFilters();
     type("players.filterValueMin", "2000000");
     expect(editButtons()).toHaveLength(1);
 

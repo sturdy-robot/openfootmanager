@@ -185,6 +185,29 @@ describe("filterPlayerRows by position", () => {
   });
 });
 
+describe("filterPlayerRows by a broad position alone", () => {
+  /**
+   * Given players left on a broad position, players with an exact one and a goalkeeper
+   * When only those with no exact position are asked for
+   * Then only the broad ones are listed: a goalkeeper has no finer position to lack.
+   */
+  it("lists only the players whose package names no exact position", () => {
+    const broadNames: Position[] = ["Defender", "Midfielder", "Forward"];
+    const names: Position[] = [...broadNames, "Goalkeeper", "CenterBack", "Striker"];
+
+    const { filtered } = filterPlayerRows({
+      players: names.map((position) => player({ id: position, position })),
+      query: filters(),
+      broadOnly: true,
+      teamNames: NO_TEAMS,
+      positions: cannedPositionTable(),
+      today: TODAY,
+    });
+
+    expect(filtered.map((row) => row.player.id)).toEqual(broadNames);
+  });
+});
+
 describe("filterPlayerRows by a figure", () => {
   const squad = [
     player({ id: "young", dateOfBirth: "2008-01-01", overall: 55, value: 100_000 }),
