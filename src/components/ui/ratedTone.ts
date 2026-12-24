@@ -28,8 +28,8 @@ export function toneTextClass(status: { tone: RatedTone } | undefined): string {
 }
 
 /**
- * A fill in a step of the scale on a dark (`bg-chrome`) track; neutral until the step is known. The
- * steps do not change with the theme, so their bars sit on the one track that shows all of them.
+ * A fill for a bar on a dark (`bg-chrome`) track, which every step shows on in any theme (the steps
+ * do not change with it); neutral until the step is known.
  */
 export function toneFillClass(tone: RatedTone | undefined): string {
   return tone ? TONE_FILL[tone] : "bg-on-brand/50";
