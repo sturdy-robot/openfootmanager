@@ -232,10 +232,10 @@ export function Lineups({ snapshot }: { snapshot: MatchSnapshot }) {
                     )}
                     {isOff && <span className="w-3 h-4 rounded-sm bg-red-500" />}
                     <div className="w-14 flex items-center gap-1">
-                      <div className="flex-1 h-1.5 bg-gray-300 dark:bg-navy-600 rounded-full overflow-hidden transition-colors duration-300">
+                      <div className="flex-1 h-1.5 bg-chrome rounded-full overflow-hidden">
                         <div
                           data-testid={`lineup-condition-${p.id}`}
-                          className={`h-full ${toneFillClass(conditionOf(p.condition))} rounded-full transition-all`}
+                          className={`h-full ${toneFillClass(conditionOf(p.condition)?.tone)} rounded-full transition-all`}
                           style={{ width: `${p.condition}%` }}
                         />
                       </div>

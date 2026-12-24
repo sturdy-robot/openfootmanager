@@ -158,6 +158,24 @@ describe("style guide", () => {
    * when the guide renders,
    * then the dialog is already open, named and showing, so it can be screenshotted.
    */
+  /**
+   * Given the guide opened with no backend
+   * When its pitch tokens are drawn, two of them tiring and one fresh
+   * Then each bar takes its tone, so the two read apart.
+   */
+  it("paints the pitch tokens' condition bars without a backend", () => {
+    render(
+      <ThemeProvider>
+        <StyleGuide options={readStyleGuideOptions("")} />
+      </ThemeProvider>,
+    );
+
+    const [first, second, third] = screen.getAllByTestId("pitch-token-condition-fill");
+    expect(first).toHaveClass("bg-tone-fair-solid");
+    expect(second).toHaveClass("bg-tone-fair-solid");
+    expect(third).toHaveClass("bg-tone-good-solid");
+  });
+
   it("opens the dialog when the URL asks for it", () => {
     render(
       <ThemeProvider>

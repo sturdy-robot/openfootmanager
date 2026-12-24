@@ -2,12 +2,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { i18nReady } from "../../i18n";
+import type { RatedTone } from "../../store/types";
 import { PitchToken, pitchTokenSummary, type PitchFitTone } from "./PitchToken";
-
-vi.mock("../../hooks/useConditionBands", async () => {
-  const { cannedConditionBandsModule } = await import("../../test-utils/conditionBands");
-  return cannedConditionBandsModule();
-});
 
 /**
  * #330 — each channel of the token says one thing: the ring is position fit,
@@ -15,9 +11,16 @@ vi.mock("../../hooks/useConditionBands", async () => {
  * real i18n hook.
  */
 
-function renderToken(condition: number, fitTone: PitchFitTone) {
+function renderToken(condition: number, fitTone: PitchFitTone, conditionTone?: RatedTone) {
   render(
-    <PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={condition} fitTone={fitTone} />,
+    <PitchToken
+      name="Rossi"
+      positionAbbr="ST"
+      ovr={74}
+      condition={condition}
+      conditionTone={conditionTone}
+      fitTone={fitTone}
+    />,
   );
   return screen.getByTestId("pitch-token-condition-fill");
 }
@@ -33,7 +36,7 @@ describe("PitchToken condition bar", () => {
    * Then the bar is painted as a fresh player's, not as a fit warning
    */
   it("does not let an out-of-position fit turn a rested player's bar red", () => {
-    const fill = renderToken(95, "out");
+    const fill = renderToken(95, "out", "good");
 
     expect(fill).toHaveClass("bg-tone-good-solid");
     expect(fill).not.toHaveClass("bg-tone-bad-solid");
@@ -45,7 +48,7 @@ describe("PitchToken condition bar", () => {
    * Then the bar is the warning colour for 30% condition
    */
   it("shows a tired in-position player's bar as the low-condition colour", () => {
-    const fill = renderToken(30, "exact");
+    const fill = renderToken(30, "exact", "low");
 
     expect(fill).toHaveClass("bg-tone-low-solid");
   });
@@ -59,11 +62,20 @@ describe("PitchToken condition bar", () => {
   it.each(["exact", "adapted", "out", "empty"] as const)(
     "paints 72 percent condition as the backend's tiring band for %s fit",
     (fitTone) => {
-      const fill = renderToken(72, fitTone);
+      const fill = renderToken(72, fitTone, "fair");
 
       expect(fill).toHaveClass("bg-tone-fair-solid");
     },
   );
+
+  /**
+   * Given a token whose caller has no band for the condition yet
+   * When it renders
+   * Then the bar is drawn in the neutral that shows on its dark track in every theme.
+   */
+  it("draws the bar neutral, and visible on its track, until the band is known", () => {
+    expect(renderToken(72, "exact")).toHaveClass("bg-on-brand/50");
+  });
 
   /**
    * Given a 74% condition player adapted to the slot

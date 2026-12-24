@@ -177,6 +177,11 @@ describe("TrainingGroupsCard", () => {
     setPlayerTrainingFocusMock.mockReset();
   });
 
+  /**
+   * Given a training group, and a squad player at 72% condition, which the backend calls tiring
+   * When the card lists the squad
+   * Then the figure takes the tiring tone.
+   */
   it("paints a player's condition in its backend band", () => {
     render(
       <TrainingGroupsCard

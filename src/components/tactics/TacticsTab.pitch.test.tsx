@@ -11,6 +11,8 @@ import {
 } from "../../test-utils/tacticsTabFixtures";
 
 const positionTableState = vi.hoisted(() => ({ arrived: true }));
+import { resetConditionBandsCache } from "../../hooks/useConditionBands";
+import { cannedConditionStatus } from "../../test-utils/conditionBands";
 
 vi.mock("../../hooks/useFamiliarity", async () => {
   const { cannedFamiliarityModule } = await import("../../test-utils/familiarity");
@@ -92,13 +94,44 @@ describe("TacticsTab pitch", () => {
   beforeEach(() => {
     localStorage.clear();
     resetTacticsLineupCache();
+    resetConditionBandsCache();
     mockedInvoke.mockReset();
     const defaultGameState = makeGameState();
     const defaultRoster = defaultGameState.players.filter((p) => p.team_id === "team1");
     mockedInvoke.mockImplementation(async (command: string) => {
       if (command === "get_squad") return defaultRoster;
+      if (command === "get_condition_bands") {
+        return Array.from({ length: 101 }, (_, condition) => cannedConditionStatus(condition));
+      }
       return defaultGameState;
     });
+  });
+
+  /**
+   * Given a keeper at 30% condition, which the backend calls exhausted
+   * When the pitch is drawn
+   * Then the bar on the keeper's token is filled in that band's tone.
+   */
+  it("fills a token's condition bar in the backend's band", async () => {
+    const state = makeGameState();
+    state.players = state.players.map((player) =>
+      player.id === "gk1" ? { ...player, condition: 30 } : player,
+    );
+    mockedInvoke.mockImplementation(async (command: string) => {
+      if (command === "get_squad") return state.players.filter((p) => p.team_id === "team1");
+      if (command === "get_condition_bands") {
+        return Array.from({ length: 101 }, (_, condition) => cannedConditionStatus(condition));
+      }
+      return state;
+    });
+
+    render(<TacticsTab gameState={state} onSelectPlayer={vi.fn()} onGameUpdate={vi.fn()} />);
+
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId("pitch-player-gk1")).getByTestId("pitch-token-condition-fill"),
+      ).toHaveClass("bg-tone-low-solid"),
+    );
   });
 
   /** Given a tactics pitch token, when its player name is hovered,

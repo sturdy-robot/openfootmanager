@@ -27,9 +27,12 @@ export function toneTextClass(status: { tone: RatedTone } | undefined): string {
   return status ? TONE_TEXT[status.tone] : "text-fg-muted";
 }
 
-/** A fill in the step a backend status carries; neutral until the status is known. */
-export function toneFillClass(status: { tone: RatedTone } | undefined): string {
-  return status ? TONE_FILL[status.tone] : "bg-fg-subtle";
+/**
+ * A fill in a step of the scale on a dark (`bg-chrome`) track; neutral until the step is known. The
+ * steps do not change with the theme, so their bars sit on the one track that shows all of them.
+ */
+export function toneFillClass(tone: RatedTone | undefined): string {
+  return tone ? TONE_FILL[tone] : "bg-on-brand/50";
 }
 
 /** A ring or outline in a step of the scale. */

@@ -159,6 +159,7 @@ export default function PreMatchSetup({
           position={displayPosition}
           ovr={player.ovr}
           condition={player.condition}
+          conditionTone={conditionOf(player.condition)?.tone}
           fitTone={fit}
           avatar={
             sp
@@ -213,6 +214,7 @@ export default function PreMatchSetup({
           position={displayPosition}
           ovr={player.ovr}
           condition={player.condition}
+          conditionTone={conditionOf(player.condition)?.tone}
           avatar={
             sp
               ? { full_name: sp.full_name, match_name: sp.match_name, media: sp.media }

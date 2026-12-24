@@ -9,8 +9,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import type { KitPattern } from "../../store/types";
-import { useConditionBands } from "../../hooks/useConditionBands";
+import type { KitPattern, RatedTone } from "../../store/types";
 import { getPositionColor } from "../../lib/positionColors";
 import { PlayerAvatar } from "./PlayerAvatar";
 import JerseyIcon from "./JerseyIcon";
@@ -38,6 +37,8 @@ export interface PitchTokenProps {
   ovr: number;
   /** 0–100 short-term condition; drives the bar at the bottom. */
   condition: number;
+  /** The backend's tone for that condition; the bar is neutral without it. */
+  conditionTone?: RatedTone;
   fitTone?: PitchFitTone;
   /** Connect the owning player control to the persistent summary. */
   descriptionId?: string;
@@ -169,6 +170,7 @@ export function PitchToken({
   position,
   ovr,
   condition,
+  conditionTone,
   fitTone = "empty",
   descriptionId,
   focused = false,
@@ -180,7 +182,6 @@ export function PitchToken({
   children,
 }: PitchTokenProps) {
   const { t } = useTranslation();
-  const conditionOf = useConditionBands();
   const tokenRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
   const { hovered, startHover, endHover } = useGracefulHover();
@@ -325,7 +326,7 @@ export function PitchToken({
         <div className="h-1.5 overflow-hidden rounded-full bg-chrome">
           <div
             data-testid="pitch-token-condition-fill"
-            className={`h-full rounded-full ${toneFillClass(conditionOf(condition))}`}
+            className={`h-full rounded-full ${toneFillClass(conditionTone)}`}
             style={{ width: `${Math.max(20, condition)}%` }}
           />
         </div>

@@ -201,6 +201,23 @@ describe("PreMatchSetup opponent scout panel", () => {
     expect(control).toHaveAccessibleDescription("squad.pitchTokenTooltip");
   });
 
+  /**
+   * Given a home side at 100% condition and an opponent at 30%, which the backend calls fresh and
+   * exhausted
+   * When each side's pitch is shown
+   * Then the bars on its tokens are filled in its band's tone.
+   */
+  it("fills the pitch tokens' condition bars in the backend's bands", () => {
+    renderSetup(undefined, undefined, [
+      enginePlayer({ id: "a-t", name: "Away Tired", position: "Forward", condition: 30 }),
+    ]);
+    const fills = () => screen.getAllByTestId("pitch-token-condition-fill");
+
+    for (const fill of fills()) expect(fill).toHaveClass("bg-tone-good-solid");
+    fireEvent.click(screen.getByRole("button", { name: /Away FC/ }));
+    for (const fill of fills()) expect(fill).toHaveClass("bg-tone-low-solid");
+  });
+
   it("scouts the opponent squad on the Opponent tab", () => {
     renderSetup();
 
@@ -215,10 +232,9 @@ describe("PreMatchSetup opponent scout panel", () => {
   });
 
   /**
-   * Given opponent players rated 76 and 77 (and key stats of 76 and 77), either side of the A-tier
-   *       cut-off
-   * When the opponent scout panel lists them
-   * Then each rating and key stat takes the colour of its backend tier (B and A).
+   * Given an opponent at 72% condition, which the backend calls tiring
+   * When the scout panel lists them
+   * Then the figure takes the tiring tone.
    */
   it("paints an opponent's condition in its backend band", () => {
     renderSetup(undefined, undefined, [
@@ -230,6 +246,12 @@ describe("PreMatchSetup opponent scout panel", () => {
     expect(screen.getByText("72%")).toHaveClass("text-tone-fair");
   });
 
+  /**
+   * Given opponent players rated 76 and 77 (and key stats of 76 and 77), either side of the A-tier
+   *       cut-off
+   * When the opponent scout panel lists them
+   * Then each rating and key stat takes the colour of its backend tier (B and A).
+   */
   it("colours the opponent's ratings and key stats by their backend tier", () => {
     renderSetup(undefined, undefined, [
       enginePlayer({ id: "a-b", name: "Away B", position: "Forward", ovr: 76, shooting: 76 }),
