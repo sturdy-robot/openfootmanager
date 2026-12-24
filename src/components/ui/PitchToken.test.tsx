@@ -109,6 +109,7 @@ describe("PitchToken condition bar", () => {
         positionAbbr="GK"
         ovr={70}
         condition={90}
+        conditionTone="good"
         fitTone={fitTone}
         hidePortrait
       />,
@@ -170,7 +171,14 @@ describe("PitchToken summary reachability", () => {
    */
   it("dismisses the summary on Escape pressed inside a keydown-swallowing child", () => {
     render(
-      <PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} focused>
+      <PitchToken
+        name="Rossi"
+        positionAbbr="ST"
+        ovr={74}
+        condition={74}
+        conditionTone="fair"
+        focused
+      >
         <div onKeyDown={(e) => e.stopPropagation()}>
           <button type="button">Role</button>
         </div>
@@ -192,7 +200,16 @@ describe("PitchToken summary reachability", () => {
    * Then the keydown is marked handled, so the dialog does not close on it.
    */
   it("marks the Escape that dismisses the summary as handled", () => {
-    render(<PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} focused />);
+    render(
+      <PitchToken
+        name="Rossi"
+        positionAbbr="ST"
+        ovr={74}
+        condition={74}
+        conditionTone="fair"
+        focused
+      />,
+    );
     expect(screen.getByRole("tooltip")).toBeInTheDocument();
 
     const notPrevented = fireEvent.keyDown(window, { key: "Escape" });
@@ -207,7 +224,9 @@ describe("PitchToken summary reachability", () => {
    */
   it("keeps the summary open while the pointer moves onto it", () => {
     vi.useFakeTimers();
-    render(<PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} />);
+    render(
+      <PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} conditionTone="fair" />,
+    );
     const name = screen.getByText("Rossi");
     fireEvent.mouseEnter(name);
 
@@ -235,7 +254,9 @@ describe("PitchToken summary reachability", () => {
    */
   it("closes the summary after the pointer leaves for good", () => {
     vi.useFakeTimers();
-    render(<PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} />);
+    render(
+      <PitchToken name="Rossi" positionAbbr="ST" ovr={74} condition={74} conditionTone="fair" />,
+    );
     fireEvent.mouseEnter(screen.getByText("Rossi"));
 
     fireEvent.mouseLeave(screen.getByText("Rossi"));

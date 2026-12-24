@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ConditionStatus } from "../store/types";
 import { cannedConditionStatus } from "../test-utils/conditionBands";
@@ -21,6 +21,10 @@ const mixedTable = (): ConditionStatus[] =>
 beforeEach(() => {
   mockedBands.mockReset();
   resetConditionBandsCache();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe("useConditionBands", () => {
@@ -60,7 +64,6 @@ describe("useConditionBands", () => {
     expect(result.current(30)?.tone).toBe("low");
     expect(mockedBands).toHaveBeenCalledTimes(2);
     consoleError.mockRestore();
-    vi.useRealTimers();
   });
 
   /**

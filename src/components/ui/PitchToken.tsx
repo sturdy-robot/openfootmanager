@@ -38,7 +38,7 @@ export interface PitchTokenProps {
   /** 0–100 short-term condition; drives the bar at the bottom. */
   condition: number;
   /** The backend's tone for that condition; the bar is neutral without it. */
-  conditionTone?: RatedTone;
+  conditionTone: RatedTone | undefined;
   fitTone?: PitchFitTone;
   /** Connect the owning player control to the persistent summary. */
   descriptionId?: string;
