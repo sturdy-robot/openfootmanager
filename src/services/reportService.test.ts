@@ -7,6 +7,7 @@ import {
   type SubmittedReport,
   collectDiagnostics,
   crashNotice,
+  discardPreparedReport,
   dismissCrashNotice,
   exportReportBundle,
   listSubmittedReports,
@@ -242,5 +243,24 @@ describe("reportService", () => {
     await dismissCrashNotice();
 
     expect(mockedInvoke).toHaveBeenCalledWith("dismiss_crash_notice");
+  });
+
+  /**
+   * Given a dialog that showed a preview, and one closed before its preview arrived
+   * When each is closed
+   * Then the backend is told which preview to drop, under the name the command expects, or none
+   */
+  it("names the preview a closing dialog showed", async () => {
+    mockedInvoke.mockResolvedValue(undefined);
+
+    await discardPreparedReport("snap-1");
+    await discardPreparedReport(null);
+
+    expect(mockedInvoke).toHaveBeenNthCalledWith(1, "discard_prepared_report", {
+      snapshotId: "snap-1",
+    });
+    expect(mockedInvoke).toHaveBeenNthCalledWith(2, "discard_prepared_report", {
+      snapshotId: null,
+    });
   });
 });

@@ -141,4 +141,32 @@ describe("ReportBugModal with online features off", () => {
     });
     expect(await screen.findByRole("checkbox", { name: /reportBug\.consentLabel/ })).toHaveFocus();
   });
+
+  /**
+   * Given a keyboard player who turns online features on while the preview is still being read
+   * When OFMHub says it takes reports before the preview arrives, and then the preview arrives
+   * Then the focus moves to the consent box once it can be ticked, not while it is still disabled
+   *      and would refuse the focus (#1664 accessibility review)
+   */
+  it("moves the focus to the consent box once the preview lets it be ticked", async () => {
+    let previewArrives: (report: typeof DIAGNOSTICS) => void = () => {};
+    collectDiagnostics.mockReturnValue(
+      new Promise((resolve) => {
+        previewArrives = resolve;
+      }),
+    );
+    await reachPreview();
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "reportBug.turnOnline" }));
+    });
+    const consent = await screen.findByRole("checkbox", { name: /reportBug\.consentLabel/ });
+    expect(consent).toBeDisabled();
+
+    await act(async () => {
+      previewArrives(DIAGNOSTICS);
+    });
+    await waitFor(() => expect(consent).toBeEnabled());
+    expect(consent).toHaveFocus();
+  });
 });
