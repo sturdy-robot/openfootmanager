@@ -50,7 +50,8 @@ const MIN_NAME_LEN: usize = 4;
 pub struct Redactor {
     /// Longest first, so a home directory is replaced before the user name nested inside it.
     paths: Vec<String>,
-    names: BTreeSet<String>,
+    /// Longest first too, so a host's full name is replaced before its bare name inside it.
+    names: Vec<String>,
 }
 
 impl Redactor {
@@ -67,7 +68,13 @@ impl Redactor {
         paths.sort_by_key(|p| std::cmp::Reverse(p.len()));
         paths.dedup();
 
-        let names = [user, host]
+        // A host by its full name and by the part before the first dot, each kept on its own
+        // merits: macOS reports `Name.local` and a Linux /etc/hostname may hold a domain name,
+        // while a log line usually carries the bare name. A bare name too short to redact must
+        // not take the full name with it (#1665).
+        let host = host.map(str::trim);
+        let bare_host = host.and_then(|full| full.split('.').next());
+        let names: BTreeSet<String> = [user, host, bare_host]
             .into_iter()
             .flatten()
             .map(str::trim)
@@ -75,6 +82,8 @@ impl Redactor {
             .filter(|name| !GENERIC_NAMES.contains(&name.to_ascii_lowercase().as_str()))
             .map(str::to_owned)
             .collect();
+        let mut names: Vec<String> = names.into_iter().collect();
+        names.sort_by_key(|name| std::cmp::Reverse(name.len()));
 
         Self { paths, names }
     }
@@ -109,7 +118,7 @@ impl Redactor {
         //
         // macOS has none of the three: a GUI app is started by launchd with no HOSTNAME in its
         // environment, and there is no /etc/hostname to read. There the system is asked
-        // (`gethostname`, one call, no process spawned). A name shorter than MIN_NAME_LEN or on
+        // (`system_host_name`, one call, no process spawned). A name shorter than MIN_NAME_LEN or on
         // the generic list is still kept, so `reportBug.itemLogsDesc` says "where the system
         // reports it" rather than promising it outright. The home folder and the account name,
         // which are the parts that actually appear in a log line, are not best-effort.
@@ -119,7 +128,7 @@ impl Redactor {
                 std::env::var("COMPUTERNAME").ok(),
                 std::fs::read_to_string("/etc/hostname").ok(),
             ],
-            || gethostname::gethostname().into_string().ok(),
+            system_host_name,
         );
         Self::new(
             home.as_deref(),
@@ -141,15 +150,22 @@ impl Redactor {
 }
 
 /// The machine's name as the operating system reports it, where asking cannot fail the game.
+///
+/// On Unix that is `uname`'s node name, which cannot fail. Windows is not asked: `gethostname`
+/// panics there when the name changes between its two calls, and a panic would be reported as a
+/// crash; COMPUTERNAME names the machine on Windows anyway.
+#[cfg(unix)]
+fn system_host_name() -> Option<String> {
+    gethostname::gethostname().into_string().ok()
+}
+
+#[cfg(not(unix))]
 fn system_host_name() -> Option<String> {
     None
 }
 
-/// The machine's name: the first of `named` that is set, else what `system` reports.
-///
-/// Only the part before the first dot: macOS reports `Name.local` and a Linux `/etc/hostname` may
-/// hold a full domain name, while a log line usually carries the bare name. The bare name is a
-/// whole word inside the long one too, so redacting it covers both spellings.
+/// The machine's name: the first of `named` that is set, else what `system` reports, as it is
+/// written there. [`Redactor::new`] redacts both it and its bare name.
 fn host_name(
     named: [Option<String>; 3],
     system: impl FnOnce() -> Option<String>,
@@ -160,8 +176,7 @@ fn host_name(
         .map(|name| name.trim().to_string())
         .find(|name| !name.is_empty())
         .or_else(|| system().map(|name| name.trim().to_string()))?;
-    let bare = full.split('.').next().unwrap_or(&full);
-    (!bare.is_empty()).then(|| bare.to_string())
+    (!full.is_empty()).then_some(full)
 }
 
 /// Every way one sensitive path can be written by the time it reaches a log line.
