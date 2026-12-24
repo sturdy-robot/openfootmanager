@@ -690,7 +690,7 @@
     "sortBy": "Urutkan berdasarkan",
     "sortAscending": "Naik",
     "lineupLoading": "Skuad masih dimuat, jadi perubahan susunan pemain belum tersedia.",
-    "nationalityShort": "Neg.",
+    "nationalityShort": "WN",
     "ageShort": "Umur"
   },
   "teamSelection": {
@@ -4660,7 +4660,7 @@
     "repReadoutSingle": "{{min}}–{{max}} dari {{scaleMax}} · {{band}}",
     "repReadoutSpan": "{{min}}–{{max}} dari {{scaleMax}} · {{minBand}} sampai {{maxBand}}",
     "budgetReadout": "{{min}}–{{max}} per bulan · anggaran transfer {{transferMin}}–{{transferMax}}",
-    "broadPositionOnly": "Tanpa posisi pasti"
+    "broadPositionOnly": "Tanpa posisi spesifik"
   },
   "packageBuild": {
     "title": "Bangun Dunia Kamu",

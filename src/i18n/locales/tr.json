@@ -4660,7 +4660,7 @@
     "repReadoutSingle": "{{scaleMax}} üzerinden {{min}}–{{max}} · {{band}}",
     "repReadoutSpan": "{{scaleMax}} üzerinden {{min}}–{{max}} · {{minBand}} ile {{maxBand}} arası",
     "budgetReadout": "Aylık {{min}}–{{max}} · transfer bütçesi {{transferMin}}–{{transferMax}}",
-    "broadPositionOnly": "Kesin mevkisi yok"
+    "broadPositionOnly": "Kesin pozisyonu yok"
   },
   "packageBuild": {
     "title": "Dünyanızı Oluşturun",
