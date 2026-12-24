@@ -210,7 +210,7 @@ impl DefinitionError {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct FieldClub {
     pub(super) id: String,
-    /// The football nation: [`team_country`] of the built club, and for an authored one the same
+    /// The football nation: [`Team::footballing_nation`] of the built club, and for an authored one the same
     /// decision taken on its declared country (see `competition_field_of_package`).
     pub(super) nation: String,
     pub(super) reputation: u32,
