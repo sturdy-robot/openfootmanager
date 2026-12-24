@@ -44,7 +44,7 @@ use serde::ser::{SerializeSeq, Serializer};
 use ts_rs::TS;
 
 use crate::game::Game;
-use crate::player_knowledge::{KnowledgeView, PlayerKnowledge, knows_rating};
+use crate::player_knowledge::{KnowledgeView, PlayerKnowledge, VisibleValue, knows_rating};
 
 /// Who a game's JSON is being written for.
 #[derive(Clone)]
@@ -255,6 +255,7 @@ impl ReaderPlayer {
             morale_core,
             jersey_number,
         } = without_potential(player.clone());
+        let value = VisibleValue::of(knowledge, market_value);
         Self {
             id,
             match_name,
@@ -280,8 +281,8 @@ impl ReaderPlayer {
             traits,
             ovr: knows.then_some(ovr),
             potential,
-            market_value,
-            market_value_to: None,
+            market_value: value.from,
+            market_value_to: value.to,
             stats,
             league_stats_by_competition,
             career: career_as_the_club_may_see_it(career, knows),
