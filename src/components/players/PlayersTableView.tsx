@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useRatingTiers } from "../../hooks/useRatingTiers";
-import { formatVal } from "../../lib/helpers";
+import { formatMarketValue } from "../../lib/helpers";
 import { visibleRatingText } from "../../lib/playerKnowledge";
 import { naturalPositionOf } from "../../lib/positions";
 import { ratingTierClass } from "../../lib/ratingTier";
@@ -156,7 +156,7 @@ export default function PlayersTableView({
                       )}
                     </td>
                     <td className="py-2.5 px-4 text-body text-fg-muted font-medium">
-                      {formatVal(summary.market_value)}
+                      {formatMarketValue(summary.market_value, summary.market_value_to)}
                     </td>
                     <td className="py-2.5 px-4">
                       <span

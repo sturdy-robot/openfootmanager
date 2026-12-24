@@ -5,7 +5,7 @@ import type { MouseEventHandler } from "react";
 import type { GamePlayerData, LoanOfferData, TransferOfferData } from "../../store/gameStore";
 import { Badge, CountryFlag, PlayerAvatar } from "../ui";
 import ContextMenu from "../ContextMenu";
-import { getTeamName, calcAge, formatVal, formatWeeklyWage } from "../../lib/helpers";
+import { calcAge, formatMarketValue, formatWeeklyWage, getTeamName } from "../../lib/helpers";
 import { type VisibleFigures, visibleRatingText, visibleWageText } from "../../lib/playerKnowledge";
 import { countryName } from "../../lib/countries";
 import {
@@ -167,7 +167,7 @@ export function PlayerRowDetails({
         )}
       </td>
       <td className="py-2.5 px-4 text-sm text-gray-600 dark:text-gray-400 font-medium tabular-nums">
-        {formatVal(player.market_value)}
+        {formatMarketValue(player.market_value, player.market_value_to)}
       </td>
       <td className="py-2.5 px-4 text-sm text-gray-600 dark:text-gray-400 tabular-nums">
         {visibleWageText(figures.wage, (weekly) => formatWeeklyWage(weekly, "compact"), t)}

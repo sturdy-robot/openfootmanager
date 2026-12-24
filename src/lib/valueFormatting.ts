@@ -225,7 +225,7 @@ export function formatMarketValue(
   upTo: number | null | undefined,
   format: (amount: number) => string = formatVal,
 ): string {
-  return format(value);
+  return upTo == null ? format(value) : `${format(value)}–${format(upTo)}`;
 }
 
 /**
