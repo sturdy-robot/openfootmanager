@@ -888,6 +888,9 @@ pub fn kick_off_live_match(
     mode: MatchMode,
     allows_extra_time: bool,
 ) -> Result<LiveMatchSession, String> {
+    // A save written before loans ended on arrival can sit on a loan's last day with the player
+    // still at the borrower: he goes back before the squads are picked.
+    crate::transfers::process_loan_returns(game);
     kick_off_live_match_with(game, fixture_index, mode, allows_extra_time, None)
 }
 

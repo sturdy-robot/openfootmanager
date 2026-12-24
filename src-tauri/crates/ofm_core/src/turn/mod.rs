@@ -310,6 +310,14 @@ where
     debug!("[turn] process_day {}: complete, advancing clock", today);
     game.clock.advance_days(1);
     crate::season_context::refresh_game_context(game);
+    settle_the_new_days_loans(game);
+}
+
+/// Ends the loans whose last day has just arrived, so the day opens with the player back at his
+/// club: the squad screens, the pre-match choice and the matches all read the same squad. The
+/// returns at the start of a day's processing stay for a save already sitting on such a day.
+fn settle_the_new_days_loans(game: &mut Game) {
+    transfers::process_loan_returns(game);
 }
 
 /// Complete the day after the player's own match has been played and applied.
@@ -345,6 +353,7 @@ where
     game.clock.advance_days(1);
     game.sync_legacy_league();
     crate::season_context::refresh_game_context(game);
+    settle_the_new_days_loans(game);
 }
 
 #[cfg(test)]
@@ -674,6 +683,135 @@ mod tests {
         staff.nationality = "GB".to_string();
         staff.wage = 200;
         staff
+    }
+
+    const LOANEE: &str = "b-p9";
+
+    /// The opening-day game with one of "b"'s players on loan at "a", the loan ending `days_ahead`
+    /// days from today.
+    fn with_a_loan_ending(days_ahead: u64) -> Game {
+        let mut game = an_old_save_on_the_editions_opening_day();
+        let today = game.clock.current_date.date_naive();
+        let end = today + chrono::Days::new(days_ahead);
+        let loanee = game
+            .players
+            .iter_mut()
+            .find(|player| player.id == LOANEE)
+            .expect("one of b's eleven");
+        loanee.team_id = Some("a".to_string());
+        loanee.active_loan = Some(domain::player::ActiveLoan {
+            parent_team_id: "b".to_string(),
+            loan_team_id: "a".to_string(),
+            start_date: "2026-07-01".to_string(),
+            end_date: end.format("%Y-%m-%d").to_string(),
+            wage_contribution_pct: 100,
+            buy_option_fee: None,
+            loan_start_minutes: 0,
+            loan_start_appearances: 0,
+            development_reported_minutes: 0,
+            development_reported_appearances: 0,
+        });
+        game
+    }
+
+    fn club_of_the_loanee(game: &Game) -> Option<&str> {
+        game.players
+            .iter()
+            .find(|player| player.id == LOANEE)
+            .and_then(|player| player.team_id.as_deref())
+    }
+
+    /// Given a player on loan until tomorrow
+    /// When today is played and the clock reaches tomorrow
+    /// Then he is already back at his club, so every screen and match of that day has him there.
+    #[test]
+    fn a_loan_is_over_as_soon_as_its_last_day_arrives() {
+        let mut game = with_a_loan_ending(1);
+
+        super::process_day(&mut game);
+
+        assert_eq!(club_of_the_loanee(&game), Some("b"));
+    }
+
+    /// Given a player on loan until tomorrow, and a day whose match the manager played live
+    /// When the rest of that day is finished
+    /// Then he is back at his club on arriving at tomorrow.
+    #[test]
+    fn a_loan_is_over_on_arriving_from_a_live_match_day() {
+        let mut game = with_a_loan_ending(1);
+
+        finish_live_match_day(&mut game);
+
+        assert_eq!(club_of_the_loanee(&game), Some("b"));
+    }
+
+    /// Given a loan ending in two days
+    /// When today is played
+    /// Then the player is still with the borrower.
+    #[test]
+    fn a_loan_ending_after_tomorrow_is_left_running() {
+        let mut game = with_a_loan_ending(2);
+
+        super::process_day(&mut game);
+
+        assert_eq!(club_of_the_loanee(&game), Some("a"));
+    }
+
+    /// Given a loan ending tomorrow
+    /// When that day is reached and then played
+    /// Then the player has returned once.
+    #[test]
+    fn a_loan_returns_once() {
+        let mut game = with_a_loan_ending(1);
+
+        super::process_day(&mut game);
+        super::process_day(&mut game);
+
+        let returns = game
+            .players
+            .iter()
+            .find(|player| player.id == LOANEE)
+            .expect("the player exists")
+            .movement_history
+            .iter()
+            .filter(|entry| entry.kind == domain::player::PlayerMovementKind::LoanReturn)
+            .count();
+        assert_eq!(returns, 1);
+    }
+
+    /// Given a save already on a loan's last day with the loan still open, as one written before
+    /// loans ended on arrival is
+    /// When that day's match kicks off
+    /// Then the player is back at his club first and is not in the borrower's squad.
+    #[test]
+    fn a_match_kicks_off_without_a_player_whose_loan_ends_today() {
+        let mut game = with_a_loan_ending(0);
+        game.league = Some(game.competitions[0].clone());
+
+        let session = crate::live_match_manager::kick_off_live_match(
+            &mut game,
+            0,
+            crate::live_match_manager::MatchMode::Instant,
+            false,
+        )
+        .expect("the match kicks off");
+
+        assert_eq!(club_of_the_loanee(&game), Some("b"));
+        let snapshot = session.snapshot();
+        let borrower = if snapshot.home_team.id == "a" {
+            snapshot
+                .home_team
+                .players
+                .iter()
+                .chain(&snapshot.home_bench)
+        } else {
+            snapshot
+                .away_team
+                .players
+                .iter()
+                .chain(&snapshot.away_bench)
+        };
+        assert!(borrower.into_iter().all(|player| player.id != LOANEE));
     }
 
     #[test]
