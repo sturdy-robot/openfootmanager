@@ -53,7 +53,9 @@ pub fn scout_send<R: tauri::Runtime>(
 
 // ─── scout_get_reports ─────────────────────────────────────────────────────
 
-pub fn scout_get_reports(ctx: Arc<McpContext>) -> Result<ScoutReports, String> {
+pub fn scout_get_reports<R: tauri::Runtime>(
+    ctx: Arc<McpContext<R>>,
+) -> Result<ScoutReports, String> {
     let game = require_game(&ctx.state_manager)?;
     let today = game.clock.current_date.format("%Y-%m-%d").to_string();
 
