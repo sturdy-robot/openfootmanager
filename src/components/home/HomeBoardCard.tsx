@@ -21,6 +21,12 @@ interface HomeBoardCardProps {
 
 type Translate = ReturnType<typeof useTranslation>["t"];
 
+/** The objective types a mandate sets as milestones: shown, never counted (14 Dec ruling). */
+const MILESTONE_TYPES: ReadonlySet<BoardObjective["objective_type"]> = new Set([
+  "Wins",
+  "GoalsScored",
+]);
+
 interface NumberWords {
   points: (value: number) => string;
   signed: (value: number) => string;
@@ -95,8 +101,19 @@ function CourseVerdict({ view, words }: { view: BoardExpectationView; words: Num
   );
 }
 
-/** Why the board asks for this: a disclosure, closed until the player opens it. */
-function BoardReasons({ basis, words }: { basis: ExpectationBasis; words: NumberWords }) {
+/**
+ * Why the board asks for this: a disclosure, closed until the player opens it. The parts add up
+ * to the points asked; `margin` (the target's points less those) closes the list on the target.
+ */
+function BoardReasons({
+  basis,
+  margin,
+  words,
+}: {
+  basis: ExpectationBasis;
+  margin: number;
+  words: NumberWords;
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -144,6 +161,9 @@ function BoardReasons({ basis, words }: { basis: ExpectationBasis; words: Number
             {t("home.board.whySeasonLimit", { points: words.signed(basis.season_limit_points) })}
           </li>
         )}
+        {Math.round(margin * 10) !== 0 && (
+          <li>{t("home.board.whyMargin", { points: words.signed(margin) })}</li>
+        )}
       </ul>
     </div>
   );
@@ -172,7 +192,13 @@ function ExpectationSummary({
           {t(`home.board.blames.${standing.warning_cause}`)}
         </p>
       )}
-      {view.basis && <BoardReasons basis={view.basis} words={words} />}
+      {view.basis && (
+        <BoardReasons
+          basis={view.basis}
+          margin={view.points_floor - view.requested_points}
+          words={words}
+        />
+      )}
     </div>
   );
 }
@@ -188,6 +214,17 @@ function WageBudgetLine({ kept }: { kept: boolean }) {
       <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
       {kept ? t("home.board.wageBudgetKept") : t("home.board.wageBudgetOverspent")}
     </p>
+  );
+}
+
+/** A mandate's wins: a milestone the board would like to see, never judged, so no badge. */
+function Milestones({ milestones }: { milestones: BoardObjective[] }) {
+  return (
+    <ul role="list" className="flex flex-col gap-1 text-caption text-fg-muted">
+      {milestones.map((milestone) => (
+        <li key={milestone.id}>{milestone.description}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -232,10 +269,18 @@ export default function HomeBoardCard({
   // The backend counts a mandate season's target alone and reports the wage budget apart; on
   // older objectives it is one of the demands, and stays a row like the others.
   const wageBudgetKept = standing?.demands.wage_budget_kept ?? null;
-  const targetRows =
-    wageBudgetKept === null
-      ? objectives
-      : objectives.filter((objective) => objective.objective_type !== "FinancialStability");
+  const mandateSeason = wageBudgetKept !== null;
+  // A mandate's place and points rows are its one target, which the summary already states;
+  // drawn again they would read as two more demands. Its wins are a milestone, not judged.
+  const summarised = mandateSeason && expectation !== null;
+  const targetRows = summarised
+    ? []
+    : objectives.filter(
+        (objective) => !mandateSeason || objective.objective_type !== "FinancialStability",
+      );
+  const milestones = summarised
+    ? objectives.filter((objective) => MILESTONE_TYPES.has(objective.objective_type))
+    : [];
   return (
     <Card>
       <CardHeader>{t("home.boardObjectives")}</CardHeader>
@@ -243,6 +288,7 @@ export default function HomeBoardCard({
         <div className="flex flex-col gap-3">
           {expectation && <ExpectationSummary view={expectation} standing={standing} />}
           {targetRows.length > 0 && <ObjectiveRows objectives={targetRows} />}
+          {milestones.length > 0 && <Milestones milestones={milestones} />}
         </div>
         {standing && (
           <div className="mt-3 flex flex-col gap-1.5 border-t border-line pt-2">

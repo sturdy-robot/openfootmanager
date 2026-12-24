@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "Budget stipendi rispettato",
       "wageBudgetOverspent": "Budget stipendi superato",
-      "whySeasonLimit": "Contenuto entro ciò che le partite consentono: {{points}} pt"
+      "whySeasonLimit": "Contenuto entro ciò che le partite consentono: {{points}} pt",
+      "whyMargin": "Margine concesso dalla dirigenza: {{points}} pt"
     }
   },
   "season": {

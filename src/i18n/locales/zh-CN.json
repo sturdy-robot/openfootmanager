@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "薪资预算未超支",
       "wageBudgetOverspent": "薪资预算已超支",
-      "whySeasonLimit": "受比赛场次所限：{{points}} 分"
+      "whySeasonLimit": "受比赛场次所限：{{points}} 分",
+      "whyMargin": "董事会允许的余量：{{points}} 分"
     }
   },
   "season": {

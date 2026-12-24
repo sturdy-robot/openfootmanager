@@ -71,6 +71,25 @@ describe("boardCases", () => {
   });
 
   /**
+   * Given an in-season state
+   * When the harness answers the game
+   * Then each row's description is the key the backend sends, the wins row its milestone's, so
+   *      Home words them as it would in a real career
+   */
+  it("words the objective rows with the backend's keys", () => {
+    const answerGame = boardHandlers("onCourse").get_active_game;
+    if (!answerGame) throw new Error("the onCourse state answers no game");
+    const game = answerGame({}) as { board_objectives: { description: string }[] };
+
+    expect(game.board_objectives.map((objective) => objective.description)).toEqual([
+      "boardObjectives.objective.LeaguePosition",
+      "boardObjectives.objective.LeaguePoints",
+      "boardObjectives.objective.WinsMilestone",
+      "boardObjectives.objective.FinancialStability",
+    ]);
+  });
+
+  /**
    * Given the in-debt state
    * When the harness answers the game and its finances
    * Then the club is in debt with its wage bill within budget, and the board reads the wage

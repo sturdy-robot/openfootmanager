@@ -81,18 +81,21 @@ interface BoardCase {
 /** The balance of a club in debt: what the dashboard's finance alert names. */
 const DEBT_BALANCE = -1_250_000;
 
-/** One objective row, worded as the backend words it. */
+/**
+ * One objective row as a mandate sets it: its description is the translation key the backend
+ * sends, and a mandate's wins are its milestone.
+ */
 function row(
   objective_type: BoardObjective["objective_type"],
-  description: string,
   target: number,
   met: boolean,
 ): BoardObjective {
+  const wording = objective_type === "Wins" ? "WinsMilestone" : objective_type;
+  const description = `boardObjectives.objective.${wording}`;
   return { id: `obj_${objective_type}`, description, target, objective_type, met };
 }
 
-const WAGE_BUDGET_ROW = (kept: boolean) =>
-  row("FinancialStability", "Keep wage spending at or below 100% of budget", 100, kept);
+const WAGE_BUDGET_ROW = (kept: boolean) => row("FinancialStability", 100, kept);
 
 /**
  * The board's answers in each state: the numbers the backend would send at that point of a
@@ -113,9 +116,9 @@ export function boardCase(board: HarnessBoard): BoardCase {
           demands: { met: 0, total: 1, wage_budget_kept: true },
         },
         objectives: [
-          row("LeaguePosition", "Finish in the top 5", 5, false),
-          row("LeaguePoints", "Reach at least 52 league points", 52, false),
-          row("Wins", "Milestone: 15 league wins", 15, false),
+          row("LeaguePosition", 5, false),
+          row("LeaguePoints", 52, false),
+          row("Wins", 15, false),
           WAGE_BUDGET_ROW(true),
         ],
       };
@@ -135,9 +138,9 @@ export function boardCase(board: HarnessBoard): BoardCase {
           demands: { met: 0, total: 1, wage_budget_kept: false },
         },
         objectives: [
-          row("LeaguePosition", "Finish in the top 5", 5, false),
-          row("LeaguePoints", "Reach at least 52 league points", 52, false),
-          row("Wins", "Milestone: 15 league wins", 15, false),
+          row("LeaguePosition", 5, false),
+          row("LeaguePoints", 52, false),
+          row("Wins", 15, false),
           WAGE_BUDGET_ROW(false),
         ],
       };
@@ -161,8 +164,8 @@ export function boardCase(board: HarnessBoard): BoardCase {
           demands: { met: 0, total: 1, wage_budget_kept: true },
         },
         objectives: [
-          row("LeaguePoints", "Reach at least 21 league points", 21, false),
-          row("Wins", "Milestone: 6 league wins", 6, false),
+          row("LeaguePoints", 21, false),
+          row("Wins", 6, false),
           WAGE_BUDGET_ROW(true),
         ],
       };

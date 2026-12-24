@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "Gehaltsbudget eingehalten",
       "wageBudgetOverspent": "Gehaltsbudget überschritten",
-      "whySeasonLimit": "Begrenzt auf das, was die Spiele hergeben: {{points}} Pkt."
+      "whySeasonLimit": "Begrenzt auf das, was die Spiele hergeben: {{points}} Pkt.",
+      "whyMargin": "Spielraum, den der Vorstand lässt: {{points}} Pkt."
     }
   },
   "season": {

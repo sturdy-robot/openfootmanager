@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "Бюджет зарплат соблюдён",
       "wageBudgetOverspent": "Бюджет зарплат превышен",
-      "whySeasonLimit": "В пределах того, что дают матчи: {{points}} очк."
+      "whySeasonLimit": "В пределах того, что дают матчи: {{points}} очк.",
+      "whyMargin": "Запас, который даёт совет: {{points}} очк."
     }
   },
   "season": {

@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "Mzdový rozpočet dodržen",
       "wageBudgetOverspent": "Mzdový rozpočet překročen",
-      "whySeasonLimit": "Omezeno na to, co zápasy umožní: {{points}} b."
+      "whySeasonLimit": "Omezeno na to, co zápasy umožní: {{points}} b.",
+      "whyMargin": "Rezerva, kterou vedení připouští: {{points}} b."
     }
   },
   "season": {

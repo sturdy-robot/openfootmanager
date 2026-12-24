@@ -304,7 +304,8 @@
       },
       "wageBudgetKept": "Wage budget kept",
       "wageBudgetOverspent": "Wage budget overspent",
-      "whySeasonLimit": "Held within what the matches can give: {{points}} pts"
+      "whySeasonLimit": "Held within what the matches can give: {{points}} pts",
+      "whyMargin": "Margin the board allows: {{points}} pts"
     }
   },
   "season": {

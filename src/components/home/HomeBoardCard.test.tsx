@@ -203,6 +203,19 @@ describe("HomeBoardCard", () => {
   });
 
   /**
+   * Given a mandate asking for 57.5 points whose target is 52, the floor a margin under the request
+   * When the player opens the reasons
+   * Then the margin is the last reason, so the reasons lead to the 52 the target names
+   */
+  it("ends the reasons on the margin that leads from the request to the target", () => {
+    draw(expectation());
+
+    fireEvent.click(screen.getByRole("button", { name: "Why the board expects this" }));
+
+    expect(screen.getByText("Margin the board allows: -5.5 pts")).toBeInTheDocument();
+  });
+
+  /**
    * Given a contract for the matches left whose parts came to more than those matches can give,
    *       held 1.2 points lower
    * When the player opens the reasons
@@ -276,7 +289,40 @@ describe("HomeBoardCard", () => {
     expect(screen.getByText(/^1\/1 objectives met/)).toBeInTheDocument();
     expect(screen.getByText("Wage budget overspent")).toBeInTheDocument();
     expect(screen.queryByText("obj_finance")).not.toBeInTheDocument();
-    expect(screen.getByText("obj_points")).toBeInTheDocument();
+  });
+
+  /**
+   * Given a season set from a mandate of 5th or 52 points, its objectives a place row, a points
+   *       row, a wins milestone and the wage budget, the backend counting the target as one demand
+   * When the card is drawn
+   * Then the target line is the one demand: the place and points rows are not drawn again as two
+   *      more, and the wins milestone is a note with no "In progress" badge (14 Dec ruling: place
+   *      and points are one demand, wins are not judged)
+   */
+  it("draws a mandate's target once, with its wins as a milestone and not a demand", () => {
+    const row = (id: string, objective_type: BoardObjective["objective_type"], description: string) => ({
+      id,
+      description,
+      target: 1,
+      objective_type,
+      met: false,
+    });
+    draw(expectation(), {
+      standing: standing({ demands: { met: 0, total: 1, wage_budget_kept: true } }),
+      objectives: [
+        row("obj_position", "LeaguePosition", "Finish in the top 5"),
+        row("obj_points", "LeaguePoints", "Reach at least 52 league points"),
+        row("obj_wins", "Wins", "Milestone: 15 league wins"),
+        row("obj_finance", "FinancialStability", "Keep wage spending within budget"),
+      ],
+    });
+
+    expect(screen.getByText("Target: 5th or better, or 52 points")).toBeInTheDocument();
+    expect(screen.queryByText("Finish in the top 5")).not.toBeInTheDocument();
+    expect(screen.queryByText("Reach at least 52 league points")).not.toBeInTheDocument();
+    expect(screen.getByText("Milestone: 15 league wins")).toBeInTheDocument();
+    expect(screen.queryByText("In progress")).not.toBeInTheDocument();
+    expect(screen.getByText(/^0\/1 objectives met/)).toBeInTheDocument();
   });
 
   /**
