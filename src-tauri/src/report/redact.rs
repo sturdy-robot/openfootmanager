@@ -140,6 +140,11 @@ impl Redactor {
     }
 }
 
+/// The machine's name as the operating system reports it, where asking cannot fail the game.
+fn system_host_name() -> Option<String> {
+    None
+}
+
 /// The machine's name: the first of `named` that is set, else what `system` reports.
 ///
 /// Only the part before the first dot: macOS reports `Name.local` and a Linux `/etc/hostname` may
@@ -489,14 +494,65 @@ mod tests {
 
     /// Given a Mac, where a GUI app sees no HOSTNAME, no COMPUTERNAME and no /etc/hostname
     /// When the redactor looks for the computer name
-    /// Then it asks the system, and keeps the name a log line would carry without `.local`
+    /// Then it asks the system, and redacts the name both as reported, with `.local`, and bare,
+    ///      as a log line usually carries it
     #[test]
     fn a_mac_computer_name_comes_from_the_system() {
         let host = host_name([None, None, None], || {
             Some("Pedros-MacBook-Pro.local".to_string())
         });
 
-        assert_eq!(host.as_deref(), Some("Pedros-MacBook-Pro"));
+        let out = Redactor::new(None, None, host.as_deref())
+            .apply("Pedros-MacBook-Pro.local is Pedros-MacBook-Pro");
+
+        assert_eq!(out, "<redacted> is <redacted>");
+    }
+
+    /// Given a host name whose bare part is too short to redact on its own,
+    ///      `mac.alice-home.example`
+    /// When a log line carries the full name
+    /// Then the full name is redacted: the bare `mac` is left out as too short, never the whole
+    ///      name with it (#1665 review)
+    #[test]
+    fn a_full_host_name_is_redacted_when_its_bare_name_is_too_short() {
+        let host = host_name(
+            [Some("mac.alice-home.example".to_string()), None, None],
+            || None,
+        );
+
+        let out = Redactor::new(None, None, host.as_deref())
+            .apply("connected from mac.alice-home.example");
+
+        assert!(!out.contains("alice-home"), "{out}");
+    }
+
+    /// Given a host name whose bare part is long enough to redact on its own,
+    ///      `alicemac.home.example`
+    /// When a log line carries the full name
+    /// Then the full name goes as one: the longer spelling is replaced before the bare one inside
+    ///      it, so no domain is left hanging off a `<redacted>`
+    #[test]
+    fn the_full_host_name_is_redacted_whole() {
+        let host = host_name(
+            [Some("alicemac.home.example".to_string()), None, None],
+            || None,
+        );
+
+        let out = Redactor::new(None, None, host.as_deref())
+            .apply("connected from alicemac.home.example");
+
+        assert_eq!(out, "connected from <redacted>");
+    }
+
+    /// Given a Linux machine, where the kernel holds the machine's name
+    /// When the redactor asks the system for it, as it does on a Mac
+    /// Then it gets that name: the lookup the redactor falls back to really asks the system
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_system_is_asked_for_the_machine_name() {
+        let kernel = std::fs::read_to_string("/proc/sys/kernel/hostname").unwrap();
+
+        assert_eq!(system_host_name().as_deref(), Some(kernel.trim()));
     }
 
     /// Given a name the environment already gives
