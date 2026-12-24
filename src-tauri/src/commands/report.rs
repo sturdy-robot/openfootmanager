@@ -6,14 +6,14 @@
 //! and stays the fallback whenever the upload is declined, unavailable, or fails.
 
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use ofm_core::state::StateManager;
 use tauri::{Manager, State};
 
 use crate::application::online::{ensure_online, OnlinePermit};
 use crate::crash;
-use crate::report::bundle::{self, BundleInputs, BundleSummary};
+use crate::report::bundle::{self, BundleInputs, BundleSummary, PackedLog};
 use crate::report::history::{self, SubmittedReport};
 use crate::report::http::UreqTransport;
 use crate::report::hub::{self, HubEndpoint, Transport, UploadFailure, UploadParts};
@@ -82,6 +82,8 @@ pub struct DiagnosticsReport {
 /// [`DiagnosticsReport`] because `diagnostics.json` cannot carry its own size.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct ReportPreview {
+    /// Names the [`ReportSnapshot`] behind this preview: the export and the upload send that one.
+    pub snapshot_id: String,
     #[serde(flatten)]
     pub diagnostics: DiagnosticsReport,
     /// `diagnostics.json` as the bundle packs it.
@@ -90,23 +92,95 @@ pub struct ReportPreview {
     pub crash_record_bytes: Option<u64>,
 }
 
-/// The preview's sizes, counted from what the bundle would write: the same formatting of the
-/// diagnostics, and the same redaction of them and of the crash record.
+/// The report as the preview showed it: the diagnostics and the logs, packed once (#569).
+///
+/// Held until the dialog goes, and the only thing the export and the upload build from, so what
+/// leaves is what the player consented to: a log that grows, rotates or goes after the preview
+/// changes neither the list nor the sizes the screen showed.
+pub struct ReportSnapshot {
+    id: String,
+    redactor: Redactor,
+    diagnostics: DiagnosticsReport,
+    logs: Vec<PackedLog>,
+}
+
+/// The snapshot the open dialog previewed, if any.
+#[derive(Default)]
+pub struct PreviewedReport(Mutex<Option<Arc<ReportSnapshot>>>);
+
+impl PreviewedReport {
+    fn held(&self) -> MutexGuard<'_, Option<Arc<ReportSnapshot>>> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Hold `snapshot` in place of any earlier one: the preview on screen is the latest.
+    fn hold(&self, snapshot: ReportSnapshot) -> Arc<ReportSnapshot> {
+        let snapshot = Arc::new(snapshot);
+        *self.held() = Some(Arc::clone(&snapshot));
+        snapshot
+    }
+
+    /// The snapshot previewed as `id`. `None` once another preview has replaced it or the dialog
+    /// has gone, and then nothing is sent: never a report collected afresh, which no one saw.
+    fn previewed(&self, id: &str) -> Option<Arc<ReportSnapshot>> {
+        self.held()
+            .as_ref()
+            .filter(|snapshot| snapshot.id == id)
+            .cloned()
+    }
+
+    fn discard(&self) {
+        *self.held() = None;
+    }
+}
+
+/// What a snapshot is taken from, past the app: a test builds one from a folder of its own.
+#[derive(Default)]
+struct SnapshotSources {
+    log_dir: Option<PathBuf>,
+    has_active_save: bool,
+    crash_on_previous_run: bool,
+    save_bytes: Option<u64>,
+    unreadable_records: Vec<db::json_column::UnreadableCell>,
+}
+
+fn snapshot_from(redactor: Redactor, sources: SnapshotSources) -> ReportSnapshot {
+    let logs = sources
+        .log_dir
+        .as_deref()
+        .map(|dir| bundle::pack_logs(dir, &redactor))
+        .unwrap_or_default();
+    let diagnostics = diagnostics_for(
+        sources.log_dir,
+        &logs,
+        &redactor,
+        sources.has_active_save,
+        sources.crash_on_previous_run,
+        sources.save_bytes,
+        sources.unreadable_records,
+    );
+    ReportSnapshot {
+        id: history::new_id(),
+        redactor,
+        diagnostics,
+        logs,
+    }
+}
+
+/// The preview of `snapshot`, its sizes counted from what the bundle writes: the same formatting
+/// of the diagnostics, and the same redaction of them and of the crash record.
 ///
 /// `None` for the diagnostics only if they cannot be serialised, which the export then reports as
 /// a failure of its own; a number the preview only displays is not worth failing over.
-fn preview_of(
-    redactor: &Redactor,
-    diagnostics: DiagnosticsReport,
-    crash_json: Option<&str>,
-) -> ReportPreview {
-    let packed_len = |text: &str| bundle::packed_text(redactor, text).len() as u64;
+fn preview_of(snapshot: &ReportSnapshot, crash_json: Option<&str>) -> ReportPreview {
+    let packed_len = |text: &str| bundle::packed_text(&snapshot.redactor, text).len() as u64;
     ReportPreview {
-        diagnostics_bytes: diagnostics_json(&diagnostics)
+        snapshot_id: snapshot.id.clone(),
+        diagnostics_bytes: diagnostics_json(&snapshot.diagnostics)
             .ok()
             .map(|json| packed_len(&json)),
         crash_record_bytes: crash_json.map(packed_len),
-        diagnostics,
+        diagnostics: snapshot.diagnostics.clone(),
     }
 }
 
@@ -141,48 +215,45 @@ fn redactor_for(app_handle: &tauri::AppHandle) -> Redactor {
     redactor
 }
 
-fn collect(
+/// The snapshot of this machine and this session that a report is built from.
+fn snapshot_of_app(
     app_handle: &tauri::AppHandle,
-    redactor: &Redactor,
-    has_active_save: bool,
+    state: &StateManager,
+    save_manager: &SaveManagerState,
     crash_on_previous_run: bool,
-    save_bytes: Option<u64>,
-    unreadable_records: Vec<db::json_column::UnreadableCell>,
-) -> DiagnosticsReport {
-    diagnostics_for(
-        log_dir(app_handle),
-        redactor,
-        has_active_save,
-        crash_on_previous_run,
-        save_bytes,
-        unreadable_records,
+) -> ReportSnapshot {
+    snapshot_from(
+        redactor_for(app_handle),
+        SnapshotSources {
+            log_dir: log_dir(app_handle),
+            has_active_save: state.get_save_id().is_some(),
+            crash_on_previous_run,
+            save_bytes: active_save_bytes(state, save_manager),
+            unreadable_records: active_save_unreadable_records(state, save_manager),
+        },
     )
 }
 
-/// `collect` past the one thing it needs the app for, the log directory, so a test can build the
-/// diagnostics a report really sends.
+/// The diagnostics of a report carrying `logs`, as packed from `log_dir`.
 fn diagnostics_for(
     log_dir: Option<PathBuf>,
+    logs: &[PackedLog],
     redactor: &Redactor,
     has_active_save: bool,
     crash_on_previous_run: bool,
     save_bytes: Option<u64>,
     unreadable_records: Vec<db::json_column::UnreadableCell>,
 ) -> DiagnosticsReport {
-    let log_files = log_dir
-        .as_deref()
-        .map(|dir| {
-            bundle::planned_logs(dir)
-                .into_iter()
-                .map(|candidate| LogFileSummary {
-                    // The names are rotation stamps, not anything of the player's, but they go
-                    // through the redactor anyway rather than being trusted for their shape.
-                    name: redactor.apply(&candidate.name),
-                    bytes: candidate.bytes,
-                })
-                .collect()
+    let log_files = logs
+        .iter()
+        .map(|log| LogFileSummary {
+            // The names are rotation stamps, not anything of the player's, but they go through
+            // the redactor anyway rather than being trusted for their shape.
+            name: redactor.apply(&log.name),
+            // The size that leaves: the redacted text, not the file on disk (#569).
+            bytes: log.text.len() as u64,
         })
-        .unwrap_or_default();
+        .collect();
     DiagnosticsReport {
         app_version: env!("CARGO_PKG_VERSION").to_owned(),
         os: std::env::consts::OS.to_owned(),
@@ -250,23 +321,31 @@ fn active_save_unreadable_records(
     db::json_column::unreadable_cells_in_save(&path)
 }
 
+/// The preview: a snapshot of the report, held for the export and the upload to send.
+///
+/// `async`, off the main thread: it reads and redacts every log the report carries, megabytes of
+/// them (see [`export_report_bundle`]).
 #[tauri::command]
-pub fn collect_diagnostics(
+pub async fn collect_diagnostics(
     app_handle: tauri::AppHandle,
     state: State<'_, Arc<StateManager>>,
     save_manager: State<'_, Arc<SaveManagerState>>,
     previous_crash: State<'_, crash::PreviousCrash>,
-) -> ReportPreview {
-    let redactor = redactor_for(&app_handle);
-    let diagnostics = collect(
-        &app_handle,
-        &redactor,
-        state.get_save_id().is_some(),
-        previous_crash.0.is_some(),
-        active_save_bytes(&state, &save_manager),
-        active_save_unreadable_records(&state, &save_manager),
-    );
-    preview_of(&redactor, diagnostics, previous_crash.as_json().as_deref())
+    previewed: State<'_, Arc<PreviewedReport>>,
+) -> Result<ReportPreview, String> {
+    let state = state.inner().clone();
+    let save_manager = save_manager.inner().clone();
+    let previewed = previewed.inner().clone();
+    let crash_json = previous_crash.as_json();
+    tauri::async_runtime::spawn_blocking(move || {
+        let snapshot = snapshot_of_app(&app_handle, &state, &save_manager, crash_json.is_some());
+        preview_of(&previewed.hold(snapshot), crash_json.as_deref())
+    })
+    .await
+    .map_err(|error| {
+        log::error!("[report] the preview task did not run: {error}");
+        REPORT_BUNDLE_FAILED.to_owned()
+    })
 }
 
 /// A private copy of the save, removed when it goes out of scope.
@@ -349,15 +428,21 @@ fn copy_active_save(
 /// Write the report bundle to a path the player chose, and say what went into it.
 ///
 /// `async` deliberately. A plain `#[tauri::command]` runs inline on the main thread, and this one
-/// reads a save that can be tens of megabytes, redacts several megabytes of logs and deflates all
-/// of it — which froze the window for the duration. `spawn_blocking` keeps that work off the UI
+/// reads a save that can be tens of megabytes and deflates it with megabytes of logs — which froze
+/// the window for the duration. `spawn_blocking` keeps that work off the UI
 /// thread and off the async workers both.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "a Tauri command takes each argument and each piece of state separately; owner=#569"
+)]
 #[tauri::command]
 pub async fn export_report_bundle(
     app_handle: tauri::AppHandle,
     state: State<'_, Arc<StateManager>>,
     save_manager: State<'_, Arc<SaveManagerState>>,
     previous_crash: State<'_, crash::PreviousCrash>,
+    previewed: State<'_, Arc<PreviewedReport>>,
+    snapshot_id: String,
     output_path: String,
     report_text: String,
     include_save: bool,
@@ -367,10 +452,12 @@ pub async fn export_report_bundle(
     let state = state.inner().clone();
     let save_manager = save_manager.inner().clone();
     let crash_json = previous_crash.as_json();
+    let snapshot = previewed.previewed(&snapshot_id).ok_or_else(|| {
+        log::warn!("[report] the export names a preview that is no longer held");
+        REPORT_BUNDLE_FAILED.to_owned()
+    })?;
 
     tauri::async_runtime::spawn_blocking(move || {
-        let snapshot =
-            snapshot_diagnostics(&app_handle, &state, &save_manager, crash_json.is_some());
         write_report_bundle(
             &app_handle,
             &state,
@@ -391,26 +478,6 @@ pub async fn export_report_bundle(
     })?
 }
 
-/// The redactor and the machine description one report is built from, taken once so the bundle's
-/// `diagnostics.json` and the upload's `report` part cannot disagree.
-fn snapshot_diagnostics(
-    app_handle: &tauri::AppHandle,
-    state: &StateManager,
-    save_manager: &SaveManagerState,
-    crash_on_previous_run: bool,
-) -> (Redactor, DiagnosticsReport) {
-    let redactor = redactor_for(app_handle);
-    let diagnostics = collect(
-        app_handle,
-        &redactor,
-        state.get_save_id().is_some(),
-        crash_on_previous_run,
-        active_save_bytes(state, save_manager),
-        active_save_unreadable_records(state, save_manager),
-    );
-    (redactor, diagnostics)
-}
-
 struct BundleChoices<'a> {
     crash_json: Option<String>,
     report_text: &'a str,
@@ -421,7 +488,7 @@ fn write_report_bundle(
     app_handle: &tauri::AppHandle,
     state: &StateManager,
     save_manager: &SaveManagerState,
-    (redactor, diagnostics): &(Redactor, DiagnosticsReport),
+    snapshot: &ReportSnapshot,
     choices: BundleChoices<'_>,
     output_path: &str,
 ) -> Result<BundleSummary, String> {
@@ -430,8 +497,6 @@ fn write_report_bundle(
         report_text,
         include_save,
     } = choices;
-    let diagnostics_json =
-        diagnostics_json(diagnostics).map_err(|_| REPORT_BUNDLE_FAILED.to_owned())?;
 
     // Only when the player ticked the box on the preview screen, and only if a career is open.
     // The copy lives until the bundle is written, then `Drop` removes it.
@@ -445,16 +510,12 @@ fn write_report_bundle(
         None
     };
 
-    let summary = bundle::write_bundle(
-        &BundleInputs {
-            log_dir: &log_dir(app_handle).unwrap_or_default(),
-            diagnostics_json: &diagnostics_json,
-            report_text,
-            crash_json: crash_json.as_deref(),
-            save_path: save_copy.as_ref().map(|copy| copy.file.as_path()),
-        },
+    let summary = write_snapshot_bundle(
+        snapshot,
+        crash_json.as_deref(),
+        report_text,
+        save_copy.as_ref().map(|copy| copy.file.as_path()),
         Path::new(output_path),
-        redactor,
     )
     .map_err(|error| {
         log::error!("[report] could not write the bundle: {error}");
@@ -469,6 +530,30 @@ fn write_report_bundle(
         summary.included_crash
     );
     Ok(summary)
+}
+
+/// The bundle of `snapshot`: its diagnostics and logs as the preview showed them, with the
+/// player's text, the crash record and the save copy at `save_path`, when there is one.
+fn write_snapshot_bundle(
+    snapshot: &ReportSnapshot,
+    crash_json: Option<&str>,
+    report_text: &str,
+    save_path: Option<&Path>,
+    output: &Path,
+) -> std::io::Result<BundleSummary> {
+    let diagnostics_json =
+        diagnostics_json(&snapshot.diagnostics).map_err(std::io::Error::other)?;
+    bundle::write_bundle(
+        &BundleInputs {
+            logs: &snapshot.logs,
+            diagnostics_json: &diagnostics_json,
+            report_text,
+            crash_json,
+            save_path,
+        },
+        output,
+        &snapshot.redactor,
+    )
 }
 
 fn hub_endpoint() -> Option<HubEndpoint> {
@@ -600,6 +685,10 @@ fn send_and_record(
 #[derive(Debug, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UploadRequest {
+    /// The preview the player consented to ([`ReportPreview::snapshot_id`]). Empty names none, and
+    /// an upload naming none is refused.
+    #[serde(default)]
+    snapshot_id: String,
     report_text: String,
     fields: ReportFields,
     include_save: bool,
@@ -630,7 +719,8 @@ struct UploadSession {
     state: Arc<StateManager>,
     save_manager: Arc<SaveManagerState>,
     crash_json: Option<String>,
-    crash_on_previous_run: bool,
+    /// The report the player saw on the preview, and the only one this upload sends.
+    snapshot: Arc<ReportSnapshot>,
     prepared: Arc<PreparedUploads>,
 }
 
@@ -639,18 +729,13 @@ fn build_report(
     request: &UploadRequest,
     scratch: &Path,
 ) -> Result<Built, UploadFailure> {
-    let snapshot = snapshot_diagnostics(
-        &session.app_handle,
-        &session.state,
-        &session.save_manager,
-        session.crash_on_previous_run,
-    );
+    let snapshot = &session.snapshot;
     let bundle = scratch.join("report.zip");
     write_report_bundle(
         &session.app_handle,
         &session.state,
         &session.save_manager,
-        &snapshot,
+        snapshot,
         BundleChoices {
             crash_json: session.crash_json.clone(),
             report_text: &request.report_text,
@@ -659,7 +744,7 @@ fn build_report(
         &bundle.to_string_lossy(),
     )
     .map_err(as_upload_error)?;
-    let (redactor, diagnostics) = &snapshot;
+    let (redactor, diagnostics) = (&snapshot.redactor, &snapshot.diagnostics);
     let machine = Machine {
         os: &diagnostics.os,
         arch: &diagnostics.arch,
@@ -722,10 +807,15 @@ fn worth_resending_unchanged(outcome: &Result<UploadReceipt, UploadFailure>) -> 
     matches!(outcome, Err(failure) if failure.kind == hub::UploadFailureKind::Unconfirmed)
 }
 
-/// The dialog is gone: remove the held build, which may contain the player's save.
+/// The dialog is gone: remove the held build, which may contain the player's save, and the
+/// preview it was built from.
 #[tauri::command]
-pub fn discard_prepared_report(prepared: State<'_, Arc<PreparedUploads>>) {
+pub fn discard_prepared_report(
+    prepared: State<'_, Arc<PreparedUploads>>,
+    previewed: State<'_, Arc<PreviewedReport>>,
+) {
     prepared.discard();
+    previewed.discard();
 }
 
 #[tauri::command]
@@ -735,6 +825,7 @@ pub async fn upload_report_bundle(
     save_manager: State<'_, Arc<SaveManagerState>>,
     previous_crash: State<'_, crash::PreviousCrash>,
     prepared: State<'_, Arc<PreparedUploads>>,
+    previewed: State<'_, Arc<PreviewedReport>>,
     request: UploadRequest,
 ) -> Result<UploadReceipt, UploadFailure> {
     refuse_webview_paths(&request)?;
@@ -742,12 +833,16 @@ pub async fn upload_report_bundle(
         &app_handle,
     ));
     let (permit, endpoint) = upload_preconditions(online, request.consent, hub_endpoint())?;
+    let snapshot = previewed.previewed(&request.snapshot_id).ok_or_else(|| {
+        log::warn!("[report] the upload names a preview that is no longer held");
+        UploadFailure::key(hub::UPLOAD_PREPARE_FAILED)
+    })?;
     let session = UploadSession {
         app_handle,
         state: state.inner().clone(),
         save_manager: save_manager.inner().clone(),
         crash_json: previous_crash.as_json(),
-        crash_on_previous_run: previous_crash.0.is_some(),
+        snapshot,
         prepared: prepared.inner().clone(),
     };
     tauri::async_runtime::spawn_blocking(move || {
@@ -795,6 +890,7 @@ mod tests {
     fn the_diagnostics_a_report_sends_carry_this_builds_identity() {
         let diagnostics = diagnostics_for(
             None,
+            &[],
             &Redactor::new(None, None, None),
             false,
             false,
@@ -1274,6 +1370,7 @@ mod tests {
 
     fn request_with(screenshots: &[&str], packages: &[&str]) -> UploadRequest {
         UploadRequest {
+            snapshot_id: String::new(),
             report_text: String::new(),
             fields: ReportFields::default(),
             include_save: false,
@@ -1435,36 +1532,127 @@ mod tests {
             .collect()
     }
 
+    fn players_redactor() -> Redactor {
+        Redactor::new(Some("/home/srobot"), Some("srobot"), None)
+    }
+
     /// The diagnostics, the crash record and a bundle written from them, as an export would.
     fn previewed_and_packed(
         crash: Option<&str>,
     ) -> (ReportPreview, std::collections::HashMap<String, u64>) {
         let dir = tempfile::tempdir().expect("temp dir");
-        let redactor = Redactor::new(Some("/home/srobot"), Some("srobot"), None);
-        let diagnostics = diagnostics_for(
-            Some(PathBuf::from("/home/srobot/.local/share/ofm/logs")),
-            &redactor,
-            false,
-            crash.is_some(),
-            None,
-            Vec::new(),
-        );
-        let preview = preview_of(&redactor, diagnostics.clone(), crash);
-        let json = diagnostics_json(&diagnostics).expect("serialises");
-        let output = dir.path().join("report.zip");
-        bundle::write_bundle(
-            &BundleInputs {
-                log_dir: dir.path(),
-                diagnostics_json: &json,
-                report_text: "It froze",
-                crash_json: crash,
-                save_path: None,
+        let snapshot = snapshot_from(
+            players_redactor(),
+            SnapshotSources {
+                log_dir: Some(PathBuf::from("/home/srobot/.local/share/ofm/logs")),
+                crash_on_previous_run: crash.is_some(),
+                ..SnapshotSources::default()
             },
-            &output,
-            &redactor,
-        )
-        .expect("bundle");
+        );
+        let preview = preview_of(&snapshot, crash);
+        let output = dir.path().join("report.zip");
+        write_snapshot_bundle(&snapshot, crash, "It froze", None, &output).expect("bundle");
         (preview, entry_sizes(&output))
+    }
+
+    /// The preview's logs, by their entry name in the bundle, with the size it showed.
+    fn shown_logs(preview: &ReportPreview) -> std::collections::HashMap<String, u64> {
+        preview
+            .diagnostics
+            .log_files
+            .iter()
+            .map(|file| (format!("logs/{}", file.name), file.bytes))
+            .collect()
+    }
+
+    /// The logs a written bundle carries, by entry name, with their sizes.
+    fn packed_logs(bundle: &Path) -> std::collections::HashMap<String, u64> {
+        entry_sizes(bundle)
+            .into_iter()
+            .filter(|(name, _)| name.starts_with("logs/"))
+            .collect()
+    }
+
+    /// Given a preview of the log folder
+    /// When, before the player sends, the live log grows, a newer log appears and an older one
+    ///      is removed
+    /// Then the bundle carries the logs the preview listed, at the sizes it showed: what leaves is
+    ///      what the player consented to (#1664 review)
+    #[test]
+    fn the_bundle_carries_the_logs_the_preview_showed() {
+        let dir = tempfile::tempdir().expect("temp dir");
+        let logs = dir.path().join("logs");
+        std::fs::create_dir_all(&logs).expect("logs dir");
+        std::fs::write(logs.join("app-1.log"), "older\n").expect("write log");
+        std::fs::write(logs.join("app-2.log"), "live\n").expect("write log");
+        let snapshot = snapshot_from(
+            players_redactor(),
+            SnapshotSources {
+                log_dir: Some(logs.clone()),
+                ..SnapshotSources::default()
+            },
+        );
+        let preview = preview_of(&snapshot, None);
+        let mut live = std::fs::OpenOptions::new()
+            .append(true)
+            .open(logs.join("app-2.log"))
+            .expect("the live log");
+        std::io::Write::write_all(&mut live, b"a line written after the preview\n")
+            .expect("append");
+        std::fs::write(logs.join("app-3.log"), "rotated in after the preview\n")
+            .expect("write log");
+        std::fs::remove_file(logs.join("app-1.log")).expect("remove log");
+        let output = dir.path().join("report.zip");
+
+        write_snapshot_bundle(&snapshot, None, "It froze", None, &output).expect("bundle");
+
+        assert_eq!(shown_logs(&preview).len(), 2);
+        assert_eq!(packed_logs(&output), shown_logs(&preview));
+    }
+
+    /// Given a log holding the player's home path, `/home/srobot/a.db`, 18 bytes on disk
+    /// When the preview sizes it
+    /// Then it shows the 7 bytes the bundle packs once the path is redacted (`~/a.db`), not the
+    ///      file's size (#1664 review)
+    #[test]
+    fn a_logs_size_is_the_size_it_leaves_at() {
+        let dir = tempfile::tempdir().expect("temp dir");
+        let logs = dir.path().join("logs");
+        std::fs::create_dir_all(&logs).expect("logs dir");
+        std::fs::write(logs.join("app.log"), "/home/srobot/a.db\n").expect("write log");
+        let snapshot = snapshot_from(
+            players_redactor(),
+            SnapshotSources {
+                log_dir: Some(logs),
+                ..SnapshotSources::default()
+            },
+        );
+        let preview = preview_of(&snapshot, None);
+        let output = dir.path().join("report.zip");
+
+        write_snapshot_bundle(&snapshot, None, "", None, &output).expect("bundle");
+
+        assert_eq!(shown_logs(&preview)["logs/app.log"], 7);
+        assert_eq!(packed_logs(&output), shown_logs(&preview));
+    }
+
+    /// Given a preview the player saw, then a second one taken in its place
+    /// When the export or the upload names the first, and later, once the dialog has gone, the
+    ///      second
+    /// Then neither is found, so nothing is sent: a report is only ever the preview on screen,
+    ///      never one collected afresh that no one saw
+    #[test]
+    fn only_the_preview_on_screen_is_sent() {
+        let previewed = PreviewedReport::default();
+        let snapshot = || snapshot_from(players_redactor(), SnapshotSources::default());
+        let first = previewed.hold(snapshot());
+        let second = previewed.hold(snapshot());
+
+        assert!(previewed.previewed(&first.id).is_none());
+        assert!(previewed.previewed(&second.id).is_some());
+        assert!(previewed.previewed("").is_none());
+        previewed.discard();
+        assert!(previewed.previewed(&second.id).is_none());
     }
 
     /// Given diagnostics and a crash record whose message holds the player's home path
@@ -1624,7 +1812,7 @@ mod tests {
         let redactor = Redactor::new(None, None, None);
         let first_bundle = bundle::write_bundle(
             &BundleInputs {
-                log_dir: dir.path(),
+                logs: &[],
                 diagnostics_json: "{}",
                 report_text: "Report",
                 crash_json: None,
@@ -1639,7 +1827,7 @@ mod tests {
 
         let second_bundle = bundle::write_bundle(
             &BundleInputs {
-                log_dir: dir.path(),
+                logs: &[],
                 diagnostics_json: "{}",
                 report_text: "Report",
                 crash_json: None,
