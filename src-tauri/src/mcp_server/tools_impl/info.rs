@@ -1245,6 +1245,8 @@ fn talks_over(game: &Game, player: &Player) -> Vec<OfferTalks> {
             }
         })
         .filter_map(|offer| {
+            // Cannot fail for an offer just read off this player; the same holds for the status
+            // above, the club and the player being in hand.
             let shown = resumed_transfer_feedback(game, &player.id, &offer.id).ok()?;
             Some(OfferTalks {
                 offer_id: offer.id.clone(),
@@ -2054,15 +2056,43 @@ mod player_profile_tests {
         assert_eq!(talks_of(vec![target], "p"), guarded("ours"));
     }
 
-    /// Given an agent playing in a competition
-    /// When the tools it may not use are listed
-    /// Then neither the profile nor the counter offer is among them.
+    /// Given an agent in a competition, and a player its club knows only by name, whom both its
+    /// club and another have bid for
+    /// When it reads his profile, with a tool competition mode leaves it
+    /// Then it learns what the transfer screen shows of its own negotiation, and nothing of the
+    /// other club's or of the player himself.
     #[test]
-    fn a_competition_agent_keeps_the_tools_that_show_the_talks() {
-        let disabled = crate::mcp_server::config::McpMode::Competition.disabled_tools();
+    fn a_competition_agent_reads_its_own_talks_as_the_screen_shows_them() {
+        let mut target = player("p", Some("faraway"));
+        target.transfer_offers = vec![
+            offer("theirs", "rival", "Pending"),
+            offer("ours", MY_CLUB, "Pending"),
+        ];
+        let game = world(Some(MY_CLUB), vec![target]);
 
+        let profile = player_profile_in(&game, "p").expect("the player exists");
+        let screen = ofm_core::transfers::resumed_transfer_feedback(&game, "p", "ours")
+            .expect("the screen reads it");
+
+        let disabled = crate::mcp_server::config::McpMode::Competition.disabled_tools();
         assert!(!disabled.contains(&"info_player_profile"));
-        assert!(!disabled.contains(&"transfer_counter_offer"));
+        assert_eq!(
+            profile
+                .talks
+                .iter()
+                .map(|talk| (
+                    talk.offer_id.as_str(),
+                    talk.tension,
+                    talk.patience,
+                    talk.round
+                ))
+                .collect::<Vec<_>>(),
+            [("ours", screen.tension, screen.patience, screen.round)]
+        );
+        assert_eq!(
+            serde_json::to_value(&profile.detail).expect("serializes"),
+            serde_json::to_value(mcp_results::info::PlayerDetail::Unknown).expect("serializes")
+        );
     }
 }
 

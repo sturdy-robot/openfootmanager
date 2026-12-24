@@ -171,8 +171,11 @@ export function useTransferBidFlow({
       return;
     }
 
-    // From here the panel is this bid's: an earlier signal still on its way is stale.
+    // From here the panel is this bid's: an earlier signal still on its way is stale, one the
+    // backend names only now is not asked for, and an offer the game update brings is this bid's
+    // own, whose feedback is the response's.
     feedbackTurn.current += 1;
+    resumedFor.current = bidTarget.id;
     setBidLoading(true);
     setBidResult(null);
     setBidError(null);
@@ -180,9 +183,6 @@ export function useTransferBidFlow({
 
     try {
       const response = await makeTransferBid(bidTarget.id, bidFee);
-      // The player is handled now: an offer the game update brings is this bid's own, and its
-      // feedback is the response's, not a "resumed negotiation" one.
-      resumedFor.current = bidTarget.id;
       setBidResult(response.decision);
       setBidError(null);
       setBidFeedback(normalizeTransferNegotiationFeedback(response.feedback));

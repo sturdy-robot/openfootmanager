@@ -147,24 +147,25 @@ pub fn bid_negotiation_status(
     })
 }
 
-/// Keeps what the other club showed on the offer it was said about.
-fn remember_club_mood(
-    game: &mut Game,
-    player_id: &str,
-    offer_id: &str,
-    feedback: &NegotiationFeedback,
-) {
-    if let Some(offer) = game
+/// The offers on a player, for the writers below; none where there is no such player.
+fn offers_of<'a>(game: &'a mut Game, player_id: &str) -> &'a mut [domain::player::TransferOffer] {
+    match game
         .players
         .iter_mut()
         .find(|player| player.id == player_id)
-        .and_then(|player| {
-            player
-                .transfer_offers
-                .iter_mut()
-                .find(|offer| offer.id == offer_id)
-        })
     {
+        Some(player) => &mut player.transfer_offers,
+        None => &mut [],
+    }
+}
+
+/// Keeps what the other club showed on the offer it was said about.
+fn remember_club_mood(
+    offers: &mut [domain::player::TransferOffer],
+    offer_id: &str,
+    feedback: &NegotiationFeedback,
+) {
+    if let Some(offer) = offers.iter_mut().find(|offer| offer.id == offer_id) {
         offer.club_mood = Some(ClubMood {
             mood: feedback.mood.clone(),
             tension: feedback.tension,
@@ -818,7 +819,7 @@ fn record_outgoing_counter(
         ),
     );
     if let Some(offer_id) = offer_id {
-        remember_club_mood(game, player_id, &offer_id, &outcome.feedback);
+        remember_club_mood(offers_of(game, player_id), &offer_id, &outcome.feedback);
     }
     Ok(outcome)
 }
@@ -881,7 +882,7 @@ fn record_outgoing_rejection(
         ),
     );
     if let Some(offer_id) = offer_id {
-        remember_club_mood(game, player_id, &offer_id, &outcome.feedback);
+        remember_club_mood(offers_of(game, player_id), &offer_id, &outcome.feedback);
     }
     Ok(outcome)
 }
@@ -1058,7 +1059,7 @@ pub fn counter_offer(
         continue_incoming_counter(game, player_id, offer_id, requested_fee, context)
     } else {
         let outcome = incoming_counter_rejection(context);
-        remember_club_mood(game, player_id, offer_id, &outcome.feedback);
+        remember_club_mood(offers_of(game, player_id), offer_id, &outcome.feedback);
         Ok(outcome)
     }
 }
@@ -1329,7 +1330,7 @@ fn continue_incoming_counter(
             &[("fee", suggested_fee.to_string())],
         ),
     );
-    remember_club_mood(game, player_id, offer_id, &outcome.feedback);
+    remember_club_mood(offers_of(game, player_id), offer_id, &outcome.feedback);
     Ok(outcome)
 }
 fn incoming_counter_rejection(context: IncomingCounterContext) -> TransferNegotiationOutcome {

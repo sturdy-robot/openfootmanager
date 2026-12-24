@@ -2012,7 +2012,7 @@ pub fn tool_catalog() -> Vec<(&'static str, &'static str, &'static str)> {
         ),
         (
             "info_player_profile",
-            "Player card, limited to what your club knows about the player",
+            "Player card, limited to what your club knows about the player, with your negotiations over them",
             "Information",
         ),
         (
@@ -2129,7 +2129,7 @@ pub fn tool_catalog() -> Vec<(&'static str, &'static str, &'static str)> {
         ),
         (
             "transfer_counter_offer",
-            "Counter a transfer offer",
+            "Counter a transfer offer; answers with the buyer's decision and mood",
             "Transfers",
         ),
         (

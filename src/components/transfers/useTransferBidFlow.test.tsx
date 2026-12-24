@@ -631,6 +631,65 @@ describe("useTransferBidFlow", (): void => {
     expect(screen.getByLabelText("tension")).toHaveTextContent(tension);
   });
 
+  /**
+   * Given a panel whose backend has not yet said whether there is a negotiation to resume
+   * When the user bids, and that answer arrives while the bid is still on its way
+   * Then what the bid is answered with stays on the panel: nothing is resumed over it.
+   */
+  it("keeps a bid's answer when the negotiation is named while the bid is in flight", async (): Promise<void> => {
+    let nameNegotiation: () => void = () => {};
+    mockedNegotiationStatus.mockReturnValue(
+      new Promise((resolve) => {
+        nameNegotiation = () =>
+          resolve({ offer_id: "offer-1", continues_talks: true, talks_resume_on: null });
+      }),
+    );
+    const target = createPlayer({
+      transfer_offers: [
+        {
+          id: "offer-1",
+          from_team_id: "team-1",
+          fee: 900000,
+          wage_offered: 0,
+          last_manager_fee: 900000,
+          negotiation_round: 2,
+          suggested_counter_fee: 1150000,
+          status: "Pending",
+          date: "2026-08-01",
+        },
+      ],
+    });
+    const gameState = createGameState([target]);
+    let answerBid: () => void = () => {};
+    mockedMakeTransferBid.mockReturnValue(
+      new Promise((resolve) => {
+        answerBid = () =>
+          resolve({
+            decision: "counter_offer",
+            suggested_fee: 1200000,
+            is_terminal: false,
+            feedback: { ...resumedFeedback, tension: 60, round: 3 },
+            game: gameState,
+          });
+      }),
+    );
+
+    render(<HookHarness gameState={gameState} target={target} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() => expect(mockedMakeTransferBid).toHaveBeenCalled());
+    await act(async () => {
+      nameNegotiation();
+    });
+    await act(async () => {
+      answerBid();
+    });
+    await act(async () => {});
+
+    expect(screen.getByLabelText("tension")).toHaveTextContent("60");
+    expect(mockedResumed).not.toHaveBeenCalled();
+  });
+
   it("keeps the acceptance state visible so the modal does not auto-close", async (): Promise<void> => {
     const target = createPlayer();
     const gameState = createGameState([target]);
