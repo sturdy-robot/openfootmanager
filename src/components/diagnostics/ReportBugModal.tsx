@@ -39,10 +39,16 @@ interface ReportBugModalProps {
 /**
  * Whether OFMHub takes reports, and what this machine is; both fail closed. With online features
  * off the hub is not asked at all (#583): that question is a network call like any other.
+ *
+ * The diagnostics are the preview the backend holds for the export and the upload to send, so
+ * without them nothing can leave: a failure says so, and `retryDiagnostics` asks again.
  */
 function useReportEnvironment(onlineFeatures: boolean) {
   const [uploadAvailable, setUploadAvailable] = useState<boolean | null>(null);
   const [diagnostics, setDiagnostics] = useState<DiagnosticsReport | null>(null);
+  const [diagnosticsFailed, setDiagnosticsFailed] = useState(false);
+  const [diagnosticsAttempt, setDiagnosticsAttempt] = useState(0);
+  const retryDiagnostics = useCallback(() => setDiagnosticsAttempt((previous) => previous + 1), []);
 
   useEffect(() => {
     if (!onlineFeatures) {
@@ -63,22 +69,24 @@ function useReportEnvironment(onlineFeatures: boolean) {
     };
   }, [onlineFeatures]);
 
+  // `diagnosticsAttempt` is in the dependencies only to ask again on a retry.
   useEffect(() => {
     let cancelled = false;
+    setDiagnosticsFailed(false);
     void collectDiagnostics()
       .then((report) => {
         if (!cancelled) setDiagnostics(report);
       })
       .catch((error: unknown) => {
-        // Not fatal: the report is still worth sending without the machine summary.
         logError(`[report] could not collect diagnostics: ${String(error)}`);
+        if (!cancelled) setDiagnosticsFailed(true);
       });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [diagnosticsAttempt]);
 
-  return { uploadAvailable, diagnostics };
+  return { uploadAvailable, diagnostics, diagnosticsFailed, retryDiagnostics };
 }
 
 /**
@@ -100,7 +108,8 @@ export function ReportBugModal({ onClose, onUploaded }: ReportBugModalProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const onlineFeatures = useSettingsStore((state) => state.settings.online_features);
   const updateSettings = useSettingsStore((state) => state.updateSettings);
-  const { uploadAvailable, diagnostics } = useReportEnvironment(onlineFeatures);
+  const { uploadAvailable, diagnostics, diagnosticsFailed, retryDiagnostics } =
+    useReportEnvironment(onlineFeatures);
 
   // Where the player was when it broke. The backend deliberately does not duplicate this: the
   // career lives here, and a second copy across the IPC boundary can disagree.
@@ -133,7 +142,13 @@ export function ReportBugModal({ onClose, onUploaded }: ReportBugModalProps) {
       careerLine,
     );
 
-  const reportBytes = usePackedReportBytes(reportText(), step === "preview");
+  const packedReport = usePackedReportBytes(reportText(), step === "preview");
+  const reportBytes = packedReport.bytes;
+  const previewFailed = diagnosticsFailed || packedReport.failed;
+  const retryPreview = () => {
+    if (diagnosticsFailed) retryDiagnostics();
+    if (packedReport.failed) packedReport.retry();
+  };
 
   const submission = useReportSubmission(
     {
@@ -160,8 +175,9 @@ export function ReportBugModal({ onClose, onUploaded }: ReportBugModalProps) {
     headingRef.current?.focus();
     void updateSettings({ online_features: true });
   }, [updateSettings]);
-  // Consent is to a list of files, so it cannot be given before that list has been read and shown.
-  const canConsent = diagnostics !== null && !busy;
+  // Consent is to the files and the sizes on screen, so it cannot be given before every one of
+  // them has been read and shown: the list, and the size of what the player wrote (#1664).
+  const canConsent = diagnostics !== null && reportBytes !== null && !busy;
 
   // Leaving during an export would let it finish and open the browser on a report the player had
   // just dismissed. An upload is safe to leave: the backend finishes it and records the code.
@@ -254,6 +270,8 @@ export function ReportBugModal({ onClose, onUploaded }: ReportBugModalProps) {
           failure={submission.failure}
           failureKind={submission.failureKind}
           failureDetail={submission.failureDetail}
+          previewFailed={previewFailed}
+          onRetryPreview={retryPreview}
         />
       )}
       {step === "sent" && submission.receipt && <ReportSentStep receipt={submission.receipt} />}
@@ -265,7 +283,8 @@ export function ReportBugModal({ onClose, onUploaded }: ReportBugModalProps) {
         step={step}
         canUpload={canUpload}
         busy={busy}
-        canSend={consent}
+        canSend={consent && canConsent}
+        canSave={diagnostics !== null}
         onContinue={handleContinue}
         onCancel={requestClose}
         onSend={() => void submission.upload()}

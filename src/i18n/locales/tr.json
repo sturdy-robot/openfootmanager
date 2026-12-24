@@ -4689,6 +4689,7 @@
     "describeTitle": "Hata bildir",
     "describeIntro": "Neyin ters gittiğini anlat. Günlüklerin ve oyun bilgilerin otomatik olarak eklenir. Hiçbir şey kaydedilmeden önce tam listeyi göreceksin.",
     "previewTitle": "Neler gönderilecek",
+    "previewFailed": "Bu önizlemenin bir kısmı okunamadı, bu yüzden henüz gönderilemiyor. Tekrar dene.",
     "previewIntro": "Aşağıdakilerin hepsi, başka bir şey değil. Nereye kaydedeceğini seçene kadar hiçbir şey bu bilgisayardan çıkmaz.",
     "doneTitle": "Rapor kaydedildi",
     "doneIntro": "Hata formu tarayıcında açıldı ve cevapların çoktan dolduruldu.",

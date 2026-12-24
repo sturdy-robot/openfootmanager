@@ -4689,6 +4689,7 @@
     "describeTitle": "Fehler melden",
     "describeIntro": "Erzähl uns, was schiefgelaufen ist. Deine Protokolle und die Spieldaten kommen automatisch mit. Du siehst die vollständige Liste, bevor irgendetwas gespeichert wird.",
     "previewTitle": "Was gesendet wird",
+    "previewFailed": "Ein Teil dieser Vorschau konnte nicht gelesen werden, deshalb kann sie noch nicht gesendet werden. Versuch es erneut.",
     "previewIntro": "Alles Folgende und sonst nichts. Nichts verlässt diesen Rechner, bevor du einen Speicherort wählst.",
     "doneTitle": "Bericht gespeichert",
     "doneIntro": "Das Fehlerformular ist in deinem Browser geöffnet, deine Antworten sind bereits eingetragen.",

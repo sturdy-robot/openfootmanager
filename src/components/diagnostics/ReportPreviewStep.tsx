@@ -2,7 +2,11 @@ import { AlertTriangle, FileText, Package } from "lucide-react";
 import { type ChangeEvent, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { DiagnosticsReport, UploadFailureKind } from "../../services/reportService";
+import type {
+  DiagnosticsReport,
+  UnreadableCell,
+  UploadFailureKind,
+} from "../../services/reportService";
 import { Button } from "../ui";
 import { CheckboxRow } from "./CheckboxRow";
 import { PreviewRow } from "./PreviewRow";
@@ -32,6 +36,42 @@ interface ReportPreviewStepProps {
   failure: string | null;
   failureKind: UploadFailureKind | null;
   failureDetail: string | null;
+  /** Part of the preview could not be read: nothing can be consented to until a retry reads it. */
+  previewFailed?: boolean;
+  onRetryPreview?: () => void;
+}
+
+const FOCUS_RING =
+  "rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-navy-800";
+
+/**
+ * Every unreadable save record the report names, by location: table, row and column, the row
+ * already through the redactor. Listed in full because `diagnostics.json` carries every one, and
+ * the preview is the consent screen (#1664). Scrolls when long, so it takes the focus to be
+ * scrolled from the keyboard.
+ */
+function UnreadableRecords({ records }: { records: UnreadableCell[] }) {
+  const { t } = useTranslation();
+  if (records.length === 0) return null;
+  return (
+    <div className="mt-1.5 flex flex-col text-caption">
+      <p id="report-unreadable-records" className="text-fg-subtle">
+        {t("reportBug.detailUnreadableRecords")}
+      </p>
+      <ul
+        aria-labelledby="report-unreadable-records"
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling list must be reachable by keyboard to scroll
+        tabIndex={0}
+        className={`mt-0.5 flex max-h-24 flex-col gap-0.5 overflow-y-auto font-mono text-fg-muted break-all ${FOCUS_RING}`}
+      >
+        {records.map((record, index) => (
+          <li key={`${index}-${record.table}-${record.row_id}-${record.column}`}>
+            {record.table} · {record.row_id} · {record.column}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 export function ReportPreviewStep({
@@ -54,6 +94,8 @@ export function ReportPreviewStep({
   failure,
   failureKind,
   failureDetail,
+  previewFailed = false,
+  onRetryPreview,
 }: ReportPreviewStepProps) {
   const { t, i18n } = useTranslation();
   const consentRow = useRef<HTMLDivElement>(null);
@@ -62,17 +104,8 @@ export function ReportPreviewStep({
   }, [canUpload, focusConsentOnArrival]);
   const sized = (bytes: number | null | undefined) =>
     bytes === null || bytes === undefined ? undefined : formatBytes(bytes, i18n.language);
-  const setupFacts = [
-    ...(resolution === "" ? [] : [{ label: t("reportBug.detailScreen"), value: resolution }]),
-    ...(diagnostics !== null && diagnostics.unreadable_records.length > 0
-      ? [
-          {
-            label: t("reportBug.detailUnreadableRecords"),
-            value: String(diagnostics.unreadable_records.length),
-          },
-        ]
-      : []),
-  ];
+  const setupFacts =
+    resolution === "" ? [] : [{ label: t("reportBug.detailScreen"), value: resolution }];
   const logFacts =
     diagnostics !== null && diagnostics.log_directory !== ""
       ? [{ label: t("reportBug.detailLogFolder"), value: diagnostics.log_directory }]
@@ -86,6 +119,17 @@ export function ReportPreviewStep({
 
   return (
     <div className="flex flex-col gap-2">
+      {previewFailed && (
+        <div
+          role="alert"
+          className="flex items-center justify-between gap-3 text-xs text-red-600 dark:text-red-400"
+        >
+          <p>{t("reportBug.previewFailed")}</p>
+          <Button variant="outline" onClick={onRetryPreview} disabled={busy}>
+            {t("common.retry")}
+          </Button>
+        </div>
+      )}
       <PreviewRow
         icon={<FileText className="w-4 h-4" />}
         name={t("reportBug.itemWhatYouWrote")}
@@ -100,7 +144,9 @@ export function ReportPreviewStep({
           .join(" · ")}
         size={sized(diagnostics?.diagnostics_bytes)}
         facts={setupFacts}
-      />
+      >
+        <UnreadableRecords records={diagnostics?.unreadable_records ?? []} />
+      </PreviewRow>
       <PreviewRow
         icon={<FileText className="w-4 h-4" />}
         name={t("reportBug.itemLogs")}
@@ -173,7 +219,7 @@ export function ReportPreviewStep({
           {failureKind !== null && <p>{t("reportBug.uploadFailedFallback")}</p>}
           {failureDetail !== null && (
             <details className="text-[11px] text-gray-600 dark:text-gray-400">
-              <summary className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-navy-800">
+              <summary className={`cursor-pointer ${FOCUS_RING}`}>
                 {t("reportBug.technicalDetails")}
               </summary>
               <p className="mt-1 font-mono break-words select-text">{failureDetail}</p>

@@ -17,9 +17,11 @@ interface PreviewRowProps {
   size?: string;
   files?: LogFileSummary[];
   facts?: PreviewFact[];
+  /** Anything else this row carries, listed under the files. */
+  children?: ReactNode;
 }
 
-export function PreviewRow({ icon, name, detail, size, files, facts }: PreviewRowProps) {
+export function PreviewRow({ icon, name, detail, size, files, facts, children }: PreviewRowProps) {
   const { t, i18n } = useTranslation();
   return (
     <div
@@ -55,6 +57,7 @@ export function PreviewRow({ icon, name, detail, size, files, facts }: PreviewRo
             ))}
           </ul>
         )}
+        {children}
       </div>
       {size && (
         <span

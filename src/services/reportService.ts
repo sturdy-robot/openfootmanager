@@ -13,8 +13,13 @@ export interface UnreadableCell {
   column: string;
 }
 
-/** What the backend knows about this build and this machine. */
+/** What the backend knows about this build and this machine, as the preview shows it. */
 export interface DiagnosticsReport {
+  /**
+   * Names the report this preview shows, which the backend holds: the export and the upload send
+   * that one, so what leaves is what was on screen (#569).
+   */
+  snapshot_id: string;
   app_version: string;
   os: string;
   arch: string;
@@ -70,11 +75,13 @@ export function suggestedReportFileName(): Promise<string> {
 }
 
 export function exportReportBundle(
+  snapshotId: string,
   outputPath: string,
   reportText: string,
   includeSave: boolean,
 ): Promise<BundleSummary> {
   return invoke<BundleSummary>("export_report_bundle", {
+    snapshotId,
     outputPath,
     reportText,
     includeSave,
@@ -151,6 +158,7 @@ export function reportUploadAvailable(): Promise<boolean> {
 
 /** `consent` is the player's tick, passed through rather than assumed: the backend refuses without it. Rejects with an `UploadFailure`. */
 export function uploadReportBundle(
+  snapshotId: string,
   reportText: string,
   fields: ReportFields,
   includeSave: boolean,
@@ -158,6 +166,7 @@ export function uploadReportBundle(
 ): Promise<UploadReceipt> {
   return invoke<UploadReceipt>("upload_report_bundle", {
     request: {
+      snapshotId,
       reportText,
       fields,
       includeSave,
