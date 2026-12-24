@@ -173,14 +173,11 @@ export function boardCase(board: HarnessBoard): BoardCase {
   }
 }
 
-/** The game with the user's club's balance at `balance`. */
-function withUserBalance(game: typeof gameState, balance: number): typeof gameState {
-  return {
-    ...game,
-    teams: game.teams.map((team) =>
-      team.id === game.manager.team_id ? { ...team, finance: balance } : team,
-    ),
-  };
+/** The generated career's clubs with the user's club's balance at `balance`. */
+function teamsWithUserBalance(balance: number): typeof gameState.teams {
+  return gameState.teams.map((team) =>
+    team.id === gameState.manager.team_id ? { ...team, finance: balance } : team,
+  );
 }
 
 /**
@@ -195,7 +192,8 @@ export function boardHandlers(board: HarnessBoard): CommandHandlers {
     get_board_expectation: () => answer.expectation,
     get_manager_standing: () => answer.standing,
     ...(game && {
-      get_active_game: () => (answer.inDebt ? withUserBalance(game, DEBT_BALANCE) : game),
+      get_active_game: () =>
+        answer.inDebt ? { ...game, teams: teamsWithUserBalance(DEBT_BALANCE) } : game,
     }),
     ...(answer.inDebt && {
       get_finance_snapshot: () => ({
