@@ -115,11 +115,31 @@ describe("ReportBugModal's preview, before the player consents", () => {
     await screen.findByText("app.log");
 
     expect(consentBox()).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent("reportBug.previewReading");
 
     await act(async () => {
       sized.resolve(["It froze"]);
     });
     expect(consentBox()).toBeEnabled();
+    expect(screen.queryByText("reportBug.previewReading")).not.toBeInTheDocument();
+  });
+
+  /**
+   * Given the preview, where the size of what the player wrote could not be read, with the focus
+   *      on Retry
+   * When the player presses it, and the failure and its button go
+   * Then the focus lands on the dialog's heading rather than nowhere (#1664 accessibility review)
+   */
+  it("keeps the focus in the dialog when Retry goes", async () => {
+    redactReportFields.mockRejectedValueOnce(new Error("no backend"));
+    await reachPreview();
+    await screen.findByText("reportBug.previewFailed");
+    retryButton().focus();
+
+    fireEvent.click(retryButton());
+
+    await waitFor(() => expect(screen.queryByText("reportBug.previewFailed")).toBeNull());
+    expect(screen.getByRole("heading", { name: "reportBug.previewTitle" })).toHaveFocus();
   });
 
   /**

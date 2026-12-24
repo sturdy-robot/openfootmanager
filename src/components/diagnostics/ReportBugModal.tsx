@@ -151,7 +151,11 @@ export function ReportBugModal({
   const packedReport = usePackedReportBytes(reportText(), step === "preview");
   const reportBytes = packedReport.bytes;
   const previewFailed = diagnosticsFailed || packedReport.failed;
+  const previewReading = !previewFailed && (diagnostics === null || reportBytes === null);
+  // The Retry button goes with the failure it answers, so the focus goes to the heading rather
+  // than out of the dialog.
   const retryPreview = () => {
+    headingRef.current?.focus();
     if (diagnosticsFailed) retryDiagnostics();
     if (packedReport.failed) packedReport.retry();
   };
@@ -193,10 +197,12 @@ export function ReportBugModal({
   }, [working, onClose]);
 
   // The backend keeps the first build so a retry resends the same bytes; once the dialog is gone
-  // that copy, which may hold the save, must go too.
+  // that copy, which may hold the save, must go too, with the preview it was built from.
+  const shownSnapshot = useRef<string | null>(null);
+  shownSnapshot.current = diagnostics?.snapshot_id ?? null;
   useEffect(
     () => () => {
-      void discardPreparedReport().catch((error: unknown) => {
+      void discardPreparedReport(shownSnapshot.current).catch((error: unknown) => {
         logError(`[report] could not discard the prepared report: ${String(error)}`);
       });
     },
@@ -277,6 +283,7 @@ export function ReportBugModal({
           failureKind={submission.failureKind}
           failureDetail={submission.failureDetail}
           previewFailed={previewFailed}
+          previewReading={previewReading}
           onRetryPreview={retryPreview}
         />
       )}

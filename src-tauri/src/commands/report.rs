@@ -106,17 +106,37 @@ pub struct ReportSnapshot {
 
 /// The snapshot the open dialog previewed, if any.
 #[derive(Default)]
-pub struct PreviewedReport(Mutex<Option<Arc<ReportSnapshot>>>);
+pub struct PreviewedReport(Mutex<Previewed>);
+
+#[derive(Default)]
+struct Previewed {
+    /// Counts the previews begun. Packing the logs takes a while, so two previews can overlap —
+    /// a dialog closed and opened again, or React running a development effect twice — and the
+    /// one begun last is the one the dialog shows, whichever finishes last.
+    latest_turn: u64,
+    snapshot: Option<Arc<ReportSnapshot>>,
+}
 
 impl PreviewedReport {
-    fn held(&self) -> MutexGuard<'_, Option<Arc<ReportSnapshot>>> {
+    fn held(&self) -> MutexGuard<'_, Previewed> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Hold `snapshot` in place of any earlier one: the preview on screen is the latest.
-    fn hold(&self, snapshot: ReportSnapshot) -> Arc<ReportSnapshot> {
+    /// Begin a preview: the turn [`Self::hold`] is given with its snapshot.
+    fn begin(&self) -> u64 {
+        let mut held = self.held();
+        held.latest_turn += 1;
+        held.latest_turn
+    }
+
+    /// Hold `snapshot`, taken in `turn`, in place of any earlier one — unless a later preview has
+    /// begun since, which the dialog shows instead.
+    fn hold(&self, turn: u64, snapshot: ReportSnapshot) -> Arc<ReportSnapshot> {
         let snapshot = Arc::new(snapshot);
-        *self.held() = Some(Arc::clone(&snapshot));
+        let mut held = self.held();
+        if held.latest_turn == turn {
+            held.snapshot = Some(Arc::clone(&snapshot));
+        }
         snapshot
     }
 
@@ -124,13 +144,25 @@ impl PreviewedReport {
     /// has gone, and then nothing is sent: never a report collected afresh, which no one saw.
     fn previewed(&self, id: &str) -> Option<Arc<ReportSnapshot>> {
         self.held()
+            .snapshot
             .as_ref()
             .filter(|snapshot| snapshot.id == id)
             .cloned()
     }
 
-    fn discard(&self) {
-        *self.held() = None;
+    /// The dialog that showed `id` has gone. Only that snapshot goes with it: a dialog closing as
+    /// another opens must not take the new one's preview. A preview still being packed when its
+    /// dialog closed stays held until the next preview replaces it — logs already redacted, and
+    /// never a save.
+    fn discard(&self, id: &str) {
+        let mut held = self.held();
+        if held
+            .snapshot
+            .as_ref()
+            .is_some_and(|snapshot| snapshot.id == id)
+        {
+            held.snapshot = None;
+        }
     }
 }
 
@@ -337,9 +369,10 @@ pub async fn collect_diagnostics(
     let save_manager = save_manager.inner().clone();
     let previewed = previewed.inner().clone();
     let crash_json = previous_crash.as_json();
+    let turn = previewed.begin();
     tauri::async_runtime::spawn_blocking(move || {
         let snapshot = snapshot_of_app(&app_handle, &state, &save_manager, crash_json.is_some());
-        preview_of(&previewed.hold(snapshot), crash_json.as_deref())
+        preview_of(&previewed.hold(turn, snapshot), crash_json.as_deref())
     })
     .await
     .map_err(|error| {
@@ -808,14 +841,17 @@ fn worth_resending_unchanged(outcome: &Result<UploadReceipt, UploadFailure>) -> 
 }
 
 /// The dialog is gone: remove the held build, which may contain the player's save, and the
-/// preview it was built from.
+/// preview it showed, `snapshot_id`, when it had one.
 #[tauri::command]
 pub fn discard_prepared_report(
     prepared: State<'_, Arc<PreparedUploads>>,
     previewed: State<'_, Arc<PreviewedReport>>,
+    snapshot_id: Option<String>,
 ) {
     prepared.discard();
-    previewed.discard();
+    if let Some(id) = snapshot_id {
+        previewed.discard(&id);
+    }
 }
 
 #[tauri::command]
@@ -1638,23 +1674,56 @@ mod tests {
         assert_eq!(packed_logs(&output), shown_logs(&preview));
     }
 
+    fn empty_snapshot() -> ReportSnapshot {
+        snapshot_from(players_redactor(), SnapshotSources::default())
+    }
+
     /// Given a preview the player saw, then a second one taken in its place
-    /// When the export or the upload names the first, and later, once the dialog has gone, the
-    ///      second
-    /// Then neither is found, so nothing is sent: a report is only ever the preview on screen,
+    /// When the export or the upload names the first, an empty id, and, once the dialog has
+    ///      gone, the second
+    /// Then none is found, so nothing is sent: a report is only ever the preview on screen,
     ///      never one collected afresh that no one saw
     #[test]
     fn only_the_preview_on_screen_is_sent() {
         let previewed = PreviewedReport::default();
-        let snapshot = || snapshot_from(players_redactor(), SnapshotSources::default());
-        let first = previewed.hold(snapshot());
-        let second = previewed.hold(snapshot());
+        let first = previewed.hold(previewed.begin(), empty_snapshot());
+        let second = previewed.hold(previewed.begin(), empty_snapshot());
 
         assert!(previewed.previewed(&first.id).is_none());
         assert!(previewed.previewed(&second.id).is_some());
         assert!(previewed.previewed("").is_none());
-        previewed.discard();
+        previewed.discard(&second.id);
         assert!(previewed.previewed(&second.id).is_none());
+    }
+
+    /// Given two previews begun one after the other, the first still packing its logs
+    /// When the second finishes first and the first after it
+    /// Then the second stays held: the dialog shows the preview it asked for last, and the
+    ///      export of that one must not be refused (#1664 review)
+    #[test]
+    fn a_preview_begun_earlier_and_finished_later_is_not_held() {
+        let previewed = PreviewedReport::default();
+        let first_turn = previewed.begin();
+        let second_turn = previewed.begin();
+
+        let second = previewed.hold(second_turn, empty_snapshot());
+        let first = previewed.hold(first_turn, empty_snapshot());
+
+        assert!(previewed.previewed(&second.id).is_some());
+        assert!(previewed.previewed(&first.id).is_none());
+    }
+
+    /// Given a dialog closing while a new one's preview is held
+    /// When the old dialog discards the preview it showed
+    /// Then the new one's stays held
+    #[test]
+    fn a_closing_dialog_discards_only_its_own_preview() {
+        let previewed = PreviewedReport::default();
+        let shown = previewed.hold(previewed.begin(), empty_snapshot());
+
+        previewed.discard("the-old-dialogs-preview");
+
+        assert!(previewed.previewed(&shown.id).is_some());
     }
 
     /// Given diagnostics and a crash record whose message holds the player's home path

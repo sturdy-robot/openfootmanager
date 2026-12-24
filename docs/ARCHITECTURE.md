@@ -294,7 +294,7 @@ All frontend↔backend communication goes through Tauri's `invoke()` mechanism. 
 | `suggested_report_file_name` | — | `String` | Dated default name for the save dialog |
 | `report_upload_available` | — | `bool` | Whether OFMHub takes reports right now: reads its `/bug-reports/config` (the kill switch). Debug builds honour `OFM_BUG_REPORT_URL` |
 | `upload_report_bundle` | request (`snapshotId`, `reportText`, `fields`, `includeSave`, `consent`, `screenshotPaths`, `packagePaths`) | `UploadReceipt` | With consent, build the previewed bundle privately and send it to OFMHub as multipart ([contract](api/bug-reports.md)); a retry with the same request resends the first build's bytes; records the reference. Rejects with `{kind, key, retry_after_seconds}` |
-| `discard_prepared_report` | — | — | The report dialog is gone: remove the held build (which may contain the save) and the preview's snapshot. A stale `ofm-upload-*` folder in the cache dir is also swept at startup |
+| `discard_prepared_report` | snapshot_id (optional) | — | The report dialog is gone: remove the held build (which may contain the save) and the snapshot it previewed, if still held. A stale `ofm-upload-*` folder in the cache dir is also swept at startup |
 | `list_submitted_reports` | — | `Vec<SubmittedReport>` | Reference codes from `reports.json`, newest first |
 | `crash_notice` | — | `Option<CrashNotice>` | When the last session crashed: time, version, and the panic message through the report bundle's redactor (it prefills the report; the prompt shows only time and version). Offered until the player answers the launch prompt |
 | `dismiss_crash_notice` | — | — | The launch crash prompt was answered; not offered again this launch |

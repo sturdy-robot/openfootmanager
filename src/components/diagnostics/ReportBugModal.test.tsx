@@ -27,7 +27,7 @@ vi.mock("../../services/reportService", () => ({
     includeSave: boolean,
   ) => exportReportBundle(snapshotId, path, reportText, includeSave),
   suggestedReportFileName: () => suggestedReportFileName(),
-  discardPreparedReport: () => discardPreparedReport(),
+  discardPreparedReport: (snapshotId: string | null) => discardPreparedReport(snapshotId),
   redactReportFields: (values: string[]) => redactReportFields(values),
   reportUploadAvailable: () => reportUploadAvailable(),
   uploadReportBundle: (
@@ -851,7 +851,8 @@ describe("ReportBugModal with a server to send to", () => {
   /**
    * Given a dialog that has been used
    * When it is closed
-   * Then the backend is told to discard the held build, which may contain the save
+   * Then the backend is told to discard the held build, which may contain the save, and the
+   *      preview this dialog showed, by its id
    */
   it("asks the backend to discard the held build when it goes away", async () => {
     discardPreparedReport.mockReset().mockResolvedValue(undefined);
@@ -861,6 +862,7 @@ describe("ReportBugModal with a server to send to", () => {
     cleanup();
 
     expect(discardPreparedReport).toHaveBeenCalledTimes(1);
+    expect(discardPreparedReport).toHaveBeenCalledWith("snap-1");
   });
 
   /**

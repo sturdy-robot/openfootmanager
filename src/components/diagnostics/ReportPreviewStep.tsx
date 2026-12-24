@@ -1,5 +1,5 @@
 import { AlertTriangle, FileText, Package } from "lucide-react";
-import { type ChangeEvent, useEffect, useRef } from "react";
+import { type ChangeEvent, useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type {
@@ -38,11 +38,10 @@ interface ReportPreviewStepProps {
   failureDetail: string | null;
   /** Part of the preview could not be read: nothing can be consented to until a retry reads it. */
   previewFailed?: boolean;
+  /** Part of the preview is still being read, so consent and saving wait. */
+  previewReading?: boolean;
   onRetryPreview?: () => void;
 }
-
-const FOCUS_RING =
-  "rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-navy-800";
 
 /**
  * Every unreadable save record the report names, by location: table, row and column, the row
@@ -52,17 +51,18 @@ const FOCUS_RING =
  */
 function UnreadableRecords({ records }: { records: UnreadableCell[] }) {
   const { t } = useTranslation();
+  const labelId = useId();
   if (records.length === 0) return null;
   return (
     <div className="mt-1.5 flex flex-col text-caption">
-      <p id="report-unreadable-records" className="text-fg-subtle">
+      <p id={labelId} className="text-fg-subtle">
         {t("reportBug.detailUnreadableRecords")}
       </p>
       <ul
-        aria-labelledby="report-unreadable-records"
+        aria-labelledby={labelId}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling list must be reachable by keyboard to scroll
         tabIndex={0}
-        className={`mt-0.5 flex max-h-24 flex-col gap-0.5 overflow-y-auto font-mono text-fg-muted break-all ${FOCUS_RING}`}
+        className="mt-0.5 flex max-h-24 flex-col gap-0.5 overflow-y-auto rounded font-mono text-fg-muted break-all focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
       >
         {records.map((record, index) => (
           <li key={`${index}-${record.table}-${record.row_id}-${record.column}`}>
@@ -95,13 +95,24 @@ export function ReportPreviewStep({
   failureKind,
   failureDetail,
   previewFailed = false,
+  previewReading = false,
   onRetryPreview,
 }: ReportPreviewStepProps) {
   const { t, i18n } = useTranslation();
   const consentRow = useRef<HTMLDivElement>(null);
+  // Once, when the box first becomes usable: it may still be waiting on the preview when the hub
+  // answers, and a disabled box takes no focus.
+  const focusedConsent = useRef(false);
   useEffect(() => {
-    if (canUpload && focusConsentOnArrival) consentRow.current?.querySelector("input")?.focus();
-  }, [canUpload, focusConsentOnArrival]);
+    if (!focusConsentOnArrival) {
+      focusedConsent.current = false;
+      return;
+    }
+    if (canUpload && canConsent && !focusedConsent.current) {
+      focusedConsent.current = true;
+      consentRow.current?.querySelector("input")?.focus();
+    }
+  }, [canUpload, canConsent, focusConsentOnArrival]);
   const sized = (bytes: number | null | undefined) =>
     bytes === null || bytes === undefined ? undefined : formatBytes(bytes, i18n.language);
   const setupFacts =
@@ -119,10 +130,15 @@ export function ReportPreviewStep({
 
   return (
     <div className="flex flex-col gap-2">
+      {previewReading && (
+        <p role="status" className="text-caption text-fg-muted">
+          {t("reportBug.previewReading")}
+        </p>
+      )}
       {previewFailed && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 text-xs text-red-600 dark:text-red-400"
+          className="flex items-center justify-between gap-3 text-caption text-danger"
         >
           <p>{t("reportBug.previewFailed")}</p>
           <Button variant="outline" onClick={onRetryPreview} disabled={busy}>
@@ -219,7 +235,7 @@ export function ReportPreviewStep({
           {failureKind !== null && <p>{t("reportBug.uploadFailedFallback")}</p>}
           {failureDetail !== null && (
             <details className="text-[11px] text-gray-600 dark:text-gray-400">
-              <summary className={`cursor-pointer ${FOCUS_RING}`}>
+              <summary className="cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 dark:focus-visible:ring-primary-400 dark:focus-visible:ring-offset-navy-800">
                 {t("reportBug.technicalDetails")}
               </summary>
               <p className="mt-1 font-mono break-words select-text">{failureDetail}</p>
