@@ -8,6 +8,7 @@
 //! (recognised schema, well-formed entities, unique non-empty ids). Cross-file
 //! reference checks and building a runnable world come in later slices.
 
+use crate::reputation::MAX_REPUTATION;
 use serde::{Deserialize, Serialize};
 use serde_yaml::Value;
 use std::collections::HashSet;
@@ -493,9 +494,6 @@ const POTENTIAL_OUT_OF_RANGE: &str = "be.error.package.potentialOutOfRange";
 const POTENTIAL_BELOW_ATTRIBUTES: &str = "be.error.package.potentialBelowAttributes";
 const POTENTIAL_BELOW_OVERALL: &str = "be.error.package.potentialBelowOverall";
 const POTENTIAL_BELOW_DEFAULT: &str = "be.error.package.potentialBelowDefaultAbility";
-
-/// Maximum team reputation. Reputation is a `u32`, so it cannot go below 0.
-const MAX_REPUTATION: u32 = 1000;
 
 /// A structured problem found while loading a package. `code` is an i18n key,
 /// `file` locates the offending file (empty for aggregate-level problems), and

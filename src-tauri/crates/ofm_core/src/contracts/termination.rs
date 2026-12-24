@@ -4,6 +4,7 @@
 //! contracts.rs.
 
 use super::*;
+use crate::text_key::key_with_params;
 
 pub fn set_contract_exit_intent(
     game: &mut Game,
@@ -122,10 +123,9 @@ pub fn terminate_contract_now(
         {
             team.financial_ledger.push(FinancialTransaction {
                 date: today,
-                description: backend_text_with_param(
+                description: key_with_params(
                     "be.msg.contractTerminated.ledgerDescription",
-                    "player",
-                    &preview.player_name,
+                    &[("player", &preview.player_name)],
                 ),
                 amount: -preview.severance_cost,
                 kind: FinancialTransactionKind::ContractTermination,

@@ -103,6 +103,7 @@ pub mod tactics_lineup;
 pub mod team_talk_moment;
 #[cfg(test)]
 mod test_support;
+pub mod text_key;
 pub mod training;
 pub mod transfers;
 pub mod turn;

@@ -55,16 +55,6 @@ pub(crate) fn owned_player_index(game: &Game, player_id: &str) -> Result<usize, 
     Ok(player_index)
 }
 
-pub(crate) fn backend_text_with_param(key: &str, param_name: &str, param_value: &str) -> String {
-    let mut message = String::with_capacity(key.len() + param_name.len() + param_value.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(param_value);
-    message
-}
-
 /// What a player asks a week to be kept or signed: the wage his worth now implies (rating and age,
 /// never the wage he has, so asking again after a renewal gives the same ask) with what his
 /// situation adds or takes off: his age, his morale and the club's standing, rounded to the nearest

@@ -4,6 +4,7 @@ mod player_statistics;
 mod season_preview;
 use crate::game::Game;
 use crate::season_awards::compute_division_season_awards;
+use crate::text_key::key_with_params;
 use chrono::{DateTime, Datelike, Duration, Utc};
 pub use club_league::{club_league_table, club_league_table_in, followed_club, user_division};
 use domain::league::{
@@ -198,28 +199,12 @@ const PRIZE_MONEY_BY_POSITION: [i64; 10] = [
 
 const SEASON_PAYOUT_LEDGER_DESCRIPTION_KEY: &str = "be.msg.seasonPayout.ledgerDescription";
 
-fn backend_text_with_params(key: &str, params: [(&str, String); 2]) -> String {
-    let mut text = String::from(key);
-
-    for (index, (param_name, param_value)) in params.into_iter().enumerate() {
-        text.push(if index == 0 { '?' } else { '&' });
-        text.push_str(param_name);
-        text.push('=');
-        text.push_str(&param_value);
-    }
-
-    text
-}
-
 // The finishing place goes as a bare number: the frontend writes it as an ordinal in the player's
 // language (`ordinal` in `resolveParamValues`), never an English suffix from here.
 fn prize_money_ledger_description(season: u32, position: u32) -> String {
-    backend_text_with_params(
+    key_with_params(
         SEASON_PAYOUT_LEDGER_DESCRIPTION_KEY,
-        [
-            ("season", season.to_string()),
-            ("position", position.to_string()),
-        ],
+        &[("season", &season), ("position", &position)],
     )
 }
 

@@ -13,6 +13,7 @@
 //! reported, not papered over.
 
 use crate::game::Game;
+use crate::text_key::key_with_params;
 use chrono::{Datelike, NaiveDate};
 use domain::message::{InboxMessage, MessageCategory, MessagePriority};
 use domain::player::{Player, Position, SquadRole};
@@ -327,15 +328,13 @@ pub(crate) fn other_seniors(game: &Game, team_id: &str, player: &Player) -> usiz
 /// returns, naming what it would leave the club short of.
 pub(crate) fn ensure_departure_keeps_floor(game: &Game, player_id: &str) -> Result<(), String> {
     match departure_would_leave_short(game, player_id) {
-        Some(Shortage::Group(group)) => Err(crate::contracts::backend_text_with_param(
+        Some(Shortage::Group(group)) => Err(key_with_params(
             WOULD_LEAVE_GROUP_SHORT_ERROR,
-            "group",
-            &position_group_key(&group),
+            &[("group", &position_group_key(&group))],
         )),
-        Some(Shortage::Seniors) => Err(crate::contracts::backend_text_with_param(
+        Some(Shortage::Seniors) => Err(key_with_params(
             WOULD_LEAVE_SENIORS_SHORT_ERROR,
-            "floor",
-            &MIN_SENIOR_PLAYERS.to_string(),
+            &[("floor", &MIN_SENIOR_PLAYERS)],
         )),
         None => Ok(()),
     }

@@ -1,6 +1,7 @@
 use chrono::Utc;
 use domain::stats::StatsState;
 use log::info;
+use ofm_core::text_key::key_with_params;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -33,18 +34,8 @@ pub struct SaveManager {
 pub const SAVE_MANAGER_UNAVAILABLE_ERROR: &str = "be.error.saveManagerUnavailable";
 const SAVE_DELETE_ERROR: &str = "be.error.saveDeleteFailed";
 
-fn backend_error_with_param(key: &str, param_name: &str, param_value: &str) -> String {
-    let mut message = String::with_capacity(key.len() + param_name.len() + param_value.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(param_value);
-    message
-}
-
 fn save_not_found_error(save_id: &str) -> String {
-    backend_error_with_param("be.error.saveNotFound", "saveId", save_id)
+    key_with_params("be.error.saveNotFound", &[("saveId", &save_id)])
 }
 
 /// Number of `.db.snap-*` files to keep next to each save when the

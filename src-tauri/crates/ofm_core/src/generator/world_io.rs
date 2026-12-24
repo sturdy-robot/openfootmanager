@@ -1,6 +1,7 @@
 use super::definitions::{
     WorldData, WorldDatabaseInfo, WorldManifestV2, WorldRegionDefinition, WorldShardRefs,
 };
+use crate::text_key::key_with_params;
 use std::path::{Path, PathBuf};
 
 const WORLD_PARSE_FAILED_ERROR: &str = "be.error.worldParseFailed";
@@ -26,17 +27,6 @@ const RANDOM_WORLD_DESCRIPTION_KEY: &str = "be.msg.world.randomDescription";
 /// better answer available.
 fn infer_region_id(country_code: &str) -> &'static str {
     crate::nations::region_for_code(country_code)
-}
-
-fn backend_text_with_param(key: &str, param_name: &str, param_value: usize) -> String {
-    let param_value = param_value.to_string();
-    let mut message = String::with_capacity(key.len() + param_name.len() + param_value.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(&param_value);
-    message
 }
 
 fn infer_world_regions(teams: &[domain::team::Team]) -> Vec<WorldRegionDefinition> {
@@ -163,11 +153,7 @@ fn world_data_from_parts(
 
     normalize_world(WorldData {
         name: RANDOM_WORLD_NAME_KEY.to_string(),
-        description: backend_text_with_param(
-            RANDOM_WORLD_DESCRIPTION_KEY,
-            "teamCount",
-            teams.len(),
-        ),
+        description: key_with_params(RANDOM_WORLD_DESCRIPTION_KEY, &[("teamCount", &teams.len())]),
         teams,
         players,
         staff,

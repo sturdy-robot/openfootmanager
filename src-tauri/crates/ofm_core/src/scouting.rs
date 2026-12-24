@@ -2,6 +2,7 @@ use crate::game::{
     Game, ScoutedPlayer, ScoutingAssignment, YouthScoutingAssignment, YouthScoutingObjective,
     YouthScoutingRegion,
 };
+use crate::text_key::key_with_params;
 use domain::contract_ledger::ContractSource;
 use domain::message::*;
 use domain::player::{Player, PlayerMovementKind, Position, SquadRole};
@@ -17,20 +18,6 @@ const ERR_PLAYER_ALREADY_SCOUTED: &str = "be.error.scouting.playerAlreadyScouted
 const ERR_YOUTH_SEARCH_ALREADY_ACTIVE: &str = "be.error.scouting.youthSearchAlreadyActive";
 const ERR_YOUTH_ASSIGNMENT_NOT_FOUND: &str = "be.error.scouting.youthAssignmentNotFound";
 const ERR_SCOUT_ALREADY_ASSIGNED_TO_SEARCH: &str = "be.error.scouting.scoutAlreadyAssignedToSearch";
-
-fn scouting_error_with_params(key: &str, params: &[(&str, String)]) -> String {
-    if params.is_empty() {
-        return key.to_string();
-    }
-
-    let query = params
-        .iter()
-        .map(|(name, value)| format!("{}={}", name, value))
-        .collect::<Vec<_>>()
-        .join("&");
-
-    format!("{}?{}", key, query)
-}
 
 fn params(pairs: &[(&str, &str)]) -> HashMap<String, String> {
     pairs
@@ -145,12 +132,9 @@ pub fn send_scout(game: &mut Game, scout_id: &str, player_id: &str) -> Result<()
     let max_slots = scout_max_assignments(scout.attributes.judging_ability);
     let current_count = scout_assignment_count(game, scout_id);
     if current_count >= max_slots {
-        return Err(scouting_error_with_params(
+        return Err(key_with_params(
             "be.error.scouting.scoutAssignmentFull",
-            &[
-                ("currentCount", current_count.to_string()),
-                ("maxSlots", max_slots.to_string()),
-            ],
+            &[("currentCount", &current_count), ("maxSlots", &max_slots)],
         ));
     }
 
@@ -189,12 +173,9 @@ pub fn start_youth_scouting(
     let max_slots = scout_max_assignments(scout.attributes.judging_ability);
     let current_count = scout_assignment_count(game, scout_id);
     if current_count >= max_slots {
-        return Err(scouting_error_with_params(
+        return Err(key_with_params(
             "be.error.scouting.scoutAssignmentFull",
-            &[
-                ("currentCount", current_count.to_string()),
-                ("maxSlots", max_slots.to_string()),
-            ],
+            &[("currentCount", &current_count), ("maxSlots", &max_slots)],
         ));
     }
 
@@ -257,12 +238,9 @@ pub fn reassign_youth_scouting(
     let max_slots = scout_max_assignments(scout.attributes.judging_ability);
     let current_count = scout_assignment_count(game, scout_id);
     if current_count >= max_slots {
-        return Err(scouting_error_with_params(
+        return Err(key_with_params(
             "be.error.scouting.scoutAssignmentFull",
-            &[
-                ("currentCount", current_count.to_string()),
-                ("maxSlots", max_slots.to_string()),
-            ],
+            &[("currentCount", &current_count), ("maxSlots", &max_slots)],
         ));
     }
 

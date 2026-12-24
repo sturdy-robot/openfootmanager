@@ -4,21 +4,11 @@ use crate::finances::{
     weekly_commitment_at_wage,
 };
 use crate::game::Game;
+use crate::text_key::key_with_params;
 use domain::team::Team;
 
 const WAGE_SOFT_CAP_PCT: i64 = 110;
 const ERR_PLAYER_HAS_NO_TEAM: &str = "be.error.contracts.playerHasNoTeam";
-
-fn backend_error_with_param(key: &str, param_name: &str, param_value: i64) -> String {
-    let param_value = param_value.to_string();
-    let mut message = String::with_capacity(key.len() + param_name.len() + param_value.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(&param_value);
-    message
-}
 
 fn projected_wage_bills(
     game: &Game,
@@ -232,26 +222,23 @@ fn verdict_for_bills(
 }
 
 pub fn renewal_wage_policy_error_message(team: &Team) -> String {
-    backend_error_with_param(
+    key_with_params(
         "be.error.contracts.boardWagePolicy",
-        "budget",
-        team.wage_budget,
+        &[("budget", &team.wage_budget)],
     )
 }
 
 pub fn hire_wage_policy_error_message(team: &Team) -> String {
-    backend_error_with_param(
+    key_with_params(
         "be.error.contracts.boardHireWagePolicy",
-        "budget",
-        team.wage_budget,
+        &[("budget", &team.wage_budget)],
     )
 }
 
 pub fn loan_borrower_wage_policy_error_message(borrower: &Team) -> String {
-    backend_error_with_param(
+    key_with_params(
         "be.error.transfers.loanBorrowerCannotAffordWages",
-        "budget",
-        borrower.wage_budget,
+        &[("budget", &borrower.wage_budget)],
     )
 }
 

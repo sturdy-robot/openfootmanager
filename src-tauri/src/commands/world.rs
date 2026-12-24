@@ -1,5 +1,6 @@
 use chrono::Datelike;
 use log::{info, warn};
+use ofm_core::text_key::key_with_params;
 use std::sync::Arc;
 use tauri::Manager as TauriManager;
 use tauri::State;
@@ -11,15 +12,6 @@ const EXPORTED_WORLD_DESCRIPTION_KEY: &str = "be.msg.world.exportedDescription";
 const RANDOM_WORLD_NAME_KEY: &str = "be.msg.world.randomName";
 const RANDOM_WORLD_DESCRIPTION_KEY: &str = "be.msg.world.randomDescription";
 const TEAM_COUNT_PARAM: &str = "teamCount";
-
-fn backend_text_with_param(key: &str, param_name: &str, param_value: impl ToString) -> String {
-    let mut text = String::from(key);
-    text.push('?');
-    text.push_str(param_name);
-    text.push('=');
-    text.push_str(&param_value.to_string());
-    text
-}
 
 pub fn export_world_database_internal(
     state: &StateManager,
@@ -43,10 +35,9 @@ pub fn export_world_database_internal(
 
     let world = ofm_core::generator::WorldData {
         name: EXPORTED_WORLD_NAME_KEY.to_string(),
-        description: backend_text_with_param(
+        description: key_with_params(
             EXPORTED_WORLD_DESCRIPTION_KEY,
-            TEAM_COUNT_PARAM,
-            game.teams.len(),
+            &[(TEAM_COUNT_PARAM, &game.teams.len())],
         ),
         teams: game.teams.clone(),
         players: game.players.clone(),
@@ -115,7 +106,7 @@ pub fn list_world_databases(
     let mut databases = vec![WorldDatabaseInfo {
         id: "random".to_string(),
         name: RANDOM_WORLD_NAME_KEY.to_string(),
-        description: backend_text_with_param(RANDOM_WORLD_DESCRIPTION_KEY, TEAM_COUNT_PARAM, 440),
+        description: key_with_params(RANDOM_WORLD_DESCRIPTION_KEY, &[(TEAM_COUNT_PARAM, &440)]),
         team_count: 440,
         player_count: 9_680,
         history_mode: "generated".to_string(),

@@ -1,20 +1,15 @@
 use crate::finances::{CashKind, post};
 use crate::game::Game;
+use crate::text_key::key_with_params;
 use domain::team::{Facilities, FacilityType, Team};
 
 pub const BASE_FACILITY_UPGRADE_COST: i64 = 250_000;
 
 fn facility_upgrade_insufficient_funds_error(amount: i64) -> String {
-    let amount = amount.to_string();
-    let key = "be.error.finance.facilityUpgradeInsufficientFunds";
-    let param_name = "amount";
-    let mut message = String::with_capacity(key.len() + param_name.len() + amount.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(&amount);
-    message
+    key_with_params(
+        "be.error.finance.facilityUpgradeInsufficientFunds",
+        &[("amount", &amount)],
+    )
 }
 
 fn facility_level(facilities: &Facilities, facility_type: &FacilityType) -> u8 {

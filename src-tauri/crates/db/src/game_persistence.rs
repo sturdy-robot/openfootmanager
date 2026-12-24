@@ -4,6 +4,7 @@ use domain::board::BoardState;
 use domain::player::Player;
 use domain::stats::StatsState;
 use domain::world_history::WorldHistoryArchive;
+use ofm_core::text_key::key_with_params;
 use rusqlite::Connection;
 use std::collections::HashSet;
 
@@ -256,16 +257,6 @@ fn write_game_to_connection(
 
 pub struct GamePersistenceReader;
 
-fn backend_error_with_param(key: &str, param_name: &str, param_value: &str) -> String {
-    let mut message = String::with_capacity(key.len() + param_name.len() + param_value.len() + 2);
-    message.push_str(key);
-    message.push('?');
-    message.push_str(param_name);
-    message.push('=');
-    message.push_str(param_value);
-    message
-}
-
 fn game_meta_missing_error() -> String {
     "be.error.gamePersistence.gameMetaMissing".to_string()
 }
@@ -279,10 +270,9 @@ fn invalid_game_date_error() -> String {
 }
 
 fn manager_not_found_error(manager_id: &str) -> String {
-    backend_error_with_param(
+    key_with_params(
         "be.error.gamePersistence.managerNotFound",
-        "managerId",
-        manager_id,
+        &[("managerId", &manager_id)],
     )
 }
 
