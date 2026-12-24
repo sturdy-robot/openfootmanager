@@ -188,6 +188,8 @@ pub struct ReaderPlayer {
     pub ovr: Option<u8>,
     pub potential: u8,
     pub market_value: u64,
+    /// The top of the range when the club does not know him; none when `market_value` is exact.
+    pub market_value_to: Option<u64>,
     pub stats: PlayerSeasonStats,
     /// This season's league matches, keyed by the competition where they were played.
     /// Transfers preserve the entries; each division ranks only its own matches.
@@ -279,6 +281,7 @@ impl ReaderPlayer {
             ovr: knows.then_some(ovr),
             potential,
             market_value,
+            market_value_to: None,
             stats,
             league_stats_by_competition,
             career: career_as_the_club_may_see_it(career, knows),
@@ -451,6 +454,34 @@ mod tests {
             }),
         );
         game
+    }
+
+    /// Given a world where every player is worth 2,380,517
+    /// When the game is serialized for a reader
+    /// Then the club's own player and the one its scout just reported on keep the figure, and
+    ///      the stranger's is a range: value is computed from the rating, so it would tell it
+    #[test]
+    fn a_reader_never_receives_a_strangers_exact_value() {
+        let mut game = world();
+        for player in &mut game.players {
+            player.market_value = 2_380_517;
+        }
+
+        let value = serde_json::to_value(&game).unwrap();
+
+        let of = |id: &str| {
+            value["players"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|player| player["id"] == id)
+                .unwrap()
+                .clone()
+        };
+        assert_eq!(of("own")["market_value"], 2_380_517);
+        assert_eq!(of("far")["market_value"], 2_380_517);
+        assert_ne!(of("rival")["market_value"], 2_380_517);
+        assert!(of("rival")["market_value_to"].is_u64());
     }
 
     /// Given a world whose players, scouted player and youth prospect all have a true potential

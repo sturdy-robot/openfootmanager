@@ -122,6 +122,8 @@ pub struct PlayerSummary {
     pub team_id: Option<String>,
     pub team_name: Option<String>,
     pub market_value: u64,
+    /// The top of the range when the club does not know him; none when `market_value` is exact.
+    pub market_value_to: Option<u64>,
     /// His rating when the club knows it (its own player, a division rival); none otherwise.
     pub ovr: Option<u8>,
     pub transfer_listed: bool,
@@ -532,6 +534,7 @@ fn project_summary(
         team_id: player.team_id.clone(),
         team_name,
         market_value: player.market_value,
+        market_value_to: None,
         ovr: seen.ovr,
         transfer_listed: player.transfer_listed,
         loan_listed: player.loan_listed,
