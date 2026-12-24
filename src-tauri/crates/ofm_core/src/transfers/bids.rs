@@ -1692,6 +1692,29 @@ mod resumed_talks_tests {
         assert_eq!(shown(&reopened), shown(&outcome.feedback));
     }
 
+    /// Given another club's bid that the user countered far above what the buyer can pay, so the
+    /// buyer walks away, When the talks are reopened, Then they show what the refusal showed.
+    #[test]
+    fn reopening_a_refused_counter_shows_the_refusal() {
+        let mut game = acceptance_game("team1", false);
+        let offer_id = incoming_transfer(&mut game);
+        let buyer = game.teams.iter().find(|team| team.id == "team2").unwrap();
+        let ceiling = buyer_counter_offer_ceiling(
+            &game,
+            game.clock.current_date.date_naive(),
+            &game.players[0],
+            600_000,
+            buyer,
+        );
+
+        let outcome = counter_offer(&mut game, PLAYER, &offer_id, ceiling * 3).unwrap();
+        let reopened = resumed_transfer_feedback(&game, PLAYER, &offer_id).unwrap();
+
+        assert_eq!(outcome.decision, TransferNegotiationDecision::Rejected);
+        assert_eq!(shown(&reopened), shown(&outcome.feedback));
+        assert_eq!(reopened.headline_key, "transfers.resumeRefusedHeadline");
+    }
+
     /// Given an offer with no answer recorded on it, as a fresh approach or an older save has,
     /// When the talks are opened, Then the rule for its round speaks.
     #[test]

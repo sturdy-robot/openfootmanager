@@ -127,7 +127,7 @@ The `initialize` result's `serverInfo.version` is the package version plus the s
 | `info_fixtures` | Your team's upcoming fixtures and last five results, in every competition it plays in; each row names its competition |
 | `info_match_preview` | Next opponent details, form, and standings comparison |
 | `info_season_context` | Current season phase and transfer window status |
-| `info_player_profile` | Player card, limited to what the club knows (`ofm_core::player_knowledge`): own players in full; a player at a club in the manager's own division by rating and attributes; a scouted player by the scout's report (attributes and date); anyone else by identity only. Condition, morale, fitness, injury and contract are shown for own players only; potential never |
+| `info_player_profile` | Player card, limited to what the club knows (`ofm_core::player_knowledge`): own players in full; a player at a club in the manager's own division by rating and attributes; a scouted player by the scout's report (attributes and date); anyone else by identity only. Condition, morale, fitness, injury and contract are shown for own players only; potential never. Lists the negotiations the club can come back to over the player (pending bids for its own, or its own bid for another's), with each offer id and the other club's mood, tension, patience and round |
 | `info_player_stats` | Season and career statistics for a player |
 | `info_player_match_history` | Match-by-match performance for a player |
 | `info_team_profile` | Team details: squad size, standings position, recent form, finances |
@@ -175,7 +175,7 @@ The `initialize` result's `serverInfo.version` is the package version plus the s
 | `transfer_make_bid` | Make a transfer bid. Returns negotiation feedback (mood, tension, patience, suggested fee). The suggested fee is withheld for a player the club does not know. |
 | `transfer_preview_bid` | Preview financial impact of a bid without making it. Wage-derived figures show as `?` when the club cannot see the player's exact wage |
 | `transfer_respond_to_offer` | Accept or reject an incoming transfer offer |
-| `transfer_counter_offer` | Counter an incoming offer with a different fee |
+| `transfer_counter_offer` | Counter an incoming offer with a different fee. Answers with the decision and the buyer's mood, tension, patience and round |
 | `transfer_toggle_listed` | Toggle a player's transfer-listed status |
 | `transfer_toggle_loan` | Toggle a player's loan-listed status |
 | `transfer_free_agent_offer` | Offer a contract to a free agent |

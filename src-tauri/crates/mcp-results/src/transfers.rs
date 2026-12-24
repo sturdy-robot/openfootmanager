@@ -185,6 +185,10 @@ pub struct CounterOffered {
     pub decision: String,
     pub suggested_fee: Option<u64>,
     pub is_terminal: bool,
+    pub mood: String,
+    pub tension: u8,
+    pub patience: u8,
+    pub round: u8,
 }
 
 impl fmt::Display for CounterOffered {
@@ -194,7 +198,11 @@ impl fmt::Display for CounterOffered {
         if let Some(suggested) = self.suggested_fee {
             writeln!(f, "**Suggested Fee**: {suggested}")?;
         }
-        writeln!(f, "**Terminal**: {}", self.is_terminal)
+        writeln!(f, "**Terminal**: {}", self.is_terminal)?;
+        writeln!(f, "**Mood**: {}", self.mood)?;
+        writeln!(f, "**Tension**: {}/100", self.tension)?;
+        writeln!(f, "**Patience**: {}/100", self.patience)?;
+        writeln!(f, "**Round**: {}", self.round)
     }
 }
 

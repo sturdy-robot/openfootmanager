@@ -818,7 +818,6 @@ pub struct TransferOffer {
     /// Kept so that reopening the talks shows what the last answer showed. None for an approach
     /// not yet answered, and in saves from before it was recorded.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    #[ts(skip)]
     pub club_mood: Option<ClubMood>,
 }
 

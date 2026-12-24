@@ -5,6 +5,7 @@ use mcp_results::transfers::{
     MarketPlayer, OfferAnswered, TransferListingToggled, TransferMarket,
 };
 
+use crate::commands::transfers::TransferNegotiationCommandResponse;
 use crate::mcp_server::context::McpContext;
 use crate::mcp_server::tools_impl::helpers::{
     age_from_dob, format_position, require_game, serde_label,
@@ -239,6 +240,23 @@ pub fn transfer_respond_to_offer(
 
 // ─── transfer_counter_offer ─────────────────────────────────────────────────
 
+/// What the agent is told of the buyer's answer: the decision and what the screen shows with it.
+fn counter_offered(
+    requested_fee: u64,
+    response: &TransferNegotiationCommandResponse,
+) -> CounterOffered {
+    CounterOffered {
+        requested_fee,
+        decision: serde_label(&response.decision),
+        suggested_fee: response.suggested_fee,
+        is_terminal: response.is_terminal,
+        mood: serde_label(&response.feedback.mood),
+        tension: response.feedback.tension,
+        patience: response.feedback.patience,
+        round: response.feedback.round,
+    }
+}
+
 pub fn transfer_counter_offer(
     ctx: Arc<McpContext>,
     player_id: String,
@@ -253,12 +271,7 @@ pub fn transfer_counter_offer(
         requested_fee,
     )?;
 
-    let countered = CounterOffered {
-        requested_fee,
-        decision: serde_label(&response.decision),
-        suggested_fee: response.suggested_fee,
-        is_terminal: response.is_terminal,
-    };
+    let countered = counter_offered(requested_fee, &response);
 
     {
         use tauri::Emitter;
@@ -714,5 +727,62 @@ mod bid_answer_tests {
             ),
             (Some(7_692), false)
         );
+    }
+}
+
+#[cfg(test)]
+mod counter_reply_tests {
+    use super::counter_offered;
+    use crate::commands::transfers::TransferNegotiationCommandResponse;
+    use domain::negotiation::{NegotiationFeedback, NegotiationMood};
+    use ofm_core::transfers::TransferNegotiationDecision;
+
+    /// Given the buyer's answer to a counter, with its mood, tension, patience and round
+    /// When the agent's reply is built
+    /// Then it carries each of them.
+    #[test]
+    fn a_counter_reply_carries_what_the_buyer_showed() {
+        let response = TransferNegotiationCommandResponse {
+            decision: TransferNegotiationDecision::CounterOffer,
+            suggested_fee: Some(700_000),
+            is_terminal: false,
+            registration_date: None,
+            feedback: NegotiationFeedback {
+                mood: NegotiationMood::Guarded,
+                tension: 44,
+                patience: 68,
+                round: 2,
+                ..NegotiationFeedback::default()
+            },
+            game: ofm_core::game::Game::new(
+                ofm_core::clock::GameClock::new(chrono::Utc::now()),
+                domain::manager::Manager::new(
+                    "m".to_string(),
+                    "A".to_string(),
+                    "B".to_string(),
+                    "1980-01-01".to_string(),
+                    "GB".to_string(),
+                ),
+                vec![],
+                vec![],
+                vec![],
+                vec![],
+            ),
+        };
+
+        let reply = counter_offered(750_000, &response);
+
+        assert_eq!(
+            (
+                reply.mood.as_str(),
+                reply.tension,
+                reply.patience,
+                reply.round
+            ),
+            ("guarded", 44, 68, 2)
+        );
+        let text = reply.to_string();
+        assert!(text.contains("**Mood**: guarded"), "{text}");
+        assert!(text.contains("**Patience**: 68/100"), "{text}");
     }
 }

@@ -11,7 +11,6 @@ import {
   getBidNegotiationStatus,
   getResumedTransferFeedback,
   makeTransferBid,
-  previewTransferBidFinancialImpact,
   type TransferBidProjectionData,
   type TransferNegotiationFeedbackData,
   type TransferNegotiationResponseData,
@@ -23,6 +22,7 @@ import {
   normalizeTransferNegotiationFeedback,
   parseMillionsInput,
 } from "./TransfersTab.helpers";
+import { useBidProjection } from "./useBidProjection";
 
 interface UseTransferBidFlowArgs {
   gameState: GameStateData;
@@ -77,9 +77,6 @@ export function useTransferBidFlow({
   // translating. Before this they shared one variable, which only type-checked because the
   // catch clause was `any`.
   const [bidError, setBidError] = useState<string | null>(null);
-  const [bidProjection, setBidProjection] = useState<
-    TransferBidProjectionData["projection"] | null
-  >(null);
 
   // What the backend says the next bid continues (or that talks are broken off until a day): the
   // cooldown is its rule, so the panel asks rather than computing it from the offers.
@@ -140,34 +137,7 @@ export function useTransferBidFlow({
   // The input holds the chosen currency; the backend stores euros.
   const bidFee = baseAmountForInput(bidAmount, bidPrefill, parseMillionsInput);
 
-  useEffect(() => {
-    if (!bidTarget || bidFee === null || bidFee <= 0) {
-      setBidProjection(null);
-      return;
-    }
-
-    let cancelled = false;
-
-    const loadProjection = async (): Promise<void> => {
-      try {
-        const result = await previewTransferBidFinancialImpact(bidTarget.id, bidFee);
-
-        if (!cancelled) {
-          setBidProjection(result.projection ?? null);
-        }
-      } catch {
-        if (!cancelled) {
-          setBidProjection(null);
-        }
-      }
-    };
-
-    void loadProjection();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [bidFee, bidTarget]);
+  const { projection: bidProjection, clearProjection } = useBidProjection(bidTarget, bidFee);
 
   const openBidNegotiation = (player: GamePlayerData): void => {
     resumedFor.current = null;
@@ -180,7 +150,7 @@ export function useTransferBidFlow({
     setBidResult(null);
     setBidError(null);
     setBidFeedback(null);
-    setBidProjection(null);
+    clearProjection();
     setNegotiation(null);
   };
 
@@ -193,7 +163,7 @@ export function useTransferBidFlow({
     setBidResult(null);
     setBidError(null);
     setBidFeedback(null);
-    setBidProjection(null);
+    clearProjection();
   };
 
   const handleMakeBid = async (): Promise<void> => {

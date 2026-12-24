@@ -331,6 +331,46 @@ pub struct PlayerProfile {
     pub nationality: String,
     pub team: String,
     pub detail: PlayerDetail,
+    /// The negotiations the manager's club can come back to over this player.
+    #[serde(default)]
+    pub talks: Vec<OfferTalks>,
+}
+
+/// One negotiation, with what the other club showed the last time: what the transfer screen
+/// reopens with.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OfferTalks {
+    pub offer_id: String,
+    pub fee: u64,
+    pub status: String,
+    pub mood: String,
+    pub tension: u8,
+    pub patience: u8,
+    pub round: u8,
+}
+
+fn write_talks(f: &mut fmt::Formatter<'_>, talks: &[OfferTalks]) -> fmt::Result {
+    if talks.is_empty() {
+        return Ok(());
+    }
+    write!(
+        f,
+        "\n### Negotiations\n\n| Offer ID | Fee | Status | Mood | Tension | Patience | Round |\n|---|---|---|---|---|---|---|\n"
+    )?;
+    for talk in talks {
+        writeln!(
+            f,
+            "| {} | {} | {} | {} | {}/100 | {}/100 | {} |",
+            talk.offer_id,
+            talk.fee,
+            talk.status,
+            talk.mood,
+            talk.tension,
+            talk.patience,
+            talk.round
+        )?;
+    }
+    Ok(())
 }
 
 impl fmt::Display for PlayerProfile {
@@ -388,11 +428,12 @@ impl fmt::Display for PlayerProfile {
                 writeln!(f, "| Scouted On | {scouted_on}{note} |")?;
                 write_attributes(f, attributes)
             }
-            PlayerDetail::Unknown => write!(
+            PlayerDetail::Unknown => writeln!(
                 f,
                 "\n*Nothing is known about this player beyond who he is. Use `scout_send` to find out more.*"
             ),
-        }
+        }?;
+        write_talks(f, &self.talks)
     }
 }
 

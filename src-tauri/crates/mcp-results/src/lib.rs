@@ -229,6 +229,7 @@ mod tests {
                     })
                     .collect(),
             },
+            talks: Vec::new(),
         };
 
         let text = profile.to_string();
@@ -253,7 +254,36 @@ mod tests {
             nationality: "England".to_string(),
             team: "Reds".to_string(),
             detail: info::PlayerDetail::Unknown,
+            talks: Vec::new(),
         }
+    }
+
+    /// Given a player the club is negotiating over
+    /// When the profile is rendered
+    /// Then each negotiation is a row with its offer id and what the other club showed.
+    #[test]
+    fn a_profile_lists_the_negotiations_over_the_player() {
+        let profile = info::PlayerProfile {
+            talks: vec![info::OfferTalks {
+                offer_id: "offer-7".to_string(),
+                fee: 500_000,
+                status: "Pending".to_string(),
+                mood: "tense".to_string(),
+                tension: 66,
+                patience: 46,
+                round: 3,
+            }],
+            ..identity()
+        };
+
+        let text = profile.to_string();
+
+        assert!(
+            text.contains("| offer-7 | 500000 | Pending | tense | 66/100 | 46/100 | 3 |"),
+            "{text}"
+        );
+        assert!(!identity().to_string().contains("Negotiations"));
+        round_trips(profile);
     }
 
     /// Given a player the club knows nothing about

@@ -3,9 +3,9 @@
 use mcp_results::info::{
     Attribute, DetailedFinancialSnapshot, FinanceFigures, FinancialOverview, FixtureRow, Fixtures,
     GameState, GameStatus, GameSummary, LeagueSnapshot, MatchPreview, NewsItem, NextMatch,
-    PlayerAppearance, PlayerDetail, PlayerMatchHistory, PlayerProfile, PlayerStats, RecentNews,
-    SeasonContext, StandingRow, Standings, TeamFinances, TeamLeagueFigures, TeamMatchHistory,
-    TeamProfile, TeamResult, TeamStats,
+    OfferTalks, PlayerAppearance, PlayerDetail, PlayerMatchHistory, PlayerProfile, PlayerStats,
+    RecentNews, SeasonContext, StandingRow, Standings, TeamFinances, TeamLeagueFigures,
+    TeamMatchHistory, TeamProfile, TeamResult, TeamStats,
 };
 
 use crate::mcp_server::backend_text;
@@ -14,11 +14,12 @@ use crate::mcp_server::tools_impl::helpers::{
     age_from_dob, format_position, require_game, require_league, serde_label, user_team,
 };
 use domain::league::{Fixture, FixtureStatus, League};
-use domain::player::PlayerAttributes;
+use domain::player::{Player, PlayerAttributes, TransferOfferStatus};
 use ofm_core::game::Game;
 use ofm_core::player_knowledge::{player_knowledge, PlayerKnowledge};
 use ofm_core::slices::scouted_report::query_scouted_report;
 use ofm_core::state::StateManager;
+use ofm_core::transfers::{bid_negotiation_status, resumed_transfer_feedback};
 use std::sync::Arc;
 
 fn result_letter(our_goals: u8, their_goals: u8) -> &'static str {
@@ -1213,7 +1214,49 @@ fn player_profile_in(game: &Game, player_id: &str) -> Result<PlayerProfile, Stri
         nationality: player.nationality.clone(),
         team,
         detail,
+        talks: talks_over(game, player),
     })
+}
+
+/// The negotiations the manager's club can come back to over `player`: the pending bids for one of
+/// its own, or the one its next bid for another club's player continues. What the other club showed
+/// is the transfer screen's own reading.
+fn talks_over(game: &Game, player: &Player) -> Vec<OfferTalks> {
+    let Some(my_club) = game.manager.team_id.as_deref() else {
+        return Vec::new();
+    };
+    let own = player.team_id.as_deref() == Some(my_club);
+    let continued = if own {
+        None
+    } else {
+        bid_negotiation_status(game, &player.id)
+            .ok()
+            .and_then(|status| status.offer_id)
+    };
+
+    player
+        .transfer_offers
+        .iter()
+        .filter(|offer| {
+            if own {
+                offer.status == TransferOfferStatus::Pending
+            } else {
+                continued.as_ref() == Some(&offer.id)
+            }
+        })
+        .filter_map(|offer| {
+            let shown = resumed_transfer_feedback(game, &player.id, &offer.id).ok()?;
+            Some(OfferTalks {
+                offer_id: offer.id.clone(),
+                fee: offer.fee,
+                status: serde_label(&offer.status),
+                mood: serde_label(&shown.mood),
+                tension: shown.tension,
+                patience: shown.patience,
+                round: shown.round,
+            })
+        })
+        .collect()
 }
 
 // ─── info_finances ──────────────────────────────────────────────────────────
@@ -1959,6 +2002,67 @@ mod player_profile_tests {
         let game = world(Some(MY_CLUB), vec![loanee]);
 
         assert_eq!(detail_of(&game, "p")["visibility"], "own");
+    }
+
+    fn offer(id: &str, from: &str, status: &str) -> domain::player::TransferOffer {
+        serde_json::from_value(serde_json::json!({
+            "id": id, "from_team_id": from, "fee": 500_000, "wage_offered": 0,
+            "negotiation_round": 2, "status": status, "date": "2026-09-10",
+            "club_mood": { "mood": "guarded", "tension": 44, "patience": 68 }
+        }))
+        .expect("an offer")
+    }
+
+    fn talks_of(players: Vec<Player>, player_id: &str) -> Value {
+        let game = world(Some(MY_CLUB), players);
+        let profile = player_profile_in(&game, player_id).expect("the player exists");
+        serde_json::to_value(profile.talks).expect("serializes")
+    }
+
+    fn guarded(offer_id: &str) -> Value {
+        serde_json::json!([{
+            "offer_id": offer_id, "fee": 500_000, "status": "Pending",
+            "mood": "guarded", "tension": 44, "patience": 68, "round": 2
+        }])
+    }
+
+    /// Given one of the club's players with a bid waiting for an answer and one already refused
+    /// When the agent reads his profile
+    /// Then the waiting one is listed with what the buyer showed, and the refused one is not.
+    #[test]
+    fn an_own_players_profile_shows_the_bids_waiting_for_him() {
+        let mut mine = player("p", Some(MY_CLUB));
+        mine.transfer_offers = vec![
+            offer("waiting", "rival", "Pending"),
+            offer("refused", "faraway", "Rejected"),
+        ];
+
+        assert_eq!(talks_of(vec![mine], "p"), guarded("waiting"));
+    }
+
+    /// Given another club's player whom the club has bid for, and whom a third club has bid for too
+    /// When the agent reads his profile
+    /// Then only the club's own negotiation is listed.
+    #[test]
+    fn a_targets_profile_shows_the_clubs_own_negotiation_only() {
+        let mut target = player("p", Some("rival"));
+        target.transfer_offers = vec![
+            offer("theirs", "faraway", "Pending"),
+            offer("ours", MY_CLUB, "Pending"),
+        ];
+
+        assert_eq!(talks_of(vec![target], "p"), guarded("ours"));
+    }
+
+    /// Given an agent playing in a competition
+    /// When the tools it may not use are listed
+    /// Then neither the profile nor the counter offer is among them.
+    #[test]
+    fn a_competition_agent_keeps_the_tools_that_show_the_talks() {
+        let disabled = crate::mcp_server::config::McpMode::Competition.disabled_tools();
+
+        assert!(!disabled.contains(&"info_player_profile"));
+        assert!(!disabled.contains(&"transfer_counter_offer"));
     }
 }
 
