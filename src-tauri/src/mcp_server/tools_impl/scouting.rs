@@ -55,10 +55,13 @@ pub fn scout_send<R: tauri::Runtime>(
 
 pub fn scout_get_reports(ctx: Arc<McpContext>) -> Result<ScoutReports, String> {
     let game = require_game(&ctx.state_manager)?;
+    let today = game.clock.current_date.format("%Y-%m-%d").to_string();
 
     let reports = game
         .messages
         .iter()
+        // As in the inbox: a report dated ahead of the clock has not arrived.
+        .filter(|m| ofm_core::slices::inbox::message_is_visible(&m.date, &today))
         .filter(|m| matches!(m.category, domain::message::MessageCategory::ScoutReport))
         .filter_map(|m| {
             m.context.scout_report.as_ref().map(|r| ScoutReport {
@@ -222,6 +225,56 @@ mod tests {
                 days_remaining: 9,
             });
         game
+    }
+
+    fn report_dated(id: &str, date: String) -> domain::message::InboxMessage {
+        let report: domain::message::ScoutReportData = serde_json::from_value(serde_json::json!({
+            "player_id": "team2-player-3",
+            "player_name": "team2 P3",
+            "position": "Midfielder",
+            "nationality": "GB",
+            "dob": "2000-01-01",
+            "rating_key": "",
+            "potential_key": "",
+            "confidence_key": ""
+        }))
+        .expect("a scout report");
+        domain::message::InboxMessage::new(
+            id.to_string(),
+            String::new(),
+            String::new(),
+            String::new(),
+            date,
+        )
+        .with_category(domain::message::MessageCategory::ScoutReport)
+        .with_context(domain::message::MessageContext {
+            scout_report: Some(report),
+            ..Default::default()
+        })
+    }
+
+    /// Given a scout report dated today and one dated tomorrow
+    /// When the agent asks for its reports
+    /// Then only today's is there, as in the inbox
+    #[test]
+    fn a_report_dated_ahead_of_the_clock_is_not_listed() {
+        let mut game = game_with_scouts();
+        let today = game.clock.current_date;
+        let day = |date: chrono::DateTime<chrono::Utc>| date.format("%Y-%m-%d").to_string();
+        game.messages = vec![
+            report_dated("today", day(today)),
+            report_dated("tomorrow", day(today + chrono::Duration::days(1))),
+        ];
+        let app = McpTestApp::with_game(game);
+
+        let listed = scout_get_reports(Arc::clone(&app.ctx)).expect("the reports");
+
+        let ids: Vec<&str> = listed
+            .reports
+            .iter()
+            .map(|report| report.message_id.as_str())
+            .collect();
+        assert_eq!(ids, ["today"]);
     }
 
     /// Given a scout of the agent's club with nothing to do, and a player of another
