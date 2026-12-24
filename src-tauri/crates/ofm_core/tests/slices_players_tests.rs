@@ -1739,3 +1739,29 @@ fn an_out_of_date_report_shows_a_range() {
 
     assert_eq!(shown_value(&game, "higher"), shown_value(&game, "lower"));
 }
+
+/// Given two strangers in one range
+/// When a value bound, or the club's means, is moved step by step across that range and to either
+///      side of each true value
+/// Then at no step does the list answer differently for the two: filtering again and again cannot
+///      narrow a range
+#[test]
+fn no_run_of_value_bounds_narrows_a_strangers_range() {
+    let mut bounds: Vec<u64> = (1_900_000..=3_100_000).step_by(10_000).collect();
+    bounds.extend([
+        1_999_999, 2_099_999, 2_100_001, 2_380_516, 2_380_517, 2_380_518, 3_000_001,
+    ]);
+    for bound in bounds {
+        let game = two_strangers(i64::try_from(bound).unwrap());
+        let mut at_least = baseline_query();
+        at_least.value_min = Some(bound);
+        let mut at_most = baseline_query();
+        at_most.value_max = Some(bound);
+        let mut in_budget = baseline_query();
+        in_budget.in_budget = true;
+
+        for query in [at_least, at_most, in_budget] {
+            assert_ne!(ids(&game, &query).len(), 1, "bound {bound}");
+        }
+    }
+}
