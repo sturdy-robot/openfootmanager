@@ -256,9 +256,6 @@
     "viewAll": "Vedi tutto",
     "noMessages": "Nessun messaggio recente.",
     "unreadMessages": "{{count}} messaggio/i non letto/i",
-    "playerMomentum": "Momento giocatori",
-    "inForm": "In forma",
-    "lowMorale": "Morale basso",
     "winningStreak": "Serie di vittorie!",
     "losingStreak": "Serie negativa",
     "unbeatenRun": "Serie positiva",
@@ -1050,7 +1047,6 @@
     "responsibilities": "Responsabilità",
     "noSpecialRoles": "Nessun ruolo speciale",
     "moraleLevels": {
-      "superb": "Superbo",
       "veryGood": "Molto buono",
       "good": "Buono",
       "okay": "Discreto",
@@ -1077,11 +1073,12 @@
     "todayIs": "Oggi è <strong>{{day}}</strong> — {{type}}.",
     "aTrainingDay": "un giorno di allenamento",
     "aRestDay": "un giorno di riposo",
-    "currentlyTraining": "Attualmente in allenamento: <strong>{{attrs}}</strong> con intensità <strong>{{intensity}}</strong>.",
+    "currentlyTraining": "Piano della squadra: <strong>{{attrs}}</strong> a intensità <strong>{{intensity}}</strong>.",
     "goalkeepersLabel": "Portieri",
-    "recoveryNote": "I giocatori si concentreranno su riposo e recupero della condizione in tutti i giorni.",
+    "recoveryNote": "Le sedute di recupero migliorano la condizione senza affaticare i giocatori.",
     "effectiveFocus": "Focus",
-    "trainingAppliedNote": "L'allenamento viene applicato nei giorni previsti quando avanzi il tempo. I giorni di riposo garantiscono recupero completo.",
+    "reserveSessions": "Con intensità Media o Alta, chi è fuori dall’undici previsto e ha più dell’85% di condizione può allenarsi a intensità Alta. Cresce più in fretta ma si stanca di più. Con Bassa, le sedute sono leggere per tutti.",
+    "trainingAppliedNote": "Quando avanzi nel tempo, la squadra segue il programma tranne nei giorni di partita. I giorni di riposo favoriscono il recupero.",
     "criticalCondition": "{{count}} giocatore/i in condizioni critiche (<25%)",
     "exhaustedPlayers": "{{count}} giocatore/i esausto/i (<40%)",
     "staffAlert": "Allerta staff",
@@ -1123,7 +1120,7 @@
       },
       "Recovery": {
         "label": "Recupero",
-        "desc": "Giorno di riposo — recupero massimo"
+        "desc": "Recupera la condizione senza migliorare gli attributi"
       }
     },
     "intensities": {
@@ -3058,6 +3055,7 @@
         "noSubstitutionsForShootout": "Nessuna sostituzione dopo i tempi supplementari: i rigori li calciano i giocatori in campo al fischio finale.",
         "shootoutOrderNotNow": "L'ordine dei rigoristi si può decidere solo dopo i supplementari, prima del primo tiro.",
         "shootoutOrderNotYourSide": "Puoi decidere solo l'ordine dei rigoristi della tua squadra.",
+        "notYourMatch": "Oggi il tuo club gioca un’altra partita.",
         "notYourSide": "Puoi dare ordini solo alla tua squadra.",
         "shootoutOrderNotEligible": "L'ordine dei rigoristi deve includere una sola volta ciascuno dei tuoi giocatori disponibili.",
         "playerNotOnPitch": "Il giocatore non è in campo",
@@ -3690,7 +3688,7 @@
       },
       "moodReport": {
         "subject": "Rapporto spogliatoio — Umore: {{mood}}",
-        "body": "Ecco il tuo rapporto settimanale sullo spogliatoio:\n\n• Umore generale: {{mood}} (morale medio: {{avgMorale}})\n• Giocatori di ottimo umore (80+): {{highCount}}\n• Giocatori con morale basso (<40): {{lowCount}}\n• Totale rosa: {{total}}"
+        "body": "Ecco il tuo rapporto settimanale sullo spogliatoio:\n\n• Umore generale: {{mood}} (morale medio: {{avgMorale}})\n• Giocatori di ottimo umore: {{highCount}}\n• Giocatori con morale basso: {{lowCount}}\n• Totale rosa: {{total}}"
       },
       "boardConfidence": {
         "subject": "Riunione con la dirigenza — risultati sotto esame",
@@ -4958,7 +4956,7 @@
     "roleComingOff": "Esce, quindi il suo ruolo non può cambiare",
     "roleOnComingOn": "Ruolo quando entra: {{role}}",
     "otherLine": "Altro reparto",
-    "moraleColumn": "Umore",
-    "moraleValue": "Umore {{value}}"
+    "moraleColumn": "Morale",
+    "moraleValue": "Morale {{value}}"
   }
 }

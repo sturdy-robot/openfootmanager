@@ -256,9 +256,6 @@
     "viewAll": "Zobrazit vše",
     "noMessages": "Žádné nedávné zprávy.",
     "unreadMessages": "Nepřečtené zprávy: {{count}}",
-    "playerMomentum": "Forma a morálka hráčů",
-    "inForm": "Ve formě",
-    "lowMorale": "Nízká morálka",
     "winningStreak": "Vítězná série!",
     "losingStreak": "Série porážek",
     "unbeatenRun": "Série bez porážky",
@@ -1026,7 +1023,6 @@
     "naturalFit": "Přirozená pozice",
     "adaptedFit": "Může tam hrát",
     "moraleLevels": {
-      "superb": "Vynikající",
       "veryGood": "Velmi dobrá",
       "good": "Dobrá",
       "okay": "Ušla by",
@@ -1058,11 +1054,12 @@
     "todayIs": "Dnes je <strong>{{day}}</strong> — {{type}}.",
     "aTrainingDay": "tréninkový den",
     "aRestDay": "den volna",
-    "currentlyTraining": "Aktuální trénink: <strong>{{attrs}}</strong> s intenzitou <strong>{{intensity}}</strong>.",
+    "currentlyTraining": "Plán týmu: <strong>{{attrs}}</strong>, intenzita <strong>{{intensity}}</strong>.",
     "goalkeepersLabel": "Brankáři",
-    "recoveryNote": "V dny volna se hráči zaměří na odpočinek a obnovu kondice.",
+    "recoveryNote": "Regenerační trénink obnovuje kondici bez další zátěže.",
     "effectiveFocus": "Zaměření",
-    "trainingAppliedNote": "Trénink probíhá v naplánované tréninkové dny při postupu v čase. Dny volna poskytují plnou regeneraci.",
+    "reserveSessions": "Při střední nebo vysoké intenzitě mohou hráči mimo předpokládanou základní sestavu s kondicí nad 85 % trénovat naplno. Zlepšují se rychleji, ale víc se unaví. Při nízké intenzitě trénují všichni zlehka.",
+    "trainingAppliedNote": "Při posunu času se tým řídí plánem kromě dnů, kdy hraje zápas. Volné dny pomáhají hráčům s regenerací.",
     "criticalCondition": "Počet hráčů v kritické kondici (<25 %): {{count}}",
     "exhaustedPlayers": "Počet vyčerpaných hráčů (<40 %): {{count}}",
     "staffAlert": "Upozornění personálu",
@@ -1104,7 +1101,7 @@
       },
       "Recovery": {
         "label": "Regenerace",
-        "desc": "Den volna — maximální odpočinek"
+        "desc": "Obnova kondice bez růstu atributů"
       }
     },
     "intensities": {
@@ -3093,6 +3090,7 @@
         "noSubstitutionsForShootout": "Po skončení prodloužení už nelze střídat: penaltový rozstřel kopou hráči, kteří byli na hřišti při závěrečném hvizdu.",
         "shootoutOrderNotNow": "Pořadí exekutorů lze určit jen po prodloužení, před prvním kopem.",
         "shootoutOrderNotYourSide": "Lze určit jen pořadí exekutorů vlastního týmu.",
+        "notYourMatch": "Váš klub dnes hraje jiný zápas.",
         "notYourSide": "Pokyny lze dávat jen vlastnímu týmu.",
         "shootoutOrderNotEligible": "Pořadí exekutorů musí obsahovat každého hráče, který smí kopat, právě jednou.",
         "playerNotOnPitch": "Hráč není na hřišti",
@@ -3690,7 +3688,7 @@
       },
       "moodReport": {
         "subject": "Zpráva z kabiny — Nálada: {{mood}}",
-        "body": "Zde je vaše týdenní zpráva z kabiny:\n\n• Celková nálada: {{mood}} (prům. morálka: {{avgMorale}})\n• Hráči ve skvělé náladě (80+): {{highCount}}\n• Hráči s nízkou morálkou (<40): {{lowCount}}\n• Kádr celkem: {{total}}"
+        "body": "Zde je vaše týdenní zpráva z kabiny:\n\n• Celková nálada: {{mood}} (prům. morálka: {{avgMorale}})\n• Hráči ve skvělé náladě: {{highCount}}\n• Hráči s nízkou morálkou: {{lowCount}}\n• Kádr celkem: {{total}}"
       },
       "boardConfidence": {
         "subject": "Schůzka představenstva — Výsledky pod lupou",

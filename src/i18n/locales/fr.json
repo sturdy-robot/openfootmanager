@@ -256,9 +256,6 @@
     "viewAll": "Voir Tout",
     "noMessages": "Aucun message récent.",
     "unreadMessages": "{{count}} message(s) non lu(s)",
-    "playerMomentum": "Dynamique des Joueurs",
-    "inForm": "En Forme",
-    "lowMorale": "Moral Bas",
     "winningStreak": "Série de victoires !",
     "losingStreak": "Série de défaites",
     "unbeatenRun": "Série d'invincibilité",
@@ -1031,7 +1028,6 @@
     "responsibilities": "Responsabilités",
     "noSpecialRoles": "Aucun rôle spécial",
     "moraleLevels": {
-      "superb": "Superbe",
       "veryGood": "Très bon",
       "good": "Bon",
       "okay": "Correct",
@@ -1058,11 +1054,12 @@
     "todayIs": "Aujourd'hui c'est <strong>{{day}}</strong> — {{type}}.",
     "aTrainingDay": "jour d'entraînement",
     "aRestDay": "jour de repos",
-    "currentlyTraining": "Entraînement actuel : <strong>{{attrs}}</strong> à intensité <strong>{{intensity}}</strong>.",
+    "currentlyTraining": "Programme de l’équipe : <strong>{{attrs}}</strong>, intensité <strong>{{intensity}}</strong>.",
     "goalkeepersLabel": "Gardiens",
-    "recoveryNote": "Les joueurs se concentreront sur le repos et la récupération tous les jours.",
+    "recoveryNote": "Les séances de récupération améliorent la condition sans puiser dans les réserves des joueurs.",
     "effectiveFocus": "Focus",
-    "trainingAppliedNote": "L'entraînement est appliqué les jours programmés quand vous avancez le temps. Les jours de repos offrent une récupération totale.",
+    "reserveSessions": "En intensité Moyenne ou Haute, les joueurs hors du onze probable à plus de 85 % de condition peuvent s’entraîner à intensité Haute. Ils progressent plus vite mais se fatiguent davantage. En Basse, la séance reste légère pour tous.",
+    "trainingAppliedNote": "Quand vous avancez dans le temps, l’équipe suit le programme sauf les jours de match. Les jours de repos favorisent la récupération.",
     "criticalCondition": "{{count}} joueur(s) en condition critique (<25%)",
     "exhaustedPlayers": "{{count}} joueur(s) épuisé(s) (<40%)",
     "staffAlert": "Alerte du Staff",
@@ -1104,7 +1101,7 @@
       },
       "Recovery": {
         "label": "Récupération",
-        "desc": "Jour de repos — récupération maximale"
+        "desc": "Retrouver la forme sans améliorer les attributs"
       }
     },
     "intensities": {
@@ -3058,6 +3055,7 @@
         "noSubstitutionsForShootout": "Plus aucun remplacement après la prolongation : la séance de tirs au but est disputée par les joueurs présents sur le terrain au coup de sifflet final.",
         "shootoutOrderNotNow": "L'ordre des tireurs ne peut être fixé qu'après la prolongation, avant le premier tir.",
         "shootoutOrderNotYourSide": "Vous ne pouvez fixer que l'ordre des tireurs de votre équipe.",
+        "notYourMatch": "Votre club dispute un autre match aujourd’hui.",
         "notYourSide": "Vous ne pouvez donner des consignes qu'à votre propre équipe.",
         "shootoutOrderNotEligible": "L'ordre des tireurs doit comprendre une seule fois chacun de vos joueurs autorisés à tirer.",
         "playerNotOnPitch": "Le joueur n'est pas sur le terrain",
@@ -3689,8 +3687,8 @@
         "body2": "Le club a organisé une initiative caritative en partenariat avec une fondation locale.\n\n{{team}} continue de tisser des liens forts avec la communauté. Le conseil d'administration est satisfait de l'image positive."
       },
       "moodReport": {
-        "subject": "Rapport du vestiaire — Ambiance : {{mood}}",
-        "body": "Voici votre rapport hebdomadaire du vestiaire :\n\n• Ambiance générale : {{mood}} (moral moyen : {{avgMorale}})\n• Joueurs de bonne humeur (80+) : {{highCount}}\n• Joueurs avec faible moral (<40) : {{lowCount}}\n• Effectif total : {{total}}"
+        "subject": "Rapport du vestiaire — Moral : {{mood}}",
+        "body": "Voici votre rapport hebdomadaire du vestiaire :\n\n• Moral général : {{mood}} (moral moyen : {{avgMorale}})\n• Joueurs de bonne humeur : {{highCount}}\n• Joueurs avec faible moral : {{lowCount}}\n• Effectif total : {{total}}"
       },
       "boardConfidence": {
         "subject": "Réunion du conseil — Résultats sous surveillance",
