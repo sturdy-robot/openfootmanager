@@ -755,6 +755,7 @@ pub(crate) fn restore_minimum_squad(game: &mut Game, team_id: &str) -> TopUp {
     };
 
     let mut top_up = TopUp::default();
+    crate::squad_probe::place("floor", "floor");
     for (shortage, missing) in &shortfall {
         for filled in 0..*missing {
             let groups = match shortage {
@@ -826,6 +827,13 @@ pub(crate) enum BroughtIn {
 ///
 /// [`wage_policy_verdict`]: crate::contract_wage_policy::wage_policy_verdict
 pub(crate) fn bring_in_one(game: &mut Game, team: &Team, group: &Position) -> Option<BroughtIn> {
+    let gap = crate::squad_probe::before_filling(game, team, group);
+    let brought = bring_in_one_unwatched(game, team, group);
+    crate::squad_probe::after_filling(game, gap, &brought);
+    brought
+}
+
+fn bring_in_one_unwatched(game: &mut Game, team: &Team, group: &Position) -> Option<BroughtIn> {
     if let Some(index) = best_academy_player(game, &team.id, group) {
         game.players[index].squad_role = SquadRole::Senior;
         return Some(BroughtIn::Promoted(game.players[index].id.clone()));
@@ -859,7 +867,7 @@ pub(crate) fn bring_in_one(game: &mut Game, team: &Team, group: &Position) -> Op
 /// The club's academy player of this group it would promote first: the best
 /// rated, then the oldest, then the lowest id, so the answer does not depend
 /// on the order players are stored in.
-fn best_academy_player(game: &Game, team_id: &str, group: &Position) -> Option<usize> {
+pub(crate) fn best_academy_player(game: &Game, team_id: &str, group: &Position) -> Option<usize> {
     game.players
         .iter()
         .enumerate()
@@ -877,7 +885,7 @@ fn best_academy_player(game: &Game, team_id: &str, group: &Position) -> Option<u
 
 /// Free agents of this group in the order a club would try to sign them: not
 /// retired, fit before injured, then the highest rating, then the lowest id.
-fn free_agents_best_first(game: &Game, group: &Position) -> Vec<usize> {
+pub(crate) fn free_agents_best_first(game: &Game, group: &Position) -> Vec<usize> {
     let mut candidates: Vec<usize> = game
         .players
         .iter()
