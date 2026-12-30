@@ -836,7 +836,8 @@ fn build_club_with_identity(
             slot,
             &nationality,
             opening_year,
-            PlayerRoll::for_club(team.reputation, standards),
+            PlayerRoll::for_club(team.reputation, standards)
+                .opening_slot(slot, *crate::training_probe::OPENING_GK),
             names_def,
             rng,
         );
@@ -1750,6 +1751,44 @@ mod tests {
     use domain::staff::{Staff, StaffAttributes, StaffRole};
     use rand::SeedableRng;
     use rand::rngs::StdRng;
+
+    /// Given a generated club, when the opening switch is set, then the second
+    /// senior gets its age rule and the separate academy keeper stays youth-aged.
+    #[test]
+    fn opening_keeper_switch_is_confined_to_the_second_senior() {
+        use crate::training_probe::{OPENING_GK, OpeningKeeper};
+        let def = test_team_def();
+        let scale = reputation_scale_of(std::slice::from_ref(&def));
+        let mut rng = StdRng::seed_from_u64(42);
+        let mut oldest = 0;
+        for _ in 0..32 {
+            let (_, players, _) = build_club(
+                &def,
+                &ClubStandards::undivided(&scale),
+                generation::nationality_distribution(),
+                TEST_OPENING_YEAR,
+                &default_names_definition(),
+                &mut rng,
+            );
+            let keepers: Vec<_> = players
+                .iter()
+                .filter(|p| p.position == Position::Goalkeeper)
+                .collect();
+            assert_eq!(keepers.len(), 3);
+            assert_eq!(keepers[1].squad_role, SquadRole::Senior);
+            assert_eq!(keepers[2].squad_role, SquadRole::Youth);
+            let age = |p: &Player| TEST_OPENING_YEAR - p.date_of_birth[..4].parse::<u32>().unwrap();
+            assert!((17..=21).contains(&age(keepers[2])));
+            let range = match *OPENING_GK {
+                OpeningKeeper::Control => 17..=21,
+                OpeningKeeper::Senior => 17..=35,
+                OpeningKeeper::Prime => 26..=30,
+            };
+            assert!(range.contains(&age(keepers[1])));
+            oldest = oldest.max(age(keepers[1]));
+        }
+        assert_eq!(oldest > 21, *OPENING_GK != OpeningKeeper::Control);
+    }
 
     /// Given one seed and two configs that name different opening years,
     /// When a world is generated from each,

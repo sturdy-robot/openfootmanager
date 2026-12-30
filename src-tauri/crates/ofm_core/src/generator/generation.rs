@@ -13,6 +13,7 @@ use crate::player_rating::{
     WONDERKID_MAX_AGE, generate_potential, move_attributes_to, natural_ovr, ovr_from_attributes,
     refresh_player_derived, roll_growth_headroom,
 };
+use crate::training_probe::OpeningKeeper;
 
 // ---------------------------------------------------------------------------
 // Helper functions for world generation
@@ -725,6 +726,7 @@ const INTAKE_SPREAD_KEPT: f64 = 0.95;
 /// drawn from.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(super) struct PlayerRoll {
+    opening_keeper: OpeningKeeper,
     /// `None` draws the age from the slot (17 to 21 for a youth-reserved slot, 17 to 35 otherwise).
     pub age: Option<u32>,
     /// `None` is the single world-wide bell.
@@ -732,10 +734,47 @@ pub(super) struct PlayerRoll {
 }
 
 impl PlayerRoll {
+    // Only the senior loop calls this. The academy also uses slot 1.
+    pub(super) fn opening_slot(mut self, index: usize, mode: OpeningKeeper) -> Self {
+        if index == 1 {
+            self.opening_keeper = mode;
+            if mode == OpeningKeeper::Prime
+                && let Some(bell) = &mut self.standard
+            {
+                // Approximate the advantage of choosing from several experienced
+                // candidates, without adding players or changing youth potential.
+                bell.shift += 3.0;
+            }
+        }
+        self
+    }
+
+    fn career_start(self, slot_age: u32, id: &str, rng: &mut impl Rng) -> (u32, u8, u32) {
+        // Always advance the shared stream by the original slot's age-dependent
+        // rolls. Otherwise one older keeper re-rolls every subsequent club.
+        let room = roll_growth_headroom(slot_age, rng);
+        let years = opening_contract_years(slot_age, rng);
+        if self.opening_keeper == OpeningKeeper::Control {
+            return (slot_age, room, years);
+        }
+        let mut local = crate::seed::rng_from_key(&format!("opening-keeper/{id}"));
+        let age = if self.opening_keeper == OpeningKeeper::Prime {
+            local.random_range(26..=30)
+        } else {
+            local.random_range(17..36)
+        };
+        (
+            age,
+            roll_growth_headroom(age, &mut local),
+            opening_contract_years(age, &mut local),
+        )
+    }
+
     /// A player on the world-wide bell, of `age` (or the slot's age).
     #[cfg(test)]
     pub(super) fn unscaled(age: Option<u32>) -> Self {
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age,
             standard: None,
         }
@@ -757,6 +796,7 @@ impl PlayerRoll {
             .standard_variance(division.added_variance())
             .min(1.0);
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age: None,
             standard: Some(Standard {
                 shift: CLUB_LIFT
@@ -782,6 +822,7 @@ impl PlayerRoll {
     pub(super) fn for_academy(reputation: u32, age: Option<u32>, scale: &ReputationScale) -> Self {
         let shift_spread = ACADEMY_SHIFT_KEPT * BETWEEN_CLUB_SD;
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age,
             standard: Some(Standard {
                 shift: INTAKE_CEILING_OFFSET
@@ -796,6 +837,7 @@ impl PlayerRoll {
     /// centre (two points, the maintainer's 2 Nov ruling) with a tight spread, at the slot's age.
     pub(super) fn for_national_pool() -> Self {
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age: None,
             standard: Some(Standard {
                 shift: NATIONAL_POOL_SHIFT,
@@ -808,6 +850,7 @@ impl PlayerRoll {
     /// A player no club has signed, at the slot's age.
     pub(super) fn for_unattached() -> Self {
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age: None,
             standard: Some(Standard {
                 shift: FREE_AGENT_SHIFT,
@@ -823,6 +866,7 @@ impl PlayerRoll {
     #[cfg(test)]
     pub(super) fn for_intake(age: Option<u32>) -> Self {
         Self {
+            opening_keeper: OpeningKeeper::Control,
             age,
             standard: Some(Standard {
                 shift: INTAKE_CEILING_OFFSET,
@@ -1024,6 +1068,20 @@ fn roll_attributes(group: &Position, rng: &mut impl Rng) -> PlayerAttributes {
     }
 }
 
+fn opening_contract_years(age: u32, rng: &mut impl Rng) -> u32 {
+    if age <= 21 {
+        rng.random_range(3..6)
+    } else if age <= 27 {
+        rng.random_range(2..5)
+    } else if age <= 31 {
+        rng.random_range(2..4)
+    } else if rng.random_range(0..100) < 40 {
+        1
+    } else {
+        2
+    }
+}
+
 /// A generated player for squad slot `index`. `roll` says how he is rolled beyond the slot: his
 /// age (`None` draws it from the slot, 17–21 for a youth-reserved slot and 17–35 otherwise) and
 /// the bell of his ceiling. `PlayerRoll::unscaled(None)` is the opening's bell with the slot's age.
@@ -1048,22 +1106,23 @@ pub(super) fn generate_random_player_from_def(
     // Reserve one slot per position group (GK + back line + midfield + attack) as
     // youth-aged so scouted youth recruits land at a consistent age across positions
     // and clubs can open with real academy prospects instead of an empty youth squad.
-    let age = roll.age.unwrap_or_else(|| {
+    let slot_age = roll.age.unwrap_or_else(|| {
         if is_youth_reserved_slot(index) {
             rng.random_range(17..22)
         } else {
             rng.random_range(17..36)
         }
     });
-    let birth_year = opening_year.saturating_sub(age);
     let birth_month = rng.random_range(1..13);
     let birth_day = rng.random_range(1..29);
-    let dob = format!("{:04}-{:02}-{:02}", birth_year, birth_month, birth_day);
 
     let group = position.to_group_position();
     let is_gk = matches!(group, Position::Goalkeeper);
 
     let mut attributes = roll_attributes(&group, rng);
+    let (age, headroom, contract_years) = roll.career_start(slot_age, &p_id, rng);
+    let birth_year = opening_year.saturating_sub(age);
+    let dob = format!("{:04}-{:02}-{:02}", birth_year, birth_month, birth_day);
 
     // The attributes just rolled are the player at his best: they set his ceiling, and a player
     // who has years of growth left is lowered from it by the headroom for his age. Ceiling
@@ -1075,7 +1134,6 @@ pub(super) fn generate_random_player_from_def(
         age,
         roll.standard,
     );
-    let headroom = roll_growth_headroom(age, rng);
     move_attributes_to(&mut attributes, &position, ceiling.saturating_sub(headroom));
     // Size market value and wage from the same position-weighted rating the
     // player will be shown with, so a keeper is priced on keeping.
@@ -1086,17 +1144,6 @@ pub(super) fn generate_random_player_from_def(
     let market_value =
         crate::contracts::player_worth(approx_ovr, i32::try_from(age).unwrap_or(i32::MAX));
     let wage = crate::contracts::weekly_wage_for_worth(market_value);
-    let contract_years = if age <= 21 {
-        rng.random_range(3..6)
-    } else if age <= 27 {
-        rng.random_range(2..5)
-    } else if age <= 31 {
-        rng.random_range(2..4)
-    } else if rng.random_range(0..100) < 40 {
-        1
-    } else {
-        2
-    };
     let contract_end = i32::try_from(opening_year)
         .ok()
         .and_then(|year| chrono::NaiveDate::from_ymd_opt(year, 1, 1))
@@ -1738,6 +1785,68 @@ pub(super) fn generate_random_unemployed_manager(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Given the same club seed, when the second keeper changes age, then the
+    /// shirt, identity, later draws and separately generated academy keeper stay paired.
+    #[test]
+    fn opening_keeper_draws_leave_the_academy_and_next_slot_alone() {
+        let names = super::super::definitions::default_names_definition();
+        let scale = ReputationScale::new(500., 150.);
+        let normal = PlayerRoll::for_club(500, &ClubStandards::undivided(&scale));
+        let draw = |mode| {
+            let mut rng = crate::seed::rng_from_u64(901);
+            let senior = generate_random_player_from_def(
+                "club",
+                1,
+                "ENG",
+                2026,
+                normal.opening_slot(1, mode),
+                &names,
+                &mut rng,
+            );
+            let academy =
+                generate_random_player_from_def("club", 1, "ENG", 2026, normal, &names, &mut rng);
+            (
+                senior,
+                serde_json::to_value(academy).unwrap(),
+                seeded_id(&mut rng),
+            )
+        };
+        let (original, academy, next) = draw(OpeningKeeper::Control);
+        assert_eq!(normal.opening_slot(0, OpeningKeeper::Prime), normal);
+        assert_eq!(normal.opening_slot(8, OpeningKeeper::Prime), normal);
+        for mode in [OpeningKeeper::Senior, OpeningKeeper::Prime] {
+            let (second, youth, following) = draw(mode);
+            assert_eq!(second.id, original.id);
+            assert_eq!(second.jersey_number, Some(13));
+            assert_eq!(youth, academy);
+            assert_eq!(following, next);
+        }
+    }
+
+    /// Given the prime arm, when slot one is drawn, then it gets the mature
+    /// standard before wages and traits, without adding room for a wonderkid.
+    #[test]
+    fn opening_keeper_prime_is_an_adult_on_the_shifted_club_bell() {
+        let scale = ReputationScale::new(500., 150.);
+        let roll = PlayerRoll::for_club(500, &ClubStandards::undivided(&scale));
+        let prime = roll.opening_slot(1, OpeningKeeper::Prime);
+        assert_eq!(
+            prime.standard.unwrap().shift,
+            roll.standard.unwrap().shift + 3.
+        );
+        let mut rng = crate::seed::rng_from_u64(901);
+        let mut ages = std::collections::BTreeSet::new();
+        for n in 0..512 {
+            let id = format!("keeper-{n}");
+            let (age, room, _) = prime.career_start(18, &id, &mut rng);
+            assert!((26..=30).contains(&age));
+            assert_eq!(room, 0);
+            let senior = roll.opening_slot(1, OpeningKeeper::Senior);
+            ages.insert(senior.career_start(18, &id, &mut rng).0);
+        }
+        assert_eq!(ages, (17..=35).collect());
+    }
 
     /// Build a `PlayerDef` from JSON rather than a struct literal.
     ///

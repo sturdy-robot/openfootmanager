@@ -24,6 +24,22 @@ pub static REHAB: LazyLock<Rehab> = LazyLock::new(|| match setting("REHAB").as_s
     other => panic!("invalid REHAB: {other}"),
 });
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum OpeningKeeper {
+    #[default]
+    Control,
+    Senior,
+    Prime,
+}
+
+pub static OPENING_GK: LazyLock<OpeningKeeper> =
+    LazyLock::new(|| match setting("OPENING_GK").as_str() {
+        "control" => OpeningKeeper::Control,
+        "senior" => OpeningKeeper::Senior,
+        "prime" => OpeningKeeper::Prime,
+        other => panic!("invalid OPENING_GK: {other}"),
+    });
+
 pub fn settings() -> String {
     let rehab = match *REHAB {
         Rehab::Control => "control",
@@ -35,7 +51,12 @@ pub fn settings() -> String {
     } else {
         "control"
     };
-    format!("REHAB={rehab} EXPOSURE={exposure}")
+    let keeper = match *OPENING_GK {
+        OpeningKeeper::Control => "control",
+        OpeningKeeper::Senior => "senior",
+        OpeningKeeper::Prime => "prime",
+    };
+    format!("REHAB={rehab} EXPOSURE={exposure} OPENING_GK={keeper}")
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
