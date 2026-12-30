@@ -669,8 +669,7 @@ def section_f():
             ("  low, between 365 and 730 days (next season's)", lambda r, s=s: len(low_and_long(r, s, 365)) - len(low_and_long(r, s, 730))),
         ]
     table("The first wave: who would retire if the two-season rule began at this season end", rows)
-    s = last()
-    for state, test in (("with a club", lambda row: row[2] != 0), ("without a club", lambda row: row[2] == 0)):
+    for s, (state, test) in ((s, x) for s in checkpoints() if s in (0, 5, 10, last()) for x in (("with a club", lambda row: row[2] != 0), ("without a club", lambda row: row[2] == 0))):
         rows = []
         for name, low, high in AGES:
             for t in TIERS:
@@ -882,6 +881,49 @@ def section_h():
     table("When clubs can pay an A-tier free agent, and when they look (from season 4)", rows, "A mean over the free agents there were on the first of the month. \"Can pay\" is the wage rule's own answer, its squad-floor "
           "waiver included. That waiver counts only seniors under contract past the next 30 June, so from July until the winter renewals it "
           "lets nearly every club pay, room or no room. The season-end counts in section C show the room there is.")
+
+    rows = []
+    for a, b in [(1, min(5, last()))] + ([(6, last())] if last() > 5 else []):
+        years = b - a + 1
+        best = lambda r, a=a, b=b: [e for e in gaps(r, a, b) if e["best"] and e["best"]["ovr"] >= A]
+        for name, test in (
+            ("a youngster came first, the club could pay", lambda e: e["how"] == "promoted" and e["best"]["wage_rule"] != "refused"),
+            ("a youngster came first, the wage rule would have refused him too", lambda e: e["how"] == "promoted" and e["best"]["wage_rule"] == "refused"),
+            ("no youngster, the wage rule refused him", lambda e: e["how"] != "promoted" and e["best"]["wage_rule"] == "refused"),
+            ("signed", lambda e: e["how"] == "signed" and e["got"]["pid"] == e["best"]["pid"]),
+        ):
+            rows.append((f"seasons {a}-{b}: {name}", lambda r, best=best, test=test: share(sum(1 for e in best(r) if test(e)), len(best(r)))))
+        old = lambda r, a=a, b=b: [e for e, d in signings(r, a, b) if d > 600 and kind(e["got"]["ovr"], e["got"]["pot"]) == "low"]
+        rows += [
+            ("  places, a season", lambda r, best=best, years=years: len(best(r)) / years),
+            ("  different A-tier players they were about, a season", lambda r, best=best, years=years: len({e["best"]["pid"] for e in best(r)}) / years),
+            ("  low free agents signed after over 600 days, a season", lambda r, old=old, years=years: len(old(r)) / years),
+            ("    of them, only by the squad-floor waiver", lambda r, old=old: share(sum(1 for e in old(r) if e["affordable"]["wage_rule"] == "waived"), len(old(r)))),
+        ]
+        for name, third in (("all clubs", None), ("lowest third by reputation", 0), ("middle third", 1), ("highest third", 2)):
+            of = lambda r, third=third, a=a, b=b: [x for x in turnover(r, a, b) if third is None or x["third"] == third]
+            rows.append((f"  {name}: new seniors who came, mean", lambda r, of=of: f"{mean(x['came'] for x in of(r)):.2f}"))
+            rows.append((f"  {name}: clubs that need three or more in a season", lambda r, of=of: share(sum(1 for x in of(r) if x["need"] >= 3), len(of(r)))))
+    table("Places where the best free agent was rated A+, and demand, in two eras", rows, "Shares of places, not of players: one player can be passed over at many clubs.")
+
+    rows = []
+    for s in [c for c in checkpoints() if c > 1]:
+        rows += [
+            (f"season {s}: the wave (low, over 600 days), share of all players", lambda r, s=s: share(len(wave(r, s)), len(r.after(s)))),
+            ("  share of the free agents", lambda r, s=s: share(len(wave(r, s)), r.checks[s][1])),
+        ]
+    if last() > 5:
+        rows.append(("low free agents who pass 600 days for the first time, a season, from season 6", lambda r: sum(len(wave(r, s) - wave(r, s - 1)) for s in range(6, last() + 1)) / (last() - 5)))
+    empty = lambda r: [c for s in range(5, last() + 1) for c in r.clubs[s] if not c["user"] and not c["academy"]]
+    others = lambda r: [c for s in range(5, last() + 1) for c in r.clubs[s] if not c["user"] and c["academy"]]
+    over = lambda cs: share(sum(1 for c in cs if c["bill"] > c["budget"] * 1.1), len(cs))
+    rows += [
+        ("AI clubs with an empty academy whose bill is over 110% of the budget, season ends from 5", lambda r: over(empty(r))),
+        ("the same of the clubs with a youngster", lambda r: over(others(r))),
+        ("academies from season 6: joins a club a season", lambda r: f"{sum(1 for m in r.moves if m[3] == 'new' and m[9] == 'Y' and m[0] >= 6) / (last() - 5) / len(r.clubs[0]):.2f}"),
+        ("  size, mean", lambda r: f"{mean(c['academy'] for s in range(6, last() + 1) for c in r.clubs[s]):.2f}"),
+    ]
+    table("The wave as a share, and the academies", rows)
 
 
 def main():
