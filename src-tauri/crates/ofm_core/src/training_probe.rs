@@ -2,27 +2,40 @@
 use domain::player::Player;
 use std::{cell::RefCell, collections::HashMap, sync::LazyLock};
 
-fn enabled(key: &str, arm: &str) -> bool {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Rehab {
+    Control,
+    Half,
+    Quarter,
+}
+
+fn setting(key: &str) -> String {
     match std::env::var(key) {
-        Err(std::env::VarError::NotPresent) => false,
-        Ok(value) if value == "control" => false,
-        Ok(value) if value == arm => true,
-        other => panic!("invalid {key}: {other:?}"),
+        Err(std::env::VarError::NotPresent) => "control".into(),
+        Ok(value) => value,
+        Err(error) => panic!("invalid {key}: {error}"),
     }
 }
 
-pub static REHAB: LazyLock<bool> = LazyLock::new(|| enabled("REHAB", "quarter"));
-pub static INTAKE: LazyLock<bool> = LazyLock::new(|| enabled("INTAKE", "outfield"));
+pub static REHAB: LazyLock<Rehab> = LazyLock::new(|| match setting("REHAB").as_str() {
+    "control" => Rehab::Control,
+    "half" => Rehab::Half,
+    "quarter" => Rehab::Quarter,
+    other => panic!("invalid REHAB: {other}"),
+});
 
 pub fn settings() -> String {
-    let rehab = if *REHAB { "quarter" } else { "control" };
+    let rehab = match *REHAB {
+        Rehab::Control => "control",
+        Rehab::Half => "half",
+        Rehab::Quarter => "quarter",
+    };
     let exposure = if *engine::exposure::MINUTES {
         "minutes"
     } else {
         "control"
     };
-    let intake = if *INTAKE { "outfield" } else { "control" };
-    format!("REHAB={rehab} EXPOSURE={exposure} INTAKE={intake}")
+    format!("REHAB={rehab} EXPOSURE={exposure}")
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

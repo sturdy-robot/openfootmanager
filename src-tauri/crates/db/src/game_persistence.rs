@@ -497,6 +497,7 @@ impl GamePersistenceReader {
             )?),
             cash_journal_dirty_ids: Vec::new(),
             squad_floor_top_ups: Vec::new(),
+            rehab_pending: Default::default(),
             board,
         };
         game.promote_legacy_league();

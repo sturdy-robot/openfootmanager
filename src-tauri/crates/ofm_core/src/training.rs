@@ -8,11 +8,12 @@ pub use fitness_warnings::{
 
 use crate::game::Game;
 use crate::player_rating::refresh_player_derived;
-use crate::training_probe::{ARM, Arm};
+use crate::training_probe::{ARM, Arm, Rehab};
 use domain::player::{Player, PlayerAttributes, Position};
 use domain::staff::{CoachingSpecialization, StaffRole};
 use domain::team::{TrainingFocus, TrainingIntensity, TrainingSchedule};
 use rand::Rng;
+use std::collections::BTreeSet;
 
 use focus_attributes::focus_gains;
 pub use focus_attributes::{TrainingFocusAttributes, training_focus_attributes};
@@ -331,7 +332,7 @@ pub fn process_training(game: &mut Game, weekday_num: u32) {
         let Some(plan) = player.team_id.as_deref().and_then(|id| plans.get(id)) else {
             continue;
         };
-        train_player(player, plan, &day, &mut rng);
+        train_player(player, plan, &day, &mut game.rehab_pending, &mut rng);
     }
 }
 
@@ -444,15 +445,25 @@ fn player_training_session(
     }
 }
 
-// Use the existing countdown so a saved injury needs neither a new counter nor an RNG draw.
-fn injury_cost(days_remaining: u32, quarter: bool) -> i16 {
-    i16::from(!quarter || days_remaining.is_multiple_of(4))
+// Keep round 2's countdown rule for quarter. Half counts actual injured visits
+// because the calendar advances even on match days when training is skipped.
+fn injury_cost(mode: Rehab, id: &str, days_remaining: u32, pending: &mut BTreeSet<String>) -> i16 {
+    match mode {
+        Rehab::Control => 1,
+        Rehab::Quarter => i16::from(days_remaining.is_multiple_of(4)),
+        Rehab::Half if pending.remove(id) => 1,
+        Rehab::Half => {
+            pending.insert(id.to_owned());
+            0
+        }
+    }
 }
 
 fn train_player(
     player: &mut Player,
     plan: &TeamTrainingPlan,
     day: &TrainingDay,
+    pending: &mut BTreeSet<String>,
     rng: &mut impl Rng,
 ) {
     let session = player_training_session(player, plan, day.weekday_num);
@@ -471,7 +482,12 @@ fn train_player(
     if let Some(injury) = &player.injury {
         let recovery = (session.recovery_base * 0.5 * age_rec * morale_rec * fitness_rec) as u8;
         player.condition = (player.condition + recovery).min(100);
-        let cost = injury_cost(injury.days_remaining, *crate::training_probe::REHAB);
+        let cost = injury_cost(
+            *crate::training_probe::REHAB,
+            &player.id,
+            injury.days_remaining,
+            pending,
+        );
         let before = player.fitness;
         player.fitness = clamp_fitness(i16::from(before) - cost);
         crate::training_probe::injury_day(player, before);
@@ -671,12 +687,47 @@ mod tests {
     use chrono::{Datelike, TimeZone, Utc};
     use domain::player::{Injury, PlayerTrait, Position};
 
-    /// Given nine uninterrupted injured days, when rehab runs, then only days eight and four cost fitness.
+    /// Given nine uninterrupted injured days, when rehab runs, then the old arms keep their costs.
     #[test]
     fn rehab_slows_detraining_without_changing_the_control() {
-        let cost = |quarter| (1..=9).map(|days| injury_cost(days, quarter)).sum::<i16>();
-        assert_eq!(cost(false), 9);
-        assert_eq!(cost(true), 2);
+        let cost = |mode| {
+            let mut pending = Default::default();
+            (1..=9)
+                .rev()
+                .map(|days| injury_cost(mode, "a", days, &mut pending))
+                .sum::<i16>()
+        };
+        assert_eq!(cost(Rehab::Control), 9);
+        assert_eq!(cost(Rehab::Quarter), 2);
+        assert_eq!(cost(Rehab::Half), 4);
+    }
+
+    /// Given an intervening match day and a teammate, when the countdown skips
+    /// a date, then only each player's second training-ground visit costs fitness.
+    #[test]
+    fn half_rehab_counts_visits_instead_of_calendar_days() {
+        let mut pending = Default::default();
+        let mut cost = |id: &str, days| injury_cost(Rehab::Half, id, days, &mut pending);
+        assert_eq!(cost("a", 6), 0);
+        assert_eq!(cost("b", 5), 0);
+        assert_eq!(cost("a", 4), 1);
+        assert_eq!(cost("b", 3), 1);
+        assert_eq!(cost("a", 3), 0);
+    }
+
+    /// Given two injured visits, when the arm is active, then only the second costs a point.
+    #[test]
+    #[ignore = "requires REHAB=half"]
+    fn half_rehab_carries_a_visit_across_training_days() {
+        assert_eq!(*crate::training_probe::REHAB, Rehab::Half);
+        let mut game = training_game("team1");
+        injured(&mut game.players[0]);
+        game.players[0].fitness = 80;
+        process_training(&mut game, A_REST_DAY);
+        assert_eq!(game.players[0].fitness, 80);
+        game.players[0].injury.as_mut().unwrap().days_remaining = 28;
+        process_training(&mut game, A_TRAINING_DAY);
+        assert_eq!(game.players[0].fitness, 79);
     }
 
     /// Every draw reads as the same point of the unit interval, so a test can set where a roll
@@ -862,6 +913,7 @@ mod tests {
                 date: domain::age::season_midpoint(2026),
                 world_seed: 1,
             },
+            &mut BTreeSet::new(),
             &mut lowest_roll(),
         );
     }
@@ -939,6 +991,7 @@ mod tests {
                 date: domain::age::season_midpoint(2026),
                 world_seed: 1,
             },
+            &mut BTreeSet::new(),
             &mut between_gain_rates(),
         );
         assert_eq!(attributes(&player), serde_json::to_value(expected).unwrap());
@@ -1063,6 +1116,7 @@ mod tests {
                             date: domain::age::season_midpoint(2026),
                             world_seed: 1,
                         },
+                        &mut BTreeSet::new(),
                         &mut rng,
                     );
                 }
@@ -1161,6 +1215,7 @@ mod tests {
                     date: chrono::NaiveDate::from_ymd_opt(2026, 3, 1).unwrap(),
                     world_seed: 1,
                 },
+                &mut BTreeSet::new(),
                 &mut lowest_roll(),
             );
             player.condition - 40
@@ -1395,7 +1450,7 @@ mod tests {
     #[test]
     #[ignore = "requires REHAB=quarter"]
     fn rehab_charges_the_existing_countdown_on_rest_days() {
-        assert!(*crate::training_probe::REHAB);
+        assert_eq!(*crate::training_probe::REHAB, Rehab::Quarter);
         let mut player = neutral_player();
         player.fitness = 80;
         injured(&mut player);
@@ -1597,7 +1652,7 @@ mod tests {
             .map(|_| {
                 let mut player = keeper("team1");
                 let before = attribute_points(&player);
-                train_player(&mut player, plan, &day, &mut rng);
+                train_player(&mut player, plan, &day, &mut BTreeSet::new(), &mut rng);
                 attribute_points(&player) - before
             })
             .sum()

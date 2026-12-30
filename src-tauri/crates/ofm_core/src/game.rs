@@ -275,6 +275,11 @@ pub struct Game {
     /// the season harness read it to check that it does.
     #[serde(skip)]
     pub squad_floor_top_ups: Vec<crate::squad_floor::SquadFloorTopUp>,
+    // Throwaway half-rehab arm. Carry odd visits across rollovers in one
+    // continuous run only, never put probe state on the wire or in a save.
+    #[serde(skip)]
+    #[ts(skip)]
+    pub rehab_pending: BTreeSet<String>,
     /// Manager stints and the club-edition forecasts the board keeps. Skipped on IPC serde like
     /// the edition archive: nothing in the UI reads it. Persistence is the `game_meta.board_json`
     /// column, not Game JSON.
@@ -372,6 +377,7 @@ impl Game {
             cash_journal: CashJournal::default(),
             cash_journal_dirty_ids: Vec::new(),
             squad_floor_top_ups: Vec::new(),
+            rehab_pending: Default::default(),
             // A game made now has nothing to adopt: every step of `board_state` is already in.
             board: domain::board::BoardState {
                 adoption_version: crate::board_state::CURRENT_ADOPTION_VERSION,

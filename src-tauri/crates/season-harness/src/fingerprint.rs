@@ -96,6 +96,7 @@ fn write_world(game: &Game, write: &mut dyn FnMut(&'static str, String)) {
         cash_journal,
         cash_journal_dirty_ids,
         squad_floor_top_ups,
+        rehab_pending: _,
         board,
     } = game;
     let mut ids = Ids::of(game);
