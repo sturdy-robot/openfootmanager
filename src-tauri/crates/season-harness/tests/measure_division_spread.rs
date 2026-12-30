@@ -127,6 +127,12 @@ impl SpreadRows {
                 let ovr = rating(game, &club.id);
                 let bill = bills.get(&club.id).copied().unwrap_or_default();
                 let squad = squads.get(club.id.as_str()).copied().unwrap_or_default();
+                if division.tier == 1 && std::env::var_os("SPREAD_MATCHES").is_some() {
+                    println!(
+                        "LEVER_STYLE {} {season} {} {:?}",
+                        self.seed, club.id, club.play_style
+                    );
+                }
                 println!(
                     "DIVISION_CLUB world={} seed={} season={season} nation={} tier={} club={} ovr={ovr} reputation={} cash={} wages={bill} squad={squad}",
                     self.world,

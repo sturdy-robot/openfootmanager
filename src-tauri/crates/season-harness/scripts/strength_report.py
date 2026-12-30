@@ -38,7 +38,9 @@ def contributions(first, last):
 
 
 def summarize(label, tables, selected):
-    arrays, gaps, leaders, titles, champions, paired, repeats, paired_titles = [], [], [], [], [], [], [], []
+    arrays, gaps, leaders, titles = [], [], [], []
+    champions, champion_gaps, repeats = [], [], []
+    paired, paired_titles = [], []
     for seed, year, nation in sorted(selected):
         rows = tables[seed, year, nation]
         ovr = column(rows, "ovr")
@@ -52,6 +54,7 @@ def summarize(label, tables, selected):
             winner = next(row["club"] for row in previous if row["position"] == "1")
             index = next(i for i, row in enumerate(rows) if row["club"] == winner)
             champions.append(points[index] - points.mean())
+            champion_gaps.append(ovr[index] - ovr.mean())
             repeats.append(rows[index]["position"] == "1")
             paired.append(leaders[-1])
             paired_titles.append(titles[-1])
@@ -63,7 +66,9 @@ def summarize(label, tables, selected):
           f"mean_sd38={38*fmean(t[:, 1].std() for t in arrays):.4f} rms_sd38={fit.spread:.4f} "
           f"residual_sd38={38*sqrt(residual):.4f}")
     if champions:
+        expected = slope * fmean(champion_gaps)
         print(f"FOLLOW {label} pairs={len(champions)} champion={fmean(champions):.4f} "
+              f"via_ovr={expected:.4f} beyond_ovr={fmean(champions)-expected:.4f} "
               f"repeat={fmean(repeats):.4f} best={fmean(paired):.4f} titles={fmean(paired_titles):.4f}")
     return fit
 
@@ -111,8 +116,13 @@ def matches(log, tables, crates):
     ratings = {k: {r["club"]: float(r["ovr"]) for r in rows} for k, rows in tables.items()}
     seen = set()
     groups = defaultdict(lambda: defaultdict(list))
+    league_totals = defaultdict(lambda: defaultdict(int))
+    styles, wins = {}, defaultdict(list)
     with open(log) as handle:
         for line in handle:
+            if line.startswith("LEVER_STYLE "):
+                _, seed, year, club, style = line.split()
+                styles[seed, year, club] = style
             if not line.startswith("LEVER_GAME "):
                 continue
             _, seed, year, nation, h, a, hg, ag, yc, rc = line.split()
@@ -122,12 +132,27 @@ def matches(log, tables, crates):
             seen.add((key, h, a))
             gap = ratings[key][h] - ratings[key][a]
             stats = outcome(int(hg), int(ag), gap, int(yc), int(rc))
+            for club, won in ((h, int(hg) > int(ag)), (a, int(hg) < int(ag))):
+                style = styles[seed, year, club]
+                wins[style, "all"].append(won)
+                if abs(gap) < 1:
+                    wins[style, "within1"].append(won)
+            for metric in limits:
+                league_totals[key][metric] += stats[metric]
             for group in (["all", "five"] if nation in FIVE else ["all"]):
                 for period in ("total", year):
                     for name, value in stats.items():
                         groups[group, period][name].append(value)
     if len(seen) != len(tables) * 380:
         raise ValueError(f"expected 380 live matches per table, saw {len(seen)} games")
+    for (style, subset), results in sorted(wins.items()):
+        print(f"STYLE {style} {subset} n={len(results)} win_pct={100*fmean(results):.2f}")
+    # The scoreline bands describe league-seasons. Pooling can hide opposite misses.
+    for metric, (low, high) in limits.items():
+        values = [row[metric]/380 for (_, _, n), row in league_totals.items() if n in FIVE]
+        inside = sum(low <= value <= high for value in values)
+        print(f"FIVE {metric} inside={inside}/{len(values)} p10={np.percentile(values, 10):.4f} "
+              f"p90={np.percentile(values, 90):.4f} band={low:.4f}..{high:.4f}")
     for label, stats in sorted(groups.items()):
         for name in sorted(limits.keys() | stats.keys()):
             values = stats[name]
@@ -135,7 +160,7 @@ def matches(log, tables, crates):
             check = ""
             if name in limits:
                 low, high = limits[name]
-                check = f" band={low:.4f}..{high:.4f} inside={low <= value <= high}"
+                check = f" band={low:.4f}..{high:.4f} pooled_inside={low <= value <= high}"
             print(f"MATCH {label[0]} {label[1]} {name} n={len(values)} mean={value:.4f}{check}")
 
 
@@ -149,11 +174,13 @@ def report(log, years=10, crates=None):
             world, = [r for w, s, y, r in worlds if (w, s, y) == ("shipped", seed, year)]
             rows = [r for (w, s, y, _, _), group in clubs.items()
                     if (w, s, y) == ("shipped", seed, year) for r in group]
+            if len(rows) != 440:
+                raise ValueError(f"expected 440 opening clubs at seed {seed} S{year}")
             cash = column(rows, "cash")
             print(f"BOOKS seed={seed} S{year} clubs={len(rows)} cash10={np.percentile(cash, 10):.0f} "
                   f"cash50={np.median(cash):.0f} negative={np.mean(cash < 0):.4f} "
                   f"weekly50={np.median(column(rows, 'wages')):.0f} S={world['s']} A={world['a']} "
-                  f"wonderkids={world['wonderkids']}")
+                  f"wonderkids={world['wonderkids']} mean_ovr={world['mean']}")
     expected = {(s, y, n) for (w, s, y, n, tier) in clubs if tier == 1 and y <= years
                 and not (y == 1 and n in {"BR", "AR"})}
     if tables.keys() != expected or len(tables) != 32*years - 4:
