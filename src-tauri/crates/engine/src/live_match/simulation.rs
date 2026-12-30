@@ -180,6 +180,17 @@ impl LiveMatchState {
 
         // Simulate 1-3 actions per minute
         let mut minute_events = Vec::new();
+        if let Some(injury) = crate::exposure::minute_injury(
+            [&self.home, &self.away],
+            &self.sent_off,
+            minute,
+            self.ball_zone,
+            self.config.injury_probability,
+            rng,
+        ) {
+            self.events.push(injury.clone());
+            minute_events.push(injury);
+        }
         let actions = rng.random_range(1..=3u8);
         for _ in 0..actions {
             let new_events = self.resolve_action(minute, rng);

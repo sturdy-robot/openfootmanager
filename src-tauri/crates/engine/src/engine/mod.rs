@@ -197,6 +197,16 @@ fn simulate_minute<R: Rng>(ctx: &mut MatchContext, minute: u8, rng: &mut R) {
     ctx.home_condition = (ctx.home_condition - depletion).max(0.70_f64.min(ctx.home_condition));
     ctx.away_condition = (ctx.away_condition - depletion).max(0.70_f64.min(ctx.away_condition));
 
+    if let Some(injury) = crate::exposure::minute_injury(
+        [ctx.home, ctx.away],
+        &ctx.sent_off,
+        minute,
+        ctx.ball_zone,
+        ctx.config.injury_probability,
+        rng,
+    ) {
+        ctx.emit(injury);
+    }
     let actions = rng.random_range(1..=3u8);
     for _ in 0..actions {
         resolution::resolve_action(ctx, minute, rng);

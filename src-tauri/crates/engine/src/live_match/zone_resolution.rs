@@ -476,7 +476,11 @@ impl LiveMatchState {
         let card_events = self.maybe_card(minute, fouling_side, &fouler.id, zone, rng);
         events.extend(card_events);
 
-        if rng.random_range(0.0..1.0f64) < self.config.injury_probability * fouled.injury_risk {
+        let rate = crate::exposure::contact_rate(
+            self.config.injury_probability,
+            *crate::exposure::MINUTES,
+        );
+        if rng.random_range(0.0..1.0f64) < rate * fouled.injury_risk {
             let evt =
                 MatchEvent::new(minute, EventType::Injury, att_side, zone).with_player(&fouled.id);
             self.events.push(evt.clone());

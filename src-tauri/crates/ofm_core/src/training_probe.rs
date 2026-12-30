@@ -2,6 +2,18 @@
 use domain::player::Player;
 use std::{cell::RefCell, collections::HashMap, sync::LazyLock};
 
+fn enabled(key: &str, arm: &str) -> bool {
+    match std::env::var(key) {
+        Err(std::env::VarError::NotPresent) => false,
+        Ok(value) if value == "control" => false,
+        Ok(value) if value == arm => true,
+        other => panic!("invalid {key}: {other:?}"),
+    }
+}
+
+pub static REHAB: LazyLock<bool> = LazyLock::new(|| enabled("REHAB", "quarter"));
+pub static INTAKE: LazyLock<bool> = LazyLock::new(|| enabled("INTAKE", "outfield"));
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Arm {
     Control,

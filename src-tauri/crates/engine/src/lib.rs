@@ -1,6 +1,7 @@
 pub mod ai;
 pub mod engine;
 pub mod event;
+pub mod exposure;
 pub mod live_match;
 pub mod rating;
 pub mod report;

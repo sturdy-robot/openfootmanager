@@ -54,8 +54,13 @@ pub struct IntakePlan {
 /// keeper first when it has none, then its thinnest groups.
 pub fn plan_for<'a>(academy: impl IntoIterator<Item = &'a Player>) -> IntakePlan {
     let mut have = [0usize; 4];
+    // Stable across roster order, varies as the academy turns over. No extra draw.
+    let mut tie = (*crate::training_probe::INTAKE).then_some(0u64);
     for player in academy {
         have[group_index(&player.position)] += 1;
+        if let Some(key) = &mut tie {
+            *key ^= crate::stable_hash::stable_hash(player.id.as_bytes(), 0);
+        }
     }
     let size = intake_size(have);
 
@@ -66,11 +71,31 @@ pub fn plan_for<'a>(academy: impl IntoIterator<Item = &'a Player>) -> IntakePlan
         have[keeper] += 1;
     }
     while groups.len() < size {
-        let thinnest = thinnest_first(have, ACADEMY_TARGET_PER_GROUP).remove(0);
+        let thinnest = next_group(have, tie);
         have[group_index(&thinnest)] += 1;
         groups.push(thinnest);
     }
     IntakePlan { groups }
+}
+
+fn next_group(have: [usize; 4], tie: Option<u64>) -> Position {
+    let mut groups = thinnest_first(have, ACADEMY_TARGET_PER_GROUP);
+    let first = groups.remove(0);
+    let Some(key) = tie else { return first };
+    if first != Position::Goalkeeper || have[0] < ACADEMY_TARGET_PER_GROUP[0] {
+        return first;
+    }
+    // The keeper was already the minimum and is covered, so every line is covered.
+    let surplus = have[0] - ACADEMY_TARGET_PER_GROUP[0];
+    groups.retain(|group| {
+        let i = group_index(group);
+        have[i] == ACADEMY_TARGET_PER_GROUP[i] + surplus
+    });
+    if groups.is_empty() {
+        first
+    } else {
+        groups.remove((key % groups.len() as u64) as usize)
+    }
 }
 
 /// How many youngsters a club whose academy holds `have` per group takes: what
@@ -289,6 +314,28 @@ mod tests {
     use domain::team::Team;
 
     const SEASON: u32 = 2026;
+
+    /// Given a full academy, when all margins tie, then the experimental pick rotates among outfield lines.
+    #[test]
+    fn surplus_intake_breaks_keeper_ties_only_in_the_experiment() {
+        let full = ACADEMY_TARGET_PER_GROUP;
+        assert_eq!(next_group(full, None), Position::Goalkeeper);
+        for pick in 0..3 {
+            assert_eq!(
+                group_index(&next_group(full, Some(pick))),
+                pick as usize + 1
+            );
+        }
+    }
+
+    /// Given an uncovered line or a lone thinnest keeper group, when picking, then the floor still wins.
+    #[test]
+    fn surplus_intake_respects_shortages_and_unique_minima() {
+        assert_eq!(next_group([0, 1, 1, 0], Some(2)), Position::Goalkeeper);
+        assert_eq!(next_group([1, 3, 3, 2], Some(1)), Position::Goalkeeper);
+        assert_eq!(next_group([1, 1, 2, 1], Some(0)), Position::Defender);
+        assert_eq!(next_group([1, 3, 2, 2], Some(0)), Position::Midfielder);
+    }
 
     fn season_end() -> NaiveDate {
         NaiveDate::from_ymd_opt(2027, 5, 30).unwrap()

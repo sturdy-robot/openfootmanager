@@ -444,6 +444,11 @@ fn player_training_session(
     }
 }
 
+// Use the existing countdown so a saved injury needs neither a new counter nor an RNG draw.
+fn injury_cost(days_remaining: u32, quarter: bool) -> i16 {
+    i16::from(!quarter || days_remaining.is_multiple_of(4))
+}
+
 fn train_player(
     player: &mut Player,
     plan: &TeamTrainingPlan,
@@ -463,10 +468,11 @@ fn train_player(
 
     // Injured players: half base recovery, scaled by age and morale.
     // Fitness decays slowly during injury (inactive = losing sharpness).
-    if player.injury.is_some() {
+    if let Some(injury) = &player.injury {
         let recovery = (session.recovery_base * 0.5 * age_rec * morale_rec * fitness_rec) as u8;
         player.condition = (player.condition + recovery).min(100);
-        player.fitness = clamp_fitness(player.fitness as i16 - 1);
+        let cost = injury_cost(injury.days_remaining, *crate::training_probe::REHAB);
+        player.fitness = clamp_fitness(i16::from(player.fitness) - cost);
         return;
     }
 
@@ -662,6 +668,14 @@ mod tests {
     use crate::world::test_fixtures::{manager_for, nation_team, player_at};
     use chrono::{Datelike, TimeZone, Utc};
     use domain::player::{Injury, PlayerTrait, Position};
+
+    /// Given nine uninterrupted injured days, when rehab runs, then only days eight and four cost fitness.
+    #[test]
+    fn rehab_slows_detraining_without_changing_the_control() {
+        let cost = |quarter| (1..=9).map(|days| injury_cost(days, quarter)).sum::<i16>();
+        assert_eq!(cost(false), 9);
+        assert_eq!(cost(true), 2);
+    }
 
     /// Every draw reads as the same point of the unit interval, so a test can set where a roll
     /// lands against a rate.
