@@ -1739,6 +1739,75 @@ pub(super) fn generate_random_unemployed_manager(
 mod tests {
     use super::*;
 
+    /// Given a fixed opening year, embedded definitions and one seed,
+    /// when a procedural world and a package with authored people are built,
+    /// then their squads, free agents and staff match the recorded generation order and values.
+    #[test]
+    fn a_seed_reproduces_the_recorded_players_and_staff() {
+        use crate::generator::{
+            DefinitionSources, WorldGenConfig, WorldPackage,
+            build_world_data_from_package_with_rng, clubs, generate_world_with_rng,
+        };
+        use serde_json::json;
+
+        const YEAR: u32 = 2026;
+        const EXPECTED: Option<u64> = None;
+        let mut rng = crate::seed::rng_from_u64(1459);
+        let sources = DefinitionSources::embedded_only();
+        let mut config = WorldGenConfig::compact();
+        config.opening_year = Some(YEAR);
+        let (_, players, staff) = generate_world_with_rng(&mut rng, &config, &sources);
+        assert!(players.iter().any(|p| p.team_id.is_some() && p.wage() > 0));
+        assert!(players.iter().any(|p| p.team_id.is_none()));
+        assert!(staff.iter().any(|s| s.team_id.is_some()));
+        assert!(staff.iter().any(|s| s.team_id.is_none()));
+
+        let mut package = WorldPackage::default();
+        package.teams = clubs::generate_club_defs(&config, &mut rng);
+        package.teams.truncate(2);
+        package.teams[0].id = "home".into();
+        package.teams[1].id = "away".into();
+        package.players.push(player_def_from_json(json!({
+            "id": "starter", "club": "home", "name": "Leo Costa", "nationality": "BR",
+            "position": "Striker", "alternatePositions": ["LeftWinger"], "age": 21,
+            "overall": 73, "potential": 86, "wage": 12345, "value": 2345678
+        })));
+        package.players.push(player_def_from_json(json!({
+            "id": "free", "nationality": "ENG", "position": "Goalkeeper", "overall": 64
+        })));
+        package.staff.push(
+            serde_json::from_value(json!({
+                "id": "coach", "club": "away", "role": "Coach", "nationality": "JP",
+                "firstName": "Kei", "lastName": "Aoki", "knownAs": "Kei"
+            }))
+            .unwrap(),
+        );
+        let authored =
+            build_world_data_from_package_with_rng(&package, Some(YEAR), &sources, &mut rng);
+        assert!(authored.players.iter().any(|p| p.id == "starter"));
+        assert!(
+            authored
+                .players
+                .iter()
+                .any(|p| p.id == "free" && p.team_id.is_none())
+        );
+        assert!(authored.staff.iter().any(|s| s.id == "coach"));
+
+        // Domain serialization includes potential and the ledger's staged wage and dates.
+        // Keep vector order and draw a manager last to catch a shift at the end of the stream.
+        let manager = generate_random_unemployed_manager(
+            "ENG",
+            &crate::generator::definitions::default_names_definition(),
+            YEAR,
+            &mut rng,
+        );
+        let bytes =
+            serde_json::to_vec(&(players, staff, authored.players, authored.staff, manager))
+                .expect("generated people serialize");
+        let digest = crate::stable_hash::stable_hash(&bytes, 0);
+        assert_eq!(Some(digest), EXPECTED, "generation digest = {digest}");
+    }
+
     /// Build a `PlayerDef` from JSON rather than a struct literal.
     ///
     /// Deliberate: `potential` is new, so a struct literal naming it would not
