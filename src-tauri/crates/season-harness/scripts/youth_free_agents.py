@@ -843,6 +843,46 @@ def section_h():
             rows.append((f"  promoted aged {name}", lambda r, promoted=promoted, low=low, high=high: share(sum(1 for e in promoted(r) if low <= e["got"]["age"] <= high), len(promoted(r)))))
     table("The planned comparison, on the places youngsters got", rows)
 
+    rows = []
+    for a, b in spans():
+        dropped = lambda r, a=a, b=b: [e for e in risen(r, a, b, "at 22") if max(e["got"]["ovr"], e["got"]["pot"]) < A]
+        later = lambda r, dropped=dropped: [r.after(e["s"] + 5)[e["got"]["pid"]] for e in dropped(r) if e["s"] + 5 <= r.seasons and e["got"]["pid"] in r.after(e["s"] + 5)]
+        promoted = lambda r, a=a, b=b: [e for e in gaps(r, a, b) if e["how"] == "promoted"]
+        rows += [
+            (f"seasons {a}-{b}: seniors at 22 below A tier (nobody picked them; the rule drops them), a season", lambda r, dropped=dropped, a=a, b=b: len(dropped(r)) / (b - a + 1)),
+            ("  rated B", lambda r, dropped=dropped: share(sum(1 for e in dropped(r) if e["got"]["ovr"] >= B), len(dropped(r)))),
+            ("  rated B, of the youngsters promoted for a gap", lambda r, promoted=promoted: share(sum(1 for e in promoted(r) if B <= e["got"]["ovr"] < A), len(promoted(r)))),
+            ("  five seasons later: with a club", lambda r, later=later: share(sum(1 for x in later(r) if x[2]), len(later(r)))),
+            ("  five seasons later: rated A+", lambda r, later=later: share(sum(1 for x in later(r) if x[0] >= A), len(later(r)))),
+        ]
+    table("The youngsters the rule drops at 21, as today's rules treat them", rows)
+
+    rows = []
+    for a, b in spans():
+        gone = lambda r, a=a, b=b: [e for e, _, why in released(r, a, b) if e["ovr"] >= A and why == "not wanted"]
+        cheap = lambda r, a=a, b=b: [e for e, _, why in released(r, a, b) if why == "wage rule"]
+        rows += [
+            (f"seasons {a}-{b}: rated A+ and not wanted, a season", lambda r, gone=gone, a=a, b=b: len(gone(r)) / (b - a + 1)),
+            ("  aged 33 or more", lambda r, gone=gone: share(sum(1 for e in gone(r) if e["age"] >= 33), len(gone(r)))),
+            ("  lost to the wage rule, a season", lambda r, cheap=cheap, a=a, b=b: len(cheap(r)) / (b - a + 1)),
+            ("    on 500 a week or less", lambda r, cheap=cheap: share(sum(1 for e in cheap(r) if e["wage"] <= LEAST_WAGE), len(cheap(r)))),
+        ]
+    table("Two sorts of player clubs lose", rows)
+
+    rows = []
+    for s in checkpoints():
+        rows.append((f"season {s}: AI clubs with an empty academy", lambda r, s=s: sum(1 for c in r.clubs[s] if not c["user"] and not c["academy"])))
+    table("Empty academies", rows)
+
+    rows = []
+    for month in range(1, 13):
+        views = lambda r, month=month: [p for p in r.prospects if p["when"] == "month" and p["s"] >= min(4, r.seasons) and int(p["on"][5:7]) == month]
+        searches = lambda r, month=month: [e for e in gaps(r, min(4, r.seasons), r.seasons) if int(e["date"][5:7]) == month]
+        rows.append((f"month {month}: clubs that can pay, of 439 / of the lowest third; places looked at a season", lambda r, views=views, searches=searches: f"{mean(sum(p['can_pay']) for p in views(r)):.0f} / {mean(p['can_pay'][0] for p in views(r)):.0f}; {len(searches(r)) / (r.seasons - min(4, r.seasons) + 1):.0f}"))
+    table("When clubs can pay an A-tier free agent, and when they look (from season 4)", rows, "A mean over the free agents there were on the first of the month. \"Can pay\" is the wage rule's own answer, its squad-floor "
+          "waiver included. That waiver counts only seniors under contract past the next 30 June, so from July until the winter renewals it "
+          "lets nearly every club pay, room or no room. The season-end counts in section C show the room there is.")
+
 
 def main():
     for word in sys.argv[1:]:
