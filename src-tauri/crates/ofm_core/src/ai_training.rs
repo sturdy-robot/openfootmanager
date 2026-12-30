@@ -185,10 +185,12 @@ fn snapshot_team(
     let is_training_day = schedule.is_training_day(weekday_num);
 
     TeamSnapshot {
+        // As a club that plays no matches is read: its eleven is always rested.
         starters_condition: likely_starters_condition(
             team.map_or("4-4-2", |t| t.formation.as_str()),
             club,
-        ),
+        )
+        .max(100.0),
         play_style,
         is_training_day,
     }
