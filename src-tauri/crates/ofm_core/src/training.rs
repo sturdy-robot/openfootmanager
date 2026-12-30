@@ -472,7 +472,9 @@ fn train_player(
         let recovery = (session.recovery_base * 0.5 * age_rec * morale_rec * fitness_rec) as u8;
         player.condition = (player.condition + recovery).min(100);
         let cost = injury_cost(injury.days_remaining, *crate::training_probe::REHAB);
-        player.fitness = clamp_fitness(i16::from(player.fitness) - cost);
+        let before = player.fitness;
+        player.fitness = clamp_fitness(i16::from(before) - cost);
+        crate::training_probe::injury_day(player, before);
         return;
     }
 
@@ -1386,6 +1388,22 @@ mod tests {
         session(&mut player, &plan(TrainingFocus::Technical), A_REST_DAY);
 
         assert_eq!(player.fitness, 79);
+    }
+
+    /// Given five injured days including rest days, when the quarter arm is on,
+    /// then only the fourth day remaining costs a point.
+    #[test]
+    #[ignore = "requires REHAB=quarter"]
+    fn rehab_charges_the_existing_countdown_on_rest_days() {
+        assert!(*crate::training_probe::REHAB);
+        let mut player = neutral_player();
+        player.fitness = 80;
+        injured(&mut player);
+        for days in (1..=5).rev() {
+            player.injury.as_mut().unwrap().days_remaining = days;
+            session(&mut player, &plan(TrainingFocus::Technical), A_REST_DAY);
+            assert_eq!(player.fitness, if days == 5 { 80 } else { 79 });
+        }
     }
 
     /// Given ages either side of each band: 21, 22, 25, 26, 29, 30, 33 and 34

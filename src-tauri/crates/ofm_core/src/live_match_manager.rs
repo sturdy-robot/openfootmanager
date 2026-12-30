@@ -1085,8 +1085,8 @@ fn create_live_match_with(
     }
 
     let date = game.clock.current_date.date_naive();
-    crate::training_probe::kickoff(date, &home_xi, &home_club);
-    crate::training_probe::kickoff(date, &away_xi, &away_club);
+    crate::training_probe::kickoff(&fixture.id, date, &home_xi, &home_club);
+    crate::training_probe::kickoff(&fixture.id, date, &away_xi, &away_club);
 
     let mut match_state = LiveMatchState::new(
         home_xi,

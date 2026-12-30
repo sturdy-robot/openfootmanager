@@ -265,6 +265,7 @@ fn sign_until_refused(
         );
         recruit.jersey_number = crate::roster::resolve_jersey_for(game, &recruit, team);
         joined.push(recruit.full_name.clone());
+        crate::training_probe::youth_signing(&recruit);
         game.players.push(recruit);
     }
     Intake { joined, refused: 0 }
@@ -314,6 +315,19 @@ mod tests {
     use domain::team::Team;
 
     const SEASON: u32 = 2026;
+
+    /// Given a covered academy, when the experimental plan sees the same
+    /// youngsters in reverse order, then it keeps the same one outfield recruit.
+    #[test]
+    #[ignore = "requires INTAKE=outfield"]
+    fn surplus_intake_is_independent_of_roster_order() {
+        assert!(*crate::training_probe::INTAKE);
+        let group = academy("full", ACADEMY_TARGET_PER_GROUP);
+        let plan = plan_for(&group);
+        assert_eq!(plan, plan_for(group.iter().rev()));
+        assert_eq!(plan.groups.len(), 1);
+        assert_ne!(plan.groups[0], Position::Goalkeeper);
+    }
 
     /// Given a full academy, when all margins tie, then the experimental pick rotates among outfield lines.
     #[test]

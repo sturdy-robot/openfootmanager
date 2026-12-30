@@ -737,7 +737,9 @@ fn deplete_match_stamina(
             .unwrap_or(0);
         // Shared with national-team friendlies so call-ups wear players
         // identically to club fixtures.
+        let before = player.fitness;
         crate::player_wear::apply_match_wear(player, minutes, &mut rng);
+        crate::training_probe::club_minutes(player, minutes, before);
     }
 }
 

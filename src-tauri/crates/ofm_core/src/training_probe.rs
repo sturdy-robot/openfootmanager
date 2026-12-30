@@ -14,6 +14,17 @@ fn enabled(key: &str, arm: &str) -> bool {
 pub static REHAB: LazyLock<bool> = LazyLock::new(|| enabled("REHAB", "quarter"));
 pub static INTAKE: LazyLock<bool> = LazyLock::new(|| enabled("INTAKE", "outfield"));
 
+pub fn settings() -> String {
+    let rehab = if *REHAB { "quarter" } else { "control" };
+    let exposure = if *engine::exposure::MINUTES {
+        "minutes"
+    } else {
+        "control"
+    };
+    let intake = if *INTAKE { "outfield" } else { "control" };
+    format!("REHAB={rehab} EXPOSURE={exposure} INTAKE={intake}")
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Arm {
     Control,
@@ -59,13 +70,101 @@ thread_local! {
 
 #[derive(Default)]
 pub struct Measurements {
+    goals: bool,
+    wear: [Wear; 4],
+    keepers: HashMap<(String, String), KeeperChoice>,
     pub players: HashMap<String, PlayerSeason>,
     pub kickoffs: HashMap<String, Vec<Kickoff>>,
     pub injuries: HashMap<String, u32>,
 }
 
 #[derive(Default)]
+pub struct Wear {
+    pub recruits: u64,
+    pub minutes: u64,
+    pub injuries: u64,
+    pub injured_ticks: u64,
+    pub lost: u64,
+    pub gained: u64,
+}
+
+// Keep gains across rollovers. The goals probe verifies its own XIs by replaying
+// fixtures on copies, so recording kickoffs here would count those twice.
+pub fn start_goals() {
+    SEASON.with_borrow_mut(|slot| {
+        *slot = Some(Measurements {
+            goals: true,
+            ..Default::default()
+        })
+    });
+}
+
+pub fn replay_without_capture(replay: impl FnOnce()) {
+    let real = finish_season();
+    replay();
+    SEASON.with_borrow_mut(|slot| *slot = real);
+}
+
+pub fn observe_entry(player: &Player) {
+    record(|s| {
+        s.player(&player.id).entry.get_or_insert(player.ovr);
+    });
+}
+
+pub struct KeeperChoice {
+    pub starter: [f64; 5],
+    pub pool: Vec<[f64; 5]>,
+}
+
+pub fn take_keepers() -> HashMap<(String, String), KeeperChoice> {
+    SEASON.with_borrow_mut(|slot| {
+        slot.as_mut()
+            .map(|s| std::mem::take(&mut s.keepers))
+            .unwrap_or_default()
+    })
+}
+
+pub fn take_wear() -> [Wear; 4] {
+    SEASON.with_borrow_mut(|slot| {
+        slot.as_mut()
+            .map(|s| std::mem::take(&mut s.wear))
+            .unwrap_or_default()
+    })
+}
+
+fn wear(player: &Player, update: impl FnOnce(&mut Wear)) {
+    record(|s| {
+        if s.goals {
+            update(&mut s.wear[crate::squad_floor::group_index(&player.natural_position)]);
+        }
+    });
+}
+
+pub(crate) fn club_minutes(player: &Player, minutes: u8, before: u8) {
+    wear(player, |row| {
+        row.minutes += u64::from(minutes);
+        row.gained += u64::from(player.fitness.saturating_sub(before));
+    });
+}
+
+pub(crate) fn club_injury(player: &Player) {
+    wear(player, |row| row.injuries += 1);
+}
+
+pub(crate) fn youth_signing(player: &Player) {
+    wear(player, |row| row.recruits += 1);
+}
+
+pub(crate) fn injury_day(player: &Player, before: u8) {
+    wear(player, |row| {
+        row.injured_ticks += 1;
+        row.lost += u64::from(before.saturating_sub(player.fitness));
+    });
+}
+
+#[derive(Default)]
 pub struct PlayerSeason {
+    pub entry: Option<u8>,
     pub matches: u32,
     pub starts: u32,
     pub sessions: u32,
@@ -102,10 +201,49 @@ impl Measurements {
     fn player(&mut self, id: &str) -> &mut PlayerSeason {
         self.players.entry(id.to_owned()).or_default()
     }
+
+    fn sources(&mut self, player: &Player) -> [f64; 5] {
+        let row = self.player(&player.id);
+        let first = i32::from(*row.entry.get_or_insert(player.ovr));
+        let residual = i32::from(player.ovr) - first - row.training - row.loans - row.aging;
+        [first, row.training, row.loans, row.aging, residual].map(f64::from)
+    }
+
+    fn keeper_choice(&mut self, fixture: &str, team: &engine::TeamData, club: &[&Player]) {
+        let Some(keeper) = team
+            .players
+            .iter()
+            .find(|p| p.position == engine::Position::Goalkeeper)
+        else {
+            return;
+        };
+        let Some(player) = club.iter().find(|p| p.id == keeper.id) else {
+            return;
+        };
+        let starter = self.sources(player);
+        let pool = crate::match_day_eligibility::eligible_among(club)
+            .into_iter()
+            .filter(|p| p.natural_position == domain::player::Position::Goalkeeper)
+            .map(|p| self.sources(p))
+            .collect();
+        self.keepers.insert(
+            (fixture.to_owned(), team.id.clone()),
+            KeeperChoice { starter, pool },
+        );
+    }
 }
 
-pub(crate) fn kickoff(date: chrono::NaiveDate, team: &engine::TeamData, club: &[&Player]) {
+pub(crate) fn kickoff(
+    fixture: &str,
+    date: chrono::NaiveDate,
+    team: &engine::TeamData,
+    club: &[&Player],
+) {
     record(|season| {
+        if season.goals {
+            season.keeper_choice(fixture, team, club);
+            return;
+        }
         for p in club {
             season.player(&p.id).matches += 1;
         }
@@ -135,6 +273,7 @@ pub(crate) fn injury(player: &Player) {
 pub(crate) fn session(player: &Player, before: u8, high: bool) {
     record(|season| {
         let row = season.player(&player.id);
+        row.entry.get_or_insert(before);
         row.sessions += 1;
         row.high += u32::from(high);
         row.training += i32::from(player.ovr) - i32::from(before);
@@ -142,16 +281,58 @@ pub(crate) fn session(player: &Player, before: u8, high: bool) {
 }
 
 pub(crate) fn loan(player: &Player, before: u8) {
-    record(|season| season.player(&player.id).loans += i32::from(player.ovr) - i32::from(before));
+    record(|season| {
+        let row = season.player(&player.id);
+        row.entry.get_or_insert(before);
+        row.loans += i32::from(player.ovr) - i32::from(before);
+    });
 }
 
 pub(crate) fn aging(player: &Player, before: u8) {
-    record(|season| season.player(&player.id).aging += i32::from(player.ovr) - i32::from(before));
+    record(|season| {
+        let row = season.player(&player.id);
+        row.entry.get_or_insert(before);
+        row.aging += i32::from(player.ovr) - i32::from(before);
+    });
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Given a long trace, when closing a year, then wear clears while player growth carries forward.
+    #[test]
+    fn wear_is_annual_and_growth_is_cumulative() {
+        let mut player = crate::world::test_fixtures::player_at("p", "club", "2030-06-30");
+        player.ovr = 70;
+        player.fitness = 65;
+        start_goals();
+        session(&player, 68, false);
+        club_minutes(&player, 90, 64);
+        club_injury(&player);
+        injury_day(&player, 66);
+        let year = take_wear();
+        let row = &year[crate::squad_floor::group_index(&player.natural_position)];
+        assert_eq!(
+            (
+                row.minutes,
+                row.injuries,
+                row.injured_ticks,
+                row.lost,
+                row.gained
+            ),
+            (90, 1, 1, 1, 1)
+        );
+        assert!(
+            take_wear()
+                .iter()
+                .all(|x| x.minutes == 0 && x.injuries == 0)
+        );
+        replay_without_capture(|| session(&player, 50, true));
+        let mut data = finish_season().unwrap();
+        assert_eq!(data.sources(&player), [68., 2., 0., 0., 0.]);
+        assert!(data.kickoffs.is_empty());
+    }
 
     /// Given a typo, when selecting a run, then it cannot silently become control.
     #[test]

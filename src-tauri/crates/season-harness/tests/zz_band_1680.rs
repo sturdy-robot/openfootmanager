@@ -9,7 +9,7 @@ use domain::team::{TrainingFocus, TrainingIntensity};
 use ofm_core::end_of_season::EndOfSeasonSummary;
 use ofm_core::game::Game;
 use ofm_core::player_tier::{PlayerTier, player_tier};
-use ofm_core::training_probe::{self, ARM, Kickoff, Measurements, PlayerSeason};
+use ofm_core::training_probe::{self, Kickoff, Measurements, PlayerSeason};
 use season_harness::ageing::{Snapshot, snapshot_of};
 use season_harness::distribution::{SENIOR_MIN_AGE, distribution_report};
 use season_harness::driver::{RunOptions, SeasonObserver, run_seasons};
@@ -576,8 +576,9 @@ fn band() {
     let seed = read("SEED", 1);
     let seasons = read("SEASONS", 15) as u32;
     println!(
-        "\nD 0 ARM={} seed={seed} seasons={seasons} scope={scope:?}",
-        ARM.name()
+        "\nD 0 ARM={} seed={seed} seasons={seasons} scope={scope:?} {}",
+        training_probe::ARM.name(),
+        training_probe::settings()
     );
     let mut game = WorldSpec::shipped(seed).with_scope(scope).build().unwrap();
     println!("D 0 opening {:?}", distribution_report(&game));

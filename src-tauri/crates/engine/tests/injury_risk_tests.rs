@@ -90,6 +90,53 @@ enum Engine {
     Instant,
 }
 
+/// Given no ordinary fouls and only the home keeper carrying risk, when both
+/// engines play, then only minute exposure can injure him, and nobody else is hit.
+#[test]
+fn only_the_minutes_arm_can_injure_a_keeper_without_contact() {
+    let mut home = side("h", 0.);
+    home.players[0].injury_risk = 3.;
+    let away = side("a", 0.);
+    let rules = MatchConfig {
+        foul_probability: 0.,
+        injury_probability: 0.5,
+        ..MatchConfig::default()
+    };
+    for engine in [Engine::Live, Engine::Instant] {
+        let mut hits = 0;
+        for seed in 0..64 {
+            let mut rng = StdRng::seed_from_u64(seed);
+            let report = match engine {
+                Engine::Live => {
+                    let mut state = LiveMatchState::new(
+                        home.clone(),
+                        away.clone(),
+                        rules.clone(),
+                        vec![],
+                        vec![],
+                        false,
+                    );
+                    while !state.is_finished() {
+                        state.step_minute(&mut rng);
+                    }
+                    state.into_report()
+                }
+                Engine::Instant => simulate_with_rng(&home, &away, &rules, &mut rng),
+            };
+            for event in report
+                .events
+                .iter()
+                .filter(|e| e.event_type == EventType::Injury)
+            {
+                assert_eq!(event.player_id.as_deref(), Some("h_gk"));
+                assert_eq!(event.side, Side::Home);
+                hits += 1;
+            }
+        }
+        assert_eq!(hits > 0, *engine::exposure::MINUTES);
+    }
+}
+
 /// Injuries per foul suffered by the home side (risk 3.0) over the away side (risk 1.0).
 fn injury_rate_ratio(engine: Engine) -> f64 {
     let (mut fouls, mut injuries) = ([0u32; 2], [0u32; 2]);
