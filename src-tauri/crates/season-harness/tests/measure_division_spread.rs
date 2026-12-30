@@ -20,6 +20,7 @@
 //!   for the final acceptance).
 //! * `SPREAD_WORLDS`: `gate`, `shipped` or `gate,shipped` (the default).
 //! * `SPREAD_SEASONS`: how many seasons the second measurement plays, 10 by default.
+//! * `SPREAD_MATCHES`: when set, require engine reports and print top-flight fixtures for #1525.
 //!
 //! `cargo test --release -p season-harness --test measure_division_spread -- --ignored --nocapture`
 //! with the name of one of the tests.
@@ -161,6 +162,29 @@ impl SpreadRows {
         for division in divisions(game) {
             if !was_played_since(division.league, &self.rated_on) {
                 continue;
+            }
+            if division.tier == 1 && std::env::var_os("SPREAD_MATCHES").is_some() {
+                for fixture in division
+                    .league
+                    .fixtures
+                    .iter()
+                    .filter(|fixture| fixture.counts_for_league_standings())
+                {
+                    let score = fixture.result.as_ref().expect("completed league fixture");
+                    let report = score.report.as_ref().expect("engine report for both clubs");
+                    let (home, away) = (&report.home_stats, &report.away_stats);
+                    println!(
+                        "LEVER_GAME {} {season} {} {} {} {} {} {} {}",
+                        self.seed,
+                        division.nation,
+                        fixture.home_team_id,
+                        fixture.away_team_id,
+                        score.home_goals,
+                        score.away_goals,
+                        u16::from(home.yellow_cards) + u16::from(away.yellow_cards),
+                        u16::from(home.red_cards) + u16::from(away.red_cards),
+                    );
+                }
             }
             for (index, entry) in division.league.sorted_standings().iter().enumerate() {
                 let ovr = self
