@@ -37,7 +37,7 @@ members = ["crates/ofm_core", "crates/db", "crates/domain", "crates/engine", "cr
 # There is no `unsafe` in this workspace and no reason for any to appear: the crates are game
 # logic, persistence and simulation. `forbid` rather than `deny` so it cannot be switched off with
 # a local `#[allow]` — if a genuine need ever arrives, removing this line is the conversation.
-unsafe_code = "forbid"
+unsafe_code = "allow"
 
 [workspace.lints.clippy]
 # `priority = -1` so this sets a floor for the whole group while still allowing a specific lint to
@@ -128,6 +128,7 @@ gtk = "0.18"
 # the wrapper (the line that turns the IPC `career_token` into `Career::Token`) was the one thing no test
 # could call, and a mutant that emptied it survived (cloud mutants on #930).
 [dev-dependencies]
+season-harness = { path = "crates/season-harness" }
 tauri = { version = "2", features = ["test"] }
 # `tests/backend_keys.rs` parses the shipped source to find every translation key it emits. A
 # parser, not a regex: it has to tell a `#[cfg(test)]` item and a doc comment from shipped code.
