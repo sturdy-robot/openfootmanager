@@ -10,12 +10,61 @@ use ofm_core::end_of_season::{EndOfSeasonSummary, is_league_complete, is_season_
 use ofm_core::game::Game;
 use ofm_core::live_match_manager::{MatchMode, kick_off_live_match};
 use ofm_core::training_probe;
+use season_harness::distribution::distribution_report;
 use season_harness::divisions::divisions;
 use season_harness::driver::{RunOptions, SeasonObserver, run_seasons};
 use season_harness::worlds::{Scope, WorldSpec};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{BufWriter, Write};
 use std::path::PathBuf;
+
+/// Given two penalty goals and eight other targets, when moving the conversion
+/// estimate by one point, then only the eight ordinary targets respond.
+#[test]
+fn the_scoring_interval_excludes_penalties() {
+    let rates = Rates {
+        games: 2,
+        goals: 5,
+        target: 10,
+        scored: 2,
+        ..Default::default()
+    };
+    let level = rates.level();
+    assert_eq!((level.goals, level.targets), (2.5, 4.));
+    let (low, high) = level.interval();
+    assert!((2.5 + 4. * low - 2.554736842105263).abs() < 1e-9);
+    assert!((2.5 + 4. * high - 3.123202614379085).abs() < 1e-9);
+}
+
+/// Given early and late seasons farther apart than the scoring band, when
+/// intersecting their ranges, then no single offset fits.
+#[test]
+fn a_steep_fall_rules_out_one_conversion_shift() {
+    let first = Level {
+        goals: 3.1,
+        targets: 8.,
+    };
+    let last = Level {
+        goals: 2.0,
+        targets: 8.,
+    };
+    let (low, high) = common_interval([first, last]);
+    assert!(low > high);
+}
+
+/// Given starters at the two cutoffs, when counting the tails, then 70 is
+/// outside the low tail and 95 is inside the high one.
+#[test]
+fn starter_tails_include_every_start_once() {
+    let mut tails = Tails::default();
+    for (fitness, condition) in [(69., 80.), (70., 70.), (94., 55.), (95., 69.)] {
+        tails.add(fitness, condition);
+    }
+    assert_eq!(
+        (tails.n, tails.unfit, tails.high, tails.tired),
+        (4, 1, 1, 2)
+    );
+}
 
 /// Given two candidates, when the stronger starts, then pool growth and the selection premium reconcile.
 #[test]
@@ -54,7 +103,7 @@ fn where_goals_disappear_over_ten_seasons() {
         training_probe::settings()
     );
     std::thread::scope(|scope| {
-        for seed in 1..=2 {
+        let jobs = [1_u64, 2].map(|seed| {
             scope.spawn(move || {
                 let mut game = WorldSpec::shipped(seed)
                     .with_scope(Scope::Everything)
@@ -65,13 +114,88 @@ fn where_goals_disappear_over_ten_seasons() {
                     ..Trace::default()
                 };
                 training_probe::start_goals();
+                print_distribution(&game, seed, 0);
                 trace.open(&game, 1);
                 run_seasons(&mut game, RunOptions::seasons(10), &mut trace).unwrap();
                 drop(training_probe::finish_season());
                 println!("GOALS_DONE seed={seed}");
-            });
+                trace.levels
+            })
+        });
+        let levels = jobs.map(|job| job.join().unwrap());
+        let (low, high) = common_interval(levels.into_iter().flatten());
+        let means = std::array::from_fn::<_, 10, _>(|year| Level {
+            goals: (levels[0][year].goals + levels[1][year].goals) / 2.,
+            targets: (levels[0][year].targets + levels[1][year].targets) / 2.,
+        });
+        for (year, mean) in means.iter().enumerate() {
+            println!(
+                "LEVEL_MEAN S{} common_goals={:.5} np_on={:.5}",
+                year + 1,
+                mean.goals,
+                mean.targets
+            );
         }
+        println!(
+            "LEVEL_RANGE scope=individual seasons=10 seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
+            low <= high
+        );
+        let (low, high) = common_interval(means);
+        println!(
+            "LEVEL_RANGE scope=means seasons=10 seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
+            low <= high
+        );
     });
+}
+
+fn print_distribution(game: &Game, seed: u64, season: u32) {
+    let d = distribution_report(game);
+    println!(
+        "BAND seed={seed} S{season} players={} seniors={} S={:.8} A={:.8} wonderkids={:.8}",
+        d.players, d.seniors, d.senior_ovr_s_share, d.senior_ovr_a_share, d.wonderkid_share
+    );
+}
+
+#[derive(Default, Clone, Copy)]
+struct Level {
+    goals: f64,
+    targets: f64,
+}
+
+impl Level {
+    // Linear sensitivity only. Freeze non-penalty shots on target, ignore
+    // clamps and tactical multipliers. A later change still needs a real run.
+    fn interval(self) -> (f64, f64) {
+        static BAND: std::sync::LazyLock<(f64, f64)> = std::sync::LazyLock::new(|| {
+            let artifact: serde_json::Value =
+                serde_json::from_str(include_str!("../../sim-bench/data/big5-scorelines.json"))
+                    .unwrap();
+            let goals = artifact["metrics"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|row| row["key"] == "goals_per_game")
+                .unwrap();
+            (
+                goals["low"].as_f64().unwrap(),
+                goals["high"].as_f64().unwrap(),
+            )
+        });
+        assert!(self.targets > 0.);
+        (
+            (BAND.0 - self.goals) / self.targets,
+            (BAND.1 - self.goals) / self.targets,
+        )
+    }
+}
+
+fn common_interval(levels: impl IntoIterator<Item = Level>) -> (f64, f64) {
+    levels
+        .into_iter()
+        .map(Level::interval)
+        .fold((f64::NEG_INFINITY, f64::INFINITY), |(lo, hi), (a, b)| {
+            (lo.max(a), hi.min(b))
+        })
 }
 
 const FIELDS: [&str; 26] = [
@@ -329,7 +453,25 @@ fn replay(game: &mut Game, index: usize, export: bool) -> Result<Replay, String>
 }
 
 #[derive(Default)]
+struct Tails {
+    n: usize,
+    unfit: usize,
+    high: usize,
+    tired: usize,
+}
+
+impl Tails {
+    fn add(&mut self, fitness: f64, condition: f64) {
+        self.n += 1;
+        self.unfit += usize::from(fitness < 70.);
+        self.high += usize::from(fitness >= 95.);
+        self.tired += usize::from(condition < 70.);
+    }
+}
+
+#[derive(Default)]
 struct Rates {
+    tails: BTreeMap<String, Tails>,
     keepers: KeeperPath,
     games: u64,
     goals: u64,
@@ -344,6 +486,13 @@ struct Rates {
     mix: BTreeMap<String, usize>,
 }
 impl Rates {
+    fn level(&self) -> Level {
+        Level {
+            goals: self.goals as f64 / self.games as f64,
+            targets: (self.target - self.scored) as f64 / self.games as f64,
+        }
+    }
+
     // Change one factor at a time in order down the funnel. Use the complete
     // fixture results, including games excluded from the XI comparisons.
     fn account(&self, first: &Self, tag: &str) {
@@ -430,6 +579,10 @@ impl Rates {
         }
         for start in p.starters {
             let origin = origins.get(&start.id).copied().unwrap_or("other");
+            self.tails
+                .entry(start.line.clone())
+                .or_default()
+                .add(start.values[23], start.values[21]);
             for group in ["all", origin] {
                 self.players
                     .entry((start.line.clone(), group))
@@ -471,6 +624,16 @@ impl Rates {
             rate(self.goals - self.scored, self.target - self.scored)
         );
         self.keepers.print(tag);
+        for (line, tails) in &self.tails {
+            let fraction = |count: usize| count as f64 / tails.n as f64;
+            println!(
+                "TAILS {tag} line={line} n={} fitness_lt70={:.5} fitness_ge95={:.5} condition_lt70={:.5}",
+                tails.n,
+                fraction(tails.unfit),
+                fraction(tails.high),
+                fraction(tails.tired)
+            );
+        }
         assert!(
             self.keepers.n as u64 * 100 >= 99 * 2 * self.games,
             "keeper coverage {tag}"
@@ -493,6 +656,7 @@ impl Rates {
 
 #[derive(Default)]
 struct Trace {
+    levels: [Level; 10],
     seed: u64,
     start_date: String,
     origins: HashMap<String, &'static str>,
@@ -723,6 +887,13 @@ impl SeasonObserver for Trace {
             file.flush().unwrap();
         }
         assert_eq!(common.games, 14 * 380);
+        let level = common.level();
+        let (low, high) = level.interval();
+        self.levels[season as usize - 1] = level;
+        println!(
+            "LEVEL seed={seed} S{season} games={} goals={:.5} np_on={:.5} delta_low={low:.6} delta_high={high:.6}",
+            common.games, level.goals, level.targets
+        );
         if season == 1 {
             self.first = common;
         } else {
@@ -737,6 +908,7 @@ impl SeasonObserver for Trace {
     }
 
     fn on_season_end(&mut self, game: &Game, _summary: &EndOfSeasonSummary, season: u32) {
+        print_distribution(game, self.seed, season);
         if season < 10 {
             self.open(game, season + 1);
         }

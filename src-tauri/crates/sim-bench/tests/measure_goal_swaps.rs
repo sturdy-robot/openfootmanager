@@ -26,6 +26,55 @@ fn four_receivers_use_both_donors() {
     assert_eq!([0, 1, 2, 3].map(|i| donor(i, 4, 2, 0)), [0, 0, 1, 1]);
 }
 
+/// Given real exported XIs, when borrowing the late keeper's complete form,
+/// then his early identity remains and every outfielder stays unchanged.
+#[test]
+#[ignore = "requires measure_goals exports in GOAL_DIR"]
+fn settled_keepers_leave_the_rest_of_the_team_untouched() {
+    let first = read(1, 1);
+    let last = read(1, 10);
+    let (early, late) = first
+        .iter()
+        .find_map(|(key, (team, _))| {
+            let (later, _) = last.get(key)?;
+            [team, later]
+                .iter()
+                .all(|side| {
+                    side.iter().all(|t| {
+                        LINES.iter().all(|&p| t.count_position(p) > 0)
+                            && t.count_position(Position::Goalkeeper) == 1
+                    })
+                })
+                .then_some((team, later))
+        })
+        .unwrap();
+    let swapped = inputs(early, late, Swap::SettledKeeper, 0);
+    for i in 0..2 {
+        let donor = late[i]
+            .players
+            .iter()
+            .find(|p| p.position == Position::Goalkeeper)
+            .unwrap();
+        for (original, after) in early[i].players.iter().zip(&swapped[i].players) {
+            if original.position == Position::Goalkeeper {
+                let mut expected = donor.clone();
+                expected.id.clone_from(&original.id);
+                expected.name.clone_from(&original.name);
+                expected.ovr = original.ovr;
+                assert_eq!(
+                    serde_json::to_value(after).unwrap(),
+                    serde_json::to_value(expected).unwrap()
+                );
+            } else {
+                assert_eq!(
+                    serde_json::to_value(after).unwrap(),
+                    serde_json::to_value(original).unwrap()
+                );
+            }
+        }
+    }
+}
+
 type Pair = [TeamData; 2];
 type Rows = BTreeMap<String, (Pair, u16)>;
 
@@ -56,6 +105,7 @@ enum Swap {
     KeeperThree,
     KeeperTraits,
     KeeperCondition,
+    SettledKeeper,
     ForwardCondition,
     All,
     Late,
@@ -67,7 +117,7 @@ const LINES: [Position; 4] = [
     Position::Midfielder,
     Position::Forward,
 ];
-const SWAPS: [Swap; 19] = [
+const SWAPS: [Swap; 20] = [
     Swap::Line(LINES[0]),
     Swap::Line(LINES[1]),
     Swap::Line(LINES[2]),
@@ -84,6 +134,7 @@ const SWAPS: [Swap; 19] = [
     Swap::KeeperThree,
     Swap::KeeperTraits,
     Swap::KeeperCondition,
+    Swap::SettledKeeper,
     Swap::ForwardCondition,
     Swap::All,
     Swap::Late,
@@ -96,7 +147,8 @@ fn donor(i: usize, receivers: usize, donors: usize, fixture: usize) -> usize {
 }
 
 fn replace(p: &mut PlayerData, q: &PlayerData, swap: Swap) {
-    let all = swap == Swap::All;
+    let all =
+        swap == Swap::All || (swap == Swap::SettledKeeper && p.position == Position::Goalkeeper);
     if swap == Swap::ShotThree && p.position == Position::Forward {
         p.shooting = q.shooting;
         p.composure = q.composure;
@@ -272,6 +324,14 @@ fn compare(seed: u64) {
         println!("SWAP seed={seed} arm={swap:?} goals={:.5} loss={loss:.5} share={:.5} shots={:.5} on={:.5} conversion={:.5} draw={:.5} favourite_ppg_edge={:.5}",
             arm.goals/games,loss/fall,arm.shots/games,arm.on/games,arm.goals/arm.on,arm.draws/games,arm.edge/games);
         match swap {
+            // Keep the S1 sides and swap every keeper input together. The
+            // paired difference can also be applied to the actual S1 level.
+            Swap::SettledKeeper => {
+                let opening = actual_first / games - loss;
+                let late = actual_last / games;
+                println!("LEVEL_KEEPERS seed={seed} games={n} frozen_s1={:.5} frozen_s1_late_gk={:.5} estimated_s1={opening:.5} actual_s10={late:.5} remaining={:.5}",
+                    base.goals / games, arm.goals / games, opening - late);
+            }
             // Nested probes overlap with Line. Count each attribute once.
             Swap::ShotThree
             | Swap::KeeperThree
