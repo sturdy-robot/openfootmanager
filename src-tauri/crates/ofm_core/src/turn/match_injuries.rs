@@ -48,6 +48,7 @@ pub(super) fn apply_match_injuries(
             physio_reports.push((player.id.clone(), player.match_name.clone(), injury.clone()));
         }
         player.injury = Some(injury);
+        crate::training_probe::injury(player);
     }
 
     for (player_id, player_name, injury) in physio_reports {

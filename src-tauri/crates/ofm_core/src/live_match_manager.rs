@@ -1084,6 +1084,10 @@ fn create_live_match_with(
         return Err(LIVE_MATCH_EMPTY_SQUAD_ERROR.to_string());
     }
 
+    let date = game.clock.current_date.date_naive();
+    crate::training_probe::kickoff(date, &home_xi, &home_club);
+    crate::training_probe::kickoff(date, &away_xi, &away_club);
+
     let mut match_state = LiveMatchState::new(
         home_xi,
         away_xi,

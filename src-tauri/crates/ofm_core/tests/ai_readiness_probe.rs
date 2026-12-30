@@ -477,6 +477,50 @@ const FRESH_ENOUGH: f64 = 80.0;
 /// and the first two weeks are the fall to wherever its ledger holds it.
 const SETTLING_WEEKS: usize = 2;
 
+/// Given the physio-60 one-fixture world, when the first two weeks have passed,
+/// then report the worst actual and first-choice AI XIs separately from substitutes.
+#[test]
+#[ignore = "throwaway #1680 comparison"]
+fn report_training_arm_readiness() {
+    use ofm_core::training_probe::{self, ARM};
+    let settings = Settings {
+        weeks: 38,
+        ..Settings::DEFAULT
+    };
+    let mut game = build_world(&settings);
+    let user = game.manager.team_id.clone().unwrap();
+    training_probe::start_season();
+    for _ in 0..settings.weeks * 7 {
+        turn::process_day(&mut game);
+    }
+    let data = training_probe::finish_season().unwrap();
+    let mut actual = Vec::new();
+    let mut first = Vec::new();
+    for team in game.teams.iter().filter(|team| team.id != user) {
+        let games = &data.kickoffs[&team.id];
+        assert_eq!(games.len(), settings.weeks as usize);
+        for game in games.iter().skip(SETTLING_WEEKS) {
+            assert_eq!(game.actual.len(), 11);
+            actual.push(mean(&game.actual));
+            if game.first_choice.len() == 11 {
+                first.push(mean(&game.first_choice));
+            }
+        }
+    }
+    let minimum = |values: &[f64]| values.iter().copied().reduce(f64::min).unwrap();
+    println!(
+        "\nD 1 readiness ARM={} physio={} games={} xi_min={:.3} xi_le80={} first_games={} first_min={:.3} first_le80={}",
+        ARM.name(),
+        settings.physio,
+        actual.len(),
+        minimum(&actual),
+        actual.iter().filter(|&&v| v <= FRESH_ENOUGH).count(),
+        first.len(),
+        minimum(&first),
+        first.iter().filter(|&&v| v <= FRESH_ENOUGH).count()
+    );
+}
+
 /// The least-ready AI club at one match: which club, and what its squad and the
 /// side it fielded read.
 struct WorstClub {

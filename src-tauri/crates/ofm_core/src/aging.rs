@@ -144,8 +144,10 @@ pub fn apply_seasonal_aging(game: &mut Game, current_date: NaiveDate, season: u3
             &format!("development/{}", player.id),
             &iso(current_date),
         );
+        let before = player.ovr;
         crate::development::develop_one_season(player, age, world_seed, &mut stream);
         crate::player_rating::refresh_player_derived(player, current_date);
+        crate::training_probe::aging(player, before);
 
         // A loan follows the borrower. The missed review travels with the player even
         // if his next move puts him on another unfinished calendar.

@@ -514,7 +514,11 @@ fn train_player(
     );
 
     // Refresh position-weighted OVR and traits after attribute gains.
+    let before = player.ovr;
     refresh_player_derived(player, day.date);
+    if session.focus != TrainingFocus::Recovery {
+        crate::training_probe::session(player, before, session.intensity_mult > 1.0);
+    }
 
     // Apply condition: deplete from training, then recover
     player.condition = player.condition.saturating_sub(session.condition_cost);
@@ -796,6 +800,41 @@ mod tests {
             measured_session(Arm::Reserves, true, None, 100).condition_cost,
             6
         );
+    }
+
+    /// Given a fresh reserve on the default Physical plan, when his club tapers,
+    /// then the reserves arm still charges the full session.
+    #[test]
+    fn reserves_only_keeps_a_fresh_deputy_working() {
+        let mut plan = plan(TrainingFocus::Physical);
+        plan.arm = Arm::Reserves;
+        plan.taper = Some(Taper::NearMatch);
+        assert_eq!(
+            player_training_session(&keeper("team1"), &plan, 1).condition_cost,
+            10
+        );
+    }
+
+    /// Given equal players and a saved XI omitting the first by ID, when selecting the taper,
+    /// then only the user's club protects that saved side.
+    #[test]
+    fn the_taper_respects_a_saved_user_lineup_and_ai_first_choices() {
+        let mut game = training_game("team1");
+        game.players.clear();
+        for team in &mut game.teams {
+            for i in 0..12 {
+                let id = format!("{}-{i:02}", team.id);
+                game.players.push(player_at(&id, &team.id, "2029-06-30"));
+                if i > 0 {
+                    team.starting_xi_ids.push(id);
+                }
+            }
+        }
+        let protected = protected_starters(&game, Arm::Reserves);
+        assert!(!protected["team1"].contains("team1-00"));
+        assert!(protected["team1"].contains("team1-11"));
+        assert!(protected["team2"].contains("team2-00"));
+        assert!(!protected["team2"].contains("team2-11"));
     }
 
     fn session(player: &mut Player, plan: &TeamTrainingPlan, weekday_num: u32) {

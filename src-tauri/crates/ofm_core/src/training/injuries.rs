@@ -90,6 +90,7 @@ fn injure(game: &mut Game, player_index: usize, injury: Injury, today: &str) {
         crate::inbox::emit(game, message);
     }
     game.players[player_index].injury = Some(injury);
+    crate::training_probe::injury(&game.players[player_index]);
 
     let news_id = format!("injury_news_{player_id}_{today}");
     if makes_the_news && !game.news.iter().any(|article| article.id == news_id) {

@@ -154,6 +154,7 @@ pub fn roll_match_injury(player: &mut Player, rng: &mut impl Rng) -> bool {
     }
 
     player.injury = Some(roll_injury(rng));
+    crate::training_probe::injury(player);
     true
 }
 

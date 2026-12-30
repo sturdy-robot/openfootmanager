@@ -1078,6 +1078,7 @@ pub(crate) fn apply_loan_development(
 
     if attribute_gains > 0 {
         crate::player_rating::refresh_player_derived(player, on);
+        crate::training_probe::loan(player, ovr_before);
     }
 
     (ovr_before, player.ovr, attribute_gains)
