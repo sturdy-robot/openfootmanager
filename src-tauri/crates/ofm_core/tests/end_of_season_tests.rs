@@ -108,10 +108,11 @@ fn make_completed_fixture(id: &str, home: &str, away: &str, hg: u8, ag: u8) -> F
             away_goals: ag,
             home_scorers: vec![],
             away_scorers: vec![],
-            report: None,
+            report: Some(Default::default()),
             home_penalties: None,
             away_penalties: None,
             expected_points: None,
+            unplayed: None,
         }),
         ..Default::default()
     }
@@ -1217,6 +1218,7 @@ fn season_not_complete_while_another_division_is_unfinished() {
         home_penalties: None,
         away_penalties: None,
         expected_points: None,
+        unplayed: None,
     });
     assert!(is_season_complete(&game));
 }
@@ -1758,6 +1760,7 @@ fn round_robin_season_game(
             home_penalties: None,
             away_penalties: None,
             expected_points: None,
+            unplayed: None,
         });
         for entry in &mut standings {
             if entry.team_id == fixture.home_team_id {
@@ -1965,6 +1968,7 @@ fn season_not_complete_with_truncated_completed_fixture_list() {
                     home_penalties: None,
                     away_penalties: None,
                     expected_points: None,
+                    unplayed: None,
                 }),
                 ..Default::default()
             },
@@ -1985,6 +1989,7 @@ fn season_not_complete_with_truncated_completed_fixture_list() {
                     home_penalties: None,
                     away_penalties: None,
                     expected_points: None,
+                    unplayed: None,
                 }),
                 ..Default::default()
             },

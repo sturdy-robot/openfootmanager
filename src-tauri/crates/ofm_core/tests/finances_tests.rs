@@ -1981,6 +1981,7 @@ fn home_match_generates_income() {
                 home_penalties: None,
                 away_penalties: None,
                 expected_points: None,
+                unplayed: None,
             }),
             ..Default::default()
         }],
@@ -2035,6 +2036,7 @@ fn away_match_no_income() {
                 home_penalties: None,
                 away_penalties: None,
                 expected_points: None,
+                unplayed: None,
             }),
             ..Default::default()
         }],
@@ -2115,6 +2117,7 @@ fn finance_after_a_home_week(seed: u64) -> i64 {
                 home_penalties: None,
                 away_penalties: None,
                 expected_points: None,
+                unplayed: None,
             }),
             ..Default::default()
         }],
