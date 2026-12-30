@@ -216,6 +216,142 @@ fn a_third_straight_win_lifts_the_whole_squad() {
     }
 }
 
+/// How far each of team1's players moves when it takes `goals` (its own first) from a home match
+/// in which it was expected to take `expected` points (its own first).
+fn moves_against_expectation(goals: (u8, u8), expected: (f64, f64)) -> Vec<i16> {
+    let mut game = with_team1_morale(make_game_with_match(), 50);
+    turn::apply_played_match_with_capture(
+        &mut game,
+        0,
+        ("team1", "team2"),
+        &empty_report(goals.0, goals.1),
+        Some(domain::league::ExpectedPoints {
+            home: expected.0,
+            away: expected.1,
+            home_stint: None,
+            away_stint: None,
+        }),
+        &mut |_| {},
+    );
+    let moves: Vec<i16> = morale_of(&game, "team1")
+        .iter()
+        .map(|(_, morale)| i16::from(*morale) - 50)
+        .collect();
+    assert!(!moves.is_empty());
+    moves
+}
+
+const LEVEL: (f64, f64) = (1.4, 1.4);
+const FAVOURITE: (f64, f64) = (2.4, 0.4);
+const OUTSIDER: (f64, f64) = (0.4, 2.4);
+/// So far ahead that the small lift of an ordinary win is worth less than what was expected.
+const OVERWHELMING_FAVOURITE: (f64, f64) = (3.0, 0.0);
+
+/// Given one home win, by a side level with its opponent, by a clear favourite and by an outsider
+/// When morale is applied
+/// Then the outsider's players gain 3 more than the level side's and the favourite's 3 fewer, but
+///      never less than 1: a win is never bad news
+#[test]
+fn an_upset_lifts_more_than_a_win_everyone_expected() {
+    let level = moves_against_expectation((1, 0), LEVEL);
+    let favourite = moves_against_expectation((1, 0), FAVOURITE);
+    let outsider = moves_against_expectation((1, 0), OUTSIDER);
+
+    for ((level, favourite), outsider) in level.iter().zip(&favourite).zip(&outsider) {
+        assert_eq!((*favourite, *outsider), ((level - 3).max(1), level + 3));
+    }
+}
+
+/// Given a home win by a side so strong that everyone expected it, where some players' lift would
+///       be used up by the expectation
+/// When morale is applied
+/// Then every player still gains at least 1
+#[test]
+fn a_win_everyone_expected_is_never_bad_news() {
+    let level = moves_against_expectation((1, 0), LEVEL);
+    let favourite = moves_against_expectation((1, 0), OVERWHELMING_FAVOURITE);
+
+    assert!(level.iter().any(|lift| lift - 5 < 1), "{level:?}");
+    for (level, favourite) in level.iter().zip(&favourite) {
+        assert_eq!(*favourite, (level - 5).max(1));
+    }
+}
+
+/// Given one home draw, by a side level with its opponent, by a clear favourite and by an outsider
+/// When morale is applied
+/// Then the favourite's players end 3 below the level side's and the outsider's 3 above
+#[test]
+fn a_draw_pleases_the_outsider_and_not_the_favourite() {
+    let level = moves_against_expectation((1, 1), LEVEL);
+    let favourite = moves_against_expectation((1, 1), FAVOURITE);
+    let outsider = moves_against_expectation((1, 1), OUTSIDER);
+
+    for ((level, favourite), outsider) in level.iter().zip(&favourite).zip(&outsider) {
+        assert_eq!((*favourite, *outsider), (level - 3, level + 3));
+    }
+}
+
+/// Given an AI club's squad at 90 on the first Monday of July, with no match to play
+/// When the day ends
+/// Then its players have gone a tenth of the way to 50: the day is what calls the weekly step
+#[test]
+fn a_monday_settles_the_squads() {
+    let mut game = make_game_with_match();
+    game.clock.current_date = Utc.with_ymd_and_hms(2025, 7, 7, 12, 0, 0).unwrap();
+    game.league.as_mut().unwrap().fixtures[0].date = "2025-08-10".to_string();
+    for player in &mut game.players {
+        player.morale = 90;
+    }
+
+    turn::process_day(&mut game);
+
+    let squad = morale_of(&game, "team2");
+    assert!(!squad.is_empty());
+    assert!(squad.iter().all(|(_, morale)| *morale == 86), "{squad:?}");
+}
+
+/// Given one home defeat, of a side level with its opponent, of a clear favourite and of an
+///       outsider
+/// When morale is applied
+/// Then the favourite's players lose 3 more than the level side's and the outsider's 3 fewer, but
+///      never less than 1: a defeat is never good news
+#[test]
+fn a_favourites_defeat_hurts_more_than_an_outsiders() {
+    let level = moves_against_expectation((0, 1), LEVEL);
+    let favourite = moves_against_expectation((0, 1), FAVOURITE);
+    let outsider = moves_against_expectation((0, 1), OUTSIDER);
+
+    for ((level, favourite), outsider) in level.iter().zip(&favourite).zip(&outsider) {
+        assert_eq!((*favourite, *outsider), (level - 3, (level + 3).min(-1)));
+    }
+}
+
+/// Given a club on three straight defeats, and the control, a club whose last three read L, W, L
+/// When each loses again
+/// Then the squads lose the same: the streak has already been paid for
+#[test]
+fn a_fourth_straight_defeat_costs_no_more_than_any_other() {
+    let mut streak = team1_with_form(&["L", "L", "L"]);
+    turn::apply_match_report(&mut streak, 0, "team1", "team2", &empty_report(0, 1));
+    let mut broken = team1_with_form(&["L", "W", "L"]);
+    turn::apply_match_report(&mut broken, 0, "team1", "team2", &empty_report(0, 1));
+
+    assert_eq!(morale_of(&streak, "team1"), morale_of(&broken, "team1"));
+}
+
+/// Given a club on three straight wins, and the control, a club whose last three read W, L, W
+/// When each wins again
+/// Then the squads gain the same: the streak has already been rewarded
+#[test]
+fn a_fourth_straight_win_lifts_no_more_than_any_other() {
+    let mut streak = team1_with_form(&["W", "W", "W"]);
+    turn::apply_match_report(&mut streak, 0, "team1", "team2", &empty_report(1, 0));
+    let mut broken = team1_with_form(&["W", "L", "W"]);
+    turn::apply_match_report(&mut broken, 0, "team1", "team2", &empty_report(1, 0));
+
+    assert_eq!(morale_of(&streak, "team1"), morale_of(&broken, "team1"));
+}
+
 fn with_team1_morale(mut game: Game, morale: u8) -> Game {
     for player in game
         .players
