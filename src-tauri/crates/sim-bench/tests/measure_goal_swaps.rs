@@ -5,6 +5,9 @@ use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader};
 use std::path::PathBuf;
 
+#[path = "../../../tests/support/goal_seeds.rs"]
+mod goal_seeds;
+
 /// Given the same ordered pair of opening ranks in the same league,
 /// when only one part of both starting sides comes from year ten,
 /// then report the lost goals and what the separate swaps leave unexplained.
@@ -12,7 +15,7 @@ use std::path::PathBuf;
 #[ignore = "requires measure_goals exports in GOAL_DIR"]
 fn which_inputs_cost_goals() {
     std::thread::scope(|scope| {
-        for seed in 1..=2 {
+        for seed in goal_seeds::pair() {
             scope.spawn(move || compare(seed));
         }
     });
@@ -31,8 +34,9 @@ fn four_receivers_use_both_donors() {
 #[test]
 #[ignore = "requires measure_goals exports in GOAL_DIR"]
 fn settled_keepers_leave_the_rest_of_the_team_untouched() {
-    let first = read(1, 1);
-    let last = read(1, 10);
+    let seed = goal_seeds::pair()[0];
+    let first = read(seed, 1);
+    let last = read(seed, 10);
     let (early, late) = first
         .iter()
         .find_map(|(key, (team, _))| {
@@ -297,7 +301,7 @@ fn compare(seed: u64) {
         actual_last += f64::from(*late_goals);
         // Each pair has both real venues across the schedule. Restart the
         // same match stream in each arm. Later event paths may diverge.
-        let stream = seed * 1_000_000 + i as u64;
+        let stream = seed * goal_seeds::STREAMS_PER_WORLD + i as u64;
         let mut ranks = key.rsplit('-').take(2).map(|r| r.parse::<usize>().unwrap());
         let away_rank = ranks.next().unwrap();
         let home_favourite = ranks.next().unwrap() < away_rank;

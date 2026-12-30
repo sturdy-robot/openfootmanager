@@ -18,6 +18,9 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{BufWriter, Write};
 use std::path::PathBuf;
 
+#[path = "../../../tests/support/goal_seeds.rs"]
+mod goal_seeds;
+
 /// Given two penalty goals and eight other targets, when moving the conversion
 /// estimate by one point, then only the eight ordinary targets respond.
 #[test]
@@ -97,13 +100,16 @@ fn a_cleared_cross_is_not_a_second_dribble() {
 #[test]
 #[ignore = "ten seasons and independent replay of each league fixture"]
 fn where_goals_disappear_over_ten_seasons() {
+    let seeds = goal_seeds::pair();
     println!(
-        "GOALS ARM={} {}",
+        "GOALS ARM={} {} SEEDS={},{}",
         training_probe::ARM.name(),
-        training_probe::settings()
+        training_probe::settings(),
+        seeds[0],
+        seeds[1]
     );
     std::thread::scope(|scope| {
-        let jobs = [1_u64, 2].map(|seed| {
+        let jobs = seeds.map(|seed| {
             scope.spawn(move || {
                 let mut game = WorldSpec::shipped(seed)
                     .with_scope(Scope::Everything)
