@@ -747,6 +747,103 @@ def section_g():
     print("\nSeconds to play: " + ", ".join(f"{name} {run.seconds.get(run.seasons, 0):.0f}" for name, run in RUNS.items()))
 
 
+# --- H ------------------------------------------------------------------------
+
+
+NATIONAL_POOL = 18
+LEAST_WAGE = 500
+
+
+def waited(run, x, s):
+    return (run.ends[s] - day(x["on"])).days
+
+
+@cached
+def wave(run, s, days=600):
+    """Low rated, low potential free agents who have waited over `days` at season end `s`."""
+    now = run.after(s)
+    return {x["pid"] for x in run.free_at(s) if waited(run, x, s) > days and x["pid"] in now and kind(*now[x["pid"]][:2]) == "low"}
+
+
+@cached
+def signings(run, a, b):
+    """Each free agent an AI club signed for a gap, with the days he had waited."""
+    begun = {(x["pid"], x["end"]): x for x in run.spells if x["how"] == "signed"}
+    return [(e, (day(e["date"]) - day(begun[e["got"]["pid"], e["date"]]["on"])).days) for e in gaps(run, a, b) if e["how"] == "signed"]
+
+
+@cached
+def national_lack(run, s, dropped):
+    """What the next World Cup would have to make, if every nation ever topped up were in it."""
+    topped = {run.players[x["pid"]][2] for x in run.spells if x["why"] == "national top-up"}
+    gone = wave(run, s) if dropped else set()
+    have = Counter(run.players[pid][2] for pid in run.after(s) if pid not in gone)
+    return sum(max(0, NATIONAL_POOL - have[n]) for n in topped)
+
+
+def pays(e, wage):
+    return e["bill"] + wage <= max(e["budget"] * 1.1, e["bill"])
+
+
+def verdict(e, against):
+    """The planned rule on a place a youngster got: the better rated of the two, but a weaker
+    youngster keeps it when his potential is higher."""
+    him, other = e["got"], e[against]
+    if not other or him["ovr"] >= other["ovr"]:
+        return "rating"
+    return "potential" if him["pot"] > other["pot"] else "loses"
+
+
+def section_h():
+    print("\n## H. What the planned rules would meet")
+    print("\nStatic counts on a world that plays today's rules: no club or player answers the rule.")
+    rows = []
+    for a, b in spans():
+        of = lambda r, a=a, b=b: signings(r, a, b)
+        low = lambda r, days, of=of: sum(1 for e, d in of(r) if d > days and kind(e["got"]["ovr"], e["got"]["pot"]) == "low")
+        rows += [
+            (f"seasons {a}-{b}: free agents signed for a gap, a season", lambda r, of=of, a=a, b=b: len(of(r)) / (b - a + 1)),
+            ("  days they had waited, 10th / median / 90th", lambda r, of=of: " / ".join(f"{rank([d for _, d in of(r)], q):,}" for q in (0.1, 0.5, 0.9))),
+            ("  low, and had waited over 600 days (the rule would have retired them)", lambda r, of=of, low=low: share(low(r, 600), len(of(r)))),
+            ("  low, and had waited over 730 days", lambda r, of=of, low=low: share(low(r, 730), len(of(r)))),
+            ("  national top-ups", lambda r, of=of: share(sum(1 for e, _ in of(r) if r.origin[e["got"]["pid"]] == "national top-up"), len(of(r)))),
+        ]
+    table("Free agents clubs sign, and how long they had waited", rows)
+
+    rows = []
+    for s in [c for c in checkpoints() if c > 1]:
+        rows += [
+            (f"season {s}: free agents", lambda r, s=s: r.checks[s][1]),
+            ("  left if the wave (low, over 600 days) retired", lambda r, s=s: r.checks[s][1] - len(wave(r, s))),
+            ("  of those left: keepers / defenders / midfielders / forwards", lambda r, s=s: " / ".join(str(sum(1 for x in r.free_at(s) if x["pid"] not in wave(r, s) and r.players[x["pid"]][1] == g)) for g in range(4))),
+            ("  of those left: rated B+", lambda r, s=s: sum(1 for x in r.free_at(s) if x["pid"] not in wave(r, s) and r.after(s)[x["pid"]][0] >= B)),
+            ("  new players the topped-up nations lack of 18 each, as it is", lambda r, s=s: national_lack(r, s, False)),
+            ("  the same if the wave retired", lambda r, s=s: national_lack(r, s, True)),
+        ]
+    table("The pool after a first wave", rows)
+
+    rows = []
+    for a, b in spans():
+        refused = lambda r, least, a=a, b=b: [e for e in gaps(r, a, b) if e["how"] == "nobody" and e["best"] and e["best"]["ovr"] >= least]
+        for least, name in ((0, "anyone"), (A, "rated A+")):
+            rows += [
+                (f"seasons {a}-{b}: searches that signed nobody, best free agent {name}, a season", lambda r, refused=refused, least=least, a=a, b=b: len(refused(r, least)) / (b - a + 1)),
+                ("  the bill leaves no room even for 500 a week", lambda r, refused=refused, least=least: share(sum(1 for e in refused(r, least) if not pays(e, LEAST_WAGE)), len(refused(r, least)))),
+            ]
+    table("Would a lower ask help?", rows)
+
+    rows = []
+    for a, b in spans():
+        promoted = lambda r, a=a, b=b: [e for e in gaps(r, a, b) if e["how"] == "promoted"]
+        rows.append((f"seasons {a}-{b}: places a youngster got, a season", lambda r, promoted=promoted, a=a, b=b: len(promoted(r)) / (b - a + 1)))
+        for against, name in (("best", "the best free agent"), ("affordable", "the best one the club could pay")):
+            for v, text in (("rating", "youngster keeps it, rated as high or nobody there"), ("potential", "youngster keeps it on potential"), ("loses", "free agent would get it")):
+                rows.append((f"  against {name}: {text}", lambda r, promoted=promoted, against=against, v=v: share(sum(1 for e in promoted(r) if verdict(e, against) == v), len(promoted(r)))))
+        for name, low, high in (("under 16", 0, 15), ("16-17", 16, 17), ("18+", 18, 99)):
+            rows.append((f"  promoted aged {name}", lambda r, promoted=promoted, low=low, high=high: share(sum(1 for e in promoted(r) if low <= e["got"]["age"] <= high), len(promoted(r)))))
+    table("The planned comparison, on the places youngsters got", rows)
+
+
 def main():
     for word in sys.argv[1:]:
         name, _, folder = word.partition("=")
@@ -759,6 +856,7 @@ def main():
     section_e()
     section_f()
     section_g()
+    section_h()
 
 
 main()
