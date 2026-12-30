@@ -163,6 +163,7 @@ pub fn apply_seasonal_aging(game: &mut Game, current_date: NaiveDate, season: u3
             {
                 team.remove_player_references(&player.id);
             }
+            crate::squad_probe::retiring(player, current_date);
             retirees.push((index, player.contract_club_id().map(str::to_string)));
             retire_player(player, current_date);
         }

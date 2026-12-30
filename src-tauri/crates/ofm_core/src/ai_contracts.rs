@@ -60,6 +60,13 @@ pub(crate) fn apply_ai_contract_decisions(game: &mut Game, weekday_num: u32) {
         for player_index in contracts_running_down(&game.players, held, current_date) {
             if keeps(game, &team, &game.players[player_index], current_date) {
                 renew(game, &team, player_index, current_date, &mut facts);
+            } else {
+                crate::squad_probe::not_renewed(
+                    game,
+                    &team,
+                    &game.players[player_index],
+                    crate::squad_probe::Verdict::NotWanted,
+                );
             }
         }
     }
@@ -76,6 +83,7 @@ pub(crate) fn apply_ai_contract_decisions(game: &mut Game, weekday_num: u32) {
 /// Runs after the day's departures so it sees the squad the club actually has.
 pub(crate) fn apply_ai_squad_planning(game: &mut Game, weekday_num: u32) {
     let clubs = crate::ai_tactics::ai_clubs_reviewing_on(game, weekday_num);
+    crate::squad_probe::place("weekly", "group");
     plan_squads(game, &clubs);
 }
 
@@ -84,6 +92,7 @@ pub(crate) fn apply_ai_squad_planning(game: &mut Game, weekday_num: u32) {
 /// club overnight and a week is too long to wait.
 pub(crate) fn plan_every_ai_squad(game: &mut Game) {
     let clubs = crate::ai_tactics::ai_clubs(game);
+    crate::squad_probe::place("rollover", "group");
     plan_squads(game, &clubs);
 }
 
@@ -113,6 +122,7 @@ fn graduate_overage_academy_players(game: &mut Game, club: &[usize], current_dat
                 > crate::roster::YOUTH_ACADEMY_MAX_AGE
         {
             player.squad_role = domain::player::SquadRole::Senior;
+            crate::squad_probe::graduated(game, position);
         }
     }
 }
@@ -128,6 +138,7 @@ fn graduate_overage_academy_players(game: &mut Game, club: &[usize], current_dat
 fn plan_squad_depth(game: &mut Game, team: &Team, club: &mut Vec<usize>) {
     use crate::squad_floor::{MIN_PLAYERS_PER_GROUP, bring_in_one, groups_thinnest_first};
 
+    crate::squad_probe::need("group");
     for (group, floor) in MIN_PLAYERS_PER_GROUP {
         while seniors_in(game, club, Some(&group)) < floor + PLANNING_MARGIN_PER_GROUP {
             if bring_in_one(game, team, &group).is_none() {
@@ -136,6 +147,7 @@ fn plan_squad_depth(game: &mut Game, team: &Team, club: &mut Vec<usize>) {
             *club = crate::match_day_eligibility::club_positions(&game.players, &team.id);
         }
     }
+    crate::squad_probe::need("total");
     while seniors_in(game, club, None) < PLANNING_TARGET_SENIORS {
         let groups = groups_thinnest_first(game, &team.id);
         let brought_one = groups
@@ -262,6 +274,7 @@ fn renew(
 ) {
     let player = &game.players[player_index];
     let Some(contract_years) = expected_renewal_years(player, current_date) else {
+        crate::squad_probe::not_renewed(game, team, player, crate::squad_probe::Verdict::NoTerms);
         return;
     };
     let offer = RenewalOffer {
@@ -272,13 +285,21 @@ fn renew(
         .get_or_insert_with(|| ClubWageFacts::of(game, &team.id))
         .verdict(team, player, offer.weekly_wage);
     if !verdict.permits() {
+        crate::squad_probe::not_renewed(
+            game,
+            team,
+            player,
+            crate::squad_probe::Verdict::WageRefused,
+        );
         return;
     }
     let outcome = evaluate_renewal_offer(player, team, current_date, &offer);
     if outcome.decision != RenewalDecision::Accepted {
+        crate::squad_probe::not_renewed(game, team, player, crate::squad_probe::Verdict::HeRefused);
         return;
     }
     let round = next_renewal_round(player, None);
+    crate::squad_probe::renewing(game, team, player, offer.weekly_wage, offer.contract_years);
     // His new terms change the club's bill and who stays.
     *facts = None;
     if let Err(error) = apply_agreed_renewal(

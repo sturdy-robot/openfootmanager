@@ -111,6 +111,16 @@ pub(crate) fn release_player_contract(
             || game.players[player_index].team_id.as_deref() == Some(user_team_id)
     });
 
+    crate::squad_probe::releasing(
+        game,
+        &game.players[player_index],
+        team_id,
+        match reason {
+            ContractReleaseReason::Expired => "expired",
+            ContractReleaseReason::ManagerTermination { .. } => "terminated",
+        },
+    );
+
     let lapsed_registrations =
         lapsed_registration_messages(game, player_index, Some(team_id), &today);
 
