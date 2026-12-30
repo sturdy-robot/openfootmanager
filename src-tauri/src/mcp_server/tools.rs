@@ -366,6 +366,12 @@ fn require_bool_param(
 // ⚠️  When adding a new tool here, also add it to tool_catalog() below and
 //     to docs/MCP_SERVER.md. See the checklist at tool_catalog().
 
+async fn complete(
+    call: impl std::future::Future<Output = Result<rmcp::model::CallToolResult, rmcp::ErrorData>>,
+) -> Result<rmcp::model::CallToolResponse, rmcp::ErrorData> {
+    call.await.map(Into::into)
+}
+
 /// Build the tool router, omitting any tools whose names appear in `disabled`.
 pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmToolRouter {
     let mut router = OfmToolRouter::new();
@@ -384,12 +390,12 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
                     simple_tool($name, $desc),
                     move |_context| {
                         let ctx = ctx.clone();
-                        Box::pin(async move {
+                        Box::pin(complete(async move {
                             match $fn(ctx) {
                                 Ok(value) => Ok(success(value)),
                                 Err(e) => Ok(err_result(&e)),
                             }
-                        })
+                        }))
                     },
                 ));
             }
@@ -406,7 +412,7 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
                     Tool::new($name, $desc, $schema),
                     move |tool_context| {
                         let ctx = ctx.clone();
-                        Box::pin(async move {
+                        Box::pin(complete(async move {
                             let $param_key = match require_string_param(
                                 &tool_context.arguments,
                                 stringify!($param_key),
@@ -418,7 +424,7 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
                                 Ok(value) => Ok(success(value)),
                                 Err(e) => Ok(err_result(&e)),
                             }
-                        })
+                        }))
                     },
                 ));
             }
@@ -436,10 +442,10 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
                     move |tool_context| {
                         let $ctx = ctx_clone.clone();
                         let $args = tool_context.arguments.clone();
-                        Box::pin(async move {
+                        Box::pin(complete(async move {
                             let $args = &$args;
                             $body
-                        })
+                        }))
                     },
                 ));
             }
@@ -451,7 +457,7 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
     if !disabled.contains(&"ping".to_string()) {
         router.add_route(ToolRoute::new_dyn(
             simple_tool("ping", "Check if the MCP server is alive and responding"),
-            |_context| Box::pin(async { Ok(success(tools_impl::help::ping())) }),
+            |_context| Box::pin(complete(async { Ok(success(tools_impl::help::ping())) })),
         ));
     }
 
@@ -1513,7 +1519,9 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
                 "List all tool categories with counts",
             ),
             |_tool_context| {
-                Box::pin(async move { Ok(success(tools_impl::help::help_list_categories())) })
+                Box::pin(complete(async move {
+                    Ok(success(tools_impl::help::help_list_categories()))
+                }))
             },
         ));
     }
@@ -1813,12 +1821,12 @@ pub fn build_tool_router(context: &Arc<McpContext>, disabled: &[String]) -> OfmT
             ),
             move |_tool_context| {
                 let ctx = ctx.clone();
-                Box::pin(async move {
+                Box::pin(complete(async move {
                     match tools_impl::game::game_export_world_safe(ctx) {
                         Ok(value) => Ok(success(value)),
                         Err(e) => Ok(err_result(&e)),
                     }
-                })
+                }))
             },
         ));
     }
