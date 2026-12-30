@@ -233,6 +233,13 @@ fn market_buyer_ids(game: &Game, user_team_id: Option<&str>) -> Vec<String> {
     game.teams
         .iter()
         .filter(|team| Some(team.id.as_str()) != user_team_id)
+        .filter(|team| {
+            (game.active_competition_ids.is_empty() && game.active_region_ids.is_empty())
+                || game.competitions.iter().any(|league| {
+                    game.competition_in_active_scope(league)
+                        && league.standings.iter().any(|row| row.team_id == team.id)
+                })
+        })
         .map(|team| team.id.clone())
         .collect()
 }
