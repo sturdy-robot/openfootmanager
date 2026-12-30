@@ -22,6 +22,7 @@
 //! 9. V1 safety rule: Physical + High → downgrade intensity to Medium.
 
 use crate::game::Game;
+use crate::training_probe::{ARM, Arm};
 use domain::player::Player;
 use domain::team::{PlayStyle, Team, TrainingFocus, TrainingIntensity};
 
@@ -51,7 +52,8 @@ const RECOVERY_CRISIS_THRESHOLD: f64 = 10.0;
 /// Below this starters' condition: Low intensity band.
 const LOW_INTENSITY_MAX: f64 = 40.0;
 /// Above this starters' condition: High intensity band (40–85 inclusive is Medium).
-const HIGH_INTENSITY_MIN: f64 = 85.0;
+pub(crate) const HIGH_INTENSITY_MIN: f64 = 85.0;
+const EARLY_WEEK_MIN: f64 = 75.0;
 
 // ---------------------------------------------------------------------------
 // Style-biased weekly cycle
@@ -144,16 +146,20 @@ fn style_weekly_cycle(play_style: &PlayStyle) -> [TrainingFocus; 5] {
 /// as a starter. A club with nothing to read is reported fully fit rather than
 /// in crisis: there is nobody for a lighter session to protect.
 fn likely_starters_condition(formation: &str, club: &[&Player]) -> f64 {
+    let eleven = likely_starters(formation, club);
+    if eleven.is_empty() {
+        return 100.0;
+    }
+    eleven.iter().map(|p| f64::from(p.condition)).sum::<f64>() / eleven.len() as f64
+}
+
+pub(crate) fn likely_starters<'a>(formation: &str, club: &[&'a Player]) -> Vec<&'a Player> {
     let available: Vec<_> = crate::match_day_eligibility::eligible_among(club)
         .into_iter()
         .filter(|p| p.injury.is_none())
         .collect();
 
-    let eleven = crate::turn::squad::first_choice_eleven(&available, formation);
-    if eleven.is_empty() {
-        return 100.0;
-    }
-    eleven.iter().map(|p| f64::from(p.condition)).sum::<f64>() / eleven.len() as f64
+    crate::turn::squad::first_choice_eleven(&available, formation)
 }
 
 // ---------------------------------------------------------------------------
@@ -203,6 +209,23 @@ fn snapshot_team(
 /// Must be called BEFORE `training::process_training` so that the planner's
 /// chosen focus and intensity are in effect when training effects are applied.
 pub fn apply_ai_training_policies(game: &mut Game, weekday_num: u32) {
+    plan_for_arm(game, weekday_num, *ARM);
+}
+
+fn outside_taper(game: &Game) -> std::collections::HashSet<String> {
+    let mut next = std::collections::HashMap::new();
+    for (club, days) in crate::training::scheduled_club_days(game) {
+        let nearest = next.entry(club).or_insert(days);
+        *nearest = (*nearest).min(days);
+    }
+    next.into_iter()
+        .filter(|(_, days)| *days > crate::training::MATCH_TAPER_DAYS)
+        .map(|(club, _)| club.to_owned())
+        .collect()
+}
+
+fn plan_for_arm(game: &mut Game, weekday_num: u32, arm: Arm) {
+    let early = (arm == Arm::EarlyWeek).then(|| outside_taper(game));
     let user_team_id = game.manager.team_id.clone();
     // A club playing today is not training today, so there is no session for a
     // plan to describe. Skipping it also keeps the daily write off the record for
@@ -235,8 +258,18 @@ pub fn apply_ai_training_policies(game: &mut Game, weekday_num: u32) {
             continue;
         }
 
+        let condition = if arm == Arm::Rested {
+            100.0
+        } else {
+            snap.starters_condition
+        };
+        let edge = if early.as_ref().is_some_and(|clubs| clubs.contains(&team_id)) {
+            EARLY_WEEK_MIN
+        } else {
+            HIGH_INTENSITY_MIN
+        };
         // Recovery crisis: full recovery day, cycle does NOT advance.
-        if snap.starters_condition < RECOVERY_CRISIS_THRESHOLD {
+        if condition < RECOVERY_CRISIS_THRESHOLD {
             if let Some(team) = game.teams.iter_mut().find(|t| t.id == team_id) {
                 team.training_focus = TrainingFocus::Recovery;
                 team.training_intensity = TrainingIntensity::Low;
@@ -245,9 +278,9 @@ pub fn apply_ai_training_policies(game: &mut Game, weekday_num: u32) {
         }
 
         // Base intensity from condition band.
-        let base_intensity = if snap.starters_condition < LOW_INTENSITY_MAX {
+        let base_intensity = if condition < LOW_INTENSITY_MAX {
             TrainingIntensity::Low
-        } else if snap.starters_condition <= HIGH_INTENSITY_MIN {
+        } else if condition <= edge {
             TrainingIntensity::Medium
         } else {
             TrainingIntensity::High
@@ -424,6 +457,58 @@ mod tests {
     // -----------------------------------------------------------------------
     // Rest-day guard
     // -----------------------------------------------------------------------
+
+    /// Given an exhausted AI and a user club, when planning as rested, then only the AI goes High.
+    #[test]
+    fn rested_ignores_the_crisis_only_for_the_computer() {
+        let mut game = make_game_with_two_teams("user", "ai", PlayStyle::Balanced, 5);
+        plan_for_arm(&mut game, 1, Arm::Rested);
+        assert_eq!(game.teams[1].training_intensity, TrainingIntensity::High);
+        assert_eq!(game.teams[0].training_intensity, TrainingIntensity::Medium);
+    }
+
+    fn early_plan(date: &str, condition: u8) -> TrainingIntensity {
+        let mut game = make_game_with_two_teams("user", "ai", PlayStyle::Balanced, condition);
+        let mut league = League::new(
+            "league1".into(),
+            "Test".into(),
+            1,
+            &["ai".into(), "user".into()],
+        );
+        league.fixtures = vec![Fixture {
+            postponement: None,
+            id: "f".into(),
+            competition_id: "league1".into(),
+            matchday: 1,
+            date: date.into(),
+            home_team_id: "user".into(),
+            away_team_id: "ai".into(),
+            competition: FixtureCompetition::League,
+            status: FixtureStatus::Scheduled,
+            result: None,
+        }];
+        game.league = Some(league);
+        plan_for_arm(&mut game, 1, Arm::EarlyWeek);
+        game.teams[1].training_intensity.clone()
+    }
+
+    /// Given an away match in three days, when just above the lower edge, then the club trains hard.
+    #[test]
+    fn early_week_uses_the_lower_edge_three_days_out() {
+        assert_eq!(early_plan("2026-06-18", 76), TrainingIntensity::High);
+    }
+
+    /// Given the same team two days out, when setting the plan, then the usual taper is protected.
+    #[test]
+    fn early_week_keeps_the_normal_edge_two_days_out() {
+        assert_eq!(early_plan("2026-06-17", 76), TrainingIntensity::Medium);
+    }
+
+    /// Given a team on the edge, when there is time to recover, then High still requires more.
+    #[test]
+    fn early_week_keeps_seventy_five_on_medium() {
+        assert_eq!(early_plan("2026-06-18", 75), TrainingIntensity::Medium);
+    }
 
     #[test]
     fn rest_day_does_not_change_ai_settings() {

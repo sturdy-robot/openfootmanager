@@ -8,6 +8,7 @@ pub use fitness_warnings::{
 
 use crate::game::Game;
 use crate::player_rating::refresh_player_derived;
+use crate::training_probe::{ARM, Arm};
 use domain::player::{Player, PlayerAttributes, Position};
 use domain::staff::{CoachingSpecialization, StaffRole};
 use domain::team::{TrainingFocus, TrainingIntensity, TrainingSchedule};
@@ -121,7 +122,7 @@ const FATIGUE_GUARD_CONDITION: u8 = 40;
 /// are a taper, not a decision the manager re-litigates each week. Keeping this
 /// as a property of training rather than of the AI's planner is what stops the
 /// two sides of the game running on different physics.
-const MATCH_TAPER_DAYS: i64 = 2;
+pub(crate) const MATCH_TAPER_DAYS: i64 = 2;
 
 /// This many fixtures inside a week is a congested run.
 const CONGESTION_FIXTURE_THRESHOLD: usize = 2;
@@ -168,6 +169,24 @@ pub(crate) fn teams_playing_on(game: &Game, date: &str) -> std::collections::Has
         .collect()
 }
 
+/// A single calendar definition for the taper and the early-week planning experiment.
+pub(crate) fn scheduled_club_days(game: &Game) -> impl Iterator<Item = (&str, i64)> {
+    let today = game.clock.current_date.date_naive();
+    game.competitions_in_play()
+        .iter()
+        .flat_map(|competition| &competition.fixtures)
+        .filter(|fixture| fixture.status == domain::league::FixtureStatus::Scheduled)
+        .filter_map(move |fixture| {
+            let date = chrono::NaiveDate::parse_from_str(&fixture.date, "%Y-%m-%d").ok()?;
+            let days = (date - today).num_days();
+            (days >= 0).then_some([
+                (fixture.home_team_id.as_str(), days),
+                (fixture.away_team_id.as_str(), days),
+            ])
+        })
+        .flatten()
+}
+
 /// Every club whose fixture list puts it inside a taper today.
 ///
 /// Reads every competition a club plays in, not just `game.league`: a cup tie
@@ -178,38 +197,24 @@ pub(crate) fn teams_playing_on(game: &Game, date: &str) -> std::collections::Has
 /// Every competition counts, as in [`teams_playing_on`]: one calendar rule for every club, whether or
 /// not its fixtures are played out by the engine today.
 fn tapering_teams(game: &Game) -> std::collections::HashMap<String, Taper> {
-    use chrono::NaiveDate;
-    use domain::league::FixtureStatus;
-
-    let today = game.clock.current_date.date_naive();
-
     // team id → how many of its fixtures fall inside the next week.
     let mut fixtures_this_week: std::collections::HashMap<&str, usize> =
         std::collections::HashMap::new();
     let mut tapering: std::collections::HashMap<String, Taper> = std::collections::HashMap::new();
 
-    for fixture in game
-        .competitions_in_play()
-        .iter()
-        .flat_map(|competition| competition.fixtures.iter())
-        .filter(|fixture| fixture.status == FixtureStatus::Scheduled)
-    {
-        let Ok(date) = NaiveDate::parse_from_str(&fixture.date, "%Y-%m-%d") else {
-            continue;
-        };
-        let days = (date - today).num_days();
-        if !(0..=7).contains(&days) {
+    for (team_id, days) in scheduled_club_days(game) {
+        if days > 7 {
             continue;
         }
-        for team_id in [&fixture.home_team_id, &fixture.away_team_id] {
-            if days <= MATCH_TAPER_DAYS {
-                tapering.entry(team_id.clone()).or_insert(Taper::NearMatch);
-            }
-            let seen = fixtures_this_week.entry(team_id.as_str()).or_default();
-            *seen += 1;
-            if *seen >= CONGESTION_FIXTURE_THRESHOLD {
-                tapering.insert(team_id.clone(), Taper::Congested);
-            }
+        if days <= MATCH_TAPER_DAYS {
+            tapering
+                .entry(team_id.to_owned())
+                .or_insert(Taper::NearMatch);
+        }
+        let seen = fixtures_this_week.entry(team_id).or_default();
+        *seen += 1;
+        if *seen >= CONGESTION_FIXTURE_THRESHOLD {
+            tapering.insert(team_id.to_owned(), Taper::Congested);
         }
     }
 
@@ -218,6 +223,8 @@ fn tapering_teams(game: &Game) -> std::collections::HashMap<String, Taper> {
 
 /// Per-team data collected before mutating players.
 struct TeamTrainingPlan {
+    arm: Arm,
+    starters: std::collections::HashSet<String>,
     default_focus: TrainingFocus,
     intensity: TrainingIntensity,
     schedule: TrainingSchedule,
@@ -227,6 +234,32 @@ struct TeamTrainingPlan {
     group_overrides: std::collections::HashMap<String, TrainingFocus>,
     /// Why today's session runs at reduced load, if it does.
     taper: Option<Taper>,
+}
+
+fn protected_starters(
+    game: &Game,
+    arm: Arm,
+) -> std::collections::HashMap<String, std::collections::HashSet<String>> {
+    let mut protected = std::collections::HashMap::new();
+    if matches!(arm, Arm::Individual | Arm::Reserves) {
+        let squads = crate::match_day_eligibility::players_by_club(&game.players);
+        for team in &game.teams {
+            let Some(club) = squads.get(team.id.as_str()) else {
+                continue;
+            };
+            // A human may have named a different XI. Honour the same saved slots as kick-off.
+            let eleven = if game.manager.team_id.as_ref() == Some(&team.id) {
+                crate::turn::squad::match_day_selection(game, &team.id, club, None).eleven
+            } else {
+                crate::ai_training::likely_starters(&team.formation, club)
+            };
+            protected.insert(
+                team.id.clone(),
+                eleven.into_iter().map(|p| p.id.clone()).collect(),
+            );
+        }
+    }
+    protected
 }
 
 /// Process daily training for every club that is not playing today.
@@ -249,6 +282,8 @@ pub fn process_training(game: &mut Game, weekday_num: u32) {
     // Index each team's plan by id so players are visited once (O(teams + players))
     // instead of rescanning every player for every team (O(teams * players)).
     let tapering = tapering_teams(game);
+    let arm = *ARM;
+    let mut protected = protected_starters(game, arm);
     let playing_today = teams_playing_on(
         game,
         &game.clock.current_date.format("%Y-%m-%d").to_string(),
@@ -270,6 +305,8 @@ pub fn process_training(game: &mut Game, weekday_num: u32) {
             (
                 t.id.clone(),
                 TeamTrainingPlan {
+                    arm,
+                    starters: protected.remove(&t.id).unwrap_or_default(),
                     default_focus: t.training_focus.clone(),
                     intensity: t.training_intensity.clone(),
                     schedule: t.training_schedule.clone(),
@@ -306,6 +343,20 @@ struct PlayerTrainingSession {
     recovery_base: f64,
 }
 
+fn extra_session_load(player: &Player, plan: &TeamTrainingPlan) -> bool {
+    if !matches!(plan.arm, Arm::Individual | Arm::Reserves)
+        || player.injury.is_some()
+        || f64::from(player.condition) <= crate::ai_training::HIGH_INTENSITY_MIN
+        || plan.intensity == TrainingIntensity::Low
+        || plan.taper == Some(Taper::Congested)
+    {
+        return false;
+    }
+    // Even a fresh first choice tapers. A reserve can keep a full session unless
+    // a second fixture makes rotation likely. Recovery focus still costs nothing.
+    !plan.starters.contains(&player.id) || (plan.arm == Arm::Individual && plan.taper.is_none())
+}
+
 fn player_training_session(
     player: &Player,
     plan: &TeamTrainingPlan,
@@ -317,6 +368,7 @@ fn player_training_session(
     // the manager's standing setting. The setting itself is untouched — the club's
     // stored plan is the manager's, and a taper is not a change of plan.
     let intensity = match plan.taper {
+        _ if is_training_day && extra_session_load(player, plan) => TrainingIntensity::High,
         Some(Taper::Congested) if is_training_day => TrainingIntensity::Low,
         Some(Taper::NearMatch) if is_training_day => downgrade_intensity(&plan.intensity),
         _ => plan.intensity.clone(),
@@ -661,6 +713,8 @@ mod tests {
 
     fn plan(focus: TrainingFocus) -> TeamTrainingPlan {
         TeamTrainingPlan {
+            arm: Arm::Control,
+            starters: Default::default(),
             default_focus: focus,
             intensity: TrainingIntensity::Medium,
             schedule: TrainingSchedule::Balanced,
@@ -673,6 +727,75 @@ mod tests {
             group_overrides: std::collections::HashMap::new(),
             taper: None,
         }
+    }
+
+    fn measured_session(
+        arm: Arm,
+        starter: bool,
+        taper: Option<Taper>,
+        condition: u8,
+    ) -> PlayerTrainingSession {
+        let mut player = keeper("team1");
+        player.condition = condition;
+        let mut plan = plan(TrainingFocus::Technical);
+        plan.taper = taper;
+        plan.arm = arm;
+        if starter {
+            plan.starters.insert(player.id.clone());
+        }
+        player_training_session(&player, &plan, 1)
+    }
+
+    /// Given a fresh starter, when there is no taper, then individual load charges the High cost.
+    #[test]
+    fn individual_load_raises_the_gain_and_the_cost_together() {
+        let session = measured_session(Arm::Individual, true, None, 86);
+        assert_eq!((session.intensity_mult, session.condition_cost), (1.5, 10));
+    }
+
+    /// Given a starter at 85, when the squad trains, then he stays on Medium.
+    #[test]
+    fn individual_load_leaves_a_tired_starter_alone() {
+        assert_eq!(
+            measured_session(Arm::Individual, true, None, 85).condition_cost,
+            6
+        );
+    }
+
+    /// Given a fresh starter, when kick-off is near, then Medium still becomes recovery.
+    #[test]
+    fn individual_load_protects_the_starters_taper() {
+        assert_eq!(
+            measured_session(Arm::Individual, true, Some(Taper::NearMatch), 100).focus,
+            TrainingFocus::Recovery
+        );
+    }
+
+    /// Given a fresh reserve, when the eleven tapers, then the reserve can still train hard.
+    #[test]
+    fn individual_load_keeps_fresh_reserves_training() {
+        assert_eq!(
+            measured_session(Arm::Individual, false, Some(Taper::NearMatch), 100).condition_cost,
+            10
+        );
+    }
+
+    /// Given a fresh reserve, when two games are due, then rotation takes priority.
+    #[test]
+    fn individual_load_keeps_congestion_recovery() {
+        assert_eq!(
+            measured_session(Arm::Individual, false, Some(Taper::Congested), 100).focus,
+            TrainingFocus::Recovery
+        );
+    }
+
+    /// Given a fresh starter, when only reserves train harder, then the starter keeps Medium.
+    #[test]
+    fn reserves_only_never_promotes_a_starter() {
+        assert_eq!(
+            measured_session(Arm::Reserves, true, None, 100).condition_cost,
+            6
+        );
     }
 
     fn session(player: &mut Player, plan: &TeamTrainingPlan, weekday_num: u32) {

@@ -105,6 +105,7 @@ pub mod team_talk_moment;
 #[cfg(test)]
 mod test_support;
 pub mod training;
+pub mod training_probe;
 pub mod transfers;
 pub mod turn;
 pub(crate) mod wage_budget_income;
