@@ -92,7 +92,7 @@ pub(crate) fn expected_wage(player: &Player, team: &Team, current_date: NaiveDat
         wage *= 1.05;
     }
 
-    round_to_nearest_500(wage)
+    crate::trial_rules::ask_after_waiting(player, wage, current_date, round_to_nearest_500)
 }
 
 /// `wage` to the nearest 500, a half rounding up, and never under the least anyone is paid.

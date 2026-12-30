@@ -79,6 +79,8 @@ pub enum Event {
     Released(Released),
     Renewed(Renewed),
     Retired(Retired),
+    Picked(Picked),
+    Settled(Settled),
 }
 
 /// A player as he stands.
@@ -195,6 +197,36 @@ pub struct Retired {
     pub who: Person,
     pub club: Option<String>,
     pub grp: usize,
+    /// `age`, or the trial rule he goes by.
+    pub why: &'static str,
+}
+
+/// Another club's youngster is about to be taken in his last academy season.
+#[derive(Debug, Clone, Serialize)]
+pub struct Picked {
+    pub date: String,
+    #[serde(flatten)]
+    pub who: Person,
+    pub club: String,
+    pub grp: usize,
+    pub place: &'static str,
+}
+
+/// A player his club could not pay in full, about to stay for less.
+#[derive(Debug, Clone, Serialize)]
+pub struct Settled {
+    pub date: String,
+    #[serde(flatten)]
+    pub who: Person,
+    pub club: String,
+    pub grp: usize,
+    pub youth: bool,
+    pub wage: u32,
+    pub ask: u32,
+    pub gets: u32,
+    pub years: u32,
+    pub bill: i64,
+    pub budget: i64,
 }
 
 fn today(game: &Game) -> NaiveDate {
@@ -465,7 +497,7 @@ pub(crate) fn releasing(game: &Game, player: &Player, club: &str, reason: &'stat
 }
 
 /// A player is about to retire.
-pub(crate) fn retiring(player: &Player, today: NaiveDate) {
+pub(crate) fn retiring(player: &Player, today: NaiveDate, why: &'static str) {
     if !on() {
         return;
     }
@@ -474,6 +506,44 @@ pub(crate) fn retiring(player: &Player, today: NaiveDate) {
         who: person(player, today),
         club: player.contract_club_id().map(str::to_string),
         grp: group_index(&player.position),
+        why,
+    }));
+}
+
+/// `to` is about to take this youngster from his club.
+pub(crate) fn picked(game: &Game, index: usize, to: &Team) {
+    let today = today(game);
+    let player = &game.players[index];
+    if let Some(notes) = notes().as_mut() {
+        let place = notes.place;
+        notes.events.push(Event::Picked(Picked {
+            date: today.to_string(),
+            who: person(player, today),
+            club: to.id.clone(),
+            grp: group_index(&player.position),
+            place,
+        }));
+    }
+}
+
+/// The club is about to renew him for `gets`, less than the `ask` its board refused.
+pub(crate) fn settling(game: &Game, team: &Team, player: &Player, ask: u32, gets: u32, years: u32) {
+    if !on() {
+        return;
+    }
+    let today = today(game);
+    note(Event::Settled(Settled {
+        date: today.to_string(),
+        who: person(player, today),
+        club: team.id.clone(),
+        grp: group_index(&player.position),
+        youth: player.squad_role == SquadRole::Youth,
+        wage: player.wage(),
+        ask,
+        gets,
+        years,
+        bill: crate::finances::calc_wages(game, &team.id),
+        budget: team.wage_budget,
     }));
 }
 

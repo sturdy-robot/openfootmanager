@@ -79,11 +79,14 @@ class Run:
         path = lambda name: os.path.join(folder, name)
         self.world = {}
         self.seconds = {}
+        self.rules = "none"
         if os.path.exists(path("run.log")):
             for line in open(path("run.log"), errors="replace"):
                 if line.startswith("WORLD "):
                     row = dict(re.findall(r"(\w+)=(\S+)", line))
                     self.world[int(row["season"])] = row
+                elif line.startswith("RULES "):
+                    self.rules = " ".join(f"{k}={v}" for k, v in re.findall(r"(\w+): (\d+)", line) if v != "0") or "all off"
                 elif line.startswith("TIME "):
                     row = dict(re.findall(r"(\w+)=(\S+)", line))
                     self.seconds[int(row["season"])] = float(row["seconds"])
@@ -117,6 +120,8 @@ class Run:
         for s in range(self.seasons + 1):
             if s not in self.ends:
                 self.ends[s] = day(max(m[1] for m in self.moves if m[0] == s))
+        # Youngsters another club took in their last academy season: released and signed at once.
+        self.picked = {(e["pid"], e["date"]): e for e in self.events if e["t"] == "Picked"}
         self.build_spells()
         self.build_origins()
 
@@ -180,6 +185,9 @@ class Run:
                     finish(e["got"]["pid"], s, e["date"], "signed")
                 elif e["t"] == "Retired" and e["club"] is None:
                     finish(e["pid"], s, e["date"], "retired")
+        self.spells_of = defaultdict(list)
+        for x in self.spells:
+            self.spells_of[x["pid"]].append(x)
         self.checks = []
         for s in range(self.seasons + 1):
             free = {pid for pid, row in self.after(s).items() if row[2] == 0 and row[3] == 0}
@@ -203,7 +211,7 @@ def table(title, rows, note=""):
         for run in RUNS.values():
             try:
                 cells.append(show(value(run)))
-            except (KeyError, ZeroDivisionError, IndexError, TypeError):
+            except (KeyError, ZeroDivisionError, IndexError, TypeError, ValueError):
                 cells.append("-")
         print(f"|{label}|" + "|".join(cells) + "|")
 
@@ -287,7 +295,7 @@ def path_of(run, e):
 
 @cached
 def released(run, a, b):
-    return [(e, path_of(run, e), why_released(e)) for e in run.events if e["t"] == "Released" and a <= e["s"] <= b and e["club"] != run.user]
+    return [(e, path_of(run, e), why_released(e)) for e in run.events if e["t"] == "Released" and a <= e["s"] <= b and e["club"] != run.user and (e["pid"], e["date"]) not in run.picked]
 
 
 def section_a():
@@ -333,7 +341,7 @@ def section_a():
 
 @cached
 def gaps(run, a, b):
-    return [e for e in run.events if e["t"] == "Gap" and a <= e["s"] <= b and e["club"] != run.user]
+    return [e for e in run.events if e["t"] == "Gap" and e["place"] != "search" and a <= e["s"] <= b and e["club"] != run.user]
 
 
 def section_b():
@@ -926,6 +934,139 @@ def section_h():
     table("The wave as a share, and the academies", rows)
 
 
+# --- R ------------------------------------------------------------------------
+
+
+def of_kind(run, name, a, b):
+    return [e for e in run.events if e["t"] == name and a <= e["s"] <= b]
+
+
+def left(run, why, a, b):
+    return [e for e in of_kind(run, "Retired", a, b) if e.get("why", "age") == why]
+
+
+@cached
+def searched(run, a, b):
+    """Each man a lower club's weekly search signed, with the days he had been free."""
+    begun = {(x["pid"], x["end"]): x for x in run.spells if x["how"] == "signed"}
+    return [(e, (day(e["date"]) - day(begun[e["got"]["pid"], e["date"]]["on"])).days) for e in run.events if e["t"] == "Gap" and e["place"] == "search" and a <= e["s"] <= b]
+
+
+@cached
+def at_the_end_of_a_contract(run, a, b):
+    """Players an AI club wanted and could not pay in full: those who settled, and those who left."""
+    stayed = [e for e in of_kind(run, "Settled", a, b) if e["club"] != run.user]
+    gone = [e for e, _, why in released(run, a, b) if why == "wage rule"]
+    return stayed, gone
+
+
+def longest_a_tier(run, s):
+    """A-tier free agents at a season end who have been free for over 290 days: a whole season."""
+    now = run.after(s)
+    return [x for x in run.free_at(s) if waited(run, x, s) >= 285 and kind(*now[x["pid"]][:2]) != "low"]
+
+
+def section_r():
+    print("\n## R. The trial rules")
+    print("\n" + "  \n".join(f"{name}: {run.rules}" for name, run in RUNS.items()))
+    rows = []
+    for a, b in spans():
+        n = b - a + 1
+        joined = lambda r, a=a, b=b: sum(1 for m in r.moves if m[3] == "new" and m[9] == "Y" and a <= m[0] <= b)
+        rows += [
+            (f"seasons {a}-{b}: retired of age, a season", lambda r, a=a, b=b, n=n: len(left(r, "age", a, b)) / n),
+            ("  retired after waiting too long, a season", lambda r, a=a, b=b, n=n: len(left(r, "retire2", a, b)) / n),
+            ("    rated B", lambda r, a=a, b=b: share(sum(1 for e in left(r, "retire2", a, b) if e["ovr"] >= B), len(left(r, "retire2", a, b)))),
+            ("    aged under 24", lambda r, a=a, b=b: share(sum(1 for e in left(r, "retire2", a, b) if e["age"] < 24), len(left(r, "retire2", a, b)))),
+            ("    national top-ups", lambda r, a=a, b=b: share(sum(1 for e in left(r, "retire2", a, b) if r.origin[e["pid"]] == "national top-up"), len(left(r, "retire2", a, b)))),
+            ("  dropped at 21, a season", lambda r, a=a, b=b, n=n: len(left(r, "leave21", a, b)) / n),
+            ("    of them without a club by then", lambda r, a=a, b=b: share(sum(1 for e in left(r, "leave21", a, b) if e["club"] is None), len(left(r, "leave21", a, b)))),
+            ("    rated B", lambda r, a=a, b=b: share(sum(1 for e in left(r, "leave21", a, b) if e["ovr"] >= B), len(left(r, "leave21", a, b)))),
+            ("  recruits who join an academy, a season", lambda r, joined=joined, n=n: joined(r) / n),
+            ("  recruits for each who left by the two rules", lambda r, joined=joined, a=a, b=b: f"{joined(r) / (len(left(r, 'retire2', a, b)) + len(left(r, 'leave21', a, b))):.2f}"),
+        ]
+    table("Who leaves the game, and who comes", rows)
+    table("Retired after waiting too long, season by season", [(f"season {s}", lambda r, s=s: len(left(r, "retire2", s, s))) for s in range(1, last() + 1)])
+
+    rows = []
+    for a, b in spans():
+        n = b - a + 1
+        grew = lambda r, a=a, b=b: [e for e in of_kind(r, "Graduated", a, b) if e["club"] != r.user]
+        rows += [
+            (f"seasons {a}-{b}: promoted for a gap, a season", lambda r, a=a, b=b, n=n: sum(1 for e in gaps(r, a, b) if e["how"] == "promoted") / n),
+            ("  taken by a lower club in the last academy season, a season", lambda r, a=a, b=b, n=n: len(of_kind(r, "Picked", a, b)) / n),
+            ("    for a gap", lambda r, a=a, b=b: share(sum(1 for e in of_kind(r, "Picked", a, b) if e["place"] != "search"), len(of_kind(r, "Picked", a, b)))),
+            ("    mean rating / potential", lambda r, a=a, b=b: f"{mean(e['ovr'] for e in of_kind(r, 'Picked', a, b)):.1f} / {mean(e['pot'] for e in of_kind(r, 'Picked', a, b)):.1f}"),
+            ("  moved up on age, a season", lambda r, grew=grew, n=n: len(grew(r)) / n),
+            ("    A tier by rating or potential", lambda r, grew=grew: share(sum(1 for e in grew(r) if max(e["got"]["ovr"], e["got"]["pot"]) >= A), len(grew(r)))),
+            ("  released from an academy at the end of a contract, a season", lambda r, a=a, b=b, n=n: sum(1 for e, _, _ in released(r, a, b) if e["youth"]) / n),
+        ]
+    table("What becomes of the youngsters", rows)
+
+    rows = []
+    for a, b in spans():
+        n = b - a + 1
+        of = lambda r, a=a, b=b: searched(r, a, b)
+        rows += [
+            (f"seasons {a}-{b}: signed by the weekly search, a season", lambda r, of=of, n=n: len(of(r)) / n),
+            ("  rated A+, a season", lambda r, of=of, n=n: sum(1 for e, _ in of(r) if e["got"]["ovr"] >= A) / n),
+            ("  only with the potential, a season", lambda r, of=of, n=n: sum(1 for e, _ in of(r) if e["got"]["pot"] >= A > e["got"]["ovr"]) / n),
+            ("  mean rating / age", lambda r, of=of: f"{mean(e['got']['ovr'] for e, _ in of(r)):.1f} / {mean(e['got']['age'] for e, _ in of(r)):.1f}"),
+            ("  days he had been free, median / 90th", lambda r, of=of: " / ".join(str(rank([d for _, d in of(r)], q)) for q in (0.5, 0.9))),
+            ("  different clubs, a season", lambda r, of=of, n=n: len({(e["s"], e["club"]) for e, _ in of(r)}) / n),
+            ("  most by one club in a season", lambda r, of=of: max(Counter((e["s"], e["club"]) for e, _ in of(r)).values())),
+            ("  free again later", lambda r, of=of: share(sum(1 for e, _ in of(r) if any(x["on"] > e["date"] for x in r.spells_of[e["got"]["pid"]])), len(of(r)))),
+        ]
+    table("The weekly search of the lower clubs", rows)
+
+    rows = []
+    for a, b in spans():
+        n = b - a + 1
+        stayed = lambda r, a=a, b=b: at_the_end_of_a_contract(r, a, b)[0]
+        gone = lambda r, a=a, b=b: at_the_end_of_a_contract(r, a, b)[1]
+        over = lambda e: e["bill"] > e["budget"] * 1.1
+        rows += [
+            (f"seasons {a}-{b}: stayed for less, a season", lambda r, stayed=stayed, n=n: len(stayed(r)) / n),
+            ("  what he gets of what he asked, 10th / median / 90th", lambda r, stayed=stayed: " / ".join(f"{100 * rank([e['gets'] / e['ask'] for e in stayed(r)], q):.0f}%" for q in (0.1, 0.5, 0.9))),
+            ("  what he gets of the wage he had, 10th / median / 90th", lambda r, stayed=stayed: " / ".join(f"{100 * rank([e['gets'] / max(1, e['wage']) for e in stayed(r)], q):.0f}%" for q in (0.1, 0.5, 0.9))),
+            ("  at a club over 110% of its budget", lambda r, stayed=stayed, over=over: share(sum(1 for e in stayed(r) if over(e)), len(stayed(r)))),
+            ("  rated A+, a season", lambda r, stayed=stayed, n=n: sum(1 for e in stayed(r) if e["ovr"] >= A) / n),
+            ("  rated B, a season", lambda r, stayed=stayed, n=n: sum(1 for e in stayed(r) if B <= e["ovr"] < A) / n),
+            ("  mean rating / age", lambda r, stayed=stayed: f"{mean(e['ovr'] for e in stayed(r)):.1f} / {mean(e['age'] for e in stayed(r)):.1f}"),
+            ("  still in an academy", lambda r, stayed=stayed: share(sum(1 for e in stayed(r) if e["youth"]), len(stayed(r)))),
+            ("  wanted, and left over the wage, a season", lambda r, gone=gone, n=n: len(gone(r)) / n),
+            ("    at a club over 110% of its budget", lambda r, gone=gone: share(sum(1 for e in gone(r) if e["review"]["bill"] > e["review"]["budget"] * 1.1), len(gone(r)))),
+            ("    rated A+, a season", lambda r, gone=gone, n=n: sum(1 for e in gone(r) if e["ovr"] >= A) / n),
+        ]
+    table("Players their club wanted and could not pay in full", rows)
+
+    rows = []
+    for s in [c for c in checkpoints() if c]:
+        clubs = lambda r, s=s: [c for c in r.clubs[s] if not c["user"]]
+        seniors = lambda c: c["gk"] + c["def"] + c["mid"] + c["fwd"]
+        rows += [
+            (f"season {s}: seniors a club, 10th / median / 90th / most", lambda r, clubs=clubs, seniors=seniors: " / ".join(str(rank([seniors(c) for c in clubs(r)], q)) for q in (0.1, 0.5, 0.9, 1))),
+            ("  clubs under the 18 they plan for", lambda r, clubs=clubs, seniors=seniors: sum(1 for c in clubs(r) if seniors(c) < AIM)),
+            ("  clubs under the floor", lambda r, clubs=clubs, seniors=seniors: sum(1 for c in clubs(r) if seniors(c) < FLOOR or any(have < least for have, least in zip((c["gk"], c["def"], c["mid"], c["fwd"]), GROUP_FLOOR)))),
+            ("  A-tier free agents (rating or potential) free for a whole season or longer", lambda r, s=s: len(longest_a_tier(r, s))),
+            ("    rated A+", lambda r, s=s: sum(1 for x in longest_a_tier(r, s) if r.after(s)[x["pid"]][0] >= A)),
+        ]
+    table("Squads, and the A tier that waits", rows)
+
+    cup = lambda r: {s: n for s, n in sorted(Counter(m[0] for m in r.moves if m[3] == "new" and m[7] == 0 and m[8] == 0).items())}
+    table(
+        "World Cup top-ups",
+        [(f"season {s}", lambda r, s=s: cup(r).get(s, 0)) for s in sorted({s for r in RUNS.values() for s in cup(r)})]
+        + [("in all", lambda r: sum(cup(r).values()))],
+    )
+
+    rows = []
+    seasons = [s for s in (10, 15, 20) if s <= last()]
+    for s in seasons:
+        rows += [(f"season {s}: {name}", lambda r, s=s, key=key: r.world[s][key]) for name, key in (("S", "S"), ("A", "A"), ("wonderkids", "wonderkids"))]
+    table("The gate's own numbers (it reads the mean of seeds 1 and 2)", rows, "Limits: S at least 0.7 / 0.9 / 1.0% at seasons 10 / 15 / 20 and at most 1.8%; A at least 5.3 / 5.9 / 5.9% and at most 8.2%; wonderkids at most 0.20%.")
+
+
 def main():
     for word in sys.argv[1:]:
         name, _, folder = word.partition("=")
@@ -939,6 +1080,7 @@ def main():
     section_f()
     section_g()
     section_h()
+    section_r()
 
 
 main()

@@ -165,8 +165,12 @@ fn draw_recruits(game: &Game, team_index: usize, plan: &IntakePlan, date: NaiveD
     plan.groups
         .iter()
         .filter_map(|group| {
-            let age = rng.random_range(INTAKE_AGES);
-            let recruit = crate::generator::generate_youth_intake_recruit(
+            let age = if crate::trial_rules::youngsters_leave_at_21() {
+                crate::trial_rules::RECRUIT_AGE
+            } else {
+                rng.random_range(INTAKE_AGES)
+            };
+            let mut recruit = crate::generator::generate_youth_intake_recruit(
                 team,
                 &reputations,
                 group,
@@ -174,6 +178,7 @@ fn draw_recruits(game: &Game, team_index: usize, plan: &IntakePlan, date: NaiveD
                 date.year() as u32,
                 &mut rng,
             );
+            crate::trial_rules::at_least_recruit_age(&mut recruit, date);
             let own_terms = recruit
                 .contract_end()
                 .and_then(crate::contracts::parse_contract_date)

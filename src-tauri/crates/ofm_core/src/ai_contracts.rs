@@ -84,7 +84,9 @@ pub(crate) fn apply_ai_contract_decisions(game: &mut Game, weekday_num: u32) {
 pub(crate) fn apply_ai_squad_planning(game: &mut Game, weekday_num: u32) {
     let clubs = crate::ai_tactics::ai_clubs_reviewing_on(game, weekday_num);
     crate::squad_probe::place("weekly", "group");
+    crate::trial_rules::note_who_is_free(game);
     plan_squads(game, &clubs);
+    crate::trial_rules::lower_clubs_look(game, &clubs);
 }
 
 /// Every AI club plans its squad at once, whatever its review day: what clubs
@@ -120,6 +122,7 @@ fn graduate_overage_academy_players(game: &mut Game, club: &[usize], current_dat
         if player.squad_role == domain::player::SquadRole::Youth
             && domain::age::age_on_or_unknown(current_date, &player.date_of_birth)
                 > crate::roster::YOUTH_ACADEMY_MAX_AGE
+            && !crate::trial_rules::waits_for_the_season_end(player)
         {
             player.squad_role = domain::player::SquadRole::Senior;
             crate::squad_probe::graduated(game, position);
@@ -277,14 +280,24 @@ fn renew(
         crate::squad_probe::not_renewed(game, team, player, crate::squad_probe::Verdict::NoTerms);
         return;
     };
-    let offer = RenewalOffer {
+    let mut offer = RenewalOffer {
         weekly_wage: renewal_ask(player, team, current_date),
         contract_years,
     };
-    let verdict = facts
-        .get_or_insert_with(|| ClubWageFacts::of(game, &team.id))
-        .verdict(team, player, offer.weekly_wage);
-    if !verdict.permits() {
+    let club_facts = facts.get_or_insert_with(|| ClubWageFacts::of(game, &team.id));
+    let verdict = club_facts.verdict(team, player, offer.weekly_wage);
+    let settles_for = (!verdict.permits())
+        .then(|| {
+            crate::trial_rules::wage_he_settles_for(
+                club_facts,
+                team,
+                player,
+                offer.weekly_wage,
+                remaining_contract_days(player, current_date),
+            )
+        })
+        .flatten();
+    if !verdict.permits() && settles_for.is_none() {
         crate::squad_probe::not_renewed(
             game,
             team,
@@ -297,6 +310,17 @@ fn renew(
     if outcome.decision != RenewalDecision::Accepted {
         crate::squad_probe::not_renewed(game, team, player, crate::squad_probe::Verdict::HeRefused);
         return;
+    }
+    if let Some(wage) = settles_for {
+        crate::squad_probe::settling(
+            game,
+            team,
+            player,
+            offer.weekly_wage,
+            wage,
+            offer.contract_years,
+        );
+        offer.weekly_wage = wage;
     }
     let round = next_renewal_round(player, None);
     crate::squad_probe::renewing(game, team, player, offer.weekly_wage, offer.contract_years);

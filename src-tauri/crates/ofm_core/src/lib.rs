@@ -107,6 +107,7 @@ pub mod team_talk_moment;
 mod test_support;
 pub mod training;
 pub mod transfers;
+pub mod trial_rules;
 pub mod turn;
 pub(crate) mod wage_budget_income;
 pub mod wire;

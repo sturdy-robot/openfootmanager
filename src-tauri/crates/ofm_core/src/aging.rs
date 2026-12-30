@@ -104,6 +104,33 @@ fn cancel_retirees_agreements(game: &mut Game, retirees: &[(usize, Option<String
     }
 }
 
+/// Measurement only: these players stop playing today, for the reason `why`, as those of age do.
+pub(crate) fn leave_the_game(
+    game: &mut Game,
+    leavers: &[usize],
+    why: &'static str,
+    current_date: NaiveDate,
+    season: u32,
+) {
+    if leavers.is_empty() {
+        return;
+    }
+    let mut retirees = Vec::with_capacity(leavers.len());
+    for &index in leavers {
+        let player = &mut game.players[index];
+        if player.team_id.is_some() || player.contract_club_id().is_some() {
+            for team in &mut game.teams {
+                team.remove_player_references(&player.id);
+            }
+        }
+        crate::squad_probe::retiring(player, current_date, why);
+        retirees.push((index, player.contract_club_id().map(str::to_string)));
+        retire_player(player, current_date);
+    }
+    cancel_retirees_agreements(game, &retirees, &iso(current_date));
+    crate::retirees::archive_retired_players(game, &iso(current_date), season);
+}
+
 // A finished opening table cannot end a year whose closing half is still to play.
 // Conversely the next opening can already be under way when the previous year ends.
 fn waiting_for_league_end(competitions: &[League], club: &str) -> bool {
@@ -163,7 +190,7 @@ pub fn apply_seasonal_aging(game: &mut Game, current_date: NaiveDate, season: u3
             {
                 team.remove_player_references(&player.id);
             }
-            crate::squad_probe::retiring(player, current_date);
+            crate::squad_probe::retiring(player, current_date, "age");
             retirees.push((index, player.contract_club_id().map(str::to_string)));
             retire_player(player, current_date);
         }

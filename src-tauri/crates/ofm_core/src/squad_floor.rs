@@ -834,7 +834,7 @@ pub(crate) fn bring_in_one(game: &mut Game, team: &Team, group: &Position) -> Op
 }
 
 fn bring_in_one_unwatched(game: &mut Game, team: &Team, group: &Position) -> Option<BroughtIn> {
-    if let Some(index) = best_academy_player(game, &team.id, group) {
+    if let Some(index) = crate::trial_rules::youngster_for(game, team, group) {
         game.players[index].squad_role = SquadRole::Senior;
         return Some(BroughtIn::Promoted(game.players[index].id.clone()));
     }
@@ -843,14 +843,21 @@ fn bring_in_one_unwatched(game: &mut Game, team: &Team, group: &Position) -> Opt
     // A club past its cap is refused every free agent in the pool: its bill and who stays are
     // found once, and again only if a signing that failed may have changed them.
     let mut facts = crate::contract_wage_policy::ClubWageFacts::of(game, &team.id);
-    for index in free_agents_best_first(game, group) {
+    for index in crate::trial_rules::can_be_signed(game, team, group) {
         let wage = crate::contracts::expected_wage(&game.players[index], team, current_date);
         if !facts.verdict(team, &game.players[index], wage).permits() {
             continue;
         }
         let years = crate::contracts::expected_contract_years(&game.players[index], current_date);
+        crate::trial_rules::let_go_first(game, index, team);
         match crate::contracts::sign_free_agent(game, index, team, wage, years, current_date) {
-            Ok(()) => return Some(BroughtIn::Signed(game.players[index].id.clone())),
+            Ok(()) => {
+                if crate::trial_rules::signing_makes_a_senior() {
+                    // Signed for the squad: not one more youngster to compare next.
+                    game.players[index].squad_role = SquadRole::Senior;
+                }
+                return Some(BroughtIn::Signed(game.players[index].id.clone()));
+            }
             Err(error) => {
                 log::error!(
                     "[squad_floor] could not sign {} for {}: {error}",

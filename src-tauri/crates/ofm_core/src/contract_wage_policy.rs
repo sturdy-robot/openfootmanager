@@ -185,6 +185,37 @@ impl ClubWageFacts {
             self.staying.club_needs_him(&team.id, player)
         })
     }
+
+    /// Measurement only: the most `team` may pay `player`, no more than he asks and no less than
+    /// anyone is paid, or None when not even that is allowed. With `room_only` his wage must fit
+    /// within 110% of the budget, however large the bill already is.
+    pub(crate) fn most_it_may_pay(
+        &self,
+        team: &Team,
+        player: &domain::player::Player,
+        ask: u32,
+        room_only: bool,
+    ) -> Option<u32> {
+        let limit = if room_only {
+            wage_soft_cap(team.wage_budget)
+        } else {
+            wage_soft_cap(team.wage_budget).max(self.current_bill)
+        };
+        let fits = |wage| projected_bill_from(self.current_bill, &team.id, player, wage) <= limit;
+        let (mut low, mut high) = (crate::contracts::MINIMUM_DEFAULT_WAGE as u32, ask);
+        if low > high || !fits(low) {
+            return None;
+        }
+        while low < high {
+            let middle = low + (high - low).div_ceil(2);
+            if fits(middle) {
+                low = middle;
+            } else {
+                high = middle - 1;
+            }
+        }
+        Some(low)
+    }
 }
 
 /// The same verdict for a player *joining* `team` who is not on its wage bill yet,

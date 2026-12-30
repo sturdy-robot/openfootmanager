@@ -551,6 +551,7 @@ fn measure_youth_and_free_agents() {
         .build()
         .expect("the world builds");
     let mut probe = Probe::new(&folder, number_from("OFM_MEASURE_TRAIL", 0) == 1);
+    eprintln!("RULES {}", ofm_core::trial_rules::in_force());
     squad_probe::start();
     probe.open(&game);
     run_seasons(&mut game, RunOptions::seasons(seasons), &mut probe).expect("the seasons play");

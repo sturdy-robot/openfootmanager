@@ -318,6 +318,10 @@ pub(crate) fn ceiling_drift_still_to_come(age: u32) -> (f64, f64) {
 /// it here would give him seven seasons of the widest step where the generator allowed three.
 fn drift_ceiling(player: &mut Player, age: u32, rng: &mut impl Rng) {
     let spread = ceiling_step_spread(age);
+    // The generator allows for no drift before this age; only recruits of 14 live through it.
+    if age < FIRST_DRIFT_AGE && crate::trial_rules::youngsters_leave_at_21() {
+        return;
+    }
     if spread == 0.0 {
         return;
     }
