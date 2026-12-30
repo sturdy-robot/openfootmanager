@@ -325,19 +325,21 @@ mod tests {
     use domain::staff::{Staff, StaffAttributes, StaffRole};
     use domain::team::Team;
 
-    /// Given one uncharged visit, when the injury heals, then a later knock starts fresh.
+    /// Given either partial rehab cycle, when the injury heals, then a later knock starts fresh.
     #[test]
     fn recovery_clears_any_unpaired_rehab_visit() {
         let mut game = an_old_save_on_the_editions_opening_day();
         let id = game.players[0].id.clone();
-        game.players[0].injury = Some(domain::player::Injury {
-            name: "knock".into(),
-            days_remaining: 1,
-        });
-        game.rehab_pending.insert(id.clone());
-        super::progress_injury_recovery(&mut game);
-        assert!(!game.rehab_pending.contains(&id));
-        assert!(game.players[0].injury.is_none());
+        for visits in [1, 2] {
+            game.players[0].injury = Some(domain::player::Injury {
+                name: "knock".into(),
+                days_remaining: 1,
+            });
+            game.rehab_pending.insert(id.clone(), visits);
+            super::progress_injury_recovery(&mut game);
+            assert!(!game.rehab_pending.contains_key(&id));
+            assert!(game.players[0].injury.is_none());
+        }
     }
 
     /// Two rated clubs, "a" and "b", in one league whose double round robin is scheduled and

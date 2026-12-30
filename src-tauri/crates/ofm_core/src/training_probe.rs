@@ -6,6 +6,8 @@ use std::{cell::RefCell, collections::HashMap, sync::LazyLock};
 pub enum Rehab {
     Control,
     Half,
+    TwoThirds,
+    FinalWeek,
     Quarter,
 }
 
@@ -20,6 +22,8 @@ fn setting(key: &str) -> String {
 pub static REHAB: LazyLock<Rehab> = LazyLock::new(|| match setting("REHAB").as_str() {
     "control" => Rehab::Control,
     "half" => Rehab::Half,
+    "two_thirds" => Rehab::TwoThirds,
+    "final_week" => Rehab::FinalWeek,
     "quarter" => Rehab::Quarter,
     other => panic!("invalid REHAB: {other}"),
 });
@@ -44,6 +48,8 @@ pub fn settings() -> String {
     let rehab = match *REHAB {
         Rehab::Control => "control",
         Rehab::Half => "half",
+        Rehab::TwoThirds => "two_thirds",
+        Rehab::FinalWeek => "final_week",
         Rehab::Quarter => "quarter",
     };
     let exposure = if *engine::exposure::MINUTES {

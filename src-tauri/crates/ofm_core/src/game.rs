@@ -12,7 +12,7 @@ use domain::team::Team;
 use domain::world_history::WorldHistoryArchive;
 
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use ts_rs::TS;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -275,11 +275,11 @@ pub struct Game {
     /// the season harness read it to check that it does.
     #[serde(skip)]
     pub squad_floor_top_ups: Vec<crate::squad_floor::SquadFloorTopUp>,
-    // Throwaway half-rehab arm. Carry odd visits across rollovers in one
+    // Throwaway rehab arms. Carry partial cycles across rollovers in one
     // continuous run only, never put probe state on the wire or in a save.
     #[serde(skip)]
     #[ts(skip)]
-    pub rehab_pending: BTreeSet<String>,
+    pub rehab_pending: BTreeMap<String, u8>,
     /// Manager stints and the club-edition forecasts the board keeps. Skipped on IPC serde like
     /// the edition archive: nothing in the UI reads it. Persistence is the `game_meta.board_json`
     /// column, not Game JSON.
