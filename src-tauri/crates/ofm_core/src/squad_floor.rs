@@ -868,19 +868,32 @@ fn bring_in_one_unwatched(game: &mut Game, team: &Team, group: &Position) -> Opt
             }
         }
     }
-    None
+    let index = crate::trial_rules::too_young_but_needed(game, team, group)?;
+    game.players[index].squad_role = SquadRole::Senior;
+    Some(BroughtIn::Promoted(game.players[index].id.clone()))
 }
 
 /// The club's academy player of this group it would promote first: the best
 /// rated, then the oldest, then the lowest id, so the answer does not depend
 /// on the order players are stored in.
 pub(crate) fn best_academy_player(game: &Game, team_id: &str, group: &Position) -> Option<usize> {
+    best_academy_player_of(game, team_id, group, |_| true)
+}
+
+/// [`best_academy_player`] among those `eligible`.
+pub(crate) fn best_academy_player_of(
+    game: &Game,
+    team_id: &str,
+    group: &Position,
+    eligible: impl Fn(&Player) -> bool,
+) -> Option<usize> {
     game.players
         .iter()
         .enumerate()
         .filter(|(_, player)| player.team_id.as_deref() == Some(team_id))
         .filter(|(_, player)| player.squad_role == SquadRole::Youth)
         .filter(|(_, player)| player.position.to_group_position() == *group)
+        .filter(|(_, player)| eligible(player))
         .max_by(|(_, left), (_, right)| {
             left.ovr
                 .cmp(&right.ovr)

@@ -12,10 +12,13 @@
 //! | `OFM_RULE_ASK=365` | A free agent rated 77+ or with the potential asks for less in a straight line, to the 500 minimum after this many days. |
 //! | `OFM_RULE_WEEKLY=33` | The clubs in this lowest percent by reputation look for one free agent every week, with real room for his wage. |
 //! | `OFM_RULE_WEEKLY_WAIVER=1` | They may use the wage rule's squad-floor exception too. |
+//! | `OFM_RULE_WEEKLY_SQUAD=22` | Only while they have fewer seniors than this. |
+//! | `OFM_RULE_WEEKLY_WAIT=30` | Only for a free agent who has been without a club for this many days, so for no other club's youngster. |
 //! | `OFM_RULE_GAP=1` | A gap goes to the better of the club's best youngster and the best free agent it can pay, the youngster too when only his potential is higher. |
 //! | `OFM_RULE_ACCEPT=6` | A player his club wants and the wage rule refuses takes the most the rule allows, 500 or more, at a review with this many days or fewer left. |
 //! | `OFM_RULE_ACCEPT_ROOM=1` | Only what keeps the bill within 110% of the budget: a club past it may not go on paying what it pays. |
 //! | `OFM_RULE_LASTYEAR=33` | The clubs in this lowest percent may take another club's youngster in his last academy season, when he is better than their weakest senior in his group and under 77 in rating and potential. |
+//! | `OFM_RULE_PROMOTE_AGE=16` | No younger academy player is promoted for a gap, unless the club is under the squad floor there and nobody else can come. |
 //! | `OFM_RULE_PROTECT=1` | Players in the world on its first day never go by the first two rules. |
 
 use std::collections::{HashMap, HashSet};
@@ -30,7 +33,8 @@ use crate::contracts::ContractReleaseReason;
 use crate::game::Game;
 use crate::player_tier::A_TIER_MIN_RATING;
 use crate::squad_floor::{
-    BroughtIn, MIN_PLAYERS_PER_GROUP, best_academy_player, free_agents_best_first,
+    BroughtIn, MIN_PLAYERS_PER_GROUP, Shortage, best_academy_player, best_academy_player_of,
+    free_agents_best_first, senior_counts, squad_shortfall,
 };
 
 /// The age a recruit joins an academy at when youngsters leave at 21.
@@ -48,10 +52,13 @@ struct Rules {
     ask: i64,
     weekly: i64,
     weekly_waiver: i64,
+    weekly_squad: i64,
+    weekly_wait: i64,
     gap: i64,
     accept: i64,
     accept_room: i64,
     lastyear: i64,
+    promote_age: i64,
     protect: i64,
 }
 
@@ -69,10 +76,13 @@ static RULES: LazyLock<Rules> = LazyLock::new(|| {
         ask: value("ASK"),
         weekly: value("WEEKLY"),
         weekly_waiver: value("WEEKLY_WAIVER"),
+        weekly_squad: value("WEEKLY_SQUAD"),
+        weekly_wait: value("WEEKLY_WAIT"),
         gap: value("GAP"),
         accept: value("ACCEPT"),
         accept_room: value("ACCEPT_ROOM"),
         lastyear: value("LASTYEAR"),
+        promote_age: value("PROMOTE_AGE"),
         protect: value("PROTECT"),
     }
 });
@@ -106,7 +116,7 @@ fn memory() -> MutexGuard<'static, Memory> {
 
 /// Once a day, after the day's releases: who is without a club from today on.
 pub(crate) fn note_who_is_free(game: &Game) {
-    if RULES.retire2 == 0 && RULES.ask == 0 && RULES.protect == 0 {
+    if RULES.retire2 == 0 && RULES.ask == 0 && RULES.protect == 0 && RULES.weekly_wait == 0 {
         return;
     }
     let today = game.clock.current_date.date_naive();
@@ -413,9 +423,34 @@ fn someone_better_can_be_signed(
         })
 }
 
+/// The club's best youngster of this group who is old enough to be promoted for a gap.
+pub(crate) fn promotable_youngster(game: &Game, team_id: &str, group: &Position) -> Option<usize> {
+    let today = game.clock.current_date.date_naive();
+    best_academy_player_of(game, team_id, group, |player| {
+        RULES.promote_age == 0
+            || i64::from(domain::age::age_on_or_unknown(today, &player.date_of_birth))
+                >= RULES.promote_age
+    })
+}
+
+/// Once nobody else could come: the youngster too young to be promoted for a gap, when the club
+/// is under the squad floor in this group or in all.
+pub(crate) fn too_young_but_needed(game: &Game, team: &Team, group: &Position) -> Option<usize> {
+    let short = RULES.promote_age > 0
+        && squad_shortfall(game, &team.id)
+            .iter()
+            .any(|(shortage, _)| match shortage {
+                Shortage::Group(short_of) => short_of == group,
+                Shortage::Seniors => true,
+            });
+    short
+        .then(|| best_academy_player(game, &team.id, group))
+        .flatten()
+}
+
 /// The club's youngster for the gap, unless the rule gives it to someone it can sign.
 pub(crate) fn youngster_for(game: &Game, team: &Team, group: &Position) -> Option<usize> {
-    let youngster = best_academy_player(game, &team.id, group)?;
+    let youngster = promotable_youngster(game, &team.id, group)?;
     let loses_it = RULES.gap > 0
         && someone_better_can_be_signed(game, team, youngster, &can_be_signed(game, team, group));
     (!loses_it).then_some(youngster)
@@ -439,7 +474,20 @@ pub(crate) fn lower_clubs_look(game: &mut Game, clubs: &[String]) {
     }
 }
 
+/// Whether the weekly search may take him: a free agent who has waited long enough.
+fn waited_for_the_search(player: &Player, today: NaiveDate) -> bool {
+    RULES.weekly_wait == 0
+        || memory()
+            .free_since
+            .get(&player.id)
+            .is_some_and(|since| (today - *since).num_days() >= RULES.weekly_wait)
+}
+
 fn look_for_one(game: &mut Game, team: &Team) {
+    let seniors: usize = senior_counts(game, &team.id).iter().sum();
+    if RULES.weekly_squad > 0 && seniors as i64 >= RULES.weekly_squad {
+        return;
+    }
     let today = game.clock.current_date.date_naive();
     let facts = ClubWageFacts::of(game, &team.id);
     let allowed = |verdict: WagePolicyVerdict| {
@@ -453,8 +501,9 @@ fn look_for_one(game: &mut Game, team: &Team) {
                 .into_iter()
                 .filter(|&index| {
                     let player = &game.players[index];
-                    player.potential >= A_TIER_MIN_RATING
-                        || weakest.is_none_or(|ovr| player.ovr > ovr)
+                    waited_for_the_search(player, today)
+                        && (player.potential >= A_TIER_MIN_RATING
+                            || weakest.is_none_or(|ovr| player.ovr > ovr))
                 })
                 .map(|index| (index, group)),
         );

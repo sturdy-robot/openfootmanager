@@ -16,7 +16,7 @@ use serde::Serialize;
 use crate::contract_wage_policy::{ClubWageFacts, WagePolicyVerdict};
 use crate::game::Game;
 use crate::player_tier::A_TIER_MIN_RATING;
-use crate::squad_floor::{BroughtIn, best_academy_player, free_agents_best_first, group_index};
+use crate::squad_floor::{BroughtIn, free_agents_best_first, group_index};
 
 #[derive(Default)]
 struct Notes {
@@ -322,7 +322,8 @@ pub(crate) fn before_filling(game: &Game, team: &Team, group: &Position) -> Opti
     if !on() {
         return None;
     }
-    let youngster = best_academy_player(game, &team.id, group).map(|index| &game.players[index]);
+    let youngster = crate::trial_rules::promotable_youngster(game, &team.id, group)
+        .map(|index| &game.players[index]);
     Some(look(game, team, group, youngster))
 }
 
