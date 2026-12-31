@@ -156,6 +156,13 @@ pub(super) fn sign(game: &mut Game, team: &Team, index: usize, wage: u32) -> Opt
     })
 }
 
+/// Whether [`bring_in_one`] would find a player of `group` to try for `team`, whatever the board says
+/// of his wage.
+pub(crate) fn has_someone_to_bring_in(game: &Game, team: &Team, group: &Position) -> bool {
+    best_academy_player(game, &team.id, group, 0).is_some()
+        || !who_can_be_signed(game, team, group).is_empty()
+}
+
 /// The club's academy player of this group it would promote first, of those at least `youngest`
 /// years old: the best rated, then the oldest, then the lowest id, so the answer does not depend
 /// on the order players are stored in.
@@ -460,6 +467,21 @@ mod tests {
 
             assert_eq!(found(&game, "released").team_id, club, "{case}");
         }
+    }
+
+    /// Given a club with one keeper, no youngster and no free agent anywhere, and another computer
+    ///       club's keeper in his last academy season
+    /// When it is asked whether a kick-off may bring someone in, for a lower club and for a higher one
+    /// Then it may for the lower one, which can sign him, and not for the other
+    #[test]
+    fn a_kick_off_may_bring_a_lower_club_another_clubs_youngster() {
+        let mut game = lower_club_with_a_gap();
+        game.players.retain(|p| p.id != "ai_Goalkeeper1");
+        let may = |game: &Game| crate::squad_floor::a_kick_off_may_bring_someone_in(game, "ai");
+
+        assert!(may(&game));
+        game.teams[1].reputation = 901;
+        assert!(!may(&game));
     }
 
     /// Given the same gap and youngster at a club that is not among the lowest third
