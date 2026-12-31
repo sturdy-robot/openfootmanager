@@ -14,15 +14,96 @@ use domain::league::{
 
 use crate::game::Game;
 
-/// Each country's domestic league tables: the competitions that make up its
-/// ladder, and so the ones a club can be promoted or relegated between.
+/// First and last places settle the pair before any middle places. A middle-only
+/// route implies promotion only when the other division offers no way back.
+fn berth_links<'a>(peers: &[(usize, &'a League)]) -> BTreeMap<&'a str, BTreeSet<&'a str>> {
+    let targets = league_divisions(peers.iter().map(|&(_, league)| league));
+    let mut above: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    let mut middle = BTreeSet::new();
+    for &(_, source) in peers
+        .iter()
+        .filter(|(_, league)| league.rules.format == CompetitionFormat::LeagueTable)
+    {
+        let id = source.id.as_str();
+        let last = source.participant_ids.len();
+        for berth in &source.berths {
+            let target = berth.target.as_str();
+            let BerthRule::PositionRange { from, to } = berth.rule else {
+                continue;
+            };
+            if !targets.contains_key(target) || same_division(&targets, id, target) {
+                continue;
+            }
+            if from == 1 {
+                above.entry(id).or_default().insert(target);
+            } else if (from as usize..=to as usize).contains(&last) {
+                above.entry(target).or_default().insert(id);
+            } else if (to as usize) < last {
+                middle.insert((id, target));
+            }
+        }
+    }
+    for &(id, target) in &middle {
+        if middle.contains(&(target, id))
+            || above.get(target).is_some_and(|higher| higher.contains(id))
+        {
+            continue;
+        }
+        above.entry(id).or_default().insert(target);
+    }
+    above
+}
+
+/// A feeder can also be a target, so settle higher divisions first. Within one priority,
+/// follow the links through the whole chain and ignore only mutually reachable claims
+/// (loops). Taking the lowest ready id keeps independent choices stable across reloads.
+pub(crate) fn division_order(competitions: &[League]) -> Vec<(usize, &League)> {
+    let mut ranked: Vec<_> = competitions.iter().enumerate().collect();
+    ranked.sort_unstable_by_key(|&(_, league)| (league.priority, league.id.as_str()));
+    for peers in ranked.chunk_by_mut(|a, b| a.1.priority == b.1.priority) {
+        if peers.len() < 2 {
+            continue;
+        }
+        let mut above = berth_links(peers);
+        if above.is_empty() {
+            continue;
+        }
+        for &(_, league) in peers.iter() {
+            let via = league.id.as_str();
+            if let Some(higher) = above.get(via).cloned() {
+                for parents in above.values_mut().filter(|set| set.contains(via)) {
+                    parents.extend(higher.iter().copied());
+                }
+            }
+        }
+        let mut settled = BTreeSet::new();
+        for start in 0..peers.len() {
+            let next = peers[start..]
+                .iter()
+                .position(|&(_, league)| {
+                    let id = league.id.as_str();
+                    above.get(id).into_iter().flatten().all(|&higher| {
+                        settled.contains(higher)
+                            || above.get(higher).is_some_and(|set| set.contains(id))
+                    })
+                })
+                .unwrap_or(0);
+            peers[start..=start + next].rotate_right(1);
+            let (_, chosen) = peers[start];
+            settled.insert(chosen.id.as_str());
+        }
+    }
+    ranked
+}
+
+/// Each country's domestic league tables in division order, highest first.
 ///
 /// The one definition of what counts as such a table. Cups, continental
 /// competitions and the World Cup are not on the ladder: they come and go with
 /// their season, so holding them to a size or an existence would be wrong.
 pub fn domestic_tables_by_country(game: &Game) -> BTreeMap<&str, Vec<&League>> {
     let mut tables_by_country: BTreeMap<&str, Vec<&League>> = BTreeMap::new();
-    for competition in &game.competitions {
+    for (_, competition) in division_order(&game.competitions) {
         if !is_ladder_table(competition) {
             continue;
         }
@@ -68,6 +149,8 @@ pub struct LadderTable<'a> {
     pub id: &'a str,
     pub priority: u32,
     pub berths: &'a [Berth],
+    pub country_id: Option<&'a str>,
+    pub clubs: &'a [String],
 }
 
 impl<'a> From<&'a League> for LadderTable<'a> {
@@ -76,14 +159,88 @@ impl<'a> From<&'a League> for LadderTable<'a> {
             id: &league.id,
             priority: league.priority,
             berths: &league.berths,
+            country_id: league.country_id.as_deref(),
+            clubs: &league.participant_ids,
         }
     }
+}
+
+pub(crate) fn league_divisions<'a>(
+    leagues: impl Iterator<Item = &'a League>,
+) -> BTreeMap<&'a str, &'a str> {
+    receiving_divisions(
+        leagues
+            .filter(|league| is_ladder_table(league))
+            .map(|league| {
+                (
+                    league.id.as_str(),
+                    league.country_id.as_deref(),
+                    league.participant_ids.as_slice(),
+                )
+            }),
+    )
+}
+
+/// A place in another half is internal even if only one half receives external places.
+/// The literal id check also covers self-targets in older saves.
+pub(crate) fn same_division(divisions: &BTreeMap<&str, &str>, source: &str, target: &str) -> bool {
+    source == target
+        || divisions
+            .get(source)
+            .is_some_and(|id| Some(id) == divisions.get(target))
+}
+
+/// A berth names a table, but two domestic tables in the same country can be
+/// halves of one receiving division. Use the lowest id only as a grouping key.
+pub(crate) fn receiving_divisions<'a>(
+    targets: impl Iterator<Item = (&'a str, Option<&'a str>, &'a [String])>,
+) -> BTreeMap<&'a str, &'a str> {
+    let mut targets: Vec<_> = targets.collect();
+    targets.sort_unstable_by_key(|&(id, _, _)| id);
+    let mut divisions = BTreeMap::new();
+    let mut by_table = BTreeMap::new();
+    for (id, country, clubs) in targets {
+        if clubs.is_empty() {
+            by_table.insert(id, id);
+            continue;
+        }
+        let roster: BTreeSet<_> = clubs.iter().map(String::as_str).collect();
+        let division = *divisions.entry((country, roster)).or_insert(id);
+        by_table.insert(id, division);
+    }
+    by_table
+}
+
+/// Two halves can register the same field in different orders. Distinct fields feeding
+/// one division must be disjoint, even when the shared club earns no place this season.
+/// Return one witness per target, in the caller's stable feeder order.
+pub(crate) fn partial_feeder_overlap<'a>(
+    feeders: impl Iterator<Item = (usize, &'a [String])>,
+) -> Option<(usize, usize, &'a str)> {
+    let mut fields = BTreeSet::new();
+    let mut registered = BTreeMap::new();
+    for (index, clubs) in feeders {
+        let roster: BTreeSet<_> = clubs.iter().map(String::as_str).collect();
+        if fields.contains(&roster) {
+            continue;
+        }
+        for &club in &roster {
+            if let Some(other) = registered.insert(club, index) {
+                return Some((other, index, club));
+            }
+        }
+        fields.insert(roster);
+    }
+    None
 }
 
 /// The parallel regional groups among `tables`: each set of two or more that send clubs up, by
 /// final position, into the same one of `tables`. A berth into anything else, a continental cup
 /// say, is qualification and makes no group.
-pub(crate) fn parallel_groups<'a>(tables: &[LadderTable<'a>]) -> Vec<Vec<LadderTable<'a>>> {
+pub(crate) fn parallel_groups<'a>(
+    tables: &[LadderTable<'a>],
+    divisions: &BTreeMap<&'a str, &'a str>,
+) -> Vec<Vec<LadderTable<'a>>> {
     let ids: BTreeSet<&str> = tables.iter().map(|table| table.id).collect();
     let mut feeders: BTreeMap<&str, Vec<LadderTable<'a>>> = BTreeMap::new();
     for table in tables {
@@ -92,7 +249,8 @@ pub(crate) fn parallel_groups<'a>(tables: &[LadderTable<'a>]) -> Vec<Vec<LadderT
             .iter()
             .filter(|berth| matches!(berth.rule, BerthRule::PositionRange { .. }))
             .map(|berth| berth.target.as_str())
-            .filter(|target| ids.contains(target))
+            .filter(|target| ids.contains(target) && !same_division(divisions, table.id, target))
+            .map(|target| divisions.get(target).copied().unwrap_or(target))
             .collect();
         for target in targets {
             feeders.entry(target).or_default().push(*table);
@@ -112,7 +270,12 @@ pub fn ladder_levels<'a>(tables: &[LadderTable<'a>]) -> BTreeMap<&'a str, u32> {
         .iter()
         .map(|table| (table.id, table.priority))
         .collect();
-    let groups = parallel_groups(tables);
+    let divisions = receiving_divisions(
+        tables
+            .iter()
+            .map(|table| (table.id, table.country_id, table.clubs)),
+    );
+    let groups = parallel_groups(tables, &divisions);
     // Until nothing moves: raising a table raises the other groups it is in.
     loop {
         let before = levels.clone();
@@ -300,6 +463,8 @@ mod tests {
                 id,
                 priority,
                 berths,
+                country_id: None,
+                clubs: &[],
             }
         }
 

@@ -11,6 +11,8 @@
     "noSaves": "Nebyly nalezeny žádné uložené hry.",
     "loadingSaves": "Načítání uložených her...",
     "deleteConfirm": "Smazat <strong>{{name}}</strong>?",
+    "deleteKeptToo": "Smažou se i její kopie uchované před aktualizací ({{size}}).",
+    "deleteKeptTooUnknown": "Smažou se i její případné kopie uchované před aktualizací.",
     "delete": "Smazat",
     "cancel": "Zrušit",
     "manager": "Manažer: {{name}}",
@@ -162,7 +164,13 @@
       "financeCrisis": "Kritické finance — bilance {{balance}}, zbývá týdnů: {{weeks}}",
       "financeRunway": "Finanční rezerva klesla na týdnů: {{count}}",
       "wagePressure": "Platový rozpočet je na {{percent}} %",
-      "lineupUnavailable": "Sestavu se nepodařilo zkontrolovat — zkuste to za chvíli znovu"
+      "lineupUnavailable": "Sestavu se nepodařilo zkontrolovat — zkuste to za chvíli znovu",
+      "boardWarningResults": "Vedení vás varovalo. Nyní ho znepokojují vaše výsledky",
+      "boardFinalWarningResults": "Máte poslední varování vedení. Nyní ho znepokojují vaše výsledky",
+      "boardWarningFinances": "Vedení vás varovalo. Nyní ho znepokojují finance klubu",
+      "boardFinalWarningFinances": "Máte poslední varování vedení. Nyní ho znepokojují finance klubu",
+      "boardWarningBoth": "Vedení vás varovalo. Nyní ho znepokojují vaše výsledky a finance klubu",
+      "boardFinalWarningBoth": "Máte poslední varování vedení. Nyní ho znepokojují vaše výsledky a finance klubu"
     },
     "unemployedBanner": "Momentálně jste bez angažmá. Nabídky práce vám mohou přijít do doručené pošty.",
     "digestAdvancing": "Postup v čase...",
@@ -250,9 +258,6 @@
     "viewAll": "Zobrazit vše",
     "noMessages": "Žádné nedávné zprávy.",
     "unreadMessages": "Nepřečtené zprávy: {{count}}",
-    "playerMomentum": "Forma a morálka hráčů",
-    "inForm": "Ve formě",
-    "lowMorale": "Nízká morálka",
     "winningStreak": "Vítězná série!",
     "losingStreak": "Série porážek",
     "unbeatenRun": "Série bez porážky",
@@ -270,7 +275,48 @@
     "inProgress": "Probíhá",
     "objectivesMet": "Splněné cíle: {{done}}/{{total}} — Spokojenost vedení: {{pct}} %",
     "unavailablePlayers": "Nedostupní hráči",
-    "daysUnavailable": "Zbývá dní: {{count}}"
+    "daysUnavailable": "Zbývá dní: {{count}}",
+    "board": {
+      "targetPlace": "Cíl: {{place}} místo nebo lepší, nebo bodů: {{points}}",
+      "targetPoints": "Cíl: {{points}} b.",
+      "targetSinceTakeover": "Cíl: bodů {{points}} ze zápasů, které zbývaly při vašem příchodu (počet: {{games}})",
+      "targetUnavailable": "Aktuální cíl teď nelze zobrazit.",
+      "progress": "Nyní {{place}} z {{clubs}} · bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
+      "progressNoPlace": "Bodů: {{points}}, odehráno: {{played}} · zbývá: {{remaining}}",
+      "notStarted": "První zápas, kterého se tento cíl týká, se teprve odehraje.",
+      "nothingJudged": "Zatím nebyl hodnocen žádný zápas.",
+      "onCourse": "V plánu",
+      "offCourse": "Mimo plán",
+      "pace": "Bodů: {{earned}} z hodnocených zápasů (počet: {{judged}}). V plánu od {{line}} b.; vedení čekalo {{expected}}.",
+      "why": "Proč to vedení očekává",
+      "whyRank": "Kádr podle hodnocení klubu na {{rank}}. místě z {{clubs}}: {{points}} b.",
+      "whyLastSeason": "Forma minulé sezóny: {{points}} b.",
+      "whyFactor": "{{factor}}: {{points}} b.",
+      "factor": {
+        "recent_finishes": "Nedávná umístění",
+        "honours": "Trofeje",
+        "resources": "Prostředky",
+        "staff": "Realizační tým",
+        "reputation": "Prestiž klubu"
+      },
+      "blames": {
+        "results": "Vedení viní vaše výsledky.",
+        "finances": "Vedení viní finance klubu.",
+        "both": "Vedení viní vaše výsledky a finance klubu."
+      },
+      "wageBudgetKept": "Mzdový rozpočet dodržen",
+      "wageBudgetOverspent": "Mzdový rozpočet překročen",
+      "whySeasonLimit": "Omezeno na to, co zápasy umožní: {{points}} b.",
+      "whyMargin": "Rezerva, kterou vedení připouští: {{points}} b.",
+      "satisfaction": "Spokojenost vedení: {{pct}} %",
+      "winsMilestone": "Žádoucí, nehodnotí se — ligových výher: {{target}}",
+      "winsSoFar": "Zatím {{won}} z {{target}}",
+      "cards": {
+        "league": "Ligový cíl",
+        "wages": "Mzdový rozpočet",
+        "wins": "Ligové výhry"
+      }
+    }
   },
   "season": {
     "preseasonStatus": "Přípravné období",
@@ -329,7 +375,7 @@
       "groupCount": "{{on}} z {{total}}",
       "groupSimulated": "Sledováno {{on}} z {{total}}",
       "needOne": "Zapněte alespoň jednu soutěž.",
-      "summary": "Regionů: {{regions}} · sledovaných soutěží: {{competitions}}",
+      "summary": "Regiony: {{regions}} · Sledované soutěže: {{competitions}}",
       "clubs": "Klubů ve sledovaných regionech: {{clubs}}",
       "apply": "Použít"
     },
@@ -619,7 +665,7 @@
       "pace": "Rychlost",
       "stamina": "Vytrvalost",
       "strength": "Síla",
-      "agility": "Abitita",
+      "agility": "Obratnost",
       "passing": "Přihrávky",
       "shooting": "Střelba",
       "tackling": "Odebírání míče",
@@ -979,7 +1025,6 @@
     "naturalFit": "Přirozená pozice",
     "adaptedFit": "Může tam hrát",
     "moraleLevels": {
-      "superb": "Vynikající",
       "veryGood": "Velmi dobrá",
       "good": "Dobrá",
       "okay": "Ušla by",
@@ -1011,11 +1056,12 @@
     "todayIs": "Dnes je <strong>{{day}}</strong> — {{type}}.",
     "aTrainingDay": "tréninkový den",
     "aRestDay": "den volna",
-    "currentlyTraining": "Aktuální trénink: <strong>{{attrs}}</strong> s intenzitou <strong>{{intensity}}</strong>.",
+    "currentlyTraining": "Plán týmu: <strong>{{attrs}}</strong>, intenzita <strong>{{intensity}}</strong>.",
     "goalkeepersLabel": "Brankáři",
-    "recoveryNote": "V dny volna se hráči zaměří na odpočinek a obnovu kondice.",
+    "recoveryNote": "Regenerační trénink obnovuje kondici bez další zátěže.",
     "effectiveFocus": "Zaměření",
-    "trainingAppliedNote": "Trénink probíhá v naplánované tréninkové dny při postupu v čase. Dny volna poskytují plnou regeneraci.",
+    "reserveSessions": "Při střední nebo vysoké intenzitě mohou hráči mimo předpokládanou základní sestavu s kondicí nad 85 % trénovat s vysokou intenzitou, a to i den před zápasem. Zlepšují se rychleji, ale víc se unaví. Při nízké intenzitě trénují všichni zlehka.",
+    "trainingAppliedNote": "Při posunu času se tým řídí plánem kromě dnů, kdy hraje zápas. Volné dny pomáhají hráčům s regenerací.",
     "criticalCondition": "Počet hráčů v kritické kondici (<25 %): {{count}}",
     "exhaustedPlayers": "Počet vyčerpaných hráčů (<40 %): {{count}}",
     "staffAlert": "Upozornění personálu",
@@ -1057,7 +1103,7 @@
       },
       "Recovery": {
         "label": "Regenerace",
-        "desc": "Den volna — maximální odpočinek"
+        "desc": "Obnova kondice bez růstu atributů"
       }
     },
     "intensities": {
@@ -1761,7 +1807,7 @@
         "aerial": "VZD",
         "handling": "CHY",
         "reflexes": "REF",
-        "agility": "ABI",
+        "agility": "OBR",
         "stamina": "VYT"
       },
       "now": "Teď",
@@ -2116,8 +2162,8 @@
     "export": "Exportovat",
     "exportedTo": "Exportováno do: {{path}}",
     "clearSaves": "Smazat všechny uložené hry",
-    "clearSavesDesc": "Trvale odstranit všechny uložené hry",
-    "clearSavesDuringCareerDesc": "Trvale odstranit všechny uložené hry kromě otevřené kariéry",
+    "clearSavesDesc": "Trvale odstranit všechny uložené hry i s jejich kopiemi uchovanými před aktualizací",
+    "clearSavesDuringCareerDesc": "Trvale odstranit všechny uložené hry kromě otevřené kariéry, i s jejich kopiemi uchovanými před aktualizací",
     "clear": "Smazat",
     "savesCleared": "Uložené hry byly smazány!",
     "about": "O hře",
@@ -3034,10 +3080,11 @@
       "unknownTacticsValue": "Neznámé taktické nastavení",
       "competitionNotFound": "Soutěž nebyla nalezena",
       "liveMatch": {
-        "inProgress": "Probíhá zápas. Před uložením, posunem času nebo zahájením dalšího zápasu jej dokončete.",
+        "inProgress": "Nejdřív dokončete zápas.",
         "noLeague": "Pro tento zápas nejsou k dispozici žádná data o lize.",
         "fixtureNotFound": "Vybrané utkání nebylo nalezeno.",
         "fixtureNotScheduled": "Tento zápas již není naplánován a nelze ho odehrát.",
+        "fixtureNotToday": "Tento zápas není naplánován na dnešek.",
         "emptySquad": "Jeden z týmů nemá k dispozici žádné hráče, takže zápas nelze odehrát.",
         "maxSubstitutionsReached": "Bylo dosaženo maximálního počtu střídání",
         "preMatchSwapTooLate": "Předzápasové změny v sestavě jsou povoleny pouze před výkopem",
@@ -3045,6 +3092,7 @@
         "noSubstitutionsForShootout": "Po skončení prodloužení už nelze střídat: penaltový rozstřel kopou hráči, kteří byli na hřišti při závěrečném hvizdu.",
         "shootoutOrderNotNow": "Pořadí exekutorů lze určit jen po prodloužení, před prvním kopem.",
         "shootoutOrderNotYourSide": "Lze určit jen pořadí exekutorů vlastního týmu.",
+        "notYourMatch": "Váš klub dnes hraje jiný zápas.",
         "notYourSide": "Pokyny lze dávat jen vlastnímu týmu.",
         "shootoutOrderNotEligible": "Pořadí exekutorů musí obsahovat každého hráče, který smí kopat, právě jednou.",
         "playerNotOnPitch": "Hráč není na hřišti",
@@ -3052,10 +3100,12 @@
         "playerNotOnBench": "Hráč není na lavički",
         "playerNotInStartingXi": "Hráč není v základní sestavě",
         "pressConferenceAlreadyHeld": "Tisková konference k tomuto zápasu už proběhla",
+        "unknownPressAnswer": "Neznámá odpověď na tiskové konferenci",
         "pressQuestionAnsweredTwice": "Na každou otázku tiskové konference lze odpovědět jen jednou",
         "noCompletedMatch": "Pro váš tým nebyl nalezen žádný odehraný zápas"
       },
       "teamTalk": {
+        "unknownTone": "Neznámý tón proslovu k týmu",
         "notAtABreak": "Proslov k týmu lze pronést jen v poločase nebo po zápase.",
         "alreadyGiven": "Proslov pro tuto chvíli jste už pronesli."
       },
@@ -3145,6 +3195,7 @@
         "tooFewParticipants": "Je vyžadována účast alespoň dvou účastníků.",
         "unknownTeam": "Neznámý tým „{{team}}“.",
         "duplicateTeam": "Tým „{{team}}“ je uveden vícekrát.",
+        "overlappingFeeders": "Klub „{{team}}“ je v soutěžích „{{first}}“ i „{{second}}“. Ligy, ze kterých kluby přecházejí do téže soutěže, musí mít přesně stejné kluby, nebo nesmějí mít žádný společný klub.",
         "selectorMissingCountry": "Tento selektor vyžaduje zemi.",
         "selectorCountTooSmall": "Tento selektor vyžaduje počet alespoň 2.",
         "selectorMissingRegion": "Tento selektor vyžaduje region.",
@@ -3163,6 +3214,12 @@
         "incompatibleVersion": "Tato uložená pozice byla vytvořena v novější verzi hry (uložená pozice v{{saveVersion}}; tato sestava podporuje verzi maximálně do v{{supported}}). Chcete-li ji načíst, aktualizujte hru.",
         "incompatibleLayout": "Data této uložené pozice neodpovídají verzi, kterou udává, a nelze ji bezpečně načíst. Soubor nebyl nijak změněn.",
         "diskFull": "Na disku není dost místa pro převedení této uložené pozice na tuto verzi hry. Uložená pozice nebyla změněna. Uvolněte místo a načtěte ji znovu.",
+        "diskFullCopyKept": "Na disku není dost místa pro převedení této uložené pozice na tuto verzi hry. Uložená pozice nebyla změněna a její kopie byla uchována. Uvolněte místo a načtěte ji znovu.",
+        "upgradeFailedCopyKept": "Tuto uloženou pozici se nepodařilo převést na tuto verzi hry. Uložená pozice nebyla změněna a její kopie byla uchována. Můžete ji dál hrát ve verzi, která ji vytvořila.",
+        "notLoadedAfterUpgrade": "Tuto uloženou pozici se při převodu na tuto verzi hry nepodařilo načíst. Její kopie z doby před převedením byla uchována. Pokud je disk téměř plný, uvolněte místo a načtěte ji znovu.",
+        "noRoomForCopy": "Na disku není dost místa pro uchování kopie této uložené pozice před jejím převedením na tuto verzi hry, takže nebyla převedena ani změněna. Uvolněte přibližně {{megabytes}} MB a načtěte ji znovu.",
+        "copyNotKept": "Před převedením na tuto verzi hry se nepodařilo vytvořit kopii této uložené pozice, takže nebyla převedena ani změněna. Zkontrolujte, zda hra může zapisovat do složky s uloženými pozicemi a zda disk funguje, a načtěte ji znovu.",
+        "inUse": "Tuto uloženou pozici používá jiné okno nebo program, takže nebyla převedena na tuto verzi hry. Zavřete je a načtěte ji znovu.",
         "missingData": "V této uložené pozici chybí požadovaná data a nelze ji načíst.",
         "invalidWorld": "Data světa nebo modifikací v této uložené pozici jsou neplatná a nelze ji načíst.",
         "unknown": "Tuto uloženou pozici nebylo možné načíst kvůli neočekávané chybě."
@@ -3640,7 +3697,7 @@
       },
       "moodReport": {
         "subject": "Zpráva z kabiny — Nálada: {{mood}}",
-        "body": "Zde je vaše týdenní zpráva z kabiny:\n\n• Celková nálada: {{mood}} (prům. morálka: {{avgMorale}})\n• Hráči ve skvělé náladě (80+): {{highCount}}\n• Hráči s nízkou morálkou (<40): {{lowCount}}\n• Kádr celkem: {{total}}"
+        "body": "Zde je vaše týdenní zpráva z kabiny:\n\n• Celková nálada: {{mood}} (prům. morálka: {{avgMorale}})\n• Hráči ve skvělé náladě: {{highCount}}\n• Hráči s nízkou morálkou: {{lowCount}}\n• Kádr celkem: {{total}}"
       },
       "boardConfidence": {
         "subject": "Schůzka představenstva — Výsledky pod lupou",
@@ -4130,6 +4187,7 @@
     "warning": {
       "package": {
         "countryWithoutRegion": "Tento balíček definuje zemi „{{name}}“ ({{code}}), která není v seznamu zemí hry, a nezařazuje ji do žádné konfederace, takže její kluby jsou vedeny v Evropě. Přiřaďte jí konfederaci.",
+        "blockedReturn": "Klub „{{team}}“ hraje v soutěžích „{{competition}}“ i „{{target}}“. Pokud se má tento klub vrátit ze soutěže „{{target}}“, v této sezóně mezi těmito ligami žádný klub nepostoupí ani nesestoupí.",
         "blankTeamField": "Klub „{{id}}“ má prázdné pole „{{field}}“.",
         "nonStandardTeamColor": "Pro pole „{{field}}“ klubu „{{id}}“ použijte formát #RRGGBB, aby se barva zobrazila ve výběru barev.",
         "ratingOutsideRange": "Hodnocení „{{field}}“ u „{{id}}“ je mimo doporučený rozsah {{min}}–{{max}}.",
