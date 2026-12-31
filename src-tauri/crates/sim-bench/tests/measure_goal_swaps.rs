@@ -9,14 +9,18 @@ use std::path::PathBuf;
 mod goal_seeds;
 
 /// Given the same ordered pair of opening ranks in the same league,
-/// when only one part of both starting sides comes from year ten,
+/// when only one part of both starting sides comes from the later season,
 /// then report the lost goals and what the separate swaps leave unexplained.
 #[test]
 #[ignore = "requires measure_goals exports in GOAL_DIR"]
 fn which_inputs_cost_goals() {
     std::thread::scope(|scope| {
         for seed in goal_seeds::pair() {
-            scope.spawn(move || compare(seed));
+            scope.spawn(move || {
+                for &(from, to) in goal_seeds::windows(goal_seeds::seasons()) {
+                    compare(seed, from, to);
+                }
+            });
         }
     });
 }
@@ -280,9 +284,10 @@ impl Totals {
     }
 }
 
-fn compare(seed: u64) {
-    let first = read(seed, 1);
-    let last = read(seed, 10);
+fn compare(seed: u64, from: u32, to: u32) {
+    let first = read(seed, from);
+    let last = read(seed, to);
+    let tag = format!("seed={seed} from=S{from} to=S{to}");
     let mut base = Totals::default();
     let mut arms = [Totals::default(); SWAPS.len()];
     let (mut n, mut actual_first, mut actual_last) = (0_u64, 0., 0.);
@@ -310,30 +315,29 @@ fn compare(seed: u64) {
             arm.add(inputs(teams, late, swap, i), stream, home_favourite);
         }
     }
-    assert!(n >= 14 * 380 * 97 / 100, "incomplete common sample {n}");
+    assert!(100 * n >= 14 * 380 * 97, "incomplete common sample {n}");
     let games = n as f64;
     let fall = (actual_first - actual_last) / games;
     println!(
-        "FIRST seed={seed} draw={:.5} favourite_ppg_edge={:.5} conversion={:.5}",
+        "FIRST {tag} draw={:.5} favourite_ppg_edge={:.5} conversion={:.5}",
         base.draws / games,
         base.edge / games,
         base.goals / base.on
     );
-    println!("ENDPOINT seed={seed} games={n} actual_first={:.5} actual_last={:.5} fall={fall:.5} frozen_first={:.5} shots={:.5} on={:.5}",
+    println!("ENDPOINT {tag} games={n} actual_first={:.5} actual_last={:.5} fall={fall:.5} frozen_first={:.5} shots={:.5} on={:.5}",
         actual_first/games,actual_last/games,base.goals/games,base.shots/games,base.on/games);
     let mut singles = 0.;
     let mut joint = 0.;
     for (arm, swap) in arms.into_iter().zip(SWAPS) {
         let loss = (base.goals - arm.goals) / games;
-        println!("SWAP seed={seed} arm={swap:?} goals={:.5} loss={loss:.5} share={:.5} shots={:.5} on={:.5} conversion={:.5} draw={:.5} favourite_ppg_edge={:.5}",
+        println!("SWAP {tag} arm={swap:?} goals={:.5} loss={loss:.5} share={:.5} shots={:.5} on={:.5} conversion={:.5} draw={:.5} favourite_ppg_edge={:.5}",
             arm.goals/games,loss/fall,arm.shots/games,arm.on/games,arm.goals/arm.on,arm.draws/games,arm.edge/games);
         match swap {
-            // Keep the S1 sides and swap every keeper input together. The
-            // paired difference can also be applied to the actual S1 level.
+            // Apply the joint keeper difference to the earlier actual level.
             Swap::SettledKeeper => {
                 let opening = actual_first / games - loss;
                 let late = actual_last / games;
-                println!("LEVEL_KEEPERS seed={seed} games={n} frozen_s1={:.5} frozen_s1_late_gk={:.5} estimated_s1={opening:.5} actual_s10={late:.5} remaining={:.5}",
+                println!("LEVEL_KEEPERS {tag} games={n} frozen_s{from}={:.5} frozen_s{from}_late_gk={:.5} estimated_s{from}={opening:.5} actual_s{to}={late:.5} remaining={:.5}",
                     base.goals / games, arm.goals / games, opening - late);
             }
             // Nested probes overlap with Line. Count each attribute once.
@@ -347,7 +351,7 @@ fn compare(seed: u64) {
                 let interaction = joint - singles;
                 let shape = loss - joint;
                 let outside = fall - loss;
-                println!("BALANCE seed={seed} singles={singles:.5} interaction={interaction:.5} shape_and_matching={shape:.5} outside_replay={outside:.5}");
+                println!("BALANCE {tag} singles={singles:.5} interaction={interaction:.5} shape_and_matching={shape:.5} outside_replay={outside:.5}");
             }
             _ => singles += loss,
         }

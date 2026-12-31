@@ -1,14 +1,14 @@
-//! #1525. GOAL_DIR receives verified first and last kickoffs for sim-bench.
+//! #1525, #1739. GOAL_DIR receives verified common-league kickoffs for sim-bench.
 //! The career stores only a compact event log. Reproduce each match on a
 //! separate day-opening copy, then reconcile it with the actual participants.
 use domain::age::age_on_or_unknown;
 use domain::league::{CompactMatchEvent, Fixture, MatchResult};
-use domain::player::{Player, SquadRole};
+use domain::player::{Player, PlayerTrait, SquadRole};
 use domain::stats::StatsState;
 use ofm_core::club_rating::{Availability, club_ovr};
 use ofm_core::end_of_season::{EndOfSeasonSummary, is_league_complete, is_season_complete};
 use ofm_core::game::Game;
-use ofm_core::live_match_manager::{MatchMode, kick_off_live_match};
+use ofm_core::live_match_manager::{LiveMatchSession, MatchMode, kick_off_live_match};
 use ofm_core::training_probe;
 use season_harness::distribution::distribution_report;
 use season_harness::divisions::divisions;
@@ -20,6 +20,18 @@ use std::path::PathBuf;
 
 #[path = "../../../tests/support/goal_seeds.rs"]
 mod goal_seeds;
+
+/// Given several shots including two from a player covering the line,
+/// when counting poor fits, then only the out-of-position attempt counts.
+#[test]
+fn the_shot_share_distinguishes_cover_from_playing_out_of_position() {
+    let mut row = Attempts::default();
+    for fit in [1., 1. - 0.1 / 3., 1. - 0.1 / 3., 0.9] {
+        row.record(fit, 72.);
+    }
+    assert_eq!((row.n, row.cover, row.out), (4, 2, 1));
+    assert_eq!(row.skill, 288.);
+}
 
 /// Given two penalty goals and eight other targets, when moving the conversion
 /// estimate by one point, then only the eight ordinary targets respond.
@@ -95,14 +107,15 @@ fn a_cleared_cross_is_not_a_second_dribble() {
     assert_eq!(flow.counts[3], [0, 1]);
 }
 
-/// Given two fully active shipped worlds, when ten seasons finish,
+/// Given two fully active shipped worlds, when the requested seasons finish,
 /// then trace the scoring rate through the starting players and the match events.
 #[test]
-#[ignore = "ten seasons and independent replay of each league fixture"]
-fn where_goals_disappear_over_ten_seasons() {
+#[ignore = "long careers and independent replay of each league fixture"]
+fn where_goals_disappear_over_a_career() {
     let seeds = goal_seeds::pair();
+    let seasons = goal_seeds::seasons();
     println!(
-        "GOALS ARM={} {} SEEDS={},{}",
+        "GOALS ARM={} {} SEEDS={},{} SEASONS={seasons}",
         training_probe::ARM.name(),
         training_probe::settings(),
         seeds[0],
@@ -117,23 +130,29 @@ fn where_goals_disappear_over_ten_seasons() {
                     .unwrap();
                 let mut trace = Trace {
                     seed,
+                    seasons,
                     ..Trace::default()
                 };
                 training_probe::start_goals();
                 print_distribution(&game, seed, 0);
                 trace.open(&game, 1);
-                run_seasons(&mut game, RunOptions::seasons(10), &mut trace).unwrap();
+                run_seasons(&mut game, RunOptions::seasons(seasons), &mut trace).unwrap();
                 drop(training_probe::finish_season());
                 println!("GOALS_DONE seed={seed}");
                 trace.levels
             })
         });
         let levels = jobs.map(|job| job.join().unwrap());
-        let (low, high) = common_interval(levels.into_iter().flatten());
-        let means = std::array::from_fn::<_, 10, _>(|year| Level {
-            goals: (levels[0][year].goals + levels[1][year].goals) / 2.,
-            targets: (levels[0][year].targets + levels[1][year].targets) / 2.,
-        });
+        assert!(levels.iter().all(|series| series.len() == seasons as usize));
+        let (low, high) = common_interval(levels.iter().flatten().copied());
+        let means: Vec<_> = levels[0]
+            .iter()
+            .zip(&levels[1])
+            .map(|(a, b)| Level {
+                goals: (a.goals + b.goals) / 2.,
+                targets: (a.targets + b.targets) / 2.,
+            })
+            .collect();
         for (year, mean) in means.iter().enumerate() {
             println!(
                 "LEVEL_MEAN S{} common_goals={:.5} np_on={:.5}",
@@ -143,12 +162,12 @@ fn where_goals_disappear_over_ten_seasons() {
             );
         }
         println!(
-            "LEVEL_RANGE scope=individual seasons=10 seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
+            "LEVEL_RANGE scope=individual seasons={seasons} seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
             low <= high
         );
         let (low, high) = common_interval(means);
         println!(
-            "LEVEL_RANGE scope=means seasons=10 seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
+            "LEVEL_RANGE scope=means seasons={seasons} seeds=2 delta_low={low:.6} delta_high={high:.6} overlap={}",
             low <= high
         );
     });
@@ -204,7 +223,7 @@ fn common_interval(levels: impl IntoIterator<Item = Level>) -> (f64, f64) {
         })
 }
 
-const FIELDS: [&str; 26] = [
+const FIELDS: [&str; 29] = [
     "pace",
     "stamina",
     "strength",
@@ -231,6 +250,9 @@ const FIELDS: [&str; 26] = [
     "fitness",
     "fit",
     "traits",
+    "safe_hands",
+    "cat_reflexes",
+    "aerial_dominance",
 ];
 type Values = [f64; FIELDS.len()];
 
@@ -264,6 +286,9 @@ fn values(p: &Player, age: i32, fit: f64) -> Values {
         p.fitness,
         0,
         0,
+        u8::from(p.traits.contains(&PlayerTrait::SafeHands)),
+        u8::from(p.traits.contains(&PlayerTrait::CatReflexes)),
+        u8::from(p.traits.contains(&PlayerTrait::AerialDominance)),
     ];
     let mut v = raw.map(f64::from);
     v[20] = f64::from(age);
@@ -378,12 +403,87 @@ struct Start {
 type Key = (String, String);
 struct Replay {
     starters: Vec<Start>,
+    attempts: BTreeMap<String, Attempts>,
     mix: Vec<String>,
     teams: Vec<u8>,
     flow: Funnel,
     score: [u64; 3],
     shots: [[u16; 2]; 2],
     events: Vec<CompactMatchEvent>,
+}
+
+#[derive(Default)]
+struct Attempts {
+    n: u64,
+    cover: u64,
+    out: u64,
+    skill: f64,
+}
+
+impl Attempts {
+    fn record(&mut self, fit: f64, skill: f64) {
+        self.n += 1;
+        // turn/squad/familiarity.rs assigns 0.90 out of position and
+        // 0.966... for a playable alternate. Keep the two separate.
+        if (fit - 0.90).abs() < 1e-6 {
+            self.out += 1;
+        } else if fit < 1. {
+            self.cover += 1;
+        }
+        self.skill += skill;
+    }
+}
+
+// Same step loop as run_to_completion. The AI can substitute or change shape
+// after the actions in a minute, so read the slots BEFORE stepping.
+fn play_replay(session: &mut LiveMatchSession) -> BTreeMap<String, Attempts> {
+    let side = session.snapshot().possession;
+    let mut slots = Vec::new();
+    let mut attempts = BTreeMap::<String, Attempts>::new();
+    loop {
+        let players = session
+            .match_state
+            .team(side)
+            .players
+            .iter()
+            .chain(&session.match_state.team(side.opposite()).players);
+        let mut count = 0;
+        for (index, p) in players.enumerate() {
+            let raw =
+                (f64::from(p.shooting) + f64::from(p.composure) + f64::from(p.decisions)) / 3.;
+            if index == slots.len() {
+                slots.push((String::new(), p.position, 1., 0.));
+            }
+            let slot = &mut slots[index];
+            slot.0.clone_from(&p.id);
+            slot.1 = p.position;
+            slot.2 = p.familiarity_factor();
+            slot.3 = raw;
+            count += 1;
+        }
+        slots.truncate(count);
+        let minute = session.step();
+        for event in minute.events {
+            if !matches!(
+                format!("{:?}", event.event_type).as_str(),
+                "Goal" | "ShotSaved" | "ShotOnTarget" | "ShotOffTarget" | "ShotBlocked"
+            ) {
+                continue;
+            }
+            let id = event.player_id.as_deref().expect("shot without shooter");
+            let (_, line, fit, skill) = slots
+                .iter()
+                .find(|p| p.0 == id)
+                .expect("shooter absent before step");
+            attempts
+                .entry(format!("{line:?}"))
+                .or_default()
+                .record(*fit, *skill);
+        }
+        if minute.is_finished {
+            return attempts;
+        }
+    }
 }
 
 fn replay(game: &mut Game, index: usize, export: bool) -> Result<Replay, String> {
@@ -413,8 +513,13 @@ fn replay(game: &mut Game, index: usize, export: bool) -> Result<Replay, String>
     } else {
         vec![]
     };
-    session.run_to_completion();
+    let attempts = play_replay(&mut session);
     let report = session.match_state.into_report();
+    let expected: u64 = [&report.home_stats, &report.away_stats]
+        .iter()
+        .map(|s| u64::from(s.shots - s.penalties))
+        .sum();
+    assert_eq!(attempts.values().map(|row| row.n).sum::<u64>(), expected);
     let mut flow = Funnel::default();
     let mut events = Vec::new();
     for e in &report.events {
@@ -449,6 +554,7 @@ fn replay(game: &mut Game, index: usize, export: bool) -> Result<Replay, String>
     ];
     Ok(Replay {
         starters,
+        attempts,
         mix,
         teams,
         flow,
@@ -477,6 +583,8 @@ impl Tails {
 
 #[derive(Default)]
 struct Rates {
+    attempts: BTreeMap<String, Attempts>,
+    starter_ids: BTreeMap<String, HashSet<String>>,
     tails: BTreeMap<String, Tails>,
     keepers: KeeperPath,
     games: u64,
@@ -576,6 +684,13 @@ impl Rates {
         }
         self.verified += 1;
         self.verified_goals += goals;
+        for (line, shots) in p.attempts {
+            let row = self.attempts.entry(line).or_default();
+            row.n += shots.n;
+            row.cover += shots.cover;
+            row.out += shots.out;
+            row.skill += shots.skill;
+        }
         for (total, game) in self.flow.counts.iter_mut().zip(p.flow.counts) {
             total[0] += game[0];
             total[1] += game[1];
@@ -585,6 +700,10 @@ impl Rates {
         }
         for start in p.starters {
             let origin = origins.get(&start.id).copied().unwrap_or("other");
+            self.starter_ids
+                .entry(start.line.clone())
+                .or_default()
+                .insert(start.id);
             self.tails
                 .entry(start.line.clone())
                 .or_default()
@@ -630,6 +749,18 @@ impl Rates {
             rate(self.goals - self.scored, self.target - self.scored)
         );
         self.keepers.print(tag);
+        let total = self.attempts.values().map(|a| a.n).sum::<u64>();
+        for (line, a) in &self.attempts {
+            println!(
+                "SHOOTERS {tag} line={line} shots={} cover={} out={} share={:.6} out_share={:.6} raw={:.4}",
+                a.n,
+                a.cover,
+                a.out,
+                rate(a.n, total),
+                rate(a.out, a.n),
+                a.skill / a.n as f64
+            );
+        }
         for (line, tails) in &self.tails {
             let fraction = |count: usize| count as f64 / tails.n as f64;
             println!(
@@ -662,7 +793,9 @@ impl Rates {
 
 #[derive(Default)]
 struct Trace {
-    levels: [Level; 10],
+    levels: Vec<Level>,
+    seasons: u32,
+    opening_starters: BTreeMap<String, HashSet<String>>,
     seed: u64,
     start_date: String,
     origins: HashMap<String, &'static str>,
@@ -679,11 +812,17 @@ fn key(f: &Fixture) -> Key {
 }
 
 impl Trace {
+    fn export_year(&self, year: u32) -> bool {
+        goal_seeds::windows(self.seasons)
+            .iter()
+            .any(|&(a, b)| year == a || year == b)
+    }
+
     fn open(&mut self, game: &Game, year: u32) {
         self.start_date = game.clock.current_date.format("%Y-%m-%d").to_string();
         self.cohort(game, year, true);
         for division in divisions(game) {
-            if division.tier != 1 || !matches!(year, 1 | 10) {
+            if division.tier != 1 || !self.export_year(year) {
                 continue;
             }
             let mut clubs: Vec<_> = division
@@ -784,7 +923,7 @@ impl Trace {
                     copy.league = Some(d.league.clone());
                     loaded = true;
                 }
-                let export = d.tier == 1 && matches!(year, 1 | 10);
+                let export = d.tier == 1 && self.export_year(year);
                 if let Ok(row) = replay(copy, index, export) {
                     self.copies.insert(key(f), row);
                 }
@@ -826,7 +965,7 @@ impl SeasonObserver for Trace {
                 row.recruits
             );
         }
-        let mut out = matches!(season, 1 | 10).then(|| {
+        let mut out = self.export_year(season).then(|| {
             let dir = PathBuf::from(
                 std::env::var_os("GOAL_DIR").expect("set GOAL_DIR to a fresh directory"),
             );
@@ -864,7 +1003,8 @@ impl SeasonObserver for Trace {
                     }
                 }
                 let result = f.result.as_ref().unwrap();
-                if d.tier == 1 && !matches!(d.nation.as_str(), "BR" | "AR") {
+                let common_league = d.tier == 1 && !matches!(d.nation.as_str(), "BR" | "AR");
+                if common_league {
                     common.result(result);
                 }
                 let teams = rates.add(
@@ -873,9 +1013,7 @@ impl SeasonObserver for Trace {
                     self.played.remove(&k).unwrap_or_default(),
                     &self.origins,
                 );
-                if d.tier == 1
-                    && let (Some(file), Some(bytes)) = (&mut out, teams)
-                {
+                if common_league && let (Some(file), Some(bytes)) = (&mut out, teams) {
                     let home = self.rank[&f.home_team_id];
                     let away = self.rank[&f.away_team_id];
                     write!(file, "[\"{}-{home}-{away}\",", d.nation).unwrap();
@@ -895,7 +1033,7 @@ impl SeasonObserver for Trace {
         assert_eq!(common.games, 14 * 380);
         let level = common.level();
         let (low, high) = level.interval();
-        self.levels[season as usize - 1] = level;
+        self.levels.push(level);
         println!(
             "LEVEL seed={seed} S{season} games={} goals={:.5} np_on={:.5} delta_low={low:.6} delta_high={high:.6}",
             common.games, level.goals, level.targets
@@ -907,6 +1045,9 @@ impl SeasonObserver for Trace {
         }
         for (tier, rates) in tiers {
             rates.print(&format!("seed={seed} S{season} tier={tier}"));
+            if season == 1 && tier == 1 {
+                self.opening_starters = rates.starter_ids;
+            }
         }
         self.copies.clear();
         self.played.clear();
@@ -915,7 +1056,19 @@ impl SeasonObserver for Trace {
 
     fn on_season_end(&mut self, game: &Game, _summary: &EndOfSeasonSummary, season: u32) {
         print_distribution(game, self.seed, season);
-        if season < 10 {
+        let retired: HashSet<_> = game.retired_players.iter().map(|p| p.id.as_str()).collect();
+        for (line, ids) in &self.opening_starters {
+            let gone = ids
+                .iter()
+                .filter(|id| retired.contains(id.as_str()))
+                .count();
+            println!(
+                "RETIRED seed={} S{season} tier=1 line={line} s1_starters={} retired={gone}",
+                self.seed,
+                ids.len()
+            );
+        }
+        if season < self.seasons {
             self.open(game, season + 1);
         }
     }
