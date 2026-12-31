@@ -2,6 +2,8 @@ Cloud run wyb-m2-q1-30dec: DONE
 
 Failures: none. Test compiled unchanged; no code diff.
 
+Setup: worked. rustup auto-installed the pinned 1.95.0 toolchain; the apt packages and `npm ci` were not run (job: season-harness only, no Tauri packages, no npm), and the build succeeded without them.
+
 Measured 3cd1e269748d0ce9d653a07b32ca84ec0dcb18ed, rustc 1.95.0, seed 2, 4 cores, both runs side by side. Marker branch pushed.
 
 - Build (`cargo test --release --locked -p season-harness --test measure_youth_rules --no-run`, CARGO_INCREMENTAL=0): exit 0, real 5m2.746s.
