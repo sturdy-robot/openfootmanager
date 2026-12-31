@@ -1,0 +1,196 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cpufeatures v0.3.0
+  Downloaded cfg-if v1.0.4
+  Downloaded hex v0.4.3
+  Downloaded cpufeatures v0.2.17
+  Downloaded block-buffer v0.10.4
+  Downloaded autocfg v1.5.1
+  Downloaded strsim v0.11.1
+  Downloaded iana-time-zone v0.1.65
+  Downloaded digest v0.10.7
+  Downloaded chacha20 v0.10.2
+  Downloaded crypto-common v0.1.7
+  Downloaded serde_ignored v0.1.14
+  Downloaded log v0.4.33
+  Downloaded quote v1.0.47
+  Downloaded itoa v1.0.18
+  Downloaded sha2 v0.10.9
+  Downloaded zmij v1.0.23
+  Downloaded version_check v0.9.5
+  Downloaded typenum v1.20.1
+  Downloaded thiserror v2.0.20
+  Downloaded zopfli v0.8.3
+  Downloaded uuid v1.24.1
+  Downloaded ts-rs v12.0.1
+  Downloaded serde_json v1.0.157
+  Downloaded chrono v0.4.45
+  Downloaded indexmap v2.14.0
+  Downloaded zip v9.0.5
+  Downloaded zlib-rs v0.6.8
+  Downloaded base64 v0.22.1
+  Downloaded zerocopy v0.8.56
+  Downloaded syn v3.0.3
+  Downloaded flate2 v1.1.9
+  Downloaded syn v2.0.119
+  Downloaded memchr v2.8.3
+  Downloaded serde_core v1.0.230
+  Downloaded bumpalo v3.20.3
+  Downloaded libc v0.2.189
+  Downloaded thiserror-impl v2.0.20
+  Downloaded rand v0.10.2
+  Downloaded hashbrown v0.17.1
+  Downloaded num-traits v0.2.19
+  Downloaded typed-path v0.12.4
+  Downloaded getrandom v0.4.3
+  Downloaded unsafe-libyaml v0.2.11
+  Downloaded unicode-ident v1.0.24
+  Downloaded ts-rs-macros v12.0.1
+  Downloaded serde_yaml v0.9.34+deprecated
+  Downloaded serde_derive v1.0.230
+  Downloaded serde v1.0.230
+  Downloaded ryu v1.0.23
+  Downloaded proc-macro2 v1.0.107
+  Downloaded crc32fast v1.5.0
+  Downloaded termcolor v1.4.1
+  Downloaded simd-adler32 v0.3.10
+  Downloaded rand_chacha v0.10.0
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded rand_core v0.10.1
+  Downloaded generic-array v0.14.7
+  Downloaded equivalent v1.0.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.230
+   Compiling cfg-if v1.0.4
+   Compiling serde v1.0.230
+   Compiling version_check v0.9.5
+   Compiling rand_core v0.10.1
+   Compiling autocfg v1.5.1
+   Compiling generic-array v0.14.7
+   Compiling libc v0.2.189
+   Compiling num-traits v0.2.19
+   Compiling typenum v1.20.1
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.3
+   Compiling getrandom v0.4.3
+   Compiling itoa v1.0.18
+   Compiling thiserror v2.0.20
+   Compiling zerocopy v0.8.56
+   Compiling hashbrown v0.17.1
+   Compiling memchr v2.8.3
+   Compiling equivalent v1.0.2
+   Compiling crc32fast v1.5.0
+   Compiling serde_json v1.0.157
+   Compiling indexmap v2.14.0
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.20
+   Compiling syn v2.0.119
+   Compiling termcolor v1.4.1
+   Compiling iana-time-zone v0.1.65
+   Compiling cpufeatures v0.3.0
+   Compiling chacha20 v0.10.2
+   Compiling block-buffer v0.10.4
+   Compiling chrono v0.4.45
+   Compiling crypto-common v0.1.7
+   Compiling simd-adler32 v0.3.10
+   Compiling zlib-rs v0.6.8
+   Compiling ts-rs-macros v12.0.1
+   Compiling log v0.4.33
+   Compiling bumpalo v3.20.3
+   Compiling zopfli v0.8.3
+   Compiling flate2 v1.1.9
+   Compiling ts-rs v12.0.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling digest v0.10.7
+   Compiling rand v0.10.2
+   Compiling ryu v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling typed-path v0.12.4
+   Compiling unsafe-libyaml v0.2.11
+   Compiling engine v0.3.0 (/tmp/tmp.hACS0fB9Gs/tree/src-tauri/crates/engine)
+   Compiling sha2 v0.10.9
+   Compiling zip v9.0.5
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling rand_chacha v0.10.0
+   Compiling domain v0.3.0 (/tmp/tmp.hACS0fB9Gs/tree/src-tauri/crates/domain)
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling uuid v1.24.1
+   Compiling serde_ignored v0.1.14
+   Compiling base64 v0.22.1
+   Compiling hex v0.4.3
+   Compiling strsim v0.11.1
+   Compiling ofm_core v0.3.0 (/tmp/tmp.hACS0fB9Gs/tree/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::competitions_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::league_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "short_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "play_style"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "stadium_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "reputation_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "finance_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "kit_pattern"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling season-harness v0.3.0 (/tmp/tmp.hACS0fB9Gs/tree/src-tauri/crates/season-harness)
+    Finished `release` profile [optimized] target(s) in 5m 02s
+  Executable tests/measure_youth_rules.rs (target/release/deps/measure_youth_rules-09f77868db8ee8d0)
