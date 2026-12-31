@@ -7,7 +7,6 @@ import {
   FORMATIONS,
   PLAY_STYLES,
   getTeamTalkOptions,
-  type TeamTalkTone,
 } from "./types";
 import MatchEventSideBadge from "./MatchEventSideBadge";
 import { getEventDisplay, getPlayerName, makeTeamFallback } from "./helpers";
@@ -17,9 +16,9 @@ import { ShapeFailure } from "./ShapeFailure";
 import { useShapeChanges } from "./useShapeChanges";
 import { useJerseyNumbers } from "./useJerseyNumbers";
 import { LiveSubstitutionsDialog } from "./substitutions/LiveSubstitutionsDialog";
-import { Badge, TeamLogo, ThemeToggle } from "../ui";
+import { MoraleValue, MoraleBar, Badge, TeamLogo, ThemeToggle } from "../ui";
 import { Play, RefreshCw, Shield, Zap, Target, Crosshair, Flag, MessageCircle } from "lucide-react";
-import { invokeForCareer } from "../../services/careerInvoke";
+import { useTeamTalk } from "./useTeamTalk";
 
 interface HalfTimeBreakProps {
   snapshot: MatchSnapshot;
@@ -51,21 +50,17 @@ export default function HalfTimeBreak({
 }: HalfTimeBreakProps) {
   const { t } = useTranslation();
   const teamTalkOptions = getTeamTalkOptions(t);
-  const [selectedTalk, setSelectedTalk] = useState<TeamTalkTone | null>(null);
-  const [showSubPanel, setShowSubPanel] = useState(false);
-  const [talkDelivered, setTalkDelivered] = useState(false);
-  const [talkPending, setTalkPending] = useState(false);
-  const [talkError, setTalkError] = useState<string | null>(null);
-  const [talkResults, setTalkResults] = useState<
-    {
-      player_id: string;
-      player_name: string;
-      old_morale: number;
-      new_morale: number;
-      delta: number;
-    }[]
-  >([]);
+  const {
+    selectedTalk,
+    setSelectedTalk,
+    talkDelivered,
+    talkPending,
+    talkError,
+    talkResults,
+    handleDeliverTalk,
+  } = useTeamTalk();
 
+  const [showSubPanel, setShowSubPanel] = useState(false);
   const playerJerseyMap = useJerseyNumbers(gameState.players);
 
   const homeFullTeam = gameState.teams.find((t) => t.id === snapshot.home_team.id);
@@ -91,32 +86,6 @@ export default function HalfTimeBreak({
   );
 
   const shape = useShapeChanges(userSide, onUpdateSnapshot);
-
-  const handleDeliverTalk = async () => {
-    if (!selectedTalk || talkPending) return;
-    setTalkPending(true);
-    setTalkError(null);
-    try {
-      const results = await invokeForCareer<
-        {
-          player_id: string;
-          player_name: string;
-          old_morale: number;
-          new_morale: number;
-          delta: number;
-        }[]
-      >("apply_team_talk", { tone: selectedTalk });
-      setTalkResults(results);
-      // Delivered only once the backend applied it: a refused talk (the career changed, say)
-      // moved no morale, so the choices must stay for another try.
-      setTalkDelivered(true);
-    } catch (err) {
-      console.error("Team talk failed:", err);
-      setTalkError(t("match.teamTalkFailed"));
-    } finally {
-      setTalkPending(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900 dark:bg-navy-900 dark:text-white flex flex-col transition-colors duration-300">
@@ -336,7 +305,7 @@ export default function HalfTimeBreak({
                         {talkResults.map((r) => (
                           <div
                             key={r.player_id}
-                            className="flex items-center gap-2 px-2 py-1 text-xs"
+                            className="@container/morale flex items-center gap-2 px-2 py-1 text-xs"
                           >
                             <span className="text-gray-500 dark:text-gray-400 flex-1 truncate">
                               {r.player_name}
@@ -347,15 +316,10 @@ export default function HalfTimeBreak({
                               {r.delta > 0 ? "+" : ""}
                               {r.delta}
                             </span>
-                            <div className="w-12 h-1.5 bg-gray-300 dark:bg-navy-600 rounded-full overflow-hidden transition-colors duration-300">
-                              <div
-                                className={`h-full rounded-full ${r.new_morale >= 70 ? "bg-green-500" : r.new_morale >= 40 ? "bg-yellow-500" : "bg-red-500"}`}
-                                style={{ width: `${r.new_morale}%` }}
-                              />
+                            <div className="w-6 @[17rem]/morale:w-12">
+                              <MoraleBar value={r.new_morale} />
                             </div>
-                            <span className="text-gray-500 dark:text-gray-400 tabular-nums w-6 text-right">
-                              {r.new_morale}
-                            </span>
+                            <MoraleValue value={r.new_morale} showWord />
                           </div>
                         ))}
                       </div>
