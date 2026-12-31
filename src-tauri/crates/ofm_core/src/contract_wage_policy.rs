@@ -186,6 +186,20 @@ impl ClubWageFacts {
         })
     }
 
+    /// Measurement only: whether the club's bill is above its budget.
+    pub(crate) fn over_budget(&self, team: &Team) -> bool {
+        self.current_bill > team.wage_budget
+    }
+
+    /// Measurement only: the squad-floor question alone, whatever the bill.
+    pub(crate) fn needs_him_for_the_floor(
+        &self,
+        team: &Team,
+        player: &domain::player::Player,
+    ) -> bool {
+        self.staying.club_needs_him(&team.id, player)
+    }
+
     /// Measurement only: the most `team` may pay `player`, no more than he asks and no less than
     /// anyone is paid, or None when not even that is allowed. With `room_only` his wage must fit
     /// within 110% of the budget, however large the bill already is.

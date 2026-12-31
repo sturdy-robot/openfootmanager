@@ -125,7 +125,7 @@ impl Files {
             clubs: create(
                 folder,
                 "clubs.csv",
-                "season,club,user,group,tier,reputation,cash,income,wages,upkeep,result,player_wages,staff_wages,budget,bill,gk,def,mid,fwd,academy,academy_wages,transfers_in,transfers_out",
+                "season,club,user,group,tier,reputation,cash,income,wages,upkeep,result,player_wages,staff_wages,budget,bill,gk,def,mid,fwd,academy,academy_wages,transfers_in,transfers_out,matchday,sponsorship,commercial,campaigns,prizes,other,fees_in,fees_out,loan_fees,board_support,terminations",
             ),
             floor: create(
                 folder,
@@ -434,7 +434,7 @@ impl Probe {
             let number = self.clubs.of(&row.club_id);
             writeln!(
                 self.files.clubs,
-                "{},{number},{},{:?},{},{},{},{},{},{},{},{},{},{},{},{gk},{def},{mid},{fwd},{},{},{},{}",
+                "{},{number},{},{:?},{},{},{},{},{},{},{},{},{},{},{},{gk},{def},{mid},{fwd},{},{},{},{},{}",
                 self.season,
                 u8::from(Some(row.club_id.as_str()) == user),
                 row.group,
@@ -452,7 +452,22 @@ impl Probe {
                 squad.academy,
                 squad.academy_wages,
                 row.transfers_in,
-                row.transfers_out
+                row.transfers_out,
+                [
+                    CashKind::Matchday,
+                    CashKind::Sponsorship,
+                    CashKind::CommercialIncome,
+                    CashKind::CommercialCampaign,
+                    CashKind::PrizeMoney,
+                    CashKind::Other,
+                    CashKind::TransferFeeIn,
+                    CashKind::TransferFeeOut,
+                    CashKind::LoanFee,
+                    CashKind::BoardSupport,
+                    CashKind::ContractTermination,
+                ]
+                .map(|kind| row.of(kind).to_string())
+                .join(",")
             )
             .expect("the club is written");
         }

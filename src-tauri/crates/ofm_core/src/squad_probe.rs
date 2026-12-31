@@ -116,6 +116,8 @@ pub struct Gap {
     /// `promoted`, `signed`, `nobody`, or `graduated` for a youngster past the academy's age.
     pub how: &'static str,
     pub got: Option<Person>,
+    /// What a player signed for it is paid.
+    pub pays: Option<u32>,
     /// The club's best youngster for the place.
     pub youngster: Option<Person>,
     pub free: usize,
@@ -270,6 +272,7 @@ fn look(game: &Game, team: &Team, group: &Position, youngster: Option<&Player>) 
         seniors: crate::squad_floor::senior_counts(game, &team.id),
         how: "",
         got: None,
+        pays: None,
         youngster: youngster.map(|player| person(player, today)),
         free: agents.len(),
         refused: 0,
@@ -284,9 +287,10 @@ fn look(game: &Game, team: &Team, group: &Position, youngster: Option<&Player>) 
     };
     for index in agents {
         let player = &game.players[index];
-        let ask = crate::contracts::expected_wage(player, team, today);
+        let joins_for = crate::trial_rules::wage_to_join(&facts, team, player, today);
+        let ask = joins_for.unwrap_or_else(|| crate::contracts::expected_wage(player, team, today));
         let verdict = facts.verdict(team, player, ask);
-        let allowed = verdict.permits();
+        let allowed = joins_for.is_some() && verdict.permits();
         gap.refused += usize::from(!allowed);
         let better = youngster.is_some_and(|youngster| player.ovr > youngster.ovr);
         gap.better += usize::from(better);
@@ -301,6 +305,7 @@ fn look(game: &Game, team: &Team, group: &Position, youngster: Option<&Player>) 
             who: person(player, today),
             ask,
             wage_rule: match verdict {
+                _ if joins_for.is_none() => "budget",
                 WagePolicyVerdict::WithinPolicy => "ok",
                 WagePolicyVerdict::OverPolicyToKeepSquadFloor => "waived",
                 WagePolicyVerdict::OverPolicy => "refused",
@@ -353,9 +358,9 @@ pub(crate) fn after_filling(game: &Game, gap: Option<Gap>, brought: &Option<Brou
             None
         }
     };
-    gap.got = id
-        .and_then(|id| game.players.iter().find(|player| &player.id == id))
-        .map(|player| person(player, today(game)));
+    let came = id.and_then(|id| game.players.iter().find(|player| &player.id == id));
+    gap.got = came.map(|player| person(player, today(game)));
+    gap.pays = came.filter(|_| gap.how == "signed").map(Player::wage);
     let mut notes = notes();
     let Some(notes) = notes.as_mut() else {
         return;

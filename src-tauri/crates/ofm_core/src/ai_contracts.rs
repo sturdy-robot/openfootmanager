@@ -33,7 +33,7 @@ use crate::squad_floor::{
 
 /// A contract with this many days or fewer left is one the club decides on.
 /// Half a season: early enough to act on every review day until it is settled.
-const RENEWAL_HORIZON_DAYS: i64 = 183;
+pub(crate) const RENEWAL_HORIZON_DAYS: i64 = 183;
 
 /// A player at least as good as the squad's median, and no older than this, is
 /// one the club wants to keep.

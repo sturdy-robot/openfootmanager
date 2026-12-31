@@ -17,6 +17,10 @@
 //! | `OFM_RULE_GAP=1` | A gap goes to the better of the club's best youngster and the best free agent it can pay, the youngster too when only his potential is higher. |
 //! | `OFM_RULE_ACCEPT=6` | A player his club wants and the wage rule refuses takes the most the rule allows, 500 or more, at a review with this many days or fewer left. |
 //! | `OFM_RULE_ACCEPT_ROOM=1` | Only what keeps the bill within 110% of the budget: a club past it may not go on paying what it pays. |
+//! | `OFM_RULE_ACCEPT_KEEP=1` | With the last one: he also stays when his new wage is not above his present one. |
+//! | `OFM_RULE_HORIZON=1` | A free agent signed by squad planning gets a deal that ends after the renewal horizon, so that the club counts him. |
+//! | `OFM_RULE_THRIFT=365` | A club whose bill is above its budget signs only for the 500 minimum: a free agent who asks no more, or who has been without a club for this many days. When nobody else can come, one it needs for the squad floor still gets what he asks. |
+//! | `OFM_RULE_WEEKLY_CASH=1` | No weekly search for a club with less than nothing in the bank. |
 //! | `OFM_RULE_LASTYEAR=33` | The clubs in this lowest percent may take another club's youngster in his last academy season, when he is better than their weakest senior in his group and under 77 in rating and potential. |
 //! | `OFM_RULE_PROMOTE_AGE=16` | No younger academy player is promoted for a gap, unless the club is under the squad floor there and nobody else can come. |
 //! | `OFM_RULE_PROTECT=1` | Players in the world on its first day never go by the first two rules. |
@@ -57,6 +61,10 @@ struct Rules {
     gap: i64,
     accept: i64,
     accept_room: i64,
+    accept_keep: i64,
+    horizon: i64,
+    thrift: i64,
+    weekly_cash: i64,
     lastyear: i64,
     promote_age: i64,
     protect: i64,
@@ -81,6 +89,10 @@ static RULES: LazyLock<Rules> = LazyLock::new(|| {
         gap: value("GAP"),
         accept: value("ACCEPT"),
         accept_room: value("ACCEPT_ROOM"),
+        accept_keep: value("ACCEPT_KEEP"),
+        horizon: value("HORIZON"),
+        thrift: value("THRIFT"),
+        weekly_cash: value("WEEKLY_CASH"),
         lastyear: value("LASTYEAR"),
         promote_age: value("PROMOTE_AGE"),
         protect: value("PROTECT"),
@@ -116,7 +128,12 @@ fn memory() -> MutexGuard<'static, Memory> {
 
 /// Once a day, after the day's releases: who is without a club from today on.
 pub(crate) fn note_who_is_free(game: &Game) {
-    if RULES.retire2 == 0 && RULES.ask == 0 && RULES.protect == 0 && RULES.weekly_wait == 0 {
+    if RULES.retire2 == 0
+        && RULES.ask == 0
+        && RULES.protect == 0
+        && RULES.weekly_wait == 0
+        && RULES.thrift == 0
+    {
         return;
     }
     let today = game.clock.current_date.date_naive();
@@ -302,7 +319,69 @@ pub(crate) fn wage_he_settles_for(
     if RULES.accept == 0 || days_left > RULES.accept {
         return None;
     }
-    facts.most_it_may_pay(team, player, ask, RULES.accept_room > 0)
+    facts
+        .most_it_may_pay(team, player, ask, RULES.accept_room > 0)
+        .or_else(|| {
+            (RULES.accept_keep > 0)
+                .then(|| facts.most_it_may_pay(team, player, ask.min(player.wage()), false))
+                .flatten()
+        })
+}
+
+fn days_without_a_club(player: &Player, today: NaiveDate) -> Option<i64> {
+    memory()
+        .free_since
+        .get(&player.id)
+        .map(|since| (today - *since).num_days())
+}
+
+/// The wage `player` joins `team` for, or None when the club's bill is above its budget and he
+/// does not take the minimum. What the board allows is still the caller's question.
+pub(crate) fn wage_to_join(
+    facts: &ClubWageFacts,
+    team: &Team,
+    player: &Player,
+    today: NaiveDate,
+) -> Option<u32> {
+    let ask = crate::contracts::expected_wage(player, team, today);
+    let minimum = crate::contracts::MINIMUM_DEFAULT_WAGE as u32;
+    if RULES.thrift == 0 || ask <= minimum || !facts.over_budget(team) {
+        return Some(ask);
+    }
+    days_without_a_club(player, today)
+        .is_some_and(|days| days >= RULES.thrift)
+        .then_some(minimum)
+}
+
+/// Once nobody else could come: the first of `candidates` a club over its budget needs for the
+/// squad floor, and what he asks.
+pub(crate) fn needed_at_any_wage(
+    game: &Game,
+    team: &Team,
+    candidates: &[usize],
+) -> Option<(usize, u32)> {
+    if RULES.thrift == 0 {
+        return None;
+    }
+    let today = game.clock.current_date.date_naive();
+    let facts = ClubWageFacts::of(game, &team.id);
+    candidates.iter().find_map(|&index| {
+        let player = &game.players[index];
+        let ask = crate::contracts::expected_wage(player, team, today);
+        facts
+            .needs_him_for_the_floor(team, player)
+            .then_some((index, ask))
+    })
+}
+
+/// The years a free agent gets when squad planning signs him.
+pub(crate) fn years_for_a_signing(player: &Player, today: NaiveDate) -> u32 {
+    let years = crate::contracts::expected_contract_years(player, today);
+    let too_short = RULES.horizon > 0
+        && crate::contracts::contract_end_after(today, years).is_some_and(|end| {
+            (end - today).num_days() <= crate::ai_contracts::RENEWAL_HORIZON_DAYS
+        });
+    years + u32::from(too_short)
 }
 
 /// Whether `team` is among the lowest `percent` of the AI's clubs by reputation.
@@ -415,8 +494,8 @@ fn someone_better_can_be_signed(
         .iter()
         .map(|&index| &game.players[index])
         .find(|candidate| {
-            let ask = crate::contracts::expected_wage(candidate, team, today);
-            facts.verdict(team, candidate, ask).permits()
+            wage_to_join(&facts, team, candidate, today)
+                .is_some_and(|wage| facts.verdict(team, candidate, wage).permits())
         })
         .is_some_and(|candidate| {
             candidate.ovr > youngster.ovr && youngster.potential <= candidate.potential
@@ -477,15 +556,15 @@ pub(crate) fn lower_clubs_look(game: &mut Game, clubs: &[String]) {
 /// Whether the weekly search may take him: a free agent who has waited long enough.
 fn waited_for_the_search(player: &Player, today: NaiveDate) -> bool {
     RULES.weekly_wait == 0
-        || memory()
-            .free_since
-            .get(&player.id)
-            .is_some_and(|since| (today - *since).num_days() >= RULES.weekly_wait)
+        || days_without_a_club(player, today).is_some_and(|days| days >= RULES.weekly_wait)
 }
 
 fn look_for_one(game: &mut Game, team: &Team) {
     let seniors: usize = senior_counts(game, &team.id).iter().sum();
     if RULES.weekly_squad > 0 && seniors as i64 >= RULES.weekly_squad {
+        return;
+    }
+    if RULES.weekly_cash > 0 && team.finance < 0 {
         return;
     }
     let today = game.clock.current_date.date_naive();
@@ -523,14 +602,14 @@ fn look_for_one(game: &mut Game, team: &Team) {
             .then_with(|| game.players[*left].id.cmp(&game.players[*right].id))
     });
     let found = wanted.into_iter().find_map(|(index, group)| {
-        let ask = crate::contracts::expected_wage(&game.players[index], team, today);
-        allowed(facts.verdict(team, &game.players[index], ask)).then_some((index, group, ask))
+        let wage = wage_to_join(&facts, team, &game.players[index], today)?;
+        allowed(facts.verdict(team, &game.players[index], wage)).then_some((index, group, wage))
     });
     let Some((index, group, ask)) = found else {
         return;
     };
     let gap = crate::squad_probe::before_filling(game, team, group);
-    let years = crate::contracts::expected_contract_years(&game.players[index], today);
+    let years = years_for_a_signing(&game.players[index], today);
     let_go_first(game, index, team);
     match crate::contracts::sign_free_agent(game, index, team, ask, years, today) {
         Ok(()) => {
