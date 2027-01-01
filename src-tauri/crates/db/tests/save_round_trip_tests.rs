@@ -24,7 +24,6 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
 
-use chrono::{TimeZone, Utc};
 use db::save_manager::SaveManager;
 use domain::date::Day;
 use domain::manager::Manager;
@@ -58,7 +57,7 @@ fn career_with_seed(seed: u64) -> (Game, StatsState) {
         &WorldGenConfig::compact(),
         &DefinitionSources::embedded_only(),
     );
-    let start = Utc.with_ymd_and_hms(2026, 7, 1, 0, 0, 0).unwrap();
+    let start = Day::from_ymd(2026, 7, 1).unwrap().midnight();
     let club = ofm_core::world::strongest_club(&world.teams, "ENG")
         .or_else(|| world.teams.first().map(|team| team.id.as_str()))
         .expect("the world has a club")
@@ -80,7 +79,7 @@ fn career_with_seed(seed: u64) -> (Game, StatsState) {
         vec![],
     );
     game.seed = seed;
-    game.available_staff_market_last_activity_date = Some(start.format("%Y-%m-%d").to_string());
+    game.available_staff_market_last_activity_date = Some(start.day().to_iso());
     repair_opening_youth_academies(&mut game);
     let stats = begin_career(
         &mut game,
@@ -937,7 +936,7 @@ fn a_career_after_two_seasons_has_no_calendar_repairs() {
     let plan = ofm_core::calendar_reconcile::plan(
         &game.competitions,
         &blackout,
-        today.pred_opt().unwrap().into(),
+        today.previous_day().unwrap(),
     )
     .expect("the two-season calendar can be planned");
     assert!(
