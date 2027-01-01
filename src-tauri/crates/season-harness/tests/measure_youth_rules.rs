@@ -34,6 +34,7 @@ struct Log {
     nations: BTreeMap<String, usize>,
     top_ups: usize,
     retired: usize,
+    known: HashSet<String>,
 }
 
 impl SeasonObserver for Log {
@@ -89,6 +90,47 @@ impl SeasonObserver for Log {
                 Some(age_on_or_unknown(day.into(), &player.date_of_birth))
             })
             .collect();
+        let today = game.clock.today();
+        let mut kept_past_21: BTreeMap<&str, usize> = BTreeMap::new();
+        let mut academy = 0;
+        let mut kept_by_nation: BTreeMap<&str, usize> = BTreeMap::new();
+        for player in game.players.iter().filter(|player| {
+            player.team_id.is_some() && !player.retired && player.squad_role == SquadRole::Youth
+        }) {
+            academy += 1;
+            if age_on_or_unknown(today.into(), &player.date_of_birth) >= 21 {
+                *kept_past_21
+                    .entry(player.team_id.as_deref().unwrap())
+                    .or_default() += 1;
+                *kept_by_nation
+                    .entry(player.football_nation.as_str())
+                    .or_default() += 1;
+            }
+        }
+        let new_recruits = game
+            .players
+            .iter()
+            .filter(|player| {
+                player.squad_role == SquadRole::Youth && !self.known.contains(&player.id)
+            })
+            .count();
+        self.known = game
+            .players
+            .iter()
+            .map(|player| player.id.clone())
+            .collect();
+        eprintln!(
+            "season {season}: academy players {academy}, of 21 or more {} at {} clubs (most at one {}), \
+             from {} nations | recruits {new_recruits} | nations under 18: {}",
+            kept_past_21.values().sum::<usize>(),
+            kept_past_21.len(),
+            kept_past_21.values().max().copied().unwrap_or(0),
+            kept_by_nation.len(),
+            by_nation(game)
+                .values()
+                .filter(|count| **count < 18)
+                .count(),
+        );
         let world = distribution_report(game);
         eprintln!(
             "season {season}: players {} without a club {} | S {:.2}% A {:.2}% wonderkids {:.3}% | \
