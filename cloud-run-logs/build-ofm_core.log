@@ -1,0 +1,131 @@
+ Downloading crates ...
+  Downloaded errno v0.3.14
+  Downloaded quick-error v1.2.3
+  Downloaded fnv v1.0.7
+  Downloaded unarray v0.1.4
+  Downloaded rand_xorshift v0.5.0
+  Downloaded proc-macro-crate v3.5.0
+  Downloaded core_detect v1.0.0
+  Downloaded cfg_aliases v0.2.2
+  Downloaded wait-timeout v0.2.1
+  Downloaded rusty-fork v0.3.1
+  Downloaded toml_datetime v1.1.1+spec-1.1.0
+  Downloaded borsh-derive v1.8.1
+  Downloaded bit-set v0.11.1
+  Downloaded fastrand v2.5.0
+  Downloaded bit-vec v0.10.1
+  Downloaded toml_parser v1.1.3+spec-1.1.0
+  Downloaded tempfile v3.27.0
+  Downloaded once_cell v1.21.4
+  Downloaded toml_edit v0.25.13+spec-1.1.0
+  Downloaded bytes v1.12.1
+  Downloaded borsh v1.8.1
+  Downloaded bitflags v2.13.1
+  Downloaded proptest v1.12.0
+  Downloaded winnow v1.0.4
+  Downloaded regex-syntax v0.8.11
+  Downloaded rustix v1.1.4
+  Downloaded linux-raw-sys v0.12.1
+   Compiling libc v0.2.189
+   Compiling num-traits v0.2.19
+   Compiling rustix v1.1.4
+   Compiling bitflags v2.13.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling fnv v1.0.7
+   Compiling quick-error v1.2.3
+   Compiling bit-vec v0.10.1
+   Compiling chrono v0.4.45
+   Compiling bit-set v0.11.1
+   Compiling getrandom v0.4.3
+   Compiling wait-timeout v0.2.1
+   Compiling rand v0.10.2
+   Compiling uuid v1.24.1
+   Compiling rand_xorshift v0.5.0
+   Compiling engine v0.3.0 (/tmp/tmp.hFfglpmi1h/wt/src-tauri/crates/engine)
+   Compiling regex-syntax v0.8.11
+   Compiling tempfile v3.27.0
+   Compiling ts-rs v12.0.1
+   Compiling rusty-fork v0.3.1
+   Compiling domain v0.3.0 (/tmp/tmp.hFfglpmi1h/wt/src-tauri/crates/domain)
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+   Compiling core_detect v1.0.0
+   Compiling unarray v0.1.4
+   Compiling proptest v1.12.0
+   Compiling ofm_core v0.3.0 (/tmp/tmp.hFfglpmi1h/wt/src-tauri/crates/ofm_core)
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::competitions_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::league_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "short_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "play_style"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "stadium_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "reputation_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "finance_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "kit_pattern"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 3m 12s
+  Executable tests/squad_floor_seasons.rs (src-tauri/target/release/deps/squad_floor_seasons-0d7aa17484af197f)
+
+real	3m12.138s
+user	3m44.480s
+sys	0m5.264s

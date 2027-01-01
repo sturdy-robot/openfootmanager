@@ -1,0 +1,77 @@
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::competitions_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::league_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "short_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "play_style"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "stadium_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "reputation_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "finance_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "kit_pattern"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 0.17s
+     Running tests/settled_distribution.rs (target/release/deps/settled_distribution-dc5680a9c384b288)
+
+running 1 test
+seed 1 opening: DistributionReport { players: 13915, seniors: 9120, mean_senior_ovr: 69.72894736842105, senior_ovr_s_share: 0.024232456140350876, senior_ovr_a_share: 0.08892543859649123, club_senior_ovr_s_share: 0.03495270161936829, club_senior_ovr_a_share: 0.12169312169312169, senior_ceiling_s_share: 0.02763157894736842, senior_ceiling_a_share: 0.11140350877192982, youth_share: 0.34459216672655407, wonderkid_share: 0.002084081925979159 }
+seed 2 opening: DistributionReport { players: 13943, seniors: 9181, mean_senior_ovr: 69.80154667247577, senior_ovr_s_share: 0.027774752205642086, senior_ovr_a_share: 0.08909704825182442, club_senior_ovr_s_share: 0.039936102236421724, club_senior_ovr_a_share: 0.12044728434504792, senior_ceiling_s_share: 0.031478052499727696, senior_ceiling_a_share: 0.1097919616599499, youth_share: 0.34153338592842286, wonderkid_share: 0.002079896722369648 }
+test the_settled_world_stays_inside_its_band has been running for over 60 seconds
