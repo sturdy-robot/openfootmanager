@@ -203,7 +203,7 @@ pub(super) fn pass_on_to_the_anniversary(game: &mut Game, closing: &HashSet<Stri
     if ended_without_it {
         // In the first season the anniversary can fall in July, after the finals start.
         game.world_year.decided_by = None;
-        super::competitions::draw_after_move(game);
+        super::competitions::draw_after_move(game, closing);
     }
 }
 
@@ -225,7 +225,7 @@ pub(crate) fn turn_on_the_anniversary(game: &mut Game) {
     run_the_worlds_year(game, today, season, RunAt::MidSeason);
     game.world_year.decided_by = None;
     staff_market::renew_candidates(game, season);
-    super::competitions::draw_after_move(game);
+    super::competitions::draw_after_move(game, &HashSet::new());
     // The day's own check of the squads has already run.
     crate::squad_floor::warn_users_club_after_the_rollover(game);
 }
@@ -251,7 +251,14 @@ fn last_match_to_come(game: &Game) -> Option<Day> {
 
 /// The day of the last match of the deciding country's leagues, among those whose status `counts`.
 pub(super) fn last_league_day(game: &Game, counts: impl Fn(&FixtureStatus) -> bool) -> Option<Day> {
-    let country = deciding_country(game)?;
+    last_league_day_in(game, &deciding_country(game)?, counts)
+}
+
+pub(super) fn last_league_day_in(
+    game: &Game,
+    country: &str,
+    counts: impl Fn(&FixtureStatus) -> bool,
+) -> Option<Day> {
     game.competitions_in_play()
         .iter()
         .filter(|table| crate::world::ladder::is_ladder_table(table))
@@ -950,9 +957,9 @@ mod tests {
     }
 
     /// Given veterans in Brazil with 3 matches before the yearly run that put their review off, and
-    ///       4 or 7 after it
+    ///       6 or 7 after it
     /// When Brazil's season ends without the yearly work and the review is held
-    /// Then more retire on 7 matches in all than on 10: the 4 of the season that ends count once.
+    /// Then more retire on 9 matches in all than on 10: the 6 of the season that ends count once.
     #[test]
     fn a_put_off_review_counts_the_season_that_ends_once() {
         let retirees = |before: u32, since: u32| {
@@ -977,15 +984,15 @@ mod tests {
             retired_veterans(&game)
         };
 
-        let (on_seven, on_ten) = (retirees(3, 4), retirees(3, 7));
+        let (on_nine, on_ten) = (retirees(3, 6), retirees(3, 7));
 
-        assert!(on_seven > on_ten, "{on_seven} on 7, {on_ten} on 10");
+        assert!(on_nine > on_ten, "{on_nine} on 9, {on_ten} on 10");
     }
 
     /// Given a season end in Brazil that did not run the yearly work, a manager back in England, and
-    ///       veterans there with 3 matches before that season end and 4 or 7 after it
+    ///       veterans there with 3 matches before that season end and 6 or 7 after it
     /// When England's season ends and runs the yearly work
-    /// Then more retire on 7 matches in all than on 10: the 4 of the season that ends count once.
+    /// Then more retire on 9 matches in all than on 10: the 6 of the season that ends count once.
     #[test]
     fn a_yearly_run_after_another_season_end_counts_the_season_that_ends_once() {
         let retirees = |before: u32, since: u32| {
@@ -1007,9 +1014,9 @@ mod tests {
             retired_veterans(&game)
         };
 
-        let (on_seven, on_ten) = (retirees(3, 4), retirees(3, 7));
+        let (on_nine, on_ten) = (retirees(3, 6), retirees(3, 7));
 
-        assert!(on_seven > on_ten, "{on_seven} on 7, {on_ten} on 10");
+        assert!(on_nine > on_ten, "{on_nine} on 9, {on_ten} on 10");
     }
 
     /// Given two leagues of no country, and a manager who moved from one to the other

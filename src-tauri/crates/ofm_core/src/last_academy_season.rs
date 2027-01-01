@@ -8,6 +8,7 @@
 
 use std::collections::HashMap;
 
+use domain::age::age_on_or_unknown;
 use domain::date::Day;
 use domain::message::{
     ActionType, InboxMessage, MessageAction, MessageCategory, MessageContext, MessagePriority,
@@ -15,7 +16,7 @@ use domain::message::{
 use domain::player::Player;
 
 use crate::game::Game;
-use crate::leaving_the_game::has_outgrown_the_academy;
+use crate::leaving_the_game::{a_move_keeps_him, has_outgrown_the_academy};
 
 /// The letter comes this many days before the academy season ends.
 const NOTICE_DAYS: i64 = 90;
@@ -24,7 +25,9 @@ const NOTICE_DAYS: i64 = 90;
 const SHORTEST_NOTICE_DAYS: i64 = 30;
 
 /// Announce each youngster of the manager's club who will be too old for the academy when the world
-/// next turns a year older. Called every day; each is announced once a season.
+/// next turns a year older. One whom a move would keep that day (a sale agreed, or a loan that still
+/// runs) gets no letter, unless it falls through in time for one. Called every day; each is announced
+/// once a season.
 pub(crate) fn announce_last_seasons(game: &mut Game) {
     let Some(club_id) = game.manager.team_id.clone() else {
         return;
@@ -42,7 +45,8 @@ pub(crate) fn announce_last_seasons(game: &mut Game) {
         .filter(|player| player.team_id.is_some())
         .filter(|player| player.contract_club_id() == Some(club_id.as_str()))
         .filter(|player| has_outgrown_the_academy(player, ends_on.into()))
-        .map(|player| last_season_letter(game, player, &club_id, today))
+        .filter(|player| !a_move_keeps_him(game, player, ends_on))
+        .map(|player| last_season_letter(game, player, &club_id, today, ends_on))
         .collect();
     crate::inbox::emit_all(game, letters);
 }
@@ -88,7 +92,16 @@ fn letter_id(game: &Game, player: &Player) -> String {
     }
 }
 
-fn last_season_letter(game: &Game, player: &Player, club_id: &str, today: Day) -> InboxMessage {
+/// The letter about `player`. The day it gives is the one the world is expected to turn on, which the
+/// text calls approximate; his age is the one he has that day, 22 or more for one who stayed longer.
+fn last_season_letter(
+    game: &Game,
+    player: &Player,
+    club_id: &str,
+    today: Day,
+    ends_on: Day,
+) -> InboxMessage {
+    let age = age_on_or_unknown(ends_on.into(), &player.date_of_birth);
     letter(letter_id(game, player), today)
         .with_action(MessageAction {
             id: "view_academy".to_string(),
@@ -107,7 +120,11 @@ fn last_season_letter(game: &Game, player: &Player, club_id: &str, today: Day) -
         .with_i18n(
             "be.msg.lastAcademySeason.subject",
             "be.msg.lastAcademySeason.body",
-            HashMap::from([("player".to_string(), player.full_name.clone())]),
+            HashMap::from([
+                ("player".to_string(), player.full_name.clone()),
+                ("age".to_string(), age.to_string()),
+                ("date".to_string(), ends_on.to_iso()),
+            ]),
         )
 }
 
@@ -130,7 +147,9 @@ fn letter(id: String, date: Day) -> InboxMessage {
 mod tests {
     use super::*;
     use crate::end_of_season::{RunAt, expected_yearly_run, run_the_worlds_year};
-    use crate::squad_planning::test_fixtures::{academy, found, world};
+    use crate::squad_planning::test_fixtures::{
+        academy, agree_a_loan, agree_a_sale, found, lend, world,
+    };
     use domain::player::{Position, SquadRole};
 
     /// The fixtures' career opens on 3 August 2026, and its year turns twelve months later. Someone
@@ -155,6 +174,10 @@ mod tests {
         let today = game.clock.today();
         let season = u32::try_from(today.year()).unwrap();
         run_the_worlds_year(game, today, season, RunAt::SeasonEnd);
+    }
+
+    fn find<'a>(game: &'a mut Game, id: &str) -> &'a mut Player {
+        game.players.iter_mut().find(|p| p.id == id).unwrap()
     }
 
     fn letters<'a>(game: &'a Game, subject_key: &str) -> Vec<&'a InboxMessage> {
@@ -200,18 +223,53 @@ mod tests {
             .map(|letter| letter.context.player_id.as_deref())
             .collect();
         assert_eq!(about, [Some("star"), Some("squad_man")]);
+        let said_besides_the_name = |letter: &InboxMessage| {
+            let mut params = letter.i18n_params.clone();
+            params.remove("player");
+            params
+        };
+        assert_eq!(
+            said_besides_the_name(told[0]),
+            said_besides_the_name(told[1]),
+            "only the name tells them apart"
+        );
         for letter in told {
             assert_eq!(
                 letter.body_key.as_deref(),
                 Some("be.msg.lastAcademySeason.body")
             );
-            let named: Vec<_> = letter.i18n_params.keys().collect();
-            assert_eq!(named, ["player"], "nothing else tells them apart");
             assert!(matches!(
                 &letter.actions[0].action_type,
                 ActionType::NavigateTo { route } if route == "/dashboard?tab=Youth"
             ));
         }
+    }
+
+    /// Given a youngster of the manager who will be 21 when the year turns on 3 August 2027, and one
+    ///       who stayed a year longer and will be 22
+    /// When the letters about them come
+    /// Then each gives that day and the age he will have on it
+    #[test]
+    fn the_letter_gives_the_day_and_his_age_on_it() {
+        let mut game = with_youngsters(
+            "user",
+            &[("first_time", (50, 60), 20), ("stayed", (50, 60), 21)],
+        );
+        go_to_days_before_the_year_turns(&mut game, 90);
+
+        announce_last_seasons(&mut game);
+
+        let told: Vec<_> = last_season_letters(&game)
+            .into_iter()
+            .map(|letter| ["player", "age", "date"].map(|name| letter.i18n_params[name].as_str()))
+            .collect();
+        assert_eq!(
+            told,
+            [
+                ["first_time", "21", "2027-08-03"],
+                ["stayed", "22", "2027-08-03"]
+            ]
+        );
     }
 
     /// Given a youngster of the manager who will be 21 when the year turns, 60 days from now
@@ -251,8 +309,7 @@ mod tests {
         );
         go_to_days_before_the_year_turns(&mut game, 90);
         announce_last_seasons(&mut game);
-        let promoted = game.players.iter_mut().find(|p| p.id == "promoted");
-        promoted.unwrap().squad_role = SquadRole::Senior;
+        find(&mut game, "promoted").squad_role = SquadRole::Senior;
 
         a_year_turns(&mut game);
 
@@ -279,6 +336,89 @@ mod tests {
         assert_eq!(last_season_letters(&game).len(), 1);
         a_year_turns(&mut game);
         assert!(!is_in_the_game(&game, "youngster"));
+    }
+
+    /// Given a youngster the manager was told about, and then agreed to sell when the window opens
+    /// When the year turns
+    /// Then he is still in the academy: the deal waits for him
+    #[test]
+    fn a_youngster_the_manager_has_agreed_to_sell_stays_for_the_deal() {
+        let mut game = with_youngsters("user", &[("youngster", (50, 60), 20)]);
+        go_to_days_before_the_year_turns(&mut game, 90);
+        announce_last_seasons(&mut game);
+        assert_eq!(last_season_letters(&game).len(), 1);
+        agree_a_sale(find(&mut game, "youngster"), "ai");
+
+        a_year_turns(&mut game);
+
+        assert_eq!(found(&game, "youngster").squad_role, SquadRole::Youth);
+    }
+
+    /// Given a youngster the manager has agreed to sell, who will be 21 when the year turns
+    /// When 90 days are left, and the deal falls through with 60 left
+    /// Then no letter comes on the first day, and one comes on the second
+    #[test]
+    fn a_youngster_already_sold_gets_a_letter_only_if_the_deal_falls_through() {
+        let mut game = with_youngsters("user", &[("youngster", (50, 60), 20)]);
+        agree_a_sale(find(&mut game, "youngster"), "ai");
+
+        go_to_days_before_the_year_turns(&mut game, 90);
+        announce_last_seasons(&mut game);
+        assert!(last_season_letters(&game).is_empty());
+
+        find(&mut game, "youngster").transfer_offers.clear();
+        go_to_days_before_the_year_turns(&mut game, 60);
+        announce_last_seasons(&mut game);
+        assert_eq!(last_season_letters(&game).len(), 1);
+    }
+
+    /// Given youngsters of the manager who will be 21 when the year turns on 3 August 2027, out on
+    ///       loan, or due to go, until the day before and until the day itself
+    /// When 90 days are left
+    /// Then a letter comes about those who are back the day before, and about no other
+    #[test]
+    fn no_letter_comes_about_a_youngster_who_will_still_be_on_loan() {
+        let mut game = with_youngsters(
+            "user",
+            &[
+                ("back_before", (50, 60), 20),
+                ("still_away", (50, 60), 20),
+                ("agreed_back_before", (50, 60), 20),
+                ("agreed_still_away", (50, 60), 20),
+            ],
+        );
+        let turns_on = expected_yearly_run(&game).unwrap();
+        let day_before = turns_on.add_days(-1);
+        lend(find(&mut game, "back_before"), "ai", day_before);
+        lend(find(&mut game, "still_away"), "ai", turns_on);
+        agree_a_loan(find(&mut game, "agreed_back_before"), "ai", day_before);
+        agree_a_loan(find(&mut game, "agreed_still_away"), "ai", turns_on);
+
+        go_to_days_before_the_year_turns(&mut game, 90);
+        announce_last_seasons(&mut game);
+
+        let about: Vec<_> = last_season_letters(&game)
+            .into_iter()
+            .map(|letter| letter.context.player_id.as_deref())
+            .collect();
+        assert_eq!(about, [Some("back_before"), Some("agreed_back_before")]);
+    }
+
+    /// Given a youngster the manager was told about, and then sent on loan for longer than the year
+    /// When the year turns
+    /// Then he is still in the game: the manager can not promote him while he is away
+    #[test]
+    fn a_youngster_sent_on_loan_after_the_letter_stays_another_year() {
+        let mut game = with_youngsters("user", &[("youngster", (50, 60), 20)]);
+        go_to_days_before_the_year_turns(&mut game, 90);
+        announce_last_seasons(&mut game);
+        assert_eq!(last_season_letters(&game).len(), 1);
+        let ends_on = expected_yearly_run(&game).unwrap().add_days(30);
+        lend(find(&mut game, "youngster"), "ai", ends_on);
+
+        a_year_turns(&mut game);
+
+        assert_eq!(found(&game, "youngster").squad_role, SquadRole::Youth);
     }
 
     /// Given a letter the manager deleted

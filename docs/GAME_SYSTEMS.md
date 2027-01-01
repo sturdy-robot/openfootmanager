@@ -61,6 +61,8 @@ On match days, `simulate_matchday()`:
 7. Generates the match report `NewsArticle` in the competitions the career follows, and the match
    result `InboxMessage`
 
+Select a finished score in Schedule, tournament fixtures or a knockout bracket to open that match's events and statistics, even in a league the career does not follow.
+
 ### Live Match Integration
 
 When the user chooses to play a match live:
@@ -731,7 +733,8 @@ the top-up; the manager is told when it applied.
 A computer club with a place to fill compares its best youngster in that position group with the best
 free agent who will join for what it may pay (`squad_planning::filling_a_place`). The free agent gets
 the place if he is rated higher and has at least as much potential; otherwise the youngster does. Nobody
-under 16 is promoted unless the club would be below the floor without him.
+under 16 is promoted or signed unless the club would be below the floor without him, and then a free
+agent that young only when nobody else comes.
 
 A lower club, one of the third of all clubs with the least reputation, may also take a youngster of
 another computer club who is in his last academy season and would leave the game at the end of it. He
@@ -740,9 +743,9 @@ academy is never searched this way.
 
 Lower clubs also look at the free agents once a week, on their review day, without a gap to fill
 (`squad_planning::weekly_search`). A club looks only while it has fewer than 22 seniors and its balance
-is not negative. It signs at most one player: one who has been without a club for 30 days and is better
-than its weakest senior in his group, or is A tier (77) by rating or potential. His wage must fit within
-the club's cap, and the squad-floor exception does not apply.
+is not negative. It signs at most one player: one of 16 or older who has been without a club for 30
+days and is better than its weakest senior in his group, or is A tier (77) by rating or potential. His
+wage must fit within the club's cap, and the squad-floor exception does not apply.
 
 **What they are paid.** A club whose bill is over its wage budget signs free agents only for the
 minimum of 500 a week, and a free agent accepts that after a year without a club. Only a club that would
@@ -849,25 +852,33 @@ Both leave in the yearly work, and both are archived as retired.
 **A youngster of 21.** Whoever is still in an academy when the yearly work runs and is 21 by then has
 had his last season there. He becomes a senior at his club, the player's included, if his rating or
 potential is 77 or more, or if another club paid a fee for him. Every other one leaves the game, after the
-computer clubs have planned their squads and had their last chance to promote him.
+computer clubs have planned their squads and had their last chance to promote him. A youngster whose sale
+is agreed and waits for the transfer window stays too, whichever clubs made the deal. So does one on
+loan, or due to go, whom the player's club owns or has borrowed: nobody can promote him while he is away.
+One whom a computer club lent to another still leaves.
 
 An academy season ends with the yearly work, not with a league. After a manager's move abroad that is
 the anniversary, so a season's end that does not run the work lets nobody go, and nobody is judged
 twice in a year.
 
 The player's own youngsters leave only with notice. 90 days before the academy season ends a letter
-comes about each who will be 21 (`ofm_core::last_academy_season`), and he goes only if it has been sent.
+comes about each who will be 21 or older (`ofm_core::last_academy_season`), and he goes only if it has been
+sent. It gives the day the yearly work is expected on, as an approximate one, and his age on that day.
 A manager who takes a club with fewer than 30 days left gets no letter, and the youngster stays another
-year. The letter says the same about everyone, also about those who will move up by themselves, so it
-tells nothing about anyone's potential. After the yearly work a second letter names everyone who left.
+year. No letter comes either about one whose sale is agreed, or whose loan runs until that day or longer.
+The letter says the same about everyone, also about those who will move up by themselves, so it tells
+nothing about anyone's potential. After the yearly work a second letter names everyone who left.
 
 **A free agent nobody signs.** One rated under 70 retires after 600 days without a club, and one rated
 70 to 76 after 965. That is two and three whole seasons, counted in days so that a manager's move to
 another country costs nobody a season. One who is 77 or more by rating or potential never retires for
-waiting. Nobody goes who would leave his nation with fewer than 18 players: the longest waiting go first
-until it has 18. A free agent of 33 or more has the review of his age first, like everyone, and that one
+waiting. A free agent of 33 or more has the review of his age first, like everyone, and that one
 heeds neither his waiting time nor his nation. If it leaves him in the game he still goes once he has
 waited too long.
+
+Nobody of either kind goes who would leave his nation with fewer than 18 players. The longest waiting
+free agents go first, then the oldest youngsters, until it has 18. Whoever stays is judged again the next
+year; a youngster stays in the academy until then.
 
 Neither kind goes while picked for a World Cup that is on the calendar and not over yet. The next yearly
 work decides.

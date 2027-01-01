@@ -10,6 +10,9 @@ use domain::league::{CompetitionFormat, CompetitionScope, CompetitionType};
 use domain::message::{InboxMessage, MessageCategory, MessagePriority};
 use std::collections::HashSet;
 
+/// A new career stages a World Cup up to this month.
+pub(crate) const LAST_SUMMER_MONTH: u32 = 8;
+
 // Each competition keeps its own opener. The four-week break sets the earliest start.
 pub(super) fn renew(game: &mut Game, season: u32, last_fixture_date: &str) -> u32 {
     let next_season = season + 1;
@@ -66,11 +69,12 @@ pub(super) fn regenerate_competitions_for_new_season(
         })
         .min()
         .unwrap_or(rollover_anchor.day());
+    let year = finals_year(game, opening_day.year());
     let WorldCupCycle {
         kickoff,
-        world_cup_due,
+        finals_due,
         qualified_field,
-    } = finish_world_cup_cycle(game, opening_day.year());
+    } = finish_world_cup_cycle(game, year);
 
     apply_promotion_relegation_and_qualification(game, &closing);
 
@@ -83,7 +87,7 @@ pub(super) fn regenerate_competitions_for_new_season(
         game,
         opening_day,
         kickoff,
-        world_cup_due,
+        finals_due,
         qualified_field,
         &retained,
     );
@@ -132,7 +136,8 @@ pub(super) fn start_next_editions(
 
 struct WorldCupCycle {
     kickoff: Moment,
-    world_cup_due: bool,
+    /// The year of the finals to draw. Those drawn in the last days of December kick off after it.
+    finals_due: Option<i32>,
     qualified_field: Option<Vec<String>>,
 }
 
@@ -151,27 +156,70 @@ fn needs_world_cup_draw(game: &Game, year: i32) -> bool {
             .any(|cup| crate::world_cup::is_world_cup_finals(cup) && cup.season == year as u32)
 }
 
-/// A move can skip both the December and spring screens. The old country's
-/// season end or the yearly run then covers the coming summer, whichever comes first.
-pub(super) fn draw_after_move(game: &mut Game) {
-    let today = game.clock.today();
-    // A long season can end after June. As for a new career, finals still fit up to August.
-    let last_month = if crate::world_cup::is_world_cup_summer(today.year()) {
-        8
+/// Whether this year's qualifying is on file and its finals were never drawn. An older version drew
+/// them only for the year a season ended in, so a December season end left the next summer's out.
+fn owes_this_years_finals(game: &Game) -> bool {
+    let year = game.clock.today().year();
+    needs_world_cup_draw(game, year)
+        && game.competitions.iter().any(|campaign| {
+            crate::world_cup::is_world_cup_qualifying(campaign) && campaign.season == year as u32
+        })
+}
+
+/// The year whose finals a draw today is for: this one while its finals are owed, else `next`.
+fn finals_year(game: &Game, next: i32) -> i32 {
+    if owes_this_years_finals(game) {
+        game.clock.today().year()
     } else {
-        6
-    };
-    let year = today.year() + i32::from(today.month() > last_month);
+        next
+    }
+}
+
+/// A move can skip both the December and spring screens. The old country's
+/// season end or the yearly run then covers the coming summer, whichever comes first. The `closing`
+/// leagues have just been given a new season, whose dates nobody has seen.
+pub(super) fn draw_after_move(game: &mut Game, closing: &HashSet<String>) {
+    let today = game.clock.today();
+    let next_summer = today.year() + i32::from(today.month() > 6);
+    let year = finals_year(game, next_summer);
+    draw_finals(game, year, closing);
+}
+
+/// Draws finals still owed when no season end will by the summer. Called at the end of each day.
+///
+/// The manager's own season end draws them when it comes by August, the last month in which a new
+/// career stages finals, and so does that of a country he has left. From September they wait for
+/// the next season end, and are played after it.
+pub(crate) fn draw_overdue_finals(game: &mut Game) {
+    let today = game.clock.today();
+    if today.month() > LAST_SUMMER_MONTH || !owes_this_years_finals(game) {
+        return;
+    }
+    let left = game.world_year.decided_by.clone();
+    let next_season_end = super::world_year::deciding_country(game)
+        .into_iter()
+        .chain(left)
+        .filter_map(|country| super::world_year::last_league_day_in(game, &country, |_| true))
+        .min();
+    if next_season_end
+        .is_some_and(|last| (last.year(), last.month()) > (today.year(), LAST_SUMMER_MONTH))
+    {
+        draw_finals(game, today.year(), &HashSet::new());
+    }
+}
+
+fn draw_finals(game: &mut Game, year: i32, closing: &HashSet<String>) {
     if !needs_world_cup_draw(game, year) {
         return;
     }
+    let today = game.clock.today();
     let cycle = finish_world_cup_cycle(game, year);
-    let retained = left_running(game, &HashSet::new());
+    let retained = left_running(game, closing);
     manage_international_calendar(
         game,
         today,
         cycle.kickoff,
-        cycle.world_cup_due,
+        cycle.finals_due,
         cycle.qualified_field,
         &retained,
     );
@@ -181,20 +229,20 @@ pub(super) fn draw_after_move(game: &mut Game) {
 fn finish_world_cup_cycle(game: &mut Game, year: i32) -> WorldCupCycle {
     let earliest_kickoff = game.clock.now().add_days(2);
     let today = game.clock.today().to_iso();
-    let world_cup_due = needs_world_cup_draw(game, year);
-    let kickoff = if world_cup_due {
+    let finals_due = needs_world_cup_draw(game, year).then_some(year);
+    let kickoff = if finals_due.is_some() {
         crate::world::start_date_for_year(year)
             .map_or(earliest_kickoff, |summer| earliest_kickoff.max(summer))
     } else {
         earliest_kickoff
     };
-    let qualified_field = if world_cup_due {
+    let qualified_field = if finals_due.is_some() {
         // The club season can finish before the campaign's June dates play
         // out; settle whatever remains (the last matchday, the playoff) so the
         // field is derived from a finished campaign, not a truncated one.
         // Seeded per year so a reloaded save settles to the same field.
         crate::world_cup::settle_outstanding_qualifying(game);
-        let host = crate::world_cup::host_for_year(game, kickoff.day().year());
+        let host = crate::world_cup::host_for_year(game, year);
         crate::world_cup::qualified_field_from_game(
             game,
             crate::world_cup::FORMAT_48.field,
@@ -210,7 +258,7 @@ fn finish_world_cup_cycle(game: &mut Game, year: i32) -> WorldCupCycle {
     // in-progress campaign (its cup still ahead) survives the intermediate
     // rollover and is re-anchored below. So do finals another country's season end staged this
     // year that are still to be played: they are not drawn again.
-    let kickoff_year = kickoff.day().year().max(0) as u32;
+    let cup_year = finals_due.unwrap_or(kickoff.day().year()).max(0) as u32;
     game.competitions.retain(|competition| {
         if !crate::world_cup::is_world_cup_competition(competition)
             || crate::world_cup::finals_are_still_to_play(competition, &today)
@@ -219,7 +267,7 @@ fn finish_world_cup_cycle(game: &mut Game, year: i32) -> WorldCupCycle {
         }
         (crate::world_cup::is_world_cup_qualifying(competition)
             || crate::world_cup::is_world_cup_playoff(competition))
-            && competition.season > kickoff_year
+            && competition.season > cup_year
     });
     let remaining_ids: std::collections::HashSet<String> = game
         .competitions
@@ -231,7 +279,7 @@ fn finish_world_cup_cycle(game: &mut Game, year: i32) -> WorldCupCycle {
 
     WorldCupCycle {
         kickoff,
-        world_cup_due,
+        finals_due,
         qualified_field,
     }
 }
@@ -289,7 +337,7 @@ fn manage_international_calendar(
     game: &mut Game,
     opening_day: Day,
     kickoff: Moment,
-    world_cup_due: bool,
+    finals_due: Option<i32>,
     qualified_field: Option<Vec<String>>,
     retained: &std::collections::HashSet<String>,
 ) {
@@ -299,10 +347,11 @@ fn manage_international_calendar(
         .competitions
         .iter()
         .any(crate::world_cup::is_world_cup_finals);
-    if world_cup_due || finals_on_calendar {
-        if !finals_on_calendar {
+    if finals_due.is_some() || finals_on_calendar {
+        if let Some(year) = finals_due.filter(|_| !finals_on_calendar) {
             crate::world_cup::schedule_world_cup_with_history(
                 game,
+                year,
                 kickoff,
                 &crate::world_cup::FORMAT_48,
                 qualified_field,
@@ -805,8 +854,113 @@ mod tests {
         game.manager.hire("br-0".into());
         game.world_year.known = true;
         game.world_year.decided_by = Some("ENG".into());
+        add_unfinished_qualifying(&mut game);
         super::super::world_year::turn_on_the_anniversary(&mut game);
         assert_eq!(first_day_of_finals(&game), "2030-07-03");
+    }
+
+    /// A save of a Brazilian career from February 2030, whose December season end drew no finals.
+    /// The season it is in ends on `last_day`.
+    fn finals_never_drawn(last_day: &str) -> Game {
+        let mut game = calendar_game(at(2029, 7, 1));
+        game.clock.current_date = at(2030, 2, 13);
+        add_division(&mut game, "br", "south-america", at(2030, 1, 28).into());
+        game.competitions[0].country_id = Some("BR".into());
+        game.competitions[0].fixtures.last_mut().unwrap().date = last_day.into();
+        game.manager.hire("br-0".into());
+        game.world_year.known = true;
+        game.world_year.decided_by = Some("BR".into());
+        add_unfinished_qualifying(&mut game);
+        game
+    }
+
+    /// Given a Brazilian save whose December season end left the coming finals out,
+    /// When its first day ends,
+    /// Then they are drawn for June.
+    #[test]
+    fn a_save_that_owes_this_summers_finals_draws_them_the_first_day() {
+        let mut game = finals_never_drawn("2030-12-05");
+        crate::turn::process_day(&mut game);
+        assert_eq!(first_day_of_finals(&game), "2030-06-01");
+    }
+
+    /// Given a manager whose season ends in May, and one who has left a country still in play,
+    /// When a day ends in February with the finals yet to be drawn,
+    /// Then the draw is left to that season end.
+    #[test]
+    fn finals_a_season_end_will_draw_are_not_drawn_early() {
+        let ends_in_may = finals_never_drawn("2030-05-10");
+        let mut has_moved = finals_never_drawn("2030-12-05");
+        has_moved.world_year.decided_by = Some("ENG".into());
+        add_division(&mut has_moved, "eng", "europe", at(2029, 8, 1).into());
+        let england = has_moved.competitions.last_mut().unwrap();
+        england.country_id = Some("ENG".into());
+        england.fixtures.last_mut().unwrap().date = "2030-04-20".into();
+        for mut game in [ends_in_may, has_moved] {
+            draw_overdue_finals(&mut game);
+            assert!(!has_world_cup_finals(&game));
+        }
+    }
+
+    /// Given the same save loaded too late for the summer,
+    /// When Brazil's season ends in December 2030,
+    /// Then the finals are played then rather than left out.
+    #[test]
+    fn finals_still_owed_in_december_follow_the_season_end() {
+        let mut game = finals_never_drawn("2030-12-05");
+        for fixture in &mut game.competitions[0].fixtures {
+            fixture.status = FixtureStatus::Completed;
+            fixture.result = Some(Default::default());
+        }
+        game.clock.current_date = at(2030, 12, 6);
+        renew(&mut game, 2030, "2030-12-05");
+        assert_eq!(first_day_of_finals(&game), "2030-12-08");
+        assert_eq!(only_finals(&game).season, 2030);
+    }
+
+    /// Given finals still owed on 30 December,
+    /// When the season ends and they kick off on New Year's Day,
+    /// Then they are still the finals of the year before.
+    #[test]
+    fn finals_drawn_in_the_last_days_of_december_keep_their_year() {
+        let mut game = finals_never_drawn("2030-12-05");
+        crate::competition_test_support::finish(&mut game.competitions[0]);
+        game.clock.current_date = at(2030, 12, 30);
+        renew(&mut game, 2030, "2030-12-05");
+        assert_eq!(first_day_of_finals(&game), "2031-01-01");
+        assert_eq!(only_finals(&game).season, 2030);
+        assert_eq!(only_finals(&game).name, "World Cup 2030");
+    }
+
+    /// Given a country the manager has left, whose next season opens on the day the finals do,
+    /// When it closes and the finals are drawn on the same day,
+    /// Then the matches that make way for them are not shown as postponed: nobody has seen their dates.
+    #[test]
+    fn a_new_season_that_makes_way_for_the_finals_is_not_postponed() {
+        let mut game = calendar_game(at(2029, 7, 1));
+        game.clock.current_date = at(2030, 4, 18);
+        add_division(&mut game, "eng", "europe", at(2029, 8, 1).into());
+        game.competitions[0].country_id = Some("ENG".into());
+        game.competitions[0].season_start_month = 6;
+        game.competitions[0].season_start_day = 1;
+        game.manager.hire("eng-0".into());
+        super::super::world_year::open_world_year(&mut game);
+        add_division(&mut game, "br", "south-america", at(2030, 1, 28).into());
+        game.competitions[1].country_id = Some("BR".into());
+        game.manager.hire("br-0".into());
+        add_unfinished_qualifying(&mut game);
+
+        super::super::closing::close_finished_countries(&mut game);
+
+        let (start, end) = crate::world_cup::finals_period(only_finals(&game)).unwrap();
+        let england = &game.competitions[0];
+        assert_eq!(england.season, 2030);
+        let mut league_matches = england
+            .fixtures
+            .iter()
+            .filter(|f| f.counts_for_league_standings());
+        assert!(league_matches.all(|f| f.date < start.to_iso() || f.date > end.to_iso()));
+        assert!(england.fixtures.iter().all(|f| f.postponement.is_none()));
     }
 
     /// Given an English season ending after the usual summer kickoff,
@@ -833,7 +987,7 @@ mod tests {
             game,
             now.add_days(28).day(),
             now.add_days(2),
-            false,
+            None,
             None,
             &retained,
         );
@@ -1024,7 +1178,7 @@ mod tests {
             &mut game,
             Day::from_ymd(2030, 7, 1).unwrap(),
             at(2030, 6, 1).into(),
-            true,
+            Some(2030),
             None,
             &Default::default(),
         );
@@ -1084,7 +1238,7 @@ mod tests {
             &mut game,
             Day::from_ymd(2033, 7, 18).unwrap(),
             at(2033, 6, 22).into(),
-            false,
+            None,
             None,
             &Default::default(),
         );
@@ -1169,7 +1323,7 @@ mod tests {
             &mut game,
             Day::from_ymd(2035, 7, 18).unwrap(),
             at(2035, 6, 22).into(),
-            true,
+            Some(2035),
             None,
             &Default::default(),
         );
@@ -1900,7 +2054,7 @@ mod tests {
             &mut game,
             Day::from_ymd(2034, 5, 29).unwrap(),
             at(2034, 6, 1).into(),
-            true,
+            Some(2034),
             Some(vec!["ENG".into(), "FR".into(), "DE".into(), "ES".into()]),
             &std::collections::HashSet::from([retained.clone()]),
         );

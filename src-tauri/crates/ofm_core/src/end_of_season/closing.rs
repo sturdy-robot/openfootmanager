@@ -102,7 +102,8 @@ impl Countries {
         if matches!(at, Settlement::DayEnd) {
             playing.extend(deciding.into_iter().map(str::to_string));
         }
-        berths::wait_for_exchange_partners(tables, &mut playing);
+        let no_season_end_yet = world_year::last_rollover_on(game).is_none();
+        berths::wait_for_exchange_partners(tables, no_season_end_yet, &mut playing);
         Self {
             playing,
             later_editions,
@@ -720,6 +721,49 @@ mod tests {
         assert!(renewed.fixtures.iter().all(|f| f.date > today.to_iso()));
     }
 
+    /// Given England's cup, played out in January, when its leagues end on an ordinary day,
+    /// then both divisions have their friendlies in July: three weeks of them, as four clubs have only
+    /// three others to meet.
+    #[test]
+    fn a_country_with_a_finished_cup_still_has_a_preseason() {
+        let mut game = england_after_a_rollover_abroad();
+        let clubs: Vec<String> = FIRST
+            .iter()
+            .chain(&SECOND)
+            .map(|id| id.to_string())
+            .collect();
+        let mut cup = crate::schedule::generate_knockout_cup(
+            "Cup",
+            2027,
+            &clubs,
+            Day::from_ymd(2028, 1, 8).unwrap().midnight(),
+            CompetitionType::Cup,
+            CompetitionScope::Domestic,
+        );
+        cup.country_id = Some("ENG".into());
+        for tie in &mut cup.fixtures {
+            tie.status = FixtureStatus::Completed;
+            tie.result = Some(MatchResult {
+                home_goals: 1,
+                ..Default::default()
+            });
+        }
+        game.competitions.push(cup);
+
+        end_the_day(&mut game, march(14));
+
+        for id in ["eng-1", "eng-2"] {
+            let friendlies: Vec<_> = table(&game, id)
+                .fixtures
+                .iter()
+                .filter(|f| f.competition == domain::league::FixtureCompetition::Friendly)
+                .map(|f| f.date.as_str())
+                .collect();
+            assert_eq!(friendlies.len(), 6, "{id}");
+            assert!(friendlies.iter().all(|date| date.starts_with("2028-07-")));
+        }
+    }
+
     /// Given a manager sacked in England, when the last match there ends,
     /// then England still waits for the end-of-season screen.
     #[test]
@@ -819,6 +863,56 @@ mod tests {
         assert!(table(&game, "eng-2").participant_ids.contains(&"a".into()));
     }
 
+    /// Given an older save in which France, England's partner, was renewed alone and opens in autumn,
+    /// when England's last match is played in March,
+    /// then England closes that day instead of waiting for France's new season to end.
+    #[test]
+    fn a_partner_renewed_before_it_begins_holds_nobody_back() {
+        let mut game = england_after_a_rollover_abroad();
+        let next_winter = Day::from_ymd(2028, 12, 5).unwrap();
+        let mut france = division("eng-2", "FR", 1, SECOND, next_winter);
+        france.season = 2028;
+        game.competitions[1] = france;
+        game.competitions[0].berths.push(domain::league::Berth {
+            target: "eng-2".into(),
+            rule: domain::league::BerthRule::PositionRange { from: 1, to: 1 },
+            fallback_to: None,
+        });
+
+        end_the_day(&mut game, march(7));
+
+        assert_eq!(seasons(&game), [2028, 2028]);
+        let clubs = &table(&game, "eng-1").participant_ids;
+        assert!(FIRST.iter().all(|club| clubs.contains(&club.to_string())));
+    }
+
+    /// Given a new career in which England's partner opens its first season in the next year,
+    /// when England's last match is played before that,
+    /// then England keeps its table until both can exchange clubs.
+    #[test]
+    fn a_partner_whose_first_season_opens_next_year_is_waited_for() {
+        let mut game = england_after_a_rollover_abroad();
+        game.world_year.last_rollover_on = None;
+        let mut partner = division(
+            "eng-2",
+            "BR",
+            1,
+            SECOND,
+            Day::from_ymd(2028, 12, 5).unwrap(),
+        );
+        partner.season = 2028;
+        game.competitions[1] = partner;
+        game.competitions[0].berths.push(domain::league::Berth {
+            target: "eng-2".into(),
+            rule: domain::league::BerthRule::PositionRange { from: 1, to: 1 },
+            fallback_to: None,
+        });
+
+        end_the_day(&mut game, march(7));
+
+        assert_eq!(seasons(&game), [2027, 2028]);
+    }
+
     /// Given a deciding table without a country linked to France, when France still plays,
     /// then the manager cannot advance until both sides can exchange clubs.
     #[test]
@@ -864,7 +958,7 @@ mod tests {
     }
 
     /// Given a later domestic final, when the leagues end and then the final is played,
-    /// then settlement waits for the final, even across a rollover.
+    /// then settlement waits for the final, and so would a season end abroad in between.
     #[test]
     fn a_country_waits_for_its_cup_final() {
         let mut game = england_after_a_rollover_abroad();
