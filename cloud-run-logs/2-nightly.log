@@ -1,0 +1,148 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on artifact directory
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::competitions_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::league_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "short_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "play_style"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "stadium_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "reputation_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "finance_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "kit_pattern"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 0.26s
+     Running tests/nightly.rs (target/release/deps/nightly-8778ecec260c4653)
+
+running 13 tests
+test a_shortage_that_gets_worse_is_news ... ok
+test a_shortage_getting_worse_is_news_even_while_another_leaves ... ok
+test a_club_with_no_players_is_a_floor_breach ... ok
+test a_shortage_that_improves_while_still_short_is_news ... ok
+test a_shortage_that_leaves_while_another_stays_is_not_news ... ok
+test a_club_above_a_bound_stops_the_run ... ok
+test a_world_cup_is_played_to_its_final ... ok
+season 1: top five average ratings [("6d39beee-a951-43c9-b7bd-82718ecf1975", 6.85392), ("96487202-d4f1-4a12-b61a-5448b17f4708", 6.8265777), ("06d2ef98-0a39-4e6a-af9a-335f19f560ca", 6.773765), ("6aa809df-e4f1-439f-9962-9fe3fc9d3c59", 6.7492423), ("40e43ce4-3cd8-4942-8b4a-896b7eb8b706", 6.7391143)]
+season 2: top five average ratings [("80681f4e-66a7-4d60-9b2a-35f04f172dee", 6.7040052), ("186401d3-73e5-46ba-a5c0-55efc3613f0f", 6.6689262), ("e4a4dbb8-9c6c-452a-ac43-18d4190c72d6", 6.629889), ("afc66e1e-15ec-475b-9d01-09dbfd14f8ea", 6.616838), ("b694006f-ad87-43d7-94d4-2b762b44d192", 6.61196)]
+season 3: top five average ratings [("e4a4dbb8-9c6c-452a-ac43-18d4190c72d6", 6.704033), ("19372b67-3505-492a-91df-06ec9b36dcb5", 6.681785), ("5d936d20-45a0-4c6b-b87a-09ca2f0a7477", 6.61338), ("fe3e154e-f247-4780-8d68-bcd6ce26ada7", 6.5922227), ("b133f01b-2c55-4a47-ad0f-6942d4e1cb1a", 6.575557)]
+seed 1 season 1: 1329 rated, mean 6.09, 0.00% at 8.5+
+seed 1 season 2: 1254 rated, mean 6.09, 0.00% at 8.5+
+seed 1 season 3: 1261 rated, mean 6.09, 0.00% at 8.5+
+season 1: top five average ratings [("3f443957-1d9c-4246-862b-0c82963f6b37", 6.946466), ("ec8c9fd3-59f3-4a45-9ba2-4c699e1cea88", 6.8823547), ("ba23f20d-cf1a-436d-be13-c64e8deb7e2d", 6.7612686), ("071eab32-5ec9-4a7b-8926-367aae4228fe", 6.7170753), ("1dc8ed4b-78f6-40d6-9221-9561dae2ea04", 6.710574)]
+test five_seasons_leave_no_club_below_the_squad_floor has been running for over 60 seconds
+test four_seasons_generate_clash_free_calendars_with_reloads has been running for over 60 seconds
+season 2: top five average ratings [("bc8c88ff-385b-40a8-a1a3-b38c9ae99db3", 6.8199515), ("5334ed71-98a7-423f-aa69-63c4ae6892cf", 6.7089124), ("9104b1ff-a810-4ba1-9260-df25e1bf16df", 6.706364), ("2c1d186a-967b-4652-84dc-0a5e96578d6c", 6.669417), ("70407581-78aa-45c8-a754-8d02ea391d1d", 6.6626816)]
+test four_seasons_generate_clash_free_calendars_with_reloads ... ok
+test the_player_club_below_the_floor_must_have_been_warned ... ok
+test the_player_club_must_be_able_to_field_a_side_at_kick_off ... ok
+season 3: top five average ratings [("a89cd749-8586-4deb-8253-24a02d17bd09", 6.840712), ("b27a27ac-4c6a-46f1-a9f9-ef7e69770cc5", 6.758662), ("68a4c987-55ba-4c41-bd2d-05467110c35a", 6.7559814), ("f5985109-3bd6-46ba-a4d4-ffa2ae692525", 6.7132683), ("e519ab5e-5bab-4626-9cfc-2121bff47184", 6.706533)]
+seed 2 season 1: 1332 rated, mean 6.09, 0.00% at 8.5+
+seed 2 season 2: 1258 rated, mean 6.09, 0.00% at 8.5+
+seed 2 season 3: 1282 rated, mean 6.09, 0.00% at 8.5+
+test ratings_stay_within_their_bounds has been running for over 60 seconds
+season 1: top five average ratings [("eba56f14-2b5c-4201-b474-8042ae20596c", 6.885242), ("a74b6f95-92d8-4e03-bc92-fdcb58f593c3", 6.831659), ("f3ed0314-c5da-4bf0-b8ed-976e5c85e247", 6.7647004), ("cca5fe15-774c-4f4f-8082-f0e1569320ee", 6.7441525), ("7a2d6dd0-47bd-444d-8afd-ebeef90ae6b5", 6.6905375)]
+season 2: top five average ratings [("858361de-167a-41dd-be5c-62ccd0fbd149", 6.7944), ("eba56f14-2b5c-4201-b474-8042ae20596c", 6.78854), ("7a2d6dd0-47bd-444d-8afd-ebeef90ae6b5", 6.787267), ("56ff9a2e-cd03-4f8d-a3e4-f088d5c36fe5", 6.6996584), ("76e41bfc-351f-4f0e-bc53-275b13096674", 6.6927643)]
+test ten_seasons_keep_the_world_supplied_by_the_youth_intake has been running for over 60 seconds
+season 3: top five average ratings [("eba56f14-2b5c-4201-b474-8042ae20596c", 6.7643185), ("7a2d6dd0-47bd-444d-8afd-ebeef90ae6b5", 6.7554765), ("9bc6ea9d-3ce9-4885-8c9b-e79d4bfd1838", 6.678198), ("e11ce671-9c05-4ce3-a2dc-9424122626f9", 6.655089), ("af303844-58db-49d1-ad70-64001b2c4c9c", 6.6302805)]
+seed 3 season 1: 1345 rated, mean 6.09, 0.00% at 8.5+
+seed 3 season 2: 1253 rated, mean 6.09, 0.00% at 8.5+
+seed 3 season 3: 1295 rated, mean 6.09, 0.00% at 8.5+
+test ratings_stay_within_their_bounds ... ok
+seed 1: 1840 players with a club at the start
+seed 1 season 1: 2080 players with a club, 220 recruits, 80 of 80 clubs took an intake, median age at clubs 22
+seed 1 season 2: 2150 players with a club, 97 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 1 season 3: 2189 players with a club, 100 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 1 season 4: 2160 players with a club, 123 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 1 season 5: 2195 players with a club, 125 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 1 season 6: 2198 players with a club, 95 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 1 season 7: 2207 players with a club, 99 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 1 season 8: 2181 players with a club, 119 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 1 season 9: 2173 players with a club, 100 recruits, 80 of 80 clubs took an intake, median age at clubs 26
+seed 1 season 10: 2180 players with a club, 110 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+test five_seasons_leave_no_club_below_the_squad_floor ... ok
+seed 2: 1840 players with a club at the start
+seed 2 season 1: 2075 players with a club, 227 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 2 season 2: 2168 players with a club, 93 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 2 season 3: 2189 players with a club, 106 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 2 season 4: 2172 players with a club, 128 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 2 season 5: 2177 players with a club, 121 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 2 season 6: 2191 players with a club, 103 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 2 season 7: 2193 players with a club, 105 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 2 season 8: 2188 players with a club, 120 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 2 season 9: 2168 players with a club, 98 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 2 season 10: 2156 players with a club, 105 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 3: 1840 players with a club at the start
+seed 3 season 1: 2084 players with a club, 224 recruits, 80 of 80 clubs took an intake, median age at clubs 22
+seed 3 season 2: 2165 players with a club, 96 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 3 season 3: 2188 players with a club, 119 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+seed 3 season 4: 2176 players with a club, 131 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 3 season 5: 2187 players with a club, 113 recruits, 80 of 80 clubs took an intake, median age at clubs 24
+seed 3 season 6: 2211 players with a club, 105 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 3 season 7: 2192 players with a club, 107 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 3 season 8: 2203 players with a club, 125 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 3 season 9: 2192 players with a club, 112 recruits, 80 of 80 clubs took an intake, median age at clubs 25
+seed 3 season 10: 2188 players with a club, 109 recruits, 80 of 80 clubs took an intake, median age at clubs 23
+test ten_seasons_keep_the_world_supplied_by_the_youth_intake ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 337.40s
+

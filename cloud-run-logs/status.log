@@ -1,1 +1,7 @@
 1-settled_distribution start 2027-01-01T01:09:50Z :: cargo test --release --locked -p season-harness --test settled_distribution -- --ignored --nocapture
+1-settled_distribution end 2027-01-01T01:52:10Z exit=0 seconds=2540
+2-nightly start 2027-01-01T01:52:10Z :: cargo test --release --locked -p season-harness --test nightly -- --ignored --nocapture
+3-squad_floor_seasons start 2027-01-01T01:52:10Z :: cargo test --release --locked -p ofm_core --test squad_floor_seasons -- --include-ignored --nocapture
+3-squad_floor_seasons end 2027-01-01T01:53:12Z exit=0 seconds=62
+2-nightly end 2027-01-01T01:57:48Z exit=0 seconds=338
+ALLDONE

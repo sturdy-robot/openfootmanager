@@ -1,0 +1,124 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+warning: failed to parse serde attribute
+  | 
+  | alias = "first_season"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_ability"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "judging_potential"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | remote = "Self"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::players_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::messages_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::competitions_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | serialize_with = "crate::wire::league_for_reader"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "short_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "play_style"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "stadium_name"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "reputation_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "finance_range"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+warning: failed to parse serde attribute
+  | 
+  | alias = "kit_pattern"
+  | 
+  = note: ts-rs failed to parse this attribute. It will be ignored.
+    Finished `release` profile [optimized] target(s) in 0.25s
+     Running tests/squad_floor_seasons.rs (target/release/deps/squad_floor_seasons-0d7aa17484af197f)
+
+running 8 tests
+test a_generated_world_opens_with_a_free_agent_pool_keepers_included ... ok
+test a_seeded_world_opens_with_the_same_pool ... ok
+test a_generated_club_opens_with_an_academy_keeper ... ok
+test a_world_with_no_free_agents_and_no_academies_still_finishes_every_day ... ok
+test a_club_with_an_empty_academy_keeps_its_floor_through_the_market ... ok
+seed 7, season 0: Census { active: 463, free_agents: 53, ai_seniors: [19, 19, 20, 20, 19, 20, 19, 20, 20, 20, 19, 19, 20, 20, 20], without_recruits: [] }
+seed 7, season 1: Census { active: 456, free_agents: 44, ai_seniors: [19, 19, 19, 19, 19, 19, 18, 19, 18, 20, 18, 19, 20, 20, 19], without_recruits: [] }
+seed 7, season 2: Census { active: 455, free_agents: 41, ai_seniors: [21, 18, 18, 19, 19, 20, 18, 18, 18, 22, 18, 20, 20, 20, 19], without_recruits: [] }
+seed 7, season 3: Census { active: 455, free_agents: 43, ai_seniors: [22, 19, 22, 20, 18, 20, 19, 18, 19, 18, 18, 18, 21, 20, 18], without_recruits: [] }
+seed 7, season 4: Census { active: 459, free_agents: 44, ai_seniors: [23, 22, 22, 20, 18, 22, 18, 19, 20, 21, 19, 18, 20, 23, 20], without_recruits: [] }
+seed 7, season 5: Census { active: 466, free_agents: 51, ai_seniors: [24, 19, 22, 22, 19, 22, 20, 21, 18, 23, 21, 19, 21, 19, 22], without_recruits: [] }
+seed 7, season 6: Census { active: 466, free_agents: 56, ai_seniors: [24, 19, 20, 20, 22, 22, 21, 22, 18, 20, 22, 18, 19, 18, 20], without_recruits: [] }
+seed 7, season 7: Census { active: 458, free_agents: 50, ai_seniors: [24, 21, 21, 20, 18, 21, 18, 22, 18, 23, 19, 18, 19, 21, 18], without_recruits: [] }
+seed 7, season 8: Census { active: 458, free_agents: 36, ai_seniors: [20, 24, 22, 21, 18, 20, 19, 24, 18, 21, 19, 22, 21, 22, 18], without_recruits: [] }
+seed 7, season 9: Census { active: 461, free_agents: 45, ai_seniors: [20, 21, 20, 22, 21, 25, 19, 22, 18, 23, 18, 21, 18, 19, 18], without_recruits: [] }
+seed 7, season 10: Census { active: 460, free_agents: 39, ai_seniors: [23, 20, 21, 21, 23, 22, 22, 22, 18, 23, 21, 19, 18, 19, 18], without_recruits: [] }
+seed 7, season 11: Census { active: 451, free_agents: 38, ai_seniors: [21, 19, 20, 19, 18, 22, 22, 20, 20, 22, 23, 18, 18, 19, 20], without_recruits: [] }
+seed 19, season 0: Census { active: 463, free_agents: 53, ai_seniors: [19, 20, 20, 20, 19, 19, 20, 20, 20, 19, 20, 20, 20, 20, 20], without_recruits: [] }
+seed 19, season 1: Census { active: 468, free_agents: 47, ai_seniors: [19, 20, 20, 20, 20, 19, 20, 20, 19, 19, 19, 19, 19, 20, 20], without_recruits: [] }
+seed 19, season 2: Census { active: 460, free_agents: 43, ai_seniors: [18, 20, 19, 20, 19, 18, 18, 19, 18, 19, 18, 19, 20, 18, 20], without_recruits: [] }
+seed 19, season 3: Census { active: 457, free_agents: 43, ai_seniors: [20, 18, 18, 18, 21, 20, 20, 18, 18, 24, 21, 19, 20, 19, 18], without_recruits: [] }
+seed 19, season 4: Census { active: 471, free_agents: 49, ai_seniors: [21, 19, 22, 22, 21, 22, 22, 21, 20, 22, 23, 20, 23, 20, 19], without_recruits: [] }
+seed 19, season 5: Census { active: 477, free_agents: 58, ai_seniors: [21, 18, 24, 21, 18, 22, 24, 22, 22, 23, 22, 18, 21, 19, 21], without_recruits: [] }
+seed 19, season 6: Census { active: 468, free_agents: 57, ai_seniors: [23, 18, 22, 18, 18, 20, 21, 23, 19, 22, 20, 18, 21, 19, 18], without_recruits: [] }
+seed 19, season 7: Census { active: 464, free_agents: 46, ai_seniors: [19, 18, 20, 21, 18, 21, 21, 24, 24, 21, 22, 18, 20, 21, 20], without_recruits: [] }
+seed 19, season 8: Census { active: 473, free_agents: 46, ai_seniors: [18, 18, 20, 23, 19, 24, 22, 21, 24, 25, 21, 18, 22, 23, 23], without_recruits: [] }
+seed 19, season 9: Census { active: 477, free_agents: 58, ai_seniors: [20, 18, 18, 20, 24, 19, 21, 21, 21, 23, 23, 18, 24, 19, 21], without_recruits: [] }
+seed 19, season 10: Census { active: 476, free_agents: 53, ai_seniors: [23, 18, 18, 20, 21, 21, 21, 21, 23, 21, 21, 18, 22, 22, 18], without_recruits: [] }
+seed 19, season 11: Census { active: 466, free_agents: 44, ai_seniors: [21, 18, 20, 24, 18, 22, 21, 20, 22, 22, 20, 20, 21, 19, 22], without_recruits: [] }
+test every_club_takes_a_youngster_every_season ... ok
+seed 42, season 0: Census { active: 459, free_agents: 53, ai_seniors: [20, 20, 19, 20, 19, 19, 20, 19, 19, 19, 19, 20, 20, 20, 19], without_recruits: [] }
+seed 42, season 1: Census { active: 460, free_agents: 47, ai_seniors: [20, 20, 18, 20, 19, 18, 20, 19, 20, 18, 19, 20, 18, 19, 19], without_recruits: [] }
+seed 42, season 2: Census { active: 459, free_agents: 44, ai_seniors: [21, 20, 18, 20, 18, 18, 21, 18, 18, 18, 18, 18, 18, 19, 19], without_recruits: [] }
+seed 42, season 3: Census { active: 458, free_agents: 47, ai_seniors: [18, 23, 23, 18, 18, 18, 21, 20, 18, 19, 19, 19, 18, 19, 21], without_recruits: [] }
+seed 42, season 4: Census { active: 471, free_agents: 47, ai_seniors: [20, 21, 25, 20, 19, 18, 19, 22, 22, 22, 23, 20, 19, 24, 22], without_recruits: [] }
+seed 42, season 5: Census { active: 471, free_agents: 49, ai_seniors: [24, 19, 21, 23, 18, 18, 24, 21, 21, 20, 22, 22, 23, 22, 22], without_recruits: [] }
+seed 42, season 6: Census { active: 469, free_agents: 53, ai_seniors: [20, 19, 23, 22, 19, 18, 20, 22, 20, 22, 19, 25, 22, 19, 20], without_recruits: [] }
+seed 42, season 7: Census { active: 470, free_agents: 49, ai_seniors: [21, 25, 23, 18, 20, 18, 21, 19, 23, 24, 22, 20, 23, 19, 23], without_recruits: [] }
+seed 42, season 8: Census { active: 464, free_agents: 49, ai_seniors: [19, 21, 23, 22, 20, 18, 19, 19, 23, 22, 22, 19, 19, 19, 21], without_recruits: [] }
+seed 42, season 9: Census { active: 472, free_agents: 54, ai_seniors: [21, 19, 22, 22, 18, 19, 18, 18, 21, 22, 18, 22, 20, 20, 20], without_recruits: [] }
+seed 42, season 10: Census { active: 469, free_agents: 40, ai_seniors: [21, 22, 20, 22, 19, 24, 18, 19, 25, 20, 19, 23, 20, 25, 23], without_recruits: [] }
+seed 42, season 11: Census { active: 457, free_agents: 36, ai_seniors: [21, 19, 19, 21, 20, 22, 18, 20, 25, 21, 20, 22, 18, 22, 21], without_recruits: [] }
+test the_worlds_population_stays_stable_over_twelve_seasons ... ok
+test ai_clubs_stay_at_the_floor_for_seasons_without_an_emergency_top_up has been running for over 60 seconds
+test ai_clubs_stay_at_the_floor_for_seasons_without_an_emergency_top_up ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 61.38s
+

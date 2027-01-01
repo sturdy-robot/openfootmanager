@@ -75,3 +75,16 @@
 2 seed 1 opening: DistributionReport { players: 13915, seniors: 9120, mean_senior_ovr: 69.72894736842105, senior_ovr_s_share: 0.024232456140350876, senior_ovr_a_share: 0.08892543859649123, club_senior_ovr_s_share: 0.03495270161936829, club_senior_ovr_a_share: 0.12169312169312169, senior_ceiling_s_share: 0.02763157894736842, senior_ceiling_a_share: 0.11140350877192982, youth_share: 0.34459216672655407, wonderkid_share: 0.002084081925979159 }
 2 seed 2 opening: DistributionReport { players: 13943, seniors: 9181, mean_senior_ovr: 69.80154667247577, senior_ovr_s_share: 0.027774752205642086, senior_ovr_a_share: 0.08909704825182442, club_senior_ovr_s_share: 0.039936102236421724, club_senior_ovr_a_share: 0.12044728434504792, senior_ceiling_s_share: 0.031478052499727696, senior_ceiling_a_share: 0.1097919616599499, youth_share: 0.34153338592842286, wonderkid_share: 0.002079896722369648 }
 60 test the_settled_world_stays_inside_its_band has been running for over 60 seconds
+2526 seed 2 season 10: with a club S 1.21% A 8.90%, everyone S 1.06% A 7.75%, mean 69.90 wonderkids 0.11%
+2526 seed 2 season 15: with a club S 1.83% A 10.09%, everyone S 1.54% A 8.48%, mean 70.04 wonderkids 0.10%
+2526 seed 2 season 20: with a club S 2.26% A 11.56%, everyone S 1.88% A 9.69%, mean 70.58 wonderkids 0.11%
+2538 seed 1 season 10: with a club S 1.08% A 8.11%, everyone S 0.93% A 6.97%, mean 69.91 wonderkids 0.12%
+2538 seed 1 season 15: with a club S 1.66% A 9.88%, everyone S 1.38% A 8.35%, mean 70.07 wonderkids 0.10%
+2538 seed 1 season 20: with a club S 2.22% A 10.82%, everyone S 1.85% A 8.93%, mean 70.47 wonderkids 0.12%
+2540 average season 10: with a club S 1.145% A 8.506%, everyone S 0.991% A 7.359%
+2540 average season 15: with a club S 1.741% A 9.987%, everyone S 1.458% A 8.416%
+2540 average season 20: with a club S 2.242% A 11.190%, everyone S 1.864% A 9.309%
+2540 test the_settled_world_stays_inside_its_band ... ok
+2540 
+2540 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 2539.97s
+2540 
