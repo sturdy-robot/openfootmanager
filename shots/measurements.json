@@ -1,0 +1,493 @@
+[
+ {
+  "shot": "a-transfers-1280x800-dark-en-normal.png",
+  "nav": "sidebar \"Transfers\"",
+  "before": {
+   "sw": 1280,
+   "iw": 1280,
+   "sh": 800,
+   "ih": 800,
+   "filters": {
+    "lines": 3,
+    "top": 310,
+    "height": 130
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "a-players-1280x800-dark-en-normal.png",
+  "before": {
+   "sw": 1280,
+   "iw": 1280,
+   "sh": 800,
+   "ih": 800,
+   "filters": {
+    "lines": 3,
+    "top": 99,
+    "height": 130
+   },
+   "firstRow": {
+    "top": 339,
+    "bottom": 396,
+    "text": "RBRight BackRORoss31Edinburgh United€2.8M84"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "a-scouting-1280x800-dark-en-normal.png",
+  "nav": "sidebar \"Scouting\"",
+  "before": {
+   "sw": 1280,
+   "iw": 1280,
+   "sh": 1092,
+   "ih": 800,
+   "filters": {
+    "lines": 4,
+    "top": 890,
+    "height": 166
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "a-squad-1280x800-dark-en-normal.png",
+  "before": {
+   "sw": 1280,
+   "iw": 1280,
+   "sh": 800,
+   "ih": 800,
+   "filters": {
+    "lines": 3,
+    "top": 116,
+    "height": 132
+   },
+   "firstRow": {
+    "top": 518,
+    "bottom": 560,
+    "text": "1MAMartinsStarting XIGKGoalkeeper, Natural positionAgileTeam"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": [
+    "div 984>974"
+   ]
+  },
+  "errors": []
+ },
+ {
+  "shot": "a-youth-1280x800-dark-en-normal.png",
+  "nav": "sidebar \"Youth Academy\"",
+  "before": {
+   "sw": 1280,
+   "iw": 1280,
+   "sh": 1182,
+   "ih": 800,
+   "filters": {
+    "lines": 2,
+    "top": 1066,
+    "height": 80
+   },
+   "firstRow": {
+    "top": 1203,
+    "bottom": 1261,
+    "text": "VUBorna VucinicIslamic Republic of IranSTStriker166484%"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "b-transfers-960x640-light-en-normal.png",
+  "nav": "sidebar \"Transfers\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 644,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 400,
+    "height": 208
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "c-transfers-960x640-dark-de-xlarge.png",
+  "nav": "sidebar \"Transfers\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 799,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 498,
+    "height": 258
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 799,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 454,
+    "height": 258
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}",
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ },
+ {
+  "shot": "d-transfers-960x640-dark-ru-xlarge.png",
+  "nav": "sidebar \"Трансферы\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 799,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 498,
+    "height": 258
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 799,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 454,
+    "height": 258
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}",
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"market\",\"team_id\":null,\"status\":\"available\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ },
+ {
+  "shot": "b-players-960x640-light-en-normal.png",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 640,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 99,
+    "height": 166
+   },
+   "firstRow": {
+    "top": 375,
+    "bottom": 437,
+    "text": "RBRight BackRORoss31Edinburgh United€2.8M84"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": [
+    "div 739>606"
+   ]
+  },
+  "errors": []
+ },
+ {
+  "shot": "c-players-960x640-dark-de-xlarge.png",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 640,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 124,
+    "height": 206
+   },
+   "firstRow": {
+    "top": 466,
+    "bottom": 544,
+    "text": "RVRechter VerteidigerRORoss31Edinburgh United2,8 Mio. €84"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": [
+    "div 962>768"
+   ]
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 640,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 124,
+    "height": 206
+   },
+   "firstRow": {
+    "top": 493,
+    "bottom": 571,
+    "text": "RVRechter VerteidigerRORoss31Edinburgh United2,8 Mio. €84"
+   },
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"all\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": [
+    "div 962>768"
+   ]
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ },
+ {
+  "shot": "d-players-960x640-dark-ru-xlarge.png",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 640,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 124,
+    "height": 206
+   },
+   "firstRow": {
+    "top": 466,
+    "bottom": 544,
+    "text": "ПЗПравый защитникRORoss31Edinburgh United2,8 млн €84"
+   },
+   "pastEdge": [],
+   "unanswered": [],
+   "cut": [],
+   "xscroll": [
+    "div 1041>768"
+   ]
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 640,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 124,
+    "height": 206
+   },
+   "firstRow": {
+    "top": 493,
+    "bottom": 571,
+    "text": "ПЗПравый защитникRORoss31Edinburgh United2,8 млн €84"
+   },
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"all\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":30}}"
+   ],
+   "cut": [],
+   "xscroll": [
+    "div 1041>768"
+   ]
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ },
+ {
+  "shot": "b-scouting-960x640-light-en-normal.png",
+  "nav": "sidebar \"Scouting\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 1192,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 990,
+    "height": 166
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "errors": []
+ },
+ {
+  "shot": "c-scouting-960x640-dark-de-xlarge.png",
+  "nav": "sidebar \"Scouting\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 1456,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 1207,
+    "height": 206
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 1456,
+   "ih": 640,
+   "filters": {
+    "lines": 4,
+    "top": 506,
+    "height": 206
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}",
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ },
+ {
+  "shot": "d-scouting-960x640-dark-ru-xlarge.png",
+  "nav": "sidebar \"Скаутинг\"",
+  "before": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 1501,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 1207,
+    "height": 250
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "typed": "150000000",
+  "after": {
+   "sw": 960,
+   "iw": 960,
+   "sh": 1501,
+   "ih": 640,
+   "filters": {
+    "lines": 5,
+    "top": 506,
+    "height": 250
+   },
+   "firstRow": null,
+   "pastEdge": [],
+   "unanswered": [
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":null,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}",
+    "get_players_page {\"query\":{\"search\":null,\"position\":null,\"positions\":[],\"age_min\":null,\"age_max\":null,\"ovr_min\":null,\"ovr_max\":null,\"value_min\":150000000,\"value_max\":null,\"in_budget\":false,\"scope\":\"scoutable\",\"team_id\":null,\"status\":\"all\",\"sort_key\":\"ovr\",\"sort_asc\":false,\"page\":1,\"page_size\":20}}"
+   ],
+   "cut": [],
+   "xscroll": []
+  },
+  "input": {
+   "sw": 140,
+   "cw": 140
+  },
+  "errors": []
+ }
+]
