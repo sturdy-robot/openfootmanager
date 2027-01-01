@@ -1481,6 +1481,28 @@ mod tests {
         assert_eq!(index_on_disk(dir.path()).saves, saved.saves);
     }
 
+    /// Given a window missing Alpha's team name, and Bravo created in another window since it read
+    /// the list, when it fills in the name, then Alpha has its name back and Bravo is still listed.
+    #[test]
+    fn filling_a_name_keeps_a_career_created_in_another_window() {
+        let dir = tempfile::tempdir().unwrap();
+        let (mut first, _, id) = two_windows(dir.path());
+        let mut index = index_on_disk(dir.path());
+        let team_name = std::mem::take(&mut index.saves[0].team_name);
+        assert!(!team_name.is_empty());
+        write_index(&dir.path().join("save_index.json"), &index).unwrap();
+        let mut second = SaveManager::init(dir.path()).unwrap();
+        first
+            .create_save(&crate::save_copy::tests::career(), "Bravo")
+            .unwrap();
+
+        second.load_saves().unwrap();
+
+        let disk = index_on_disk(dir.path());
+        assert_eq!(disk.find(&id).unwrap().team_name, team_name);
+        assert_eq!(sorted_names(disk.saves), ["Alpha", "Bravo"]);
+    }
+
     /// Given a window waiting to rebuild and another that has since published an index,
     /// when the first lists saves, then even index-only information survives.
     #[test]
