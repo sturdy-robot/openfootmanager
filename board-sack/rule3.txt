@@ -1,0 +1,22 @@
+Rules for job wboard-3-q1-30dec, written before any result was read.
+
+Variants (env OFM_MONEY, only what charge_weekly_finances reads):
+ V0 FinanceHealth::overall(). V1 wages count only when Critical (bill above 110%); cash as today.
+ V2 runway_status only. V3 as V1, wages above 110% waived when runway weeks > 12 or no runway figure
+ (projected weekly net >= 0, which covers "earns more than it spends").
+
+Week's cause: the input with the higher level sets it: wages (101-110% = wage Warning; above 110% =
+wage Critical), cash, or both (same level, Warning or Critical).
+Club-season: dates after the previous close of the club's league edition up to this close.
+"Charged at all": any points. "Full 15": one stint's season envelope reached 15.
+Club-season group: the cause that charged it most points; a tie for most goes to "both".
+Balance and weekly net of a club-season: median of its weekly readings; the table gives the median
+of those over the group.
+
+Best two of the nine combinations (V1, V2, V3 x lambda 0.2, 0.3, 0.5), computer clubs, seeds 21-32,
+ENG+PT pooled: (1) most deciles with sackings per club-season inside 0.03-0.08; (2) then the smallest
+worst distance outside the band; (3) then the smallest summed distance.
+
+Question 4: "negative balance for a whole season" = the highest daily balance since the previous close
+is below zero. "The manager" = the one in post at the season's first weekly post. "Sacked within that
+season and the next" is counted for seasons 1-4 only.
