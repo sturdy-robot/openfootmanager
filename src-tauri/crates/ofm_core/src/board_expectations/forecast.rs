@@ -15,11 +15,11 @@ use super::outcomes::{MODEL_VERSION, Settlement, match_odds};
 
 /// How much of what a club did beyond its rating last season is carried into this one, as a share
 /// of last season's per-game gap: the slope of this season's gap on last season's, fitted on the
-/// season harness's seeds 21 to 32 (4,992 consecutive club-editions; 0.38 to 0.50 by division),
+/// season harness's seeds 21 to 32 (2,496 consecutive club-editions),
 /// against the forecast of each league's own settlement set. The rest of a season over- or
-/// under-performed is luck. On the same seeds a season's points spread 12.05 around the forecast,
-/// scaled to 38 games; the edition mandate will read that.
-const RESIDUAL_CARRY: f64 = 0.445;
+/// under-performed is luck. On the same seeds a season's points spread 13.1 around the forecast,
+/// scaled to 38 games (`SEASON_POINTS_SPREAD` in `mandate.rs`).
+const RESIDUAL_CARRY: f64 = 0.4918;
 
 /// A club's side of one edition's fixtures: the points and the wins its Club OVR expects from
 /// them.
