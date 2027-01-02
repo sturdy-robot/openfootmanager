@@ -21,7 +21,7 @@ use super::outcomes::{MODEL_VERSION, Settlement};
 /// How widely a club's league points spread around its forecast over a 38-game season, fitted on
 /// the season harness's seeds 21 to 32 (see `forecast.rs`). A shorter season spreads less, by the
 /// square root of its length.
-const SEASON_POINTS_SPREAD: f64 = 12.05;
+const SEASON_POINTS_SPREAD: f64 = 13.118;
 const FULL_SEASON_GAMES: f64 = 38.0;
 /// How far under its request a club's points floor sits, in season spreads: the board accepts a
 /// season that falls a little short of its hopes. A starting value, tuned by the final calibration.

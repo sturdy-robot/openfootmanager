@@ -21,7 +21,7 @@
 
 /// The version stamped on every forecast the constants below produced, so a forecast can say
 /// which model it came from once the constants are refitted.
-pub(super) const MODEL_VERSION: u32 = 2;
+pub(super) const MODEL_VERSION: u32 = 3;
 
 pub(super) use domain::board::Settlement;
 
@@ -45,9 +45,9 @@ struct Model {
 }
 
 const MATCH_ENGINE: Model = Model {
-    slope_per_ovr_point: 0.0827,
-    home_edge: 0.104,
-    draw_weight: 0.641,
+    slope_per_ovr_point: 0.0971,
+    home_edge: 0.1038,
+    draw_weight: 0.5681,
 };
 
 const SCORELINE: Model = Model {

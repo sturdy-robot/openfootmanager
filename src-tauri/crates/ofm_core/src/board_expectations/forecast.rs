@@ -19,7 +19,7 @@ use super::outcomes::{MODEL_VERSION, Settlement, match_odds};
 /// against the forecast of each league's own settlement set. The rest of a season over- or
 /// under-performed is luck. On the same seeds a season's points spread 12.05 around the forecast,
 /// scaled to 38 games; the edition mandate will read that.
-const RESIDUAL_CARRY: f64 = 0.445;
+const RESIDUAL_CARRY: f64 = 0.4918;
 
 /// A club's side of one edition's fixtures: the points and the wins its Club OVR expects from
 /// them.
