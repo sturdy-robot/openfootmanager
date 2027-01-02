@@ -3,9 +3,9 @@ Cloud run wboard-1-q1-30dec: DONE
 Base 5b93e5bc9ad93c67350c6bd35ef83556348bf944. Setup worked (apt, Rust 1.95.0). Rows and outputs: `results/wboard-1/`.
 
 ## Runs (release, CARGO_INCREMENTAL=0, debug=0), all exit 0
-Build 4m25s. `board_fit.py selftest`: SELFTEST PASS. `fit`: exit 0. `holdout`: exit 1 for both constant sets.
+Build 4m25s. `board_fit.py selftest`: SELFTEST PASS. `fit`: exit 0. `holdout`: exit 1 for both constant sets. Today stops at G-R eng-d2, so its bands below come from `tables.py` (same script functions). Refitted passes G-R and MATCH, and fails BAND eng-d2.
 
-**Harness gap.** A finished league is archived before both harnesses read it. Unpatched, `measure_board_fit` gave no pt-d1 matches (seeds 21-32: 45600 matches, 141 s; 33-40: 30400, 96 s), and `measure_mandates` scored 72 of 192 issued editions (England only). A scratch, uncommitted patch made both also read `game.edition_archive`. England rows are identical before and after. Tables below use the patched runs unless marked (unpatched files are `asis-*`).
+**Harness gap.** A finished league is archived before both harnesses read it. Unpatched, `measure_board_fit` gave no pt-d1 matches (seeds 21-32: 45600 matches, 141 s; 33-40: 30400, 96 s), and `measure_mandates` scored 72 of 192 issued editions (England only). A scratch, uncommitted patch made both also read `game.edition_archive`. England rows are identical before and after. Tables below use the patched runs unless marked (unpatched files are `asis-*`). Patch (`scratch-harness.diff`) and drivers are in `results/wboard-1/`; the drivers run from a folder holding `rows/` and the JSON files.
 
 | patched run | matches | time |
 |---|---|---|
@@ -21,10 +21,19 @@ Build 4m25s. `board_fit.py selftest`: SELFTEST PASS. `fit`: exit 0. `holdout`: e
 
 Draws on 33-40: actual 0.2211, today 0.2368, refitted 0.2241. The followed-scope fit gives an identical constants file.
 
+The forecast recomputed with today's constants matches the stored `ovr_points` to within 0.0003 on every edition row, so "today" is the game's own forecast.
+
+`FIT_PART` slope, eng-d1 / eng-d2 / pt-d1: 0.0683 / 0.0595 / 0.0825. Rho: 0.4524 / 0.3950 / 0.4809.
+
 Held-out 33-40, mean points - xP (SE clustered by match). Gap = own Club OVR minus opponent's, at kick-off. * = outside ±0.05.
 
 | div | gap | matches | today | refitted |
 |---|---|---|---|---|
+| pooled | < -4 | 7251 | +0.0859* (0.0146) | +0.0187 (0.0146) |
+| pooled | -4 to -1.5 | 20038 | +0.0432 (0.0092) | +0.0038 (0.0092) |
+| pooled | -1.5 to 1.5 | 18311 | +0.0064 (0.0016) | -0.0007 (0.0016) |
+| pooled | 1.5 to 4 | 20038 | -0.0253 (0.0094) | +0.0012 (0.0094) |
+| pooled | ≥ 4 | 7256 | -0.0686* (0.0154) | -0.0102 (0.0154) |
 | eng-d1 | all | 15200 | +0.0106 (0.0017) | +0.0045 (0.0017) |
 | eng-d1 | < -4 | 3636 | +0.0591* (0.0204) | -0.0101 (0.0204) |
 | eng-d1 | -4 to -1.5 | 6344 | +0.0172 (0.0164) | -0.0228 (0.0164) |
@@ -44,10 +53,10 @@ Held-out 33-40, mean points - xP (SE clustered by match). Gap = own Club OVR min
 | pt-d1 | 1.5 to 4 | 7010 | -0.0113 (0.0159) | +0.0148 (0.0159) |
 | pt-d1 | ≥ 4 | 1673 | -0.0351 (0.0322) | +0.0196 (0.0322) |
 
-**Mark (±0.05 in every band): today FAILS (6 bands), refitted FAILS (2 bands, eng-d2).** Division means pass for both. In sample (21-32), refitted fails pt-d1 < -4 (-0.0821) and ≥ 4 (+0.0725).
+**Mark (±0.05 in every band), by division × gap (the script's own gate): today FAILS (6 bands), refitted FAILS (2 bands, eng-d2).** By gap band pooled over divisions: today FAILS (2), refitted PASSES. Division means pass for both. In sample (21-32), refitted fails pt-d1 < -4 (-0.0821) and ≥ 4 (+0.0725).
 
 ## 3. Settlement
-Every match row in both scopes is `engine` (68400 + 45600 each), and every edition forecast is `MatchEngine` (3600 + 2400 each). **Scoreline: 0.** The scoreline constants therefore have no rows to check or refit.
+Every match row in both scopes is `engine` (68400 + 45600 each), and every edition forecast is `MatchEngine` (3600 + 2400 each). **Scoreline: 0 in England and Portugal's leagues in the gate world; Argentina was not counted.** The scoreline constants therefore have no rows to check or refit.
 
 ## 4. Season forecast
 | | rho | sigma |
@@ -84,7 +93,7 @@ The G-R coefficients are not in the game code; both columns fit them on 21-32.
 | 5 | 87.0 | 81.2 | 80.8 | 82.7 | 76.7 |
 | all | 71.9 | 71.7 | 72.2 | 71.9 | 70.3 |
 
-Values are %. **Mark FAILS:** fifth 5 is 82.7 (limit 75), and the spread between fifths is 15.6 points (limit 15). England only: fifth 5 is 76.7 (fails), spread 11.8 (passes).
+Values are %. Mandates per cell: 192 (season 1), 240 (seasons 2 and 3), 672 per fifth (288 England only). Fifth 5 is over 75 in every season; all other cells are within 55-75. **Mark FAILS:** fifth 5 is 82.7 (limit 75), and the spread between fifths is 15.6 points (limit 15). England only: fifth 5 is 76.7 (fails), spread 11.8 (passes).
 
 ## Limits
 - Match model, settlement and forecast cover eng-d1, eng-d2 and pt-d1 only. Argentina is in the mandates only.

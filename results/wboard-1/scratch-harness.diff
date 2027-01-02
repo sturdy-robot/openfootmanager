@@ -1,0 +1,177 @@
+diff --git a/src-tauri/crates/season-harness/src/board_fit.rs b/src-tauri/crates/season-harness/src/board_fit.rs
+index 3c1189a66..16561b8bb 100644
+--- a/src-tauri/crates/season-harness/src/board_fit.rs
++++ b/src-tauri/crates/season-harness/src/board_fit.rs
+@@ -52,6 +52,7 @@ pub struct BoardFitRows {
+     /// Each finished edition's table: club → (position, reputation at the season's end).
+     finished: HashMap<Edition, HashMap<String, (usize, u32)>>,
+     emitted_editions: HashSet<ClubEdition>,
++    emitted_matches: HashSet<(String, u32, String)>,
+     rows: Vec<String>,
+ }
+ 
+@@ -87,6 +88,20 @@ fn open_stint(game: &Game, club: &str) -> Option<u64> {
+         .map(|stint| stint.id)
+ }
+ 
++/// The finished editions in the archive whose clubs are of the measured nations and that ended
++/// during the run.
++fn archived(game: &Game) -> impl Iterator<Item = &domain::edition_archive::CompletedEdition> {
++    let opening = game.clock.start_date.day().to_iso();
++    game.edition_archive.iter().filter(move |edition| {
++        edition.completed_on >= opening
++            && edition.participant_ids.first().is_some_and(|club| {
++                game.teams.iter().any(|team| {
++                    &team.id == club && NATIONS.contains(&team.football_nation.as_str())
++                })
++            })
++    })
++}
++
+ fn side(game: &Game, club: &str) -> KickOffSide {
+     KickOffSide {
+         today: club_ovr(game, club, Availability::Today),
+@@ -173,18 +188,25 @@ impl BoardFitRows {
+ 
+     fn record_matches(&mut self, game: &Game, season: u32) {
+         let mut rows = Vec::new();
+-        for league in measured_leagues(game) {
+-            for fixture in league
+-                .fixtures
++        let running =
++            measured_leagues(game).map(|l| (l.id.as_str(), l.season, &l.fixtures));
++        let finished = archived(game)
++            .map(|e| (e.competition_id.as_str(), e.season, &e.fixtures));
++        for (league_id, league_season, fixtures) in running.chain(finished) {
++            for fixture in fixtures
+                 .iter()
+                 .filter(|fixture| fixture.counts_for_league_standings())
+             {
+                 let Some(result) = &fixture.result else {
+                     continue;
+                 };
++                let key = (league_id.to_string(), league_season, fixture.id.clone());
++                if !self.emitted_matches.insert(key.clone()) {
++                    continue;
++                }
+                 let (home, away) = self
+                     .kick_off
+-                    .get(&(league.id.clone(), league.season, fixture.id.clone()))
++                    .get(&key)
+                     .copied()
+                     .unwrap_or_default();
+                 let report_label = if result.report.is_some() {
+@@ -196,8 +218,8 @@ impl BoardFitRows {
+                     "BOARD_FIT_MATCH seed={} scope={} season={season} comp={} edition={} fixture={} date={} home={} away={} today_home={} today_away={} full_home={} full_away={} stint_home={} stint_away={} mechanism={report_label} score={}-{}",
+                     self.seed,
+                     self.scope,
+-                    league.id,
+-                    league.season,
++                    league_id,
++                    league_season,
+                     fixture.id,
+                     fixture.date,
+                     fixture.home_team_id,
+@@ -217,9 +239,18 @@ impl BoardFitRows {
+     }
+ 
+     fn record_tables(&mut self, game: &Game) {
+-        for league in measured_leagues(game) {
+-            let finished: HashMap<String, (usize, u32)> = league
+-                .sorted_standings()
++        let running = measured_leagues(game)
++            .map(|l| (l.id.clone(), l.season, l.sorted_standings()));
++        let done = archived(game)
++            .map(|e| (e.competition_id.clone(), e.season, e.standings.clone()));
++        let tables: Vec<_> = done.chain(running).collect();
++        for (league_id, league_season, standings) in tables {
++            if self.finished.contains_key(&(league_id.clone(), league_season))
++                && standings.iter().all(|entry| entry.points == 0)
++            {
++                continue;
++            }
++            let finished: HashMap<String, (usize, u32)> = standings
+                 .into_iter()
+                 .enumerate()
+                 .filter_map(|(index, entry)| {
+@@ -227,8 +258,7 @@ impl BoardFitRows {
+                     Some((entry.team_id, (index + 1, team.reputation)))
+                 })
+                 .collect();
+-            self.finished
+-                .insert((league.id.clone(), league.season), finished);
++            self.finished.insert((league_id, league_season), finished);
+         }
+     }
+ 
+@@ -261,7 +291,7 @@ impl BoardFitRows {
+                 .get(&key)
+                 .map_or_else(|| "-".to_string(), u32::to_string);
+             self.rows.push(format!(
+-                    "BOARD_FIT_EDITION seed={} scope={} season={season} comp={} edition={} club={} ovr={:.4} rank={} clubs={} games={} ovr_points={:.4} residual_points={:.4} partial={} model={} issued={} reputation_at_issue={reputation_at_issue} reputation_at_end={reputation_at_end} position={position} actual={actual} actual_games={actual_games}",
++                    "BOARD_FIT_EDITION seed={} scope={} season={season} comp={} edition={} club={} ovr={:.4} rank={} clubs={} games={} ovr_points={:.4} residual_points={:.4} partial={} model={} issued={} reputation_at_issue={reputation_at_issue} reputation_at_end={reputation_at_end} settlement={:?} position={position} actual={actual} actual_games={actual_games}",
+                     self.seed,
+                     self.scope,
+                     forecast.competition_id,
+@@ -276,6 +306,7 @@ impl BoardFitRows {
+                     forecast.partial,
+                     forecast.model_version,
+                     forecast.issued_on,
++                    forecast.settlement,
+                 ));
+         }
+     }
+diff --git a/src-tauri/crates/season-harness/tests/measure_mandates.rs b/src-tauri/crates/season-harness/tests/measure_mandates.rs
+index ab48c270d..8575d3026 100644
+--- a/src-tauri/crates/season-harness/tests/measure_mandates.rs
++++ b/src-tauri/crates/season-harness/tests/measure_mandates.rs
+@@ -190,15 +190,32 @@ impl MandateRows<'_> {
+ 
+     /// Prints each club's mandate of the editions just completed, with its outcome.
+     fn read_completed_editions(&mut self, game: &Game) {
+-        for league in game.competitions.iter().filter(|league| is_league(league)) {
+-            if !ofm_core::end_of_season::is_league_complete(league)
+-                || !self.reported.insert((league.id.clone(), league.season))
+-            {
++        let running = game
++            .competitions
++            .iter()
++            .filter(|l| is_league(l) && ofm_core::end_of_season::is_league_complete(l))
++            .map(|l| (l.id.clone(), l.season, l.sorted_standings()));
++        let done = game
++            .edition_archive
++            .iter()
++            .map(|e| (e.competition_id.clone(), e.season, e.standings.clone()));
++        let editions: Vec<_> = running.chain(done).collect();
++        for (league_id, league_season, finishing) in editions {
++            let mandates: Vec<&SeasonMandate> = game
++                .board
++                .mandates
++                .iter()
++                .filter(|m| {
++                    m.kind == MandateKind::FullEdition
++                        && m.competition_id == league_id
++                        && m.season == league_season
++                })
++                .collect();
++            if mandates.is_empty() || !self.reported.insert((league_id.clone(), league_season)) {
+                 continue;
+             }
+-            let finishing = league.sorted_standings();
+             let clubs = finishing.len() as u32;
+-            for mandate in edition_mandates(game, league) {
++            for mandate in mandates {
+                 let finished = finishing
+                     .iter()
+                     .position(|entry| entry.team_id == mandate.club_id)
+@@ -235,8 +252,8 @@ impl MandateRows<'_> {
+                     "MANDATE seed {} run_season {} league {} season {} clubs {} club {} rank {} target {} floor {} requested {:.1} games {} wins {} ambition {:.2} finished {} points {} met {}",
+                     self.seed,
+                     self.run_season,
+-                    league.id,
+-                    league.season,
++                    league_id,
++                    league_season,
+                     clubs,
+                     mandate.club_id,
+                     rank.map_or("-".into(), |rank| rank.to_string()),
