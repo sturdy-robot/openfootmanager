@@ -1,0 +1,44 @@
+G-R eng-d1: 640 club-seasons, OVR+residual 0.338 vs OVR+reputation 0.322: PASS
+G-R eng-d2: 640 club-seasons, OVR+residual 0.137 vs OVR+reputation 0.157: PASS
+G-R pt-d1: 640 club-seasons, OVR+residual 0.358 vs OVR+reputation 0.371: PASS
+G-R seeds 33-40: PASS
+MATCH eng-d1 engine issue: 15200 matches, mean points - xP +0.0047: PASS
+MATCH eng-d1 engine kick-off: 15200 matches, mean points - xP +0.0045: PASS
+MATCH eng-d2 engine issue: 15200 matches, mean points - xP -0.0015: PASS
+MATCH eng-d2 engine kick-off: 15200 matches, mean points - xP -0.0013: PASS
+MATCH pt-d1 engine issue: 15200 matches, mean points - xP +0.0011: PASS
+MATCH pt-d1 engine kick-off: 15200 matches, mean points - xP +0.0013: PASS
+MATCH seeds 33-40: PASS
+BAND pooled eng-d1 engine gap [-inf, -4.0): 3636 sides, mean points - xP -0.0101: PASS
+BAND pooled eng-d1 engine gap [-4.0, -1.5): 6344 sides, mean points - xP -0.0228: PASS
+BAND pooled eng-d1 engine gap [-1.5, +1.5): 10439 sides, mean points - xP -0.0001: PASS
+BAND pooled eng-d1 engine gap [+1.5, +4.0): 6343 sides, mean points - xP +0.0397: PASS
+BAND pooled eng-d1 engine gap [+4.0, +inf): 3638 sides, mean points - xP +0.0186: PASS
+BAND pooled eng-d2 engine gap [-inf, -4.0): 1943 sides, mean points - xP +0.0882: FAIL
+BAND pooled eng-d2 engine gap [-4.0, -1.5): 6687 sides, mean points - xP +0.0461: PASS
+BAND pooled eng-d2 engine gap [-1.5, +1.5): 13140 sides, mean points - xP -0.0010: PASS
+BAND pooled eng-d2 engine gap [+1.5, +4.0): 6685 sides, mean points - xP -0.0496: PASS
+BAND pooled eng-d2 engine gap [+4.0, +inf): 1945 sides, mean points - xP -0.0898: FAIL
+BAND pooled pt-d1 engine gap [-inf, -4.0): 1672 sides, mean points - xP +0.0003: PASS
+BAND pooled pt-d1 engine gap [-4.0, -1.5): 7007 sides, mean points - xP -0.0124: PASS
+BAND pooled pt-d1 engine gap [-1.5, +1.5): 13038 sides, mean points - xP -0.0009: PASS
+BAND pooled pt-d1 engine gap [+1.5, +4.0): 7010 sides, mean points - xP +0.0148: PASS
+BAND pooled pt-d1 engine gap [+4.0, +inf): 1673 sides, mean points - xP +0.0196: PASS
+BAND pooled: FAIL
+BAND by-mechanism eng-d1 engine gap [-inf, -4.0): 3636 sides, mean points - xP -0.0101: PASS
+BAND by-mechanism eng-d1 engine gap [-4.0, -1.5): 6344 sides, mean points - xP -0.0228: PASS
+BAND by-mechanism eng-d1 engine gap [-1.5, +1.5): 10439 sides, mean points - xP -0.0001: PASS
+BAND by-mechanism eng-d1 engine gap [+1.5, +4.0): 6343 sides, mean points - xP +0.0397: PASS
+BAND by-mechanism eng-d1 engine gap [+4.0, +inf): 3638 sides, mean points - xP +0.0186: PASS
+BAND by-mechanism eng-d2 engine gap [-inf, -4.0): 1943 sides, mean points - xP +0.0882: FAIL
+BAND by-mechanism eng-d2 engine gap [-4.0, -1.5): 6687 sides, mean points - xP +0.0461: PASS
+BAND by-mechanism eng-d2 engine gap [-1.5, +1.5): 13140 sides, mean points - xP -0.0010: PASS
+BAND by-mechanism eng-d2 engine gap [+1.5, +4.0): 6685 sides, mean points - xP -0.0496: PASS
+BAND by-mechanism eng-d2 engine gap [+4.0, +inf): 1945 sides, mean points - xP -0.0898: FAIL
+BAND by-mechanism pt-d1 engine gap [-inf, -4.0): 1672 sides, mean points - xP +0.0003: PASS
+BAND by-mechanism pt-d1 engine gap [-4.0, -1.5): 7007 sides, mean points - xP -0.0124: PASS
+BAND by-mechanism pt-d1 engine gap [-1.5, +1.5): 13038 sides, mean points - xP -0.0009: PASS
+BAND by-mechanism pt-d1 engine gap [+1.5, +4.0): 7010 sides, mean points - xP +0.0148: PASS
+BAND by-mechanism pt-d1 engine gap [+4.0, +inf): 1673 sides, mean points - xP +0.0196: PASS
+BAND by-mechanism: FAIL
+DECISION by-mechanism, the sets the game ships: FAIL (pooled, diagnostic: FAIL)

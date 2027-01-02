@@ -1,0 +1,114 @@
+## 33-40 today: b 0.0827 h 0.1040 nu 0.6410 matches 45600 logloss 1.05188  home 0.4256 pred 0.4197 draw 0.2211 pred 0.2368
+ALL band 0: +0.0859 se 0.0146 matches 7251 sides 7251 FAIL
+ALL band 1: +0.0432 se 0.0092 matches 20038 sides 20038 PASS
+ALL band 2: +0.0064 se 0.0016 matches 18311 sides 36617 PASS
+ALL band 3: -0.0253 se 0.0094 matches 20038 sides 20038 PASS
+ALL band 4: -0.0686 se 0.0154 matches 7256 sides 7256 FAIL
+eng-d1 band all: +0.0106 se 0.0017 matches 15200 sides 30400 PASS
+eng-d1 band 0: +0.0591 se 0.0204 matches 3636 sides 3636 FAIL
+eng-d1 band 1: +0.0172 se 0.0164 matches 6344 sides 6344 PASS
+eng-d1 band 2: +0.0070 se 0.0029 matches 5220 sides 10439 PASS
+eng-d1 band 3: +0.0125 se 0.0169 matches 6343 sides 6343 PASS
+eng-d1 band 4: -0.0421 se 0.0216 matches 3638 sides 3638 PASS
+eng-d2 band all: +0.0052 se 0.0017 matches 15200 sides 30400 PASS
+eng-d2 band 0: +0.1545 se 0.0287 matches 1943 sides 1943 FAIL
+eng-d2 band 1: +0.0852 se 0.0160 matches 6687 sides 6687 FAIL
+eng-d2 band 2: +0.0061 se 0.0026 matches 6570 sides 13140 PASS
+eng-d2 band 3: -0.0758 se 0.0163 matches 6685 sides 6685 FAIL
+eng-d2 band 4: -0.1471 se 0.0299 matches 1945 sides 1945 FAIL
+pt-d1 band all: +0.0078 se 0.0017 matches 15200 sides 30400 PASS
+pt-d1 band 0: +0.0647 se 0.0307 matches 1672 sides 1672 FAIL
+pt-d1 band 1: +0.0267 se 0.0155 matches 7007 sides 7007 PASS
+pt-d1 band 2: +0.0062 se 0.0026 matches 6521 sides 13038 PASS
+pt-d1 band 3: -0.0113 se 0.0159 matches 7010 sides 7010 PASS
+pt-d1 band 4: -0.0351 se 0.0322 matches 1673 sides 1673 PASS
+## 33-40 fitted: b 0.0697 h 0.1001 nu 0.5918 matches 45600 logloss 1.05060  home 0.4256 pred 0.4257 draw 0.2211 pred 0.2241
+ALL band 0: +0.0187 se 0.0146 matches 7251 sides 7251 PASS
+ALL band 1: +0.0038 se 0.0092 matches 20038 sides 20038 PASS
+ALL band 2: -0.0007 se 0.0016 matches 18311 sides 36617 PASS
+ALL band 3: +0.0012 se 0.0094 matches 20038 sides 20038 PASS
+ALL band 4: -0.0102 se 0.0154 matches 7256 sides 7256 PASS
+eng-d1 band all: +0.0045 se 0.0017 matches 15200 sides 30400 PASS
+eng-d1 band 0: -0.0101 se 0.0204 matches 3636 sides 3636 PASS
+eng-d1 band 1: -0.0228 se 0.0164 matches 6344 sides 6344 PASS
+eng-d1 band 2: -0.0001 se 0.0029 matches 5220 sides 10439 PASS
+eng-d1 band 3: +0.0397 se 0.0169 matches 6343 sides 6343 PASS
+eng-d1 band 4: +0.0186 se 0.0216 matches 3638 sides 3638 PASS
+eng-d2 band all: -0.0013 se 0.0017 matches 15200 sides 30400 PASS
+eng-d2 band 0: +0.0882 se 0.0287 matches 1943 sides 1943 FAIL
+eng-d2 band 1: +0.0461 se 0.0160 matches 6687 sides 6687 PASS
+eng-d2 band 2: -0.0010 se 0.0026 matches 6570 sides 13140 PASS
+eng-d2 band 3: -0.0496 se 0.0163 matches 6685 sides 6685 PASS
+eng-d2 band 4: -0.0898 se 0.0299 matches 1945 sides 1945 FAIL
+pt-d1 band all: +0.0013 se 0.0017 matches 15200 sides 30400 PASS
+pt-d1 band 0: +0.0003 se 0.0307 matches 1672 sides 1672 PASS
+pt-d1 band 1: -0.0124 se 0.0155 matches 7007 sides 7007 PASS
+pt-d1 band 2: -0.0009 se 0.0026 matches 6521 sides 13038 PASS
+pt-d1 band 3: +0.0148 se 0.0159 matches 7010 sides 7010 PASS
+pt-d1 band 4: +0.0196 se 0.0322 matches 1673 sides 1673 PASS
+FC 33-40 today ALL: rho used 0.4450 sigma used 12.050 | mean err +0.192 rmse 12.340 spread@rho-used 12.338 | own-fit rho 0.4601 (1664 pairs) sigma 12.337 n 2400
+FC 33-40 today eng-d1: rho used 0.4450 sigma used 12.050 | mean err -0.804 rmse 12.469 spread@rho-used 12.443 | own-fit rho 0.4660 (512 pairs) sigma 12.438 n 800
+FC 33-40 today eng-d2: rho used 0.4450 sigma used 12.050 | mean err +1.196 rmse 12.559 spread@rho-used 12.502 | own-fit rho 0.3639 (512 pairs) sigma 12.495 n 800
+FC 33-40 today pt-d1: rho used 0.4450 sigma used 12.050 | mean err +0.186 rmse 11.984 spread@rho-used 11.982 | own-fit rho 0.5148 (640 pairs) sigma 11.953 n 800
+FC 33-40 fitted ALL: rho used 0.4510 sigma used 12.360 | mean err +0.022 rmse 12.287 spread@rho-used 12.287 | own-fit rho 0.4602 (1664 pairs) sigma 12.287 n 2400
+FC 33-40 fitted eng-d1: rho used 0.4510 sigma used 12.360 | mean err -1.035 rmse 12.459 spread@rho-used 12.416 | own-fit rho 0.4677 (512 pairs) sigma 12.412 n 800
+FC 33-40 fitted eng-d2: rho used 0.4510 sigma used 12.360 | mean err +1.073 rmse 12.437 spread@rho-used 12.390 | own-fit rho 0.3533 (512 pairs) sigma 12.376 n 800
+FC 33-40 fitted pt-d1: rho used 0.4510 sigma used 12.360 | mean err +0.027 rmse 11.959 spread@rho-used 11.959 | own-fit rho 0.5179 (640 pairs) sigma 11.932 n 800
+## 21-32 today: b 0.0827 h 0.1040 nu 0.6410 matches 68400 logloss 1.05243  home 0.4258 pred 0.4199 draw 0.2241 pred 0.2369
+ALL band 0: +0.0625 se 0.0119 matches 10710 sides 10710 FAIL
+ALL band 1: +0.0370 se 0.0076 matches 29247 sides 29247 PASS
+ALL band 2: +0.0086 se 0.0012 matches 28443 sides 56871 PASS
+ALL band 3: -0.0257 se 0.0078 matches 29257 sides 29257 PASS
+ALL band 4: -0.0575 se 0.0126 matches 10715 sides 10715 FAIL
+eng-d1 band all: +0.0090 se 0.0014 matches 22800 sides 45600 PASS
+eng-d1 band 0: +0.0801 se 0.0174 matches 5074 sides 5074 FAIL
+eng-d1 band 1: +0.0425 se 0.0131 matches 9806 sides 9806 PASS
+eng-d1 band 2: +0.0121 se 0.0023 matches 7920 sides 15833 PASS
+eng-d1 band 3: -0.0275 se 0.0135 matches 9810 sides 9810 PASS
+eng-d1 band 4: -0.0659 se 0.0184 matches 5077 sides 5077 FAIL
+eng-d2 band all: +0.0048 se 0.0014 matches 22800 sides 45600 PASS
+eng-d2 band 0: +0.1015 se 0.0227 matches 2987 sides 2987 FAIL
+eng-d2 band 1: +0.0668 se 0.0133 matches 9496 sides 9496 FAIL
+eng-d2 band 2: +0.0090 se 0.0021 matches 10317 sides 20630 PASS
+eng-d2 band 3: -0.0613 se 0.0136 matches 9500 sides 9500 FAIL
+eng-d2 band 4: -0.1073 se 0.0239 matches 2987 sides 2987 FAIL
+pt-d1 band all: +0.0053 se 0.0014 matches 22800 sides 45600 PASS
+pt-d1 band 0: -0.0153 se 0.0233 matches 2649 sides 2649 PASS
+pt-d1 band 1: +0.0032 se 0.0129 matches 9945 sides 9945 PASS
+pt-d1 band 2: +0.0054 se 0.0021 matches 10206 sides 20408 PASS
+pt-d1 band 3: +0.0101 se 0.0133 matches 9947 sides 9947 PASS
+pt-d1 band 4: +0.0147 se 0.0250 matches 2651 sides 2651 PASS
+## 21-32 fitted: b 0.0697 h 0.1001 nu 0.5918 matches 68400 logloss 1.05149  home 0.4258 pred 0.4258 draw 0.2241 pred 0.2241
+ALL band 0: -0.0052 se 0.0119 matches 10710 sides 10710 PASS
+ALL band 1: -0.0024 se 0.0076 matches 29247 sides 29247 PASS
+ALL band 2: +0.0015 se 0.0012 matches 28443 sides 56871 PASS
+ALL band 3: +0.0008 se 0.0078 matches 29257 sides 29257 PASS
+ALL band 4: +0.0014 se 0.0126 matches 10715 sides 10715 PASS
+eng-d1 band all: +0.0029 se 0.0014 matches 22800 sides 45600 PASS
+eng-d1 band 0: +0.0114 se 0.0174 matches 5074 sides 5074 PASS
+eng-d1 band 1: +0.0023 se 0.0131 matches 9806 sides 9806 PASS
+eng-d1 band 2: +0.0051 se 0.0023 matches 7920 sides 15833 PASS
+eng-d1 band 3: -0.0002 se 0.0135 matches 9810 sides 9810 PASS
+eng-d1 band 4: -0.0056 se 0.0184 matches 5077 sides 5077 PASS
+eng-d2 band all: -0.0016 se 0.0014 matches 22800 sides 45600 PASS
+eng-d2 band 0: +0.0348 se 0.0227 matches 2987 sides 2987 PASS
+eng-d2 band 1: +0.0277 se 0.0133 matches 9496 sides 9496 PASS
+eng-d2 band 2: +0.0020 se 0.0021 matches 10317 sides 20630 PASS
+eng-d2 band 3: -0.0352 se 0.0136 matches 9500 sides 9500 PASS
+eng-d2 band 4: -0.0496 se 0.0239 matches 2987 sides 2987 PASS
+pt-d1 band all: -0.0012 se 0.0014 matches 22800 sides 45600 PASS
+pt-d1 band 0: -0.0821 se 0.0233 matches 2649 sides 2649 FAIL
+pt-d1 band 1: -0.0357 se 0.0129 matches 9945 sides 9945 PASS
+pt-d1 band 2: -0.0017 se 0.0021 matches 10206 sides 20408 PASS
+pt-d1 band 3: +0.0360 se 0.0133 matches 9947 sides 9947 PASS
+pt-d1 band 4: +0.0725 se 0.0250 matches 2651 sides 2651 FAIL
+FC 21-32 today ALL: rho used 0.4450 sigma used 12.050 | mean err +0.184 rmse 12.407 spread@rho-used 12.405 | own-fit rho 0.4502 (2496 pairs) sigma 12.405 n 3600
+FC 21-32 today eng-d1: rho used 0.4450 sigma used 12.050 | mean err -0.793 rmse 12.373 spread@rho-used 12.348 | own-fit rho 0.4616 (768 pairs) sigma 12.344 n 1200
+FC 21-32 today eng-d2: rho used 0.4450 sigma used 12.050 | mean err +1.231 rmse 12.597 spread@rho-used 12.537 | own-fit rho 0.4000 (768 pairs) sigma 12.540 n 1200
+FC 21-32 today pt-d1: rho used 0.4450 sigma used 12.050 | mean err +0.112 rmse 12.247 spread@rho-used 12.247 | own-fit rho 0.4708 (960 pairs) sigma 12.243 n 1200
+FC 21-32 fitted ALL: rho used 0.4510 sigma used 12.360 | mean err +0.011 rmse 12.360 spread@rho-used 12.360 | own-fit rho 0.4510 (2496 pairs) sigma 12.360 n 3600
+FC 21-32 fitted eng-d1: rho used 0.4510 sigma used 12.360 | mean err -1.028 rmse 12.365 spread@rho-used 12.322 | own-fit rho 0.4524 (768 pairs) sigma 12.322 n 1200
+FC 21-32 fitted eng-d2: rho used 0.4510 sigma used 12.360 | mean err +1.107 rmse 12.505 spread@rho-used 12.455 | own-fit rho 0.3950 (768 pairs) sigma 12.457 n 1200
+FC 21-32 fitted pt-d1: rho used 0.4510 sigma used 12.360 | mean err -0.045 rmse 12.208 spread@rho-used 12.208 | own-fit rho 0.4809 (960 pairs) sigma 12.202 n 1200
+gr today {"eng-d1": {"ovr+reputation": [0.02114230906470631, 0.0016461077852583006], "ovr+residual": [0.07791337878875881, 0.481628725159398]}, "eng-d2": {"ovr+reputation": [0.028872375947602325, 0.0013582569514716963], "ovr+residual": [0.07927063082793047, 0.4243211423640043]}, "pt-d1": {"ovr+reputation": [0.004004926548768208, 0.0016766122663489506], "ovr+residual": [0.09440352730179338, 0.4717518056865833]}}
+gr fitted {"eng-d1": {"ovr+reputation": [0.02114230906470631, 0.0016461077852583006], "ovr+residual": [0.07381397498495534, 0.49166635302086975]}, "eng-d2": {"ovr+reputation": [0.028872375947602325, 0.0013582569514716963], "ovr+residual": [0.07545569250872283, 0.43635643630551096]}, "pt-d1": {"ovr+reputation": [0.004004926548768208, 0.0016766122663489506], "ovr+residual": [0.08813739698789254, 0.4790362061463162]}}
