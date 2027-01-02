@@ -492,7 +492,7 @@ fn edition_mandates(
         return Vec::new();
     }
     let field = division_size(league);
-    let last_safe_place = last_safe_place(field as u32, relegation_places);
+    let lowest_asked = lowest_place_asked(field as u32, relegation_places);
     let targets: Vec<Option<u32>> = if forecasts.len() < 2 && field > 1 {
         // A lone rated club among clubs that cannot field a side has no one to be ranked against:
         // the board asks it for points only.
@@ -503,7 +503,7 @@ fn edition_mandates(
         };
         places
             .into_iter()
-            .map(|place| capped_target(place, last_safe_place))
+            .map(|place| capped_target(place, lowest_asked))
             .collect()
     };
     forecasts
@@ -757,17 +757,29 @@ fn clear_favourite(
     (clear_leader(finishes_before_ambition) == Some(favourite)).then_some(favourite)
 }
 
-/// `place` held clear of the drop zone, whose first place is below `last_safe_place`. The clear
-/// favourite's title demand stands. When only first place stays up, every other club is asked for
-/// its points alone: the cap would otherwise ask it for the title it was not set.
-fn capped_target(place: u32, last_safe_place: u32) -> Option<u32> {
+/// `place`, or `lowest_asked` when that is higher up the table. The clear favourite's title demand
+/// stands. When only first place stays up, every other club is asked for its points alone: the cap
+/// would otherwise ask it for the title it was not set.
+fn capped_target(place: u32, lowest_asked: u32) -> Option<u32> {
     if place == 1 {
         Some(1)
-    } else if last_safe_place < 2 {
+    } else if lowest_asked < 2 {
         None
     } else {
-        Some(place.min(last_safe_place))
+        Some(place.min(lowest_asked))
     }
+}
+
+/// The lowest place the board of any club of a `field`-club table asks for: clear of the drop
+/// zone, and clear of the last places where few or no clubs go down. Without that, the clubs
+/// ranked last would be asked for last place, which no season can miss.
+fn lowest_place_asked(field: u32, relegation_places: u32) -> u32 {
+    last_safe_place(field, relegation_places.max(last_places(field)))
+}
+
+/// The last places of a `field`-club table: three of twenty, and as large a share of any other.
+fn last_places(field: u32) -> u32 {
+    (field * 3 + 10) / 20
 }
 
 /// The lowest place of a `field`-club table that keeps a club up when its bottom
@@ -1485,7 +1497,7 @@ mod tests {
 
     /// Given a twenty-club league that relegates four, one that relegates none, and a one-club
     ///       table
-    /// When the lowest place the board may ask for is read, and targets are held clear of it
+    /// When the last place clear of the drop is read, and targets are held to it
     /// Then it is 16th, the last place clear of the drop; 20th; and 1st; and a 19th becomes 16th
     ///      while a 3rd stays 3rd
     #[test]
@@ -1495,6 +1507,30 @@ mod tests {
         assert_eq!(last_safe_place(20, 4), 16);
         assert_eq!(last_safe_place(20, 0), 20);
         assert_eq!(last_safe_place(1, 1), 1);
+    }
+
+    /// Given leagues of 20, 18, 12 and 6 clubs, where none, one, three or four go down
+    /// When the lowest place the board asks for is read
+    /// Then it stays clear of the last places, three of twenty, and of a larger drop zone
+    #[test]
+    fn no_board_asks_for_one_of_the_last_places() {
+        for (field, relegated, lowest) in [
+            (20, 0, 17),
+            (20, 1, 17),
+            (20, 3, 17),
+            (20, 4, 16),
+            (18, 0, 15),
+            (12, 0, 10),
+            (6, 0, 5),
+            (6, 1, 5),
+            (2, 0, 2),
+        ] {
+            assert_eq!(
+                lowest_place_asked(field, relegated),
+                lowest,
+                "{field} clubs, {relegated} go down"
+            );
+        }
     }
 
     fn an_even_league() -> Vec<f64> {
