@@ -263,11 +263,30 @@ def compare(control, arm):
             show(f"PAIRED {group} {metric}", difference=mean, lower=low, upper=high)
 
 
+def check_jobs(folder, jobs):
+    revisions = set()
+    for name in jobs:
+        fields = dict(w.split("=", 1) for w in (folder / name / "complete").read_text().split())
+        if fields["arm"] != folder.name or fields["job"] != name:
+            raise ValueError(f"wrong job in {folder}/{name}")
+        revisions.add(fields["revision"])
+    if len(revisions) != 1:
+        raise ValueError("mixed revisions")
+    return revisions.pop()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("control", type=Path)
     parser.add_argument("arm", type=Path, nargs="?")
     args = parser.parse_args()
+    if args.control.name != "control" or args.arm and args.arm.name == "control":
+        parser.error("give control first, then a different setting")
+    jobs = list(map(str, SEEDS[::2]))
+    revision = check_jobs(args.control, jobs)
+    if args.arm and check_jobs(args.arm, jobs) != revision:
+        raise ValueError("control and setting come from different revisions")
+    print(f"REVISION {revision}")
     control, failures, nations = report(args.control)
     if args.arm:
         arm, other, countries = report(args.arm)
@@ -275,6 +294,11 @@ def main():
             raise ValueError("different leagues")
         compare(control, arm)
         failures.extend(other)
+    for folder in filter(None, [args.control, args.arm]):
+        if check_jobs(folder, ["quick", "settled"]) != revision:
+            raise ValueError("checks on another revision")
+        print(f"GUARDS {folder.name} opening and settled passed")
+        print((folder / "quick" / "styles.txt").read_text(), end="")
     if failures:
         raise SystemExit(f"Failed checks: {failures}")
 

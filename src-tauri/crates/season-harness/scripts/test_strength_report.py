@@ -100,3 +100,9 @@ class StrengthReport(unittest.TestCase):
         self.assertEqual(result["titles"], 0)
         self.assertIn("STRENGTH all pooled tables=10", log.getvalue())
         self.assertIn("titles=0.10000", log.getvalue())
+
+    def test_noise_widens_the_bound_for_eight_possible_settings(self):
+        """Given four paired gains, when the sample varies, then the adjusted lower bound crosses zero."""
+        _, low, high = paired(dict.fromkeys(range(4), .25), dict(enumerate([.3, .3, .4, .4])))
+        self.assertAlmostEqual(low, -.0556521624)
+        self.assertAlmostEqual(high, .2556521624)
