@@ -1,0 +1,25 @@
+14:41:35 user 0.3 24 rc 0 secs 655
+14:42:03 user 0.3 22 rc 0 secs 683
+14:42:21 user 0.3 21 rc 0 secs 701
+14:42:33 user 0.3 23 rc 0 secs 713
+14:54:44 user 0.3 26 rc 0 secs 761
+14:56:20 user 0.3 25 rc 0 secs 885
+14:57:31 user 0.3 28 rc 0 secs 898
+14:57:46 user 0.3 27 rc 0 secs 925
+15:07:53 user 0.3 29 rc 0 secs 789
+15:10:31 user 0.3 32 rc 0 secs 765
+15:10:42 user 0.3 30 rc 0 secs 862
+15:10:59 user 0.3 31 rc 0 secs 808
+15:22:07 user 0.5 21 rc 0 secs 854
+15:24:43 user 0.5 22 rc 0 secs 852
+15:26:48 user 0.5 23 rc 0 secs 966
+15:26:53 user 0.5 24 rc 0 secs 954
+15:38:16 user 0.5 25 rc 0 secs 969
+15:40:14 user 0.5 26 rc 0 secs 931
+15:43:22 user 0.5 28 rc 0 secs 989
+15:44:01 user 0.5 27 rc 0 secs 1033
+15:54:36 user 0.5 29 rc 0 secs 980
+15:57:11 user 0.5 30 rc 0 secs 1017
+15:59:36 user 0.5 32 rc 0 secs 935
+15:59:55 user 0.5 31 rc 0 secs 993
+DONE
