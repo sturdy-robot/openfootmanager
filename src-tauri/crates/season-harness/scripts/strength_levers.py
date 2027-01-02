@@ -101,7 +101,7 @@ def measure(root, out, job):
         return text
 
     if job == "quick":
-        run("observer", "season-harness", "measure_strength", 5)
+        run("observer", "season-harness", "measure_strength", 6)
         log = run("tactics", "ofm_core", "tactical_identity_probe", 1, "--ignored", "--exact",
                   "report_identity_versus_identity")
         summary = "\n".join("TACTICS " + line for line in tactics(log))

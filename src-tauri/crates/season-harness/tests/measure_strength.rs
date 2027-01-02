@@ -33,11 +33,12 @@ enum Exit {
 
 fn departure(
     history: &[PlayerMovementEntry],
+    at_close: usize,
     club: &str,
     reputation: impl Fn(&str) -> Option<u32>,
     seller: u32,
 ) -> Exit {
-    for entry in history {
+    for entry in &history[at_close..] {
         if entry.kind == PlayerMovementKind::Retired {
             return Exit::Retired;
         }
@@ -190,11 +191,11 @@ impl Squad {
                     .expect("retiree")
                     .movements[..]
             };
-            let new = &history[player.movement_history.len()..];
             exits.insert(
                 player.id.clone(),
                 departure(
-                    new,
+                    history,
+                    player.movement_history.len(),
                     &team.id,
                     reputation,
                     reputation(&team.id).expect("seller"),
@@ -210,6 +211,30 @@ impl Squad {
             .players
             .retain(|p| exits.get(&p.id) != Some(&kind));
         self.ovr() - before
+    }
+
+    // An order or position change can affect the final selection. Only price it
+    // after proving that no departure, arrival or change of skill was missed.
+    fn reconcile(&mut self, game: &Game, club: &str) {
+        let players: Vec<_> = game
+            .players
+            .iter()
+            .filter(|p| p.team_id.as_deref() == Some(club))
+            .collect();
+        assert_eq!(players.len(), self.view.players.len());
+        for player in &players {
+            let seen = self
+                .view
+                .players
+                .iter()
+                .find(|p| p.id == player.id)
+                .expect("summer entry");
+            assert_eq!(seen.attributes, player.attributes);
+            assert_eq!(seen.squad_role, player.squad_role);
+        }
+        let before = self.ovr();
+        self.view.players = players.into_iter().cloned().collect();
+        self.summer.other_skills += self.ovr() - before;
     }
 
     fn compare(mut self, game: &Game) -> Summer {
@@ -250,9 +275,8 @@ impl Squad {
         } else {
             self.summer.formation = shape;
         }
-        // Other changes include position changes and a possible change of pool order.
+        self.reconcile(game, &now.id);
         let actual = rating(game, &now.id);
-        self.summer.other_skills += actual - self.ovr();
         assert!((self.closing + self.summer.total() - actual).abs() < 1e-8);
         self.summer
     }
@@ -567,7 +591,7 @@ mod tests {
             },
         ];
         assert_eq!(
-            departure(&history[1..], "alpha", |_| Some(400), 500),
+            departure(&history, 1, "alpha", |_| Some(400), 500),
             Exit::Down
         );
     }
@@ -588,10 +612,13 @@ mod tests {
             expiry(),
             PlayerMovementEntry::new("2034-06-10", PlayerMovementKind::FreeAgentSigning),
         ];
-        assert_eq!(departure(&history, "alpha", |_| None, 500), Exit::Expired);
+        assert_eq!(
+            departure(&history, 0, "alpha", |_| None, 500),
+            Exit::Expired
+        );
     }
 
-    /// Given one home win, one draw and an away win, when points are totalled,
+    /// Given two home wins, one draw and an away win, when points are totalled,
     /// then each win earns three and draws leave the edge unchanged.
     #[test]
     fn home_advantage_counts_results_instead_of_goal_margin() {
@@ -599,9 +626,10 @@ mod tests {
         scores.add(4, 0);
         scores.add(1, 1);
         scores.add(0, 1);
+        scores.add(2, 0);
         assert_eq!(
             (scores.games, scores.home, scores.edge, scores.goals),
-            (3, 1, 0, 7)
+            (4, 2, 3, 9)
         );
     }
 
@@ -625,5 +653,37 @@ mod tests {
         assert!(summer.changed);
         assert_eq!(summer.manager, 0.0);
         assert_eq!(summer.total(), 0.0);
+    }
+
+    /// Given a first choice player whose departure weakens his club, when his contract ends,
+    /// then the whole loss goes to expiry and the opening squad is left alone.
+    #[test]
+    fn the_cost_of_losing_a_starter_at_expiry_is_measured_on_the_remaining_eleven() {
+        let mut game = WorldSpec::gate(1).build().expect("world");
+        let club = game.teams[0].id.clone();
+        let before = Squad::capture(&game, &club);
+        let mut loss = 0.0;
+        for index in 0..game.players.len() {
+            if game.players[index].team_id.as_ref() != Some(&club) {
+                continue;
+            }
+            game.players[index].team_id = None;
+            loss = before.closing - rating(&game, &club);
+            if loss > 0.01 {
+                game.players[index]
+                    .record_movement(PlayerMovementEntry {
+                        from_team_id: Some(club.clone()),
+                        ..expiry()
+                    })
+                    .expect("release");
+                break;
+            }
+            game.players[index].team_id = Some(club.clone());
+        }
+        assert!(loss > 0.01);
+        let summer = before.compare(&game);
+        assert!((summer.expired + loss).abs() < 1e-8);
+        assert_eq!(summer.moves, 0.0);
+        assert_eq!(summer.other_skills, 0.0);
     }
 }
