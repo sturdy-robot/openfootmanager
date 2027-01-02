@@ -1,0 +1,162 @@
+15:26:38 mandates 1 21 rc 0 secs 18
+15:26:38 mandates 1 22 rc 0 secs 18
+15:26:53 computer 0 0.3 21 rc 0 secs 33
+15:26:54 mandates 1 23 rc 0 secs 16
+15:26:55 computer 3 0.3 21 rc 0 secs 35
+15:26:56 mandates 1 24 rc 0 secs 18
+15:27:08 mandates 1 26 rc 0 secs 14
+15:27:08 mandates 1 27 rc 0 secs 13
+15:27:08 mandates 1 25 rc 0 secs 15
+15:27:09 mandates 1 28 rc 0 secs 13
+15:27:20 mandates 1 31 rc 0 secs 12
+15:27:20 mandates 1 29 rc 0 secs 12
+15:27:23 mandates 1 30 rc 0 secs 15
+15:27:24 mandates 1 32 rc 0 secs 15
+15:27:32 mandates 1 33 rc 0 secs 12
+15:27:33 mandates 1 34 rc 0 secs 13
+15:27:35 mandates 1 36 rc 0 secs 11
+15:27:35 mandates 1 35 rc 0 secs 12
+15:27:45 mandates 1 37 rc 0 secs 13
+15:27:48 mandates 1 38 rc 0 secs 15
+15:27:50 mandates 1 39 rc 0 secs 15
+15:27:50 mandates 1 40 rc 0 secs 15
+15:27:59 mandates 2 21 rc 0 secs 14
+15:28:02 mandates 2 22 rc 0 secs 14
+15:28:06 mandates 2 23 rc 0 secs 16
+15:28:06 mandates 2 24 rc 0 secs 16
+15:28:16 mandates 2 25 rc 0 secs 17
+15:28:19 mandates 2 26 rc 0 secs 17
+15:28:23 mandates 2 27 rc 0 secs 17
+15:28:23 mandates 2 28 rc 0 secs 17
+15:28:34 mandates 2 29 rc 0 secs 18
+15:28:36 mandates 2 30 rc 0 secs 17
+15:28:40 mandates 2 31 rc 0 secs 17
+15:28:41 mandates 2 32 rc 0 secs 18
+15:28:52 mandates 2 33 rc 0 secs 18
+15:28:54 mandates 2 34 rc 0 secs 18
+15:28:58 mandates 2 35 rc 0 secs 18
+15:28:59 mandates 2 36 rc 0 secs 18
+15:29:10 mandates 2 37 rc 0 secs 18
+15:29:12 mandates 2 38 rc 0 secs 18
+15:29:16 mandates 2 39 rc 0 secs 18
+15:29:16 mandates 2 40 rc 0 secs 17
+15:29:28 mandates 3 21 rc 0 secs 18
+15:29:30 mandates 3 22 rc 0 secs 18
+15:29:34 mandates 3 23 rc 0 secs 18
+15:29:34 mandates 3 24 rc 0 secs 18
+15:29:47 mandates 3 25 rc 0 secs 19
+15:29:48 mandates 3 26 rc 0 secs 18
+15:29:51 mandates 3 27 rc 0 secs 17
+15:29:52 mandates 3 28 rc 0 secs 17
+15:30:04 mandates 3 29 rc 0 secs 17
+15:30:06 mandates 3 30 rc 0 secs 18
+15:30:09 mandates 3 31 rc 0 secs 18
+15:30:10 mandates 3 32 rc 0 secs 18
+15:30:22 mandates 3 33 rc 0 secs 18
+15:30:23 mandates 3 34 rc 0 secs 17
+15:30:27 mandates 3 35 rc 0 secs 18
+15:30:28 mandates 3 36 rc 0 secs 18
+15:30:40 mandates 3 37 rc 0 secs 18
+15:30:42 mandates 3 38 rc 0 secs 19
+15:30:45 mandates 3 39 rc 0 secs 18
+15:30:46 mandates 3 40 rc 0 secs 18
+15:30:58 mandates 0 21 rc 0 secs 18
+15:31:00 mandates 0 22 rc 0 secs 18
+15:31:04 mandates 0 23 rc 0 secs 19
+15:31:05 mandates 0 24 rc 0 secs 19
+15:31:17 mandates 0 25 rc 0 secs 19
+15:31:19 mandates 0 26 rc 0 secs 19
+15:31:23 mandates 0 27 rc 0 secs 19
+15:31:24 mandates 0 28 rc 0 secs 19
+15:31:37 mandates 0 29 rc 0 secs 19
+15:31:39 mandates 0 30 rc 0 secs 20
+15:31:42 mandates 0 31 rc 0 secs 19
+15:31:43 mandates 0 32 rc 0 secs 19
+15:31:55 mandates 0 33 rc 0 secs 18
+15:31:58 mandates 0 34 rc 0 secs 19
+15:32:02 mandates 0 36 rc 0 secs 19
+15:32:02 mandates 0 35 rc 0 secs 20
+15:32:14 mandates 0 37 rc 0 secs 19
+15:32:17 mandates 0 38 rc 0 secs 19
+15:32:20 mandates 0 39 rc 0 secs 18
+15:32:21 mandates 0 40 rc 0 secs 19
+15:32:54 computer 1 0.3 21 rc 0 secs 40
+15:32:58 computer 1 0.3 22 rc 0 secs 41
+15:33:00 computer 1 0.3 24 rc 0 secs 39
+15:33:01 computer 1 0.3 23 rc 0 secs 41
+15:33:28 computer 1 0.3 26 rc 0 secs 30
+15:33:32 computer 1 0.3 27 rc 0 secs 32
+15:33:35 computer 1 0.3 25 rc 0 secs 41
+15:33:41 computer 1 0.3 28 rc 0 secs 40
+15:34:04 computer 1 0.3 29 rc 0 secs 36
+15:34:08 computer 1 0.3 30 rc 0 secs 36
+15:34:14 computer 1 0.3 31 rc 0 secs 39
+15:34:20 computer 1 0.3 32 rc 0 secs 39
+15:34:42 computer 1 0.3 51 rc 0 secs 38
+15:34:42 computer 1 0.3 53 rc 0 secs 28
+15:34:47 computer 1 0.3 52 rc 0 secs 39
+15:34:51 computer 1 0.3 54 rc 0 secs 31
+15:35:13 computer 1 0.3 56 rc 0 secs 31
+15:35:16 computer 1 0.3 55 rc 0 secs 34
+15:35:20 computer 1 0.3 57 rc 0 secs 33
+15:35:24 computer 1 0.3 58 rc 0 secs 33
+15:35:44 computer 2 0.3 21 rc 0 secs 31
+15:35:55 computer 2 0.3 22 rc 0 secs 39
+15:35:57 computer 2 0.3 24 rc 0 secs 33
+15:36:00 computer 2 0.3 23 rc 0 secs 40
+15:36:13 computer 2 0.3 25 rc 0 secs 29
+15:36:28 computer 2 0.3 27 rc 0 secs 31
+15:36:34 computer 2 0.3 26 rc 0 secs 39
+15:36:39 computer 2 0.3 28 rc 0 secs 39
+15:36:47 computer 2 0.3 29 rc 0 secs 34
+15:37:06 computer 2 0.3 30 rc 0 secs 38
+15:37:13 computer 2 0.3 31 rc 0 secs 39
+15:37:17 computer 2 0.3 32 rc 0 secs 38
+15:37:24 computer 2 0.3 51 rc 0 secs 37
+15:37:45 computer 2 0.3 52 rc 0 secs 39
+15:37:52 computer 2 0.3 53 rc 0 secs 39
+15:37:55 computer 2 0.3 54 rc 0 secs 38
+15:38:02 computer 2 0.3 55 rc 0 secs 38
+15:38:25 computer 2 0.3 56 rc 0 secs 40
+15:38:32 computer 2 0.3 57 rc 0 secs 40
+15:38:35 computer 2 0.3 58 rc 0 secs 40
+15:38:42 computer 2 0.6 21 rc 0 secs 40
+15:39:06 computer 2 0.6 22 rc 0 secs 41
+15:39:13 computer 2 0.6 23 rc 0 secs 41
+15:39:18 computer 2 0.6 24 rc 0 secs 43
+15:39:26 computer 2 0.6 25 rc 0 secs 44
+15:39:47 computer 2 0.6 26 rc 0 secs 41
+15:39:55 computer 2 0.6 27 rc 0 secs 42
+15:39:58 computer 2 0.6 28 rc 0 secs 40
+15:40:05 computer 2 0.6 29 rc 0 secs 39
+15:40:29 computer 2 0.6 30 rc 0 secs 42
+15:40:36 computer 2 0.6 31 rc 0 secs 41
+15:40:38 computer 2 0.6 32 rc 0 secs 40
+15:40:44 computer 2 0.6 51 rc 0 secs 39
+15:41:10 computer 2 0.6 52 rc 0 secs 41
+15:41:15 computer 2 0.6 53 rc 0 secs 39
+15:41:17 computer 2 0.6 54 rc 0 secs 39
+15:41:24 computer 2 0.6 55 rc 0 secs 40
+15:41:47 computer 2 0.6 56 rc 0 secs 37
+15:41:56 computer 2 0.6 57 rc 0 secs 41
+15:41:56 computer 2 0.6 58 rc 0 secs 39
+15:42:01 computer 0 0.6 21 rc 0 secs 37
+15:42:28 computer 0 0.6 22 rc 0 secs 41
+15:42:35 computer 0 0.6 24 rc 0 secs 39
+15:42:37 computer 0 0.6 23 rc 0 secs 41
+15:42:41 computer 0 0.6 25 rc 0 secs 40
+15:43:10 computer 0 0.6 26 rc 0 secs 42
+15:43:15 computer 0 0.6 27 rc 0 secs 40
+15:43:18 computer 0 0.6 28 rc 0 secs 41
+15:43:21 computer 0 0.6 29 rc 0 secs 40
+15:43:51 computer 0 0.6 30 rc 0 secs 41
+15:43:55 computer 0 0.6 31 rc 0 secs 40
+15:43:58 computer 0 0.6 32 rc 0 secs 40
+15:44:00 computer 0 0.6 51 rc 0 secs 39
+15:44:27 computer 0 0.6 52 rc 0 secs 35
+15:44:32 computer 0 0.6 55 rc 0 secs 32
+15:44:34 computer 0 0.6 53 rc 0 secs 39
+15:44:37 computer 0 0.6 54 rc 0 secs 39
+15:44:57 computer 0 0.6 56 rc 0 secs 30
+15:45:00 computer 0 0.6 57 rc 0 secs 28
+15:45:02 computer 0 0.6 58 rc 0 secs 28
