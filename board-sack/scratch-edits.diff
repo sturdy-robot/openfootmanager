@@ -1,0 +1,26 @@
+diff --git a/src-tauri/crates/ofm_core/src/finances/mod.rs b/src-tauri/crates/ofm_core/src/finances/mod.rs
+index 98b48a9f7..544ccd08e 100644
+--- a/src-tauri/crates/ofm_core/src/finances/mod.rs
++++ b/src-tauri/crates/ofm_core/src/finances/mod.rs
+@@ -1,4 +1,5 @@
+ mod board_pressure;
++mod scratch_money;
+ pub mod cash_flow;
+ pub mod commercial;
+ mod envelopes;
+@@ -1326,6 +1327,7 @@ pub fn process_weekly_finances(game: &mut Game) {
+         let commercial = commercial_by_club.get(club_id).copied().unwrap_or(0);
+         Some(finance_health(team, wages, gate, commercial, position))
+     };
++    let used_before = scratch_money::used_by_stint(game);
+     let users_charge = board_pressure::charge_weekly_finances(
+         game,
+         &posted_clubs,
+@@ -1334,6 +1336,7 @@ pub fn process_weekly_finances(game: &mut Game) {
+             health_of(game, club_id).map(|health| health.held_against_the_manager())
+         },
+     );
++    scratch_money::trace(game, &posted_clubs, post_date, &used_before, health_of);
+     // The charge moved the board's satisfaction, which no club's health reads.
+     let users_health = game
+         .manager
