@@ -1,0 +1,4 @@
+Rule for "best two" lambdas, written before any grid result was read: computer clubs, seeds 21-32,
+ENG+PT pooled; (1) most deciles with sackings per club-season inside 0.03-0.08; (2) then the smallest
+worst distance outside the band; (3) then the smallest summed distance. "Best two" = the two best of
+the values other than 0.3. User runs use 0.3 and the best of those.

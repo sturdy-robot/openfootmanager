@@ -1,0 +1,69 @@
+diff --git a/src-tauri/crates/ofm_core/src/board_judgement/drift.rs b/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
+index f22be2dc2..bf24f504d 100644
+--- a/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
++++ b/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
+@@ -29,6 +29,9 @@ pub(crate) fn drift_toward_neutral(game: &mut Game, clubs: &HashSet<String>) {
+     if let Some(club_id) = game.manager.team_id.clone().filter(finishes) {
+         let before = game.manager.satisfaction;
+         game.manager.satisfaction = drifted(before);
++        if std::env::var_os("OFM_TRACE_USER").is_some() {
++            println!("DRIFTU {} {} {} {}", game.clock.today().to_iso(), club_id, before, game.manager.satisfaction);
++        }
+         moves.push((
+             game.manager.id.clone(),
+             club_id,
+@@ -63,10 +66,17 @@ pub(crate) fn drift_toward_neutral(game: &mut Game, clubs: &HashSet<String>) {
+     }
+ }
+ 
++fn lambda() -> f64 {
++    static LAMBDA: std::sync::OnceLock<f64> = std::sync::OnceLock::new();
++    *LAMBDA.get_or_init(|| {
++        std::env::var("OFM_LAMBDA").map_or(ROLLOVER_DRIFT, |v| v.parse().expect("a lambda"))
++    })
++}
++
+ /// The distance left to the middle is what is rounded, so two boards the same distance either side
+ /// of it end the same distance from it (a half rounds away from the middle on both sides).
+ fn drifted(satisfaction: u8) -> u8 {
+-    let remaining = (1.0 - ROLLOVER_DRIFT) * (f64::from(satisfaction) - NEUTRAL);
++    let remaining = (1.0 - lambda()) * (f64::from(satisfaction) - NEUTRAL);
+     (NEUTRAL + remaining.round()).clamp(0.0, 100.0) as u8
+ }
+ 
+diff --git a/src-tauri/crates/season-harness/src/driver.rs b/src-tauri/crates/season-harness/src/driver.rs
+index 1b35f16f7..b19b21f3c 100644
+--- a/src-tauri/crates/season-harness/src/driver.rs
++++ b/src-tauri/crates/season-harness/src/driver.rs
+@@ -291,6 +291,9 @@ pub fn run_seasons(
+             if options.keep_manager_employed {
+                 keep_employed(game);
+             }
++            if std::env::var_os("OFM_DELEGATE").is_some() && summary.days % 7 == 0 {
++                delegate(game);
++            }
+             summary.days += 1;
+             let mut captured = Vec::new();
+             if advance_one_day(game, options.day_path, season, day, &mut captured)? {
+@@ -320,6 +323,21 @@ pub fn run_seasons(
+     Ok(summary)
+ }
+ 
++fn delegate(game: &mut Game) {
++    let options = ofm_core::contracts::DelegatedRenewalOptions {
++        player_ids: None,
++        max_wage_increase_pct: 35,
++        max_contract_years: 3,
++    };
++    match ofm_core::contracts::delegate_renewals(game, options) {
++        Ok(report) => println!(
++            "DELEGATE ok {} stalled {} failed {}",
++            report.success_count, report.stalled_count, report.failure_count
++        ),
++        Err(reason) => println!("DELEGATE error {reason}"),
++    }
++}
++
+ fn advance_one_day(
+     game: &mut Game,
+     path: DayPath,
