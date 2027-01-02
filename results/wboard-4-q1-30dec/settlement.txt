@@ -1,0 +1,27 @@
+== everything 21-32
+68400
+  68400 mechanism=engine
+3600
+0
+== everything 33-40
+45600
+  45600 mechanism=engine
+2399
+0
+== followed 21-32
+68400
+  68400 mechanism=engine
+3600
+0
+== followed 33-40
+45600
+  45600 mechanism=engine
+2399
+0
+== scopes
+SCOPES everything eng-d1: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES everything eng-d2: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES everything pt-d1: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES followed eng-d1: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES followed eng-d2: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0
+SCOPES followed pt-d1: 2000 club-editions: engine 2000 (100.0%), scoreline 0 (0.0%), mixed 0 (0.0%); mechanism switches 0

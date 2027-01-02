@@ -1,0 +1,11 @@
+G-R eng-d1: 640 club-seasons, OVR+residual 0.443 vs OVR+reputation 0.443: PASS
+G-R eng-d2: 640 club-seasons, OVR+residual 0.185 vs OVR+reputation 0.198: PASS
+G-R pt-d1: 640 club-seasons, OVR+residual 0.397 vs OVR+reputation 0.434: FAIL
+G-R seeds 33-40: FAIL
+MATCH eng-d1 engine issue: 15200 matches, mean points - xP +0.0112: PASS
+MATCH eng-d1 engine kick-off: 15200 matches, mean points - xP +0.0110: PASS
+MATCH eng-d2 engine issue: 15200 matches, mean points - xP +0.0065: PASS
+MATCH eng-d2 engine kick-off: 15200 matches, mean points - xP +0.0069: PASS
+MATCH pt-d1 engine issue: 15200 matches, mean points - xP +0.0139: PASS
+MATCH pt-d1 engine kick-off: 15200 matches, mean points - xP +0.0142: PASS
+MATCH seeds 33-40: PASS

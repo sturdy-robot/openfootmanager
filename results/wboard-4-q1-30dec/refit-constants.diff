@@ -1,0 +1,43 @@
+diff --git a/src-tauri/crates/ofm_core/src/board_expectations/forecast.rs b/src-tauri/crates/ofm_core/src/board_expectations/forecast.rs
+index 931aca8d4..c80879bde 100644
+--- a/src-tauri/crates/ofm_core/src/board_expectations/forecast.rs
++++ b/src-tauri/crates/ofm_core/src/board_expectations/forecast.rs
+@@ -19,7 +19,7 @@ use super::outcomes::{MODEL_VERSION, Settlement, match_odds};
+ /// against the forecast of each league's own settlement set. The rest of a season over- or
+ /// under-performed is luck. On the same seeds a season's points spread 12.05 around the forecast,
+ /// scaled to 38 games; the edition mandate will read that.
+-const RESIDUAL_CARRY: f64 = 0.445;
++const RESIDUAL_CARRY: f64 = 0.4918;
+ 
+ /// A club's side of one edition's fixtures: the points and the wins its Club OVR expects from
+ /// them.
+diff --git a/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs b/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
+index 1bb5870c1..4f600aa96 100644
+--- a/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
++++ b/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
+@@ -21,7 +21,7 @@ use super::outcomes::{MODEL_VERSION, Settlement};
+ /// How widely a club's league points spread around its forecast over a 38-game season, fitted on
+ /// the season harness's seeds 21 to 32 (see `forecast.rs`). A shorter season spreads less, by the
+ /// square root of its length.
+-const SEASON_POINTS_SPREAD: f64 = 12.05;
++const SEASON_POINTS_SPREAD: f64 = 13.118;
+ const FULL_SEASON_GAMES: f64 = 38.0;
+ /// How far under its request a club's points floor sits, in season spreads: the board accepts a
+ /// season that falls a little short of its hopes. A starting value, tuned by the final calibration.
+diff --git a/src-tauri/crates/ofm_core/src/board_expectations/outcomes.rs b/src-tauri/crates/ofm_core/src/board_expectations/outcomes.rs
+index 468d3008e..72cba6fa3 100644
+--- a/src-tauri/crates/ofm_core/src/board_expectations/outcomes.rs
++++ b/src-tauri/crates/ofm_core/src/board_expectations/outcomes.rs
+@@ -45,9 +45,9 @@ struct Model {
+ }
+ 
+ const MATCH_ENGINE: Model = Model {
+-    slope_per_ovr_point: 0.0827,
+-    home_edge: 0.104,
+-    draw_weight: 0.641,
++    slope_per_ovr_point: 0.0971,
++    home_edge: 0.1038,
++    draw_weight: 0.5681,
+ };
+ 
+ const SCORELINE: Model = Model {

@@ -1,0 +1,116 @@
+MODEL 33-40 today: b 0.0827 h 0.1040 nu 0.6410 matches 45600 logloss 1.03646 home actual 0.4313 pred 0.4196 draw actual 0.2157 pred 0.2371
+CELL 33-40 today pooled | < -4 | -0.0784 | se 0.0143 | matches 6841 | sides 6841 | FAIL
+CELL 33-40 today pooled | -4 to -1.5 | -0.0216 | se 0.0092 | matches 19793 | sides 19793 | PASS
+CELL 33-40 today pooled | -1.5 to 1.5 | +0.0077 | se 0.0015 | matches 18966 | sides 37918 | PASS
+CELL 33-40 today pooled | 1.5 to 4 | +0.0452 | se 0.0095 | matches 19803 | sides 19803 | PASS
+CELL 33-40 today pooled | >= 4 | +0.1100 | se 0.0153 | matches 6845 | sides 6845 | FAIL
+CELL 33-40 today eng-d1 | < -4 | -0.0909 | se 0.0199 | matches 3433 | sides 3433 | FAIL
+CELL 33-40 today eng-d1 | -4 to -1.5 | -0.0419 | se 0.0160 | matches 6363 | sides 6363 | PASS
+CELL 33-40 today eng-d1 | -1.5 to 1.5 | +0.0076 | se 0.0029 | matches 5404 | sides 10801 | PASS
+CELL 33-40 today eng-d1 | 1.5 to 4 | +0.0630 | se 0.0166 | matches 6368 | sides 6368 | FAIL
+CELL 33-40 today eng-d1 | >= 4 | +0.1253 | se 0.0215 | matches 3435 | sides 3435 | FAIL
+CELL 33-40 today eng-d1 | all | +0.0110 | se 0.0017 | matches 15200 | sides 30400 | PASS
+CELL 33-40 today eng-d2 | < -4 | -0.0216 | se 0.0283 | matches 1809 | sides 1809 | PASS
+CELL 33-40 today eng-d2 | -4 to -1.5 | +0.0552 | se 0.0159 | matches 6768 | sides 6768 | FAIL
+CELL 33-40 today eng-d2 | -1.5 to 1.5 | +0.0018 | se 0.0026 | matches 6623 | sides 13243 | PASS
+CELL 33-40 today eng-d2 | 1.5 to 4 | -0.0330 | se 0.0163 | matches 6770 | sides 6770 | PASS
+CELL 33-40 today eng-d2 | >= 4 | +0.0405 | se 0.0302 | matches 1810 | sides 1810 | PASS
+CELL 33-40 today eng-d2 | all | +0.0069 | se 0.0017 | matches 15200 | sides 30400 | PASS
+CELL 33-40 today pt-d1 | < -4 | -0.1159 | se 0.0295 | matches 1599 | sides 1599 | FAIL
+CELL 33-40 today pt-d1 | -4 to -1.5 | -0.0801 | se 0.0156 | matches 6662 | sides 6662 | FAIL
+CELL 33-40 today pt-d1 | -1.5 to 1.5 | +0.0133 | se 0.0025 | matches 6939 | sides 13874 | PASS
+CELL 33-40 today pt-d1 | 1.5 to 4 | +0.1077 | se 0.0162 | matches 6665 | sides 6665 | FAIL
+CELL 33-40 today pt-d1 | >= 4 | +0.1560 | se 0.0317 | matches 1600 | sides 1600 | FAIL
+CELL 33-40 today pt-d1 | all | +0.0142 | se 0.0017 | matches 15200 | sides 30400 | PASS
+MODEL 33-40 fitted: b 0.0971 h 0.1038 nu 0.5681 matches 45600 logloss 1.03464 home actual 0.4313 pred 0.4314 draw actual 0.2157 pred 0.2144
+CELL 33-40 fitted pooled | < -4 | -0.0036 | se 0.0143 | matches 6841 | sides 6841 | PASS
+CELL 33-40 fitted pooled | -4 to -1.5 | +0.0148 | se 0.0092 | matches 19793 | sides 19793 | PASS
+CELL 33-40 fitted pooled | -1.5 to 1.5 | -0.0031 | se 0.0015 | matches 18966 | sides 37918 | PASS
+CELL 33-40 fitted pooled | 1.5 to 4 | -0.0138 | se 0.0095 | matches 19803 | sides 19803 | PASS
+CELL 33-40 fitted pooled | >= 4 | +0.0094 | se 0.0153 | matches 6845 | sides 6845 | PASS
+CELL 33-40 fitted eng-d1 | < -4 | -0.0141 | se 0.0199 | matches 3433 | sides 3433 | PASS
+CELL 33-40 fitted eng-d1 | -4 to -1.5 | -0.0046 | se 0.0160 | matches 6363 | sides 6363 | PASS
+CELL 33-40 fitted eng-d1 | -1.5 to 1.5 | -0.0031 | se 0.0029 | matches 5404 | sides 10801 | PASS
+CELL 33-40 fitted eng-d1 | 1.5 to 4 | +0.0030 | se 0.0166 | matches 6368 | sides 6368 | PASS
+CELL 33-40 fitted eng-d1 | >= 4 | +0.0224 | se 0.0215 | matches 3435 | sides 3435 | PASS
+CELL 33-40 fitted eng-d1 | all | -0.0005 | se 0.0017 | matches 15200 | sides 30400 | PASS
+CELL 33-40 fitted eng-d2 | < -4 | +0.0514 | se 0.0283 | matches 1809 | sides 1809 | FAIL
+CELL 33-40 fitted eng-d2 | -4 to -1.5 | +0.0911 | se 0.0159 | matches 6768 | sides 6768 | FAIL
+CELL 33-40 fitted eng-d2 | -1.5 to 1.5 | -0.0090 | se 0.0026 | matches 6623 | sides 13243 | PASS
+CELL 33-40 fitted eng-d2 | 1.5 to 4 | -0.0914 | se 0.0163 | matches 6770 | sides 6770 | FAIL
+CELL 33-40 fitted eng-d2 | >= 4 | -0.0581 | se 0.0302 | matches 1810 | sides 1810 | FAIL
+CELL 33-40 fitted eng-d2 | all | -0.0044 | se 0.0017 | matches 15200 | sides 30400 | PASS
+CELL 33-40 fitted pt-d1 | < -4 | -0.0435 | se 0.0295 | matches 1599 | sides 1599 | PASS
+CELL 33-40 fitted pt-d1 | -4 to -1.5 | -0.0441 | se 0.0156 | matches 6662 | sides 6662 | PASS
+CELL 33-40 fitted pt-d1 | -1.5 to 1.5 | +0.0025 | se 0.0025 | matches 6939 | sides 13874 | PASS
+CELL 33-40 fitted pt-d1 | 1.5 to 4 | +0.0490 | se 0.0162 | matches 6665 | sides 6665 | PASS
+CELL 33-40 fitted pt-d1 | >= 4 | +0.0581 | se 0.0317 | matches 1600 | sides 1600 | FAIL
+CELL 33-40 fitted pt-d1 | all | +0.0030 | se 0.0017 | matches 15200 | sides 30400 | PASS
+FC 33-40 today all: rho 0.4450 sigma 12.050 | mean err +0.266 rmse 12.928 spread 12.925 | own-fit rho 0.4569 (1664 pairs) sigma 12.925 club-seasons 2400
+FC 33-40 today eng-d1: rho 0.4450 sigma 12.050 | mean err -0.841 rmse 12.767 spread 12.739 | own-fit rho 0.5115 (512 pairs) sigma 12.708 club-seasons 800
+FC 33-40 today eng-d2: rho 0.4450 sigma 12.050 | mean err +1.317 rmse 12.828 spread 12.760 | own-fit rho 0.3285 (512 pairs) sigma 12.743 club-seasons 800
+FC 33-40 today pt-d1: rho 0.4450 sigma 12.050 | mean err +0.323 rmse 13.185 spread 13.181 | own-fit rho 0.4867 (640 pairs) sigma 13.170 club-seasons 800
+FC 33-40 fitted all: rho 0.4918 sigma 13.118 | mean err -0.023 rmse 12.948 spread 12.948 | own-fit rho 0.4467 (1664 pairs) sigma 12.939 club-seasons 2400
+FC 33-40 fitted eng-d1: rho 0.4918 sigma 13.118 | mean err -1.185 rmse 12.716 spread 12.661 | own-fit rho 0.4983 (512 pairs) sigma 12.659 club-seasons 800
+FC 33-40 fitted eng-d2: rho 0.4918 sigma 13.118 | mean err +1.074 rmse 12.961 spread 12.917 | own-fit rho 0.3483 (512 pairs) sigma 12.872 club-seasons 800
+FC 33-40 fitted pt-d1: rho 0.4918 sigma 13.118 | mean err +0.041 rmse 13.164 spread 13.164 | own-fit rho 0.4681 (640 pairs) sigma 13.160 club-seasons 800
+CHECK 33-40: recomputed(today) vs stored ovr_points: rows 2400 max 0.0003 over0.01 0
+MODEL 21-32 today: b 0.0827 h 0.1040 nu 0.6410 matches 68400 logloss 1.03523 home actual 0.4314 pred 0.4195 draw actual 0.2143 pred 0.2370
+CELL 21-32 today pooled | < -4 | -0.0718 | se 0.0114 | matches 10643 | sides 10643 | FAIL
+CELL 21-32 today pooled | -4 to -1.5 | -0.0338 | se 0.0075 | matches 29104 | sides 29104 | PASS
+CELL 21-32 today pooled | -1.5 to 1.5 | +0.0108 | se 0.0012 | matches 28653 | sides 57283 | PASS
+CELL 21-32 today pooled | 1.5 to 4 | +0.0559 | se 0.0078 | matches 29124 | sides 29124 | FAIL
+CELL 21-32 today pooled | >= 4 | +0.0990 | se 0.0123 | matches 10646 | sides 10646 | FAIL
+CELL 21-32 today eng-d1 | < -4 | -0.0902 | se 0.0165 | matches 5006 | sides 5006 | FAIL
+CELL 21-32 today eng-d1 | -4 to -1.5 | -0.0272 | se 0.0130 | matches 9891 | sides 9891 | PASS
+CELL 21-32 today eng-d1 | -1.5 to 1.5 | +0.0148 | se 0.0023 | matches 7903 | sides 15798 | PASS
+CELL 21-32 today eng-d1 | 1.5 to 4 | +0.0543 | se 0.0134 | matches 9898 | sides 9898 | FAIL
+CELL 21-32 today eng-d1 | >= 4 | +0.1229 | se 0.0178 | matches 5007 | sides 5007 | FAIL
+CELL 21-32 today eng-d1 | all | +0.0146 | se 0.0013 | matches 22800 | sides 45600 | PASS
+CELL 21-32 today eng-d2 | < -4 | +0.0404 | se 0.0231 | matches 2787 | sides 2787 | PASS
+CELL 21-32 today eng-d2 | -4 to -1.5 | +0.0197 | se 0.0132 | matches 9591 | sides 9591 | PASS
+CELL 21-32 today eng-d2 | -1.5 to 1.5 | +0.0080 | se 0.0021 | matches 10422 | sides 20836 | PASS
+CELL 21-32 today eng-d2 | 1.5 to 4 | -0.0029 | se 0.0136 | matches 9599 | sides 9599 | PASS
+CELL 21-32 today eng-d2 | >= 4 | -0.0397 | se 0.0246 | matches 2787 | sides 2787 | PASS
+CELL 21-32 today eng-d2 | all | +0.0072 | se 0.0014 | matches 22800 | sides 45600 | PASS
+CELL 21-32 today pt-d1 | < -4 | -0.1493 | se 0.0215 | matches 2850 | sides 2850 | FAIL
+CELL 21-32 today pt-d1 | -4 to -1.5 | -0.0940 | se 0.0129 | matches 9622 | sides 9622 | FAIL
+CELL 21-32 today pt-d1 | -1.5 to 1.5 | +0.0106 | se 0.0020 | matches 10328 | sides 20649 | PASS
+CELL 21-32 today pt-d1 | 1.5 to 4 | +0.1161 | se 0.0135 | matches 9627 | sides 9627 | FAIL
+CELL 21-32 today pt-d1 | >= 4 | +0.1926 | se 0.0234 | matches 2852 | sides 2852 | FAIL
+CELL 21-32 today pt-d1 | all | +0.0122 | se 0.0014 | matches 22800 | sides 45600 | PASS
+MODEL 21-32 fitted: b 0.0971 h 0.1038 nu 0.5681 matches 68400 logloss 1.03322 home actual 0.4314 pred 0.4314 draw actual 0.2143 pred 0.2143
+CELL 21-32 fitted pooled | < -4 | +0.0036 | se 0.0114 | matches 10643 | sides 10643 | PASS
+CELL 21-32 fitted pooled | -4 to -1.5 | +0.0023 | se 0.0075 | matches 29104 | sides 29104 | PASS
+CELL 21-32 fitted pooled | -1.5 to 1.5 | +0.0000 | se 0.0012 | matches 28653 | sides 57283 | PASS
+CELL 21-32 fitted pooled | 1.5 to 4 | -0.0029 | se 0.0078 | matches 29124 | sides 29124 | PASS
+CELL 21-32 fitted pooled | >= 4 | -0.0023 | se 0.0123 | matches 10646 | sides 10646 | PASS
+CELL 21-32 fitted eng-d1 | < -4 | -0.0134 | se 0.0165 | matches 5006 | sides 5006 | PASS
+CELL 21-32 fitted eng-d1 | -4 to -1.5 | +0.0103 | se 0.0130 | matches 9891 | sides 9891 | PASS
+CELL 21-32 fitted eng-d1 | -1.5 to 1.5 | +0.0040 | se 0.0023 | matches 7903 | sides 15798 | PASS
+CELL 21-32 fitted eng-d1 | 1.5 to 4 | -0.0058 | se 0.0134 | matches 9898 | sides 9898 | PASS
+CELL 21-32 fitted eng-d1 | >= 4 | +0.0201 | se 0.0178 | matches 5007 | sides 5007 | PASS
+CELL 21-32 fitted eng-d1 | all | +0.0031 | se 0.0013 | matches 22800 | sides 45600 | PASS
+CELL 21-32 fitted eng-d2 | < -4 | +0.1139 | se 0.0231 | matches 2787 | sides 2787 | FAIL
+CELL 21-32 fitted eng-d2 | -4 to -1.5 | +0.0552 | se 0.0132 | matches 9591 | sides 9591 | FAIL
+CELL 21-32 fitted eng-d2 | -1.5 to 1.5 | -0.0028 | se 0.0021 | matches 10422 | sides 20836 | PASS
+CELL 21-32 fitted eng-d2 | 1.5 to 4 | -0.0610 | se 0.0136 | matches 9599 | sides 9599 | FAIL
+CELL 21-32 fitted eng-d2 | >= 4 | -0.1389 | se 0.0246 | matches 2787 | sides 2787 | FAIL
+CELL 21-32 fitted eng-d2 | all | -0.0040 | se 0.0014 | matches 22800 | sides 45600 | PASS
+CELL 21-32 fitted pt-d1 | < -4 | -0.0745 | se 0.0215 | matches 2850 | sides 2850 | FAIL
+CELL 21-32 fitted pt-d1 | -4 to -1.5 | -0.0586 | se 0.0129 | matches 9622 | sides 9622 | FAIL
+CELL 21-32 fitted pt-d1 | -1.5 to 1.5 | -0.0002 | se 0.0020 | matches 10328 | sides 20649 | PASS
+CELL 21-32 fitted pt-d1 | 1.5 to 4 | +0.0581 | se 0.0135 | matches 9627 | sides 9627 | FAIL
+CELL 21-32 fitted pt-d1 | >= 4 | +0.0920 | se 0.0233 | matches 2852 | sides 2852 | FAIL
+CELL 21-32 fitted pt-d1 | all | +0.0009 | se 0.0014 | matches 22800 | sides 45600 | PASS
+FC 21-32 today all: rho 0.4450 sigma 12.050 | mean err +0.278 rmse 13.143 spread 13.140 | own-fit rho 0.5000 (2496 pairs) sigma 13.126 club-seasons 3600
+FC 21-32 today eng-d1: rho 0.4450 sigma 12.050 | mean err -0.767 rmse 13.088 spread 13.065 | own-fit rho 0.4550 (768 pairs) sigma 13.063 club-seasons 1200
+FC 21-32 today eng-d2: rho 0.4450 sigma 12.050 | mean err +1.316 rmse 13.491 spread 13.426 | own-fit rho 0.4239 (768 pairs) sigma 13.429 club-seasons 1200
+FC 21-32 today pt-d1: rho 0.4450 sigma 12.050 | mean err +0.285 rmse 12.843 spread 12.840 | own-fit rho 0.5734 (960 pairs) sigma 12.729 club-seasons 1200
+FC 21-32 fitted all: rho 0.4918 sigma 13.118 | mean err -0.020 rmse 13.118 spread 13.118 | own-fit rho 0.4918 (2496 pairs) sigma 13.118 club-seasons 3600
+FC 21-32 fitted eng-d1: rho 0.4918 sigma 13.118 | mean err -1.121 rmse 13.050 spread 13.002 | own-fit rho 0.4484 (768 pairs) sigma 13.003 club-seasons 1200
+FC 21-32 fitted eng-d2: rho 0.4918 sigma 13.118 | mean err +1.055 rmse 13.561 spread 13.520 | own-fit rho 0.4355 (768 pairs) sigma 13.518 club-seasons 1200
+FC 21-32 fitted pt-d1: rho 0.4918 sigma 13.118 | mean err +0.007 rmse 12.731 spread 12.731 | own-fit rho 0.5565 (960 pairs) sigma 12.703 club-seasons 1200
+CHECK 21-32: recomputed(today) vs stored ovr_points: rows 3600 max 0.0003 over0.01 0
+GR coefficients today {"eng-d1": {"ovr+reputation": [0.04210075939084548, 0.0019222622449361524], "ovr+residual": [0.09751218073487869, 0.4942327506641684]}, "eng-d2": {"ovr+reputation": [0.02914891793704697, 0.0017363923629942438], "ovr+residual": [0.08273785232579726, 0.45561722324794807]}, "pt-d1": {"ovr+reputation": [0.020314702253563993, 0.002011940173783566], "ovr+residual": [0.10610167209851062, 0.5628108231428791]}}
+GR coefficients fitted {"eng-d1": {"ovr+reputation": [0.04210075939084548, 0.0019222622449361524], "ovr+residual": [0.10415116141148993, 0.4828082257479959]}, "eng-d2": {"ovr+reputation": [0.02914891793704697, 0.0017363923629942438], "ovr+residual": [0.08751368475700691, 0.43989256308853314]}, "pt-d1": {"ovr+reputation": [0.020314702253563993, 0.002011940173783566], "ovr+residual": [0.11635457259319393, 0.5554227472371903]}}

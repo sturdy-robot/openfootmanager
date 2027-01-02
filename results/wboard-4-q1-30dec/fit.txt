@@ -1,0 +1,10 @@
+FIT seeds 21-32 matches 68400: b 0.0971 h 0.1038 nu 0.5681
+FIT_PART eng-d1 engine: 22800 matches b 0.0979 h 0.1086 nu 0.5478
+FIT_PART eng-d2 engine: 22800 matches b 0.0758 h 0.1096 nu 0.5891
+FIT_PART pt-d1 engine: 22800 matches b 0.1171 h 0.0936 nu 0.5688
+FIT_MECHANISM engine: 68400 matches b 0.0971 h 0.1038 nu 0.5681
+FIT rho 0.4918 from 2496 consecutive club-editions; sigma 13.118 from 3600
+FIT_PART eng-d1: rho 0.4484 (768 pairs), sigma 13.002
+FIT_PART eng-d2: rho 0.4355 (768 pairs), sigma 13.520
+FIT_PART pt-d1: rho 0.5565 (960 pairs), sigma 12.731
+FIT constants written to fitted.json
