@@ -1,0 +1,78 @@
+diff --git a/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs b/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
+index 96f9075e9..e819b39dc 100644
+--- a/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
++++ b/src-tauri/crates/ofm_core/src/board_expectations/mandate.rs
+@@ -774,6 +774,9 @@ fn capped_target(place: u32, lowest_asked: u32) -> Option<u32> {
+ /// zone, and clear of the last places where few or no clubs go down. Without that, the clubs
+ /// ranked last would be asked for last place, which no season can miss.
+ fn lowest_place_asked(field: u32, relegation_places: u32) -> u32 {
++    if !crate::scratch_switches::switches().cap {
++        return last_safe_place(field, relegation_places);
++    }
+     last_safe_place(field, relegation_places.max(last_places(field)))
+ }
+ 
+diff --git a/src-tauri/crates/ofm_core/src/board_judgement/drift.rs b/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
+index f22be2dc2..324751c7d 100644
+--- a/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
++++ b/src-tauri/crates/ofm_core/src/board_judgement/drift.rs
+@@ -66,7 +66,8 @@ pub(crate) fn drift_toward_neutral(game: &mut Game, clubs: &HashSet<String>) {
+ /// The distance left to the middle is what is rounded, so two boards the same distance either side
+ /// of it end the same distance from it (a half rounds away from the middle on both sides).
+ fn drifted(satisfaction: u8) -> u8 {
+-    let remaining = (1.0 - ROLLOVER_DRIFT) * (f64::from(satisfaction) - NEUTRAL);
++    let remaining = (1.0 - crate::scratch_switches::switches().lambda.unwrap_or(ROLLOVER_DRIFT))
++        * (f64::from(satisfaction) - NEUTRAL);
+     (NEUTRAL + remaining.round()).clamp(0.0, 100.0) as u8
+ }
+ 
+diff --git a/src-tauri/crates/ofm_core/src/finances/mod.rs b/src-tauri/crates/ofm_core/src/finances/mod.rs
+index 98b48a9f7..56c89a340 100644
+--- a/src-tauri/crates/ofm_core/src/finances/mod.rs
++++ b/src-tauri/crates/ofm_core/src/finances/mod.rs
+@@ -1,4 +1,5 @@
+ mod board_pressure;
++mod scratch_money;
+ pub mod cash_flow;
+ pub mod commercial;
+ mod envelopes;
+@@ -458,7 +459,10 @@ impl FinanceHealth {
+     /// nothing, so neither counts. The finance screen and the letters still name both.
+     fn held_against_the_manager(&self) -> FinanceHealthLevel {
+         let past_the_policy = matches!(self.wage_budget_status, FinanceHealthLevel::Critical);
+-        if past_the_policy && !self.carries_its_wages() {
++        if !crate::scratch_switches::switches().cash_only
++            && past_the_policy
++            && !self.carries_its_wages()
++        {
+             most_severe_level(self.wage_budget_status, self.runway_status)
+         } else {
+             self.runway_status
+@@ -1326,6 +1330,7 @@ pub fn process_weekly_finances(game: &mut Game) {
+         let commercial = commercial_by_club.get(club_id).copied().unwrap_or(0);
+         Some(finance_health(team, wages, gate, commercial, position))
+     };
++    let used_before = scratch_money::used_by_stint(game);
+     let users_charge = board_pressure::charge_weekly_finances(
+         game,
+         &posted_clubs,
+@@ -1334,6 +1339,7 @@ pub fn process_weekly_finances(game: &mut Game) {
+             health_of(game, club_id).map(|health| health.held_against_the_manager())
+         },
+     );
++    scratch_money::trace(game, &posted_clubs, post_date, &used_before, health_of);
+     // The charge moved the board's satisfaction, which no club's health reads.
+     let users_health = game
+         .manager
+diff --git a/src-tauri/crates/ofm_core/src/lib.rs b/src-tauri/crates/ofm_core/src/lib.rs
+index 37a221953..c9f974970 100644
+--- a/src-tauri/crates/ofm_core/src/lib.rs
++++ b/src-tauri/crates/ofm_core/src/lib.rs
+@@ -44,6 +44,7 @@ pub mod finances;
+ pub mod firing;
+ pub mod football_identity;
+ pub mod game;
++mod scratch_switches;
+ pub mod generator;
+ pub mod group_stage;
+ pub mod hall_of_fame;
